@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/hacker-news-search-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-01
-- Updated: 2026-10-14
+- Updated: 2026-10-17
 - Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
 - Run this exact query on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
 - Another example on Apify: [Search Hacker News stories within a date range](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-date-ranged-research-corpus?fpr=v77kxu)
@@ -153,7 +153,7 @@ That's what pushed me to package it as the **[Hacker News Scraper actor on Apify
 - `/search` = relevance, `/search_by_date` = newest first.
 - `tags` scopes type (`story`, `comment`, `ask_hn`, `show_hn`, `poll`, `author_X`); comma = AND, parentheses = OR.
 - `numericFilters` filters on `points`, `num_comments`, `created_at_i`.
-- Watch the ~1,000-results-per-query cap (slice by time) and the *unofficial* ~10k req/hr/IP courtesy budget.
+- Watch the ~1,000-results-per-query cap (slice by time) and the documented 10,000 requests/hour per-IP rate limit.
 - Use `/items/:id` for full comment trees; combine with the search-less Firebase API for live state.
 
 Go build something. The index is wide open.
