@@ -11,7 +11,7 @@
 
 A Walmart or Target price scraper reads the price, was-price, stock and GTIN from product pages, or from every product on a search or category page. Both retailers work without a browser. Match the same item across the two by GTIN, not by name: Walmart printed UPCs with 12 digits and Target with 13 (a leading zero) in our runs, so strip leading zeros first.
 
-This guide uses an Apify actor that supports both retailers and shows real output from 2026-10-18 and 2026-10-20, a Python script that matches the same products on both stores, and the caveats that matter for price data.
+This guide uses an Apify actor that supports both retailers and shows real output from 2026-10-20, a Python script that matches the same products on both stores, and the caveats that matter for price data.
 
 ## What works on each retailer
 
@@ -26,7 +26,7 @@ From the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ec
 | Sellers | marketplace seller profiles | store contact only |
 | How pages are reached | Datacenter | Datacenter, with a crawler user agent |
 
-`walmart.ca` is best-effort. In the actor's AUTO mode, each page starts on the cheapest route that works for the site and moves to a residential proxy or a browser only when it's blocked. For Target that first route is a crawler-style request. In our October test runs, all 70 Target product rows came that way. Walmart rows came over datacenter connections 288 times out of 340 and over residential 52 times. A residential page adds a traffic fee, billed only for items that delivered.
+Walmart Mexico (`walmart.com.mx`) is supported too, with prices in MXN: product pages, category and search pages and keyword search over datacenter connections, and reviews best-effort (from the page's data). `walmart.ca` and Bodega Aurrera (`bodegaaurrera.com.mx`) are best-effort. In the actor's AUTO mode, each page starts on the cheapest route that works for the site and moves to a residential proxy or a browser only when it's blocked. For Target that first route is a crawler-style request. In our October test runs, all 70 Target product rows came that way. Walmart rows came over datacenter connections 288 times out of 340 and over residential 52 times. A residential page adds a traffic fee, billed only for items that delivered.
 
 Don't switch the scrape mode to `BROWSER` for these two. In the actor's cloud tests, Walmart answered the browser with a PerimeterX challenge, and Target rendered its pages without a price.
 
@@ -46,20 +46,21 @@ This input reads the first ten results of a "lego" search on each store, with mo
 }
 ```
 
-A selection of the 20 rows it returned on 2026-10-18:
+All five rows from a smaller run of the same input on 2026-10-20 (`maxItemsPerStartUrl: 3`, `maxProductResults: 5`; run `F0TqL6QA5Rd6wTf9w`), names shortened:
 
-| Store | `position` | Product | `price` | `originalPrice` | `gtin` |
-|---|---|---|---|---|---|
-| Target | 2 | LEGO Botanicals Daisies 11508 | 9.89 | null | 0673419422000 |
-| Target | 9 | LEGO Star Wars Advent Calendar 2026 75456 | 30.99 | 44.99 | 0673419422253 |
-| Target | 4 | LEGO Speed Champions Ken Block's '65 Ford Mustang | 23.99 | 29.99 | 0673419424783 |
-| Walmart | 4 | LEGO Botanicals Daisies Building Toy | 9.89 | 14.99 | 673419422000 |
-| Walmart | 1 | LEGO Creator 3 in 1 Cute Hamster with a Flower | 9.97 | 20.39 | 673419419291 |
-| Walmart | 3 | LEGO Classic Medium Creative Brick Box | 21.42 | 34.99 | 673419233590 |
+| Store | `position` | `sponsored` | Product | `price` | `originalPrice` | `gtin` |
+|---|---|---|---|---|---|---|
+| Target | 1 | null | LEGO Minifigures Shrek Series Mystery Box 71053 | 4.99 | null | 0673419424301 |
+| Target | 2 | null | LEGO Marvel Spider-Man vs. Anti-Venom Heist 30725 | 4.99 | null | 0673419421164 |
+| Target | 3 | null | LEGO Speed Champions The Fast and The Furious Toyota Supra MK4 77260 | 27.99 | 29.99 | 0673419424769 |
+| Walmart | 1 | false | LEGO Harry Potter Hogwarts Castle and Grounds 76419 | 136.99 | 169.99 | 673419375863 |
+| Walmart | 2 | false | LEGO Creator 3 in 1 Cute Hamster with a Flower - 31376 | 9.97 | 20.39 | 673419419291 |
 
-`position` is the product's rank on that search input. `originalPrice` is the was-price the page shows, and it appears only when it's higher than `price`. Notice the Daisies set: the same $9.89 on both stores, but only Walmart showed a $14.99 was-price. A was-price is a retailer's claim, not proof of a discount. See [spotting fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/).
+`position` is the product's rank on that search input. On Walmart it's the organic rank, 1 to n in the order Walmart lists the results. Walmart's ads are kept but flagged: `sponsored: true`, a separate `adPosition`, and `position: null`. They never take one of the organic slots your `maxItemsPerStartUrl` cap allows, and color or size swatches of the same item don't come back as separate products. On Target, `sponsored` is null because the actor can't tell Target's ads apart; treat it as unknown. To keep only organic results, drop the rows where `sponsored` is `true`.
 
-You can also skip the URLs and search by keyword: `"keyword": "usb c cable"` with `"marketplaces": ["www.walmart.com", "www.target.com"]` runs the same search on both stores, and each row carries the keyword.
+`originalPrice` is the was-price the page shows, and it appears only when it's higher than `price`. Walmart's hamster set shows $20.39 against $9.97. A was-price is a retailer's claim, not proof of a discount, and stores don't agree on them: the GTIN script below finds the LEGO Daisies set at $9.89 on both stores, with a was-price only on Walmart. See [spotting fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/).
+
+You can also skip the URLs and search by keyword: `"keyword": "usb c cable"` with `"marketplaces": ["www.walmart.com", "www.target.com"]` runs the same search on both stores, and each row carries the keyword. For Walmart Mexico, add `"www.walmart.com.mx"`. A Walmart search with no results returns a status row with `outcome: "not-found"` ("Walmart's search lists no results for this keyword") and isn't billed beyond the run's start fee.
 
 ## Python: match the same products on Walmart and Target
 
@@ -116,7 +117,7 @@ To match whole search pages instead of hand-picked URLs, run the listing input a
 |---|---|---|
 | `sku` | Walmart item id (`17091312501`) | Target's TCIN (`94756752`) |
 | `gtin` | 12-digit UPC | 13 digits, leading zero |
-| `seller` | "Walmart.com" or the marketplace seller's name | null in our runs |
+| `seller` | `"Walmart.com"` or the marketplace seller's name | null in our runs |
 | `additionalProperties` | `specifications`, `highlights`, `sellerId`, `fulfillmentType` | site extras when present |
 | `unitPrice` | when the page shows one, e.g. 0.027 per `fl oz` on a gallon of milk | when the page shows one |
 | `variants[]` | pack sizes, colors and lengths with their own prices | colors and sizes, on products that have them |
@@ -128,7 +129,7 @@ On Walmart, check `seller` before you compare prices. A third-party marketplace 
 - **Store and ZIP prices.** The actor has no store or ZIP code input. Rows contain the price each page serves to a visitor who hasn't chosen a store. Don't treat it as the shelf price in a particular store.
 - **Out-of-stock items.** In our test runs, some out-of-stock Walmart products came back with `inStock: false` and no price. Store `null` as "unknown", not zero.
 - **Was-prices differ by store.** As the Daisies example shows, one store may show a was-price and the other not, for the same product at the same price.
-- **Listings move.** `position` reflects the search at that moment. Sponsored and personalized placements can change it from run to run.
+- **Listings move.** `position` reflects the search at that moment, and the order can change from run to run. On Walmart, ads are flagged (`sponsored: true`) and kept out of `position`; on Target they aren't identified.
 
 ## What it costs
 
@@ -157,7 +158,7 @@ The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-pric
 
 *Disclosure: I built the actor and this site.*
 
-Sources: actor runs on 2026-10-18 (search input and table) and 2026-10-20 (GTIN script, milk unit price), our October 2026 cloud test runs (tier counts, out-of-stock rows), and the actor's README (supported-sites table, browser-mode note, pricing).
+Sources: actor runs on 2026-10-20 (search table: run `F0TqL6QA5Rd6wTf9w`, build 0.1.16; GTIN script; milk unit price), our October 2026 cloud test runs (tier counts, out-of-stock rows, and a zero-result Walmart search on build 0.1.16), and the actor's README (supported-sites table, browser-mode note, pricing).
 
 ## Quick answers
 
@@ -167,7 +168,7 @@ Match on the GTIN (UPC/EAN barcode), not the name. Walmart printed the UPC as 12
 
 ### Can I scrape Walmart search results?
 
-Yes. Pass a Walmart search URL such as `https://www.walmart.com/search?q=lego` as a listing URL, or a keyword with `www.walmart.com` as the marketplace. Each product row then carries its rank on that search as `position`.
+Yes. Pass a Walmart search URL such as `https://www.walmart.com/search?q=lego` as a listing URL, or a keyword with `www.walmart.com` as the marketplace. Each product row then carries its organic rank on that search as `position`; Walmart's ads are kept but flagged `sponsored: true`, with their own `adPosition`.
 
 ### Does the scraped Target price depend on my store or ZIP code?
 

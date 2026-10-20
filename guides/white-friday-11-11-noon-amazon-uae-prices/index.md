@@ -9,7 +9,7 @@
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, uae
 
-The Gulf's November sales are 11.11 (Wednesday 11 November 2026; noon's 2025 sale ran 7-12 November) and the White Friday / Yellow Friday period around Friday 27 November (noon's Yellow Friday ran 20-30 November in 2025). To track them, start weekly price records on noon and Amazon UAE / Saudi Arabia in mid-October, by product URL, and check every 6 hours during each sale, in AED or SAR.
+The Gulf's November sales are 11.11 (Wednesday 11 November 2026; noon's 2025 sale ran 7-12 November) and the White Friday / Yellow Friday period around Friday 27 November (noon's Yellow Friday ran 20-30 November in 2025). To track them, start weekly price records on noon UAE and Amazon UAE / Saudi Arabia in mid-October, by product URL, and check every 6 hours during each sale, in AED or SAR.
 
 This is the Gulf page of the cluster. It covers the sale names and windows, what can actually be scraped on noon and Amazon in the UAE and Saudi Arabia (with results from live runs on 20 October 2026), the URL details that decide the currency and language, and costs. The global calendar is in the [retail sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/).
 
@@ -27,24 +27,25 @@ The 2026 retailer windows weren't announced on 20 October 2026. The 2025 pattern
 
 ## What can be scraped (tested 20 October 2026)
 
-All examples use the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) actor. Its README rates every Gulf site below as **best-effort**, and our own runs on 20 October 2026 gave these results:
+All examples use the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) actor. Its README rates the Gulf sites below as **best-effort**, except noon's Saudi storefront, which it lists as **unsupported**. Our own runs on 20 October 2026 gave these results:
 
 | Site | Route | Result on 2026-10-20 |
 |---|---|---|
 | noon UAE (`noon.com/uae-en/`) | browser for the first page, then residential with the browser's cookies | Delivered: 3 of 3 products in two separate runs, priced in AED |
-| noon Saudi Arabia (`noon.com/saudi-en/`) | browser, residential | **Blocked** (Akamai, HTTP 403 at the edge) in 3 of 3 runs, including one with `proxyCountry: "SA"` |
+| noon Saudi Arabia (`noon.com/saudi-en/`, `/saudi-ar/`) | none: not fetched | **Unsupported.** Akamai answered "Access Denied" on every route in the actor's October 2026 tests, including Saudi residential connections and the browser. Each input gets a status row with `outcome: "unsupported"` and costs nothing beyond the run's start fee |
 | Amazon UAE (`amazon.ae`) | residential | Delivered, AED |
-| Amazon Saudi Arabia (`amazon.sa`) | datacenter | Delivered, SAR |
+| Amazon Saudi Arabia (`amazon.sa`) | datacenter | Delivered, SAR, from Arabic and English product pages |
 | IKEA UAE / Saudi Arabia | residential | Not tested today; best-effort in the README, first page of listings only |
 
-So for Saudi prices today, use Amazon Saudi Arabia. noon's Saudi pages may come back; the actor's status rows say `blocked` and name the vendor when they don't, and blocked pages are not charged. Other Gulf retailers (Namshi, Sharaf DG, Carrefour, Lulu, Jarir, Extra) aren't in the supported-sites matrix, so we haven't tested them; any that run on Shopify or WooCommerce would fall under the actor's generic support.
+So for Saudi prices, use Amazon Saudi Arabia. The actor doesn't try noon's Saudi pages at all, so they cost no traffic or renders; the status row explains why. If a run contains only noon Saudi inputs, it ends as FAILED with that reason. Other Gulf retailers (Namshi, Sharaf DG, Carrefour, Lulu, Jarir, Extra) aren't in the supported-sites matrix, so we haven't tested them; any that run on Shopify or WooCommerce would fall under the actor's generic support.
 
 noon is protected by Akamai. The actor handles it by rendering a page in a real browser to earn the session cookies, then fetching the rest over residential connections with those cookies. Few pages need the browser: a run of 60 noon UAE product URLs on 18 October 2026 delivered all 60 with 2 browser renders and 8 billed MB of residential traffic.
 
 ## URLs: market, currency and language
 
-- **noon puts the market in the path.** `/uae-en/` is the UAE in English, `/saudi-en/` Saudi Arabia, `/egypt-en/` Egypt. The actor reads the path to set the currency (AED, SAR, EGP). The actor's `keyword` + `marketplaces: ["www.noon.com"]` search uses the UAE English site; for another market, paste that market's search URL into `listingUrls`.
-- **Amazon Saudi Arabia defaults to Arabic.** A keyword run on `amazon.sa` returned Arabic product titles and an Arabic availability string that the actor didn't map to `inStock`. Product URLs with the English path, like `https://www.amazon.sa/-/en/dp/B0DGHYPFGK`, returned English titles and `inStock: true`. Use the `/-/en/` form for product URLs if you want English rows.
+- **noon puts the market in the path.** `/uae-en/` is the UAE in English, `/egypt-en/` Egypt, `/saudi-en/` Saudi Arabia (unsupported, see above). The actor reads the path to set the currency (AED, EGP). The same product ID under `/uae-en/` and `/egypt-en/` comes back as two separate rows, one per market, so you can track both. The actor's `keyword` + `marketplaces: ["www.noon.com"]` search uses the UAE English site; for Egypt, paste that market's search URL into `listingUrls`.
+- **Amazon Saudi Arabia defaults to Arabic, and that's fine.** The default Arabic product page `https://www.amazon.sa/dp/B0DGHYPFGK` returned on 20 October 2026 an Arabic title, `price: 449`, `originalPrice: 599`, `currency: "SAR"`, `inStock: true` and `brandName: "Apple"`. The actor reads Arabic availability text (Arabic-Indic digits included) and sets `stockQty` only from an explicit low-stock phrase on the new-item offer. If you want English titles, use the `/-/en/` path, like `https://www.amazon.sa/-/en/dp/B0DGHYPFGK`; both forms work.
+- **No breadcrumbs on Amazon UAE or Saudi Arabia.** `breadcrumbs` is an empty list on `amazon.ae` and `amazon.sa` rows, because Amazon doesn't put a category trail on those pages. Group those products by your own category list.
 - **One ASIN, two storefronts.** The same ASIN often exists on `amazon.ae` and `amazon.sa`, which makes cross-market comparison easy (see below).
 
 ## Watch product URLs, not search pages
@@ -151,7 +152,7 @@ For runs with more than about 50 noon URLs, the README recommends 2 GB of memory
 
 *Disclosure: I built the Apify actor and this site. The comparison scripts work on prices from any source.*
 
-Sources: [Khaleej Times: 11.11 sales in the UAE (7 November 2025)](https://www.khaleejtimes.com/uae/1111-sale-dh1-deals-90-discounts-gifts), [Khaleej Times: Black, White, Yellow and Green Friday explained (21 November 2025)](https://www.khaleejtimes.com/uae/black-white-yellow-green-friday-sales-explainer), [Property Finder: UAE White Friday 2025 deals](https://www.propertyfinder.ae/blog/?p=188198), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), [Wikipedia: UAE dirham](https://en.wikipedia.org/wiki/United_Arab_Emirates_dirham) and [Saudi riyal](https://en.wikipedia.org/wiki/Saudi_riyal) (dollar pegs), the actor's README (supported sites, pricing, memory), and live actor runs on 2026-10-17 and 2026-10-20.
+Sources: [Khaleej Times: 11.11 sales in the UAE (7 November 2025)](https://www.khaleejtimes.com/uae/1111-sale-dh1-deals-90-discounts-gifts), [Khaleej Times: Black, White, Yellow and Green Friday explained (21 November 2025)](https://www.khaleejtimes.com/uae/black-white-yellow-green-friday-sales-explainer), [Property Finder: UAE White Friday 2025 deals](https://www.propertyfinder.ae/blog/?p=188198), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), [Wikipedia: UAE dirham](https://en.wikipedia.org/wiki/United_Arab_Emirates_dirham) and [Saudi riyal](https://en.wikipedia.org/wiki/Saudi_riyal) (dollar pegs), the actor's README (supported sites, pricing, memory), and live actor runs on 2026-10-17 and 2026-10-20 (`amazon.sa` Arabic page and noon Saudi status row: run `rm7jhN0AiKNMb6V6K`, build 0.1.16).
 
 ## Quick answers
 

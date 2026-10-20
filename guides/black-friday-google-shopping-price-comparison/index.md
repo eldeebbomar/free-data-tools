@@ -70,7 +70,7 @@ What the table teaches:
 
 ## The script
 
-This flattens the seller lists, drops refurbished and used offers, and sorts by price:
+This flattens the seller lists, drops refurbished and used offers, sorts by price, and marks offers whose seller list is incomplete:
 
 ```python
 import os
@@ -83,8 +83,8 @@ run_input = {
     "scrapeModeSearchEngine": "Sellers",
     "countryCode": "us",
     "maxSearchEngineProducts": 3,
-    "maxSearchEngineSellersPerProduct": 8,
-    "maxSearchEngineResults": 24,
+    "maxSearchEngineSellersPerProduct": 5,
+    "maxSearchEngineResults": 15,
 }
 
 run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_input=run_input)
@@ -102,15 +102,36 @@ for row in client.dataset(run["defaultDatasetId"]).iterate_items():
             "was": s["originalPrice"],
             "condition": s["condition"] or "new",
             "shipping": s["shipping"],
+            # False = Google's product page didn't load; this is the results card's own offer only
+            "complete": row["sellersComplete"],
         })
 
 new_only = sorted((o for o in offers if o["condition"] == "new"), key=lambda o: o["price"])
 for o in new_only:
-    print(f'{o["price"]:>8.2f}  {o["seller"][:24]:<24} was={o["was"]}  {o["shipping"]}  [{o["product"]}]')
-print(len(offers), "offers,", len(offers) - len(new_only), "refurbished/used dropped")
+    flag = "" if o["complete"] else "  <- card offer only, seller list incomplete"
+    print(f'{o["price"]:>8.2f}  {o["seller"][:24]:<24} was={o["was"]}  {o["shipping"]}  [{o["product"]}]{flag}')
+incomplete = {o["product"] for o in offers if o["complete"] is False}
+print(len(offers), "offers,", len(offers) - len(new_only), "refurbished/used dropped,",
+      len(incomplete), "product(s) with an incomplete seller list")
 ```
 
-An honest note from running it on 2026-10-20: Google's product pages timed out for two of the three products, twice in a row, so the script printed a single offer. Timed-out pages aren't billed (each run billed one search request and one seller), and the Status dataset marked the keyword `partial` with the reason. If that happens, run it again later, or fall back to the Listing mode below.
+Output on 2026-10-20 (run `MBIjWDijo2XqByL8G`; `pip install apify-client`, `APIFY_TOKEN` set):
+
+```text
+  228.00  Best Buy                 was=None  Free delivery by Thu  [Sony WH-1000XM5 Wireless Noise Canceli]
+  228.00  Sony                     was=None  Free delivery between Wed - Thu  [Sony WH-1000XM5 Wireless Noise Canceli]
+  299.00  Lowe's                   was=None  Free delivery between Oct 21 – 28  [Sony WH-1000XM5 Wireless Noise Canceli]
+  398.99  Target                   was=None  Free delivery between Thu - Mon  [Sony WH-1000XM5 Wireless Noise Canceli]
+7 offers, 3 refurbished/used dropped, 0 product(s) with an incomplete seller list
+```
+
+The three dropped offers were two Target Certified Refurbished listings at $189.99 and a pre-owned listing from `mercari.com` at $125.90, the cheapest offer in the run. The run billed 3 search-engine requests and 7 sellers.
+
+### When Google's product page doesn't load
+
+Sellers mode makes one extra Google request per product, for the product page that lists the stores. Google sometimes leaves that page hanging. When it does, the row still arrives: its only seller is the offer from the results card (the store and price Google showed on the results page), and `sellersComplete` is `false`. That row is billed as one seller, and the failed product page isn't billed. After 3 product-page failures in a row, the actor pauses product pages and continues with card offers, trying a product page again every 10 products and on each new keyword. The keyword's status row counts the products that came from the card.
+
+In the actor's cloud tests, most runs had complete seller lists, like the run above, and it took 1.0–1.5 Google attempts per billed request. A `sellersComplete: false` row is a real offer, but a cheaper store may be missing from it. The script marks those offers; to leave them out of the comparison, filter with `[o for o in new_only if o["complete"] is not False]`. A result that is one store's own offer with no Google product page has `sellersComplete: true`, because that single store is the full list.
 
 ## The quick version: one request per keyword
 
@@ -174,12 +195,13 @@ The $0.005 is the per-run start fee. Several keywords in one run share it: put u
 5. **Expect tax at checkout.** US offer prices generally don't include sales tax.
 6. **Pin the market.** Set `countryCode` (and optionally city and region). Prices and stores differ by country.
 7. **Confirm on the store's page** through the offer link before you buy. Google's offer data can lag a store's live price, especially on Black Friday when prices change several times a day.
+8. **Check `sellersComplete`** in Sellers mode. A `false` row carries only the results-card offer, so don't call its store the cheapest without a complete list.
 
 For Black Friday week, run the same keywords every few hours from Thanksgiving to Cyber Monday; the [Cyber Monday deal tracker guide](https://datatooly.xyz/guides/cyber-monday-deal-tracker/) works out schedule costs. For tracking competitors' prices all year, see [competitor price monitoring](https://datatooly.xyz/guides/competitor-price-monitoring-scraper/), and for the whole sales calendar, the [holiday sales calendar and price tracking guide](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/). The free [e-commerce price tracker](https://datatooly.xyz/ecommerce-price-tracker/) page builds input for store pages.
 
 *Disclosure: I built the actor and this site. The comparison checklist works the same if you read Google Shopping by hand.*
 
-Sources: [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (modes, limits, pricing), runs `FiUR4s8DgTfDEE02e` (2026-10-18) and `G6rHaICs9Fc0Kd2MI` (2026-10-20) of that actor.
+Sources: [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (modes, limits, pricing), runs `FiUR4s8DgTfDEE02e` (2026-10-18), `G6rHaICs9Fc0Kd2MI` and `MBIjWDijo2XqByL8G` (2026-10-20, build 0.1.16) of that actor.
 
 ## Quick answers
 

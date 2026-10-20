@@ -6073,7 +6073,7 @@ walmart-us          7.99 USD  rank 1  Eastsport Unisex 19" Aero Core Backpack, S
 amazon-us          31.48 USD  rank 1  JanSport SuperBreak One Backpacks - Durable, Light
 ```
 
-The top result for the same keyword is a different product at each store ($7.99 to $66.99), so a keyword run is a discovery step, not a price comparison. Pick the exact products (same model, size and colour) and track their product URLs from then on. `position` is the product's rank on that search, which is useful if you sell the product yourself.
+The top result for the same keyword is a different product at each store ($7.99 to $66.99), so a keyword run is a discovery step, not a price comparison. Pick the exact products (same model, size and colour) and track their product URLs from then on. `position` is the product's rank on that search, which is useful if you sell the product yourself. On Walmart it's the organic rank: ads are flagged `sponsored: true` and ranked separately in `adPosition`, so they don't take the capped slot.
 
 ## Did the tax-free weekend beat the earlier sale?
 
@@ -6274,7 +6274,7 @@ What the table teaches:
 
 ## The script
 
-This flattens the seller lists, drops refurbished and used offers, and sorts by price:
+This flattens the seller lists, drops refurbished and used offers, sorts by price, and marks offers whose seller list is incomplete:
 
 ```python
 import os
@@ -6287,8 +6287,8 @@ run_input = {
     "scrapeModeSearchEngine": "Sellers",
     "countryCode": "us",
     "maxSearchEngineProducts": 3,
-    "maxSearchEngineSellersPerProduct": 8,
-    "maxSearchEngineResults": 24,
+    "maxSearchEngineSellersPerProduct": 5,
+    "maxSearchEngineResults": 15,
 }
 
 run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_input=run_input)
@@ -6306,15 +6306,36 @@ for row in client.dataset(run["defaultDatasetId"]).iterate_items():
             "was": s["originalPrice"],
             "condition": s["condition"] or "new",
             "shipping": s["shipping"],
+            # False = Google's product page didn't load; this is the results card's own offer only
+            "complete": row["sellersComplete"],
         })
 
 new_only = sorted((o for o in offers if o["condition"] == "new"), key=lambda o: o["price"])
 for o in new_only:
-    print(f'{o["price"]:>8.2f}  {o["seller"][:24]:<24} was={o["was"]}  {o["shipping"]}  [{o["product"]}]')
-print(len(offers), "offers,", len(offers) - len(new_only), "refurbished/used dropped")
+    flag = "" if o["complete"] else "  <- card offer only, seller list incomplete"
+    print(f'{o["price"]:>8.2f}  {o["seller"][:24]:<24} was={o["was"]}  {o["shipping"]}  [{o["product"]}]{flag}')
+incomplete = {o["product"] for o in offers if o["complete"] is False}
+print(len(offers), "offers,", len(offers) - len(new_only), "refurbished/used dropped,",
+      len(incomplete), "product(s) with an incomplete seller list")
 ```
 
-An honest note from running it on 2026-10-20: Google's product pages timed out for two of the three products, twice in a row, so the script printed a single offer. Timed-out pages aren't billed (each run billed one search request and one seller), and the Status dataset marked the keyword `partial` with the reason. If that happens, run it again later, or fall back to the Listing mode below.
+Output on 2026-10-20 (run `MBIjWDijo2XqByL8G`; `pip install apify-client`, `APIFY_TOKEN` set):
+
+```text
+  228.00  Best Buy                 was=None  Free delivery by Thu  [Sony WH-1000XM5 Wireless Noise Canceli]
+  228.00  Sony                     was=None  Free delivery between Wed - Thu  [Sony WH-1000XM5 Wireless Noise Canceli]
+  299.00  Lowe's                   was=None  Free delivery between Oct 21 – 28  [Sony WH-1000XM5 Wireless Noise Canceli]
+  398.99  Target                   was=None  Free delivery between Thu - Mon  [Sony WH-1000XM5 Wireless Noise Canceli]
+7 offers, 3 refurbished/used dropped, 0 product(s) with an incomplete seller list
+```
+
+The three dropped offers were two Target Certified Refurbished listings at $189.99 and a pre-owned listing from `mercari.com` at $125.90, the cheapest offer in the run. The run billed 3 search-engine requests and 7 sellers.
+
+### When Google's product page doesn't load
+
+Sellers mode makes one extra Google request per product, for the product page that lists the stores. Google sometimes leaves that page hanging. When it does, the row still arrives: its only seller is the offer from the results card (the store and price Google showed on the results page), and `sellersComplete` is `false`. That row is billed as one seller, and the failed product page isn't billed. After 3 product-page failures in a row, the actor pauses product pages and continues with card offers, trying a product page again every 10 products and on each new keyword. The keyword's status row counts the products that came from the card.
+
+In the actor's cloud tests, most runs had complete seller lists, like the run above, and it took 1.0–1.5 Google attempts per billed request. A `sellersComplete: false` row is a real offer, but a cheaper store may be missing from it. The script marks those offers; to leave them out of the comparison, filter with `[o for o in new_only if o["complete"] is not False]`. A result that is one store's own offer with no Google product page has `sellersComplete: true`, because that single store is the full list.
 
 ## The quick version: one request per keyword
 
@@ -6378,12 +6399,13 @@ The $0.005 is the per-run start fee. Several keywords in one run share it: put u
 5. **Expect tax at checkout.** US offer prices generally don't include sales tax.
 6. **Pin the market.** Set `countryCode` (and optionally city and region). Prices and stores differ by country.
 7. **Confirm on the store's page** through the offer link before you buy. Google's offer data can lag a store's live price, especially on Black Friday when prices change several times a day.
+8. **Check `sellersComplete`** in Sellers mode. A `false` row carries only the results-card offer, so don't call its store the cheapest without a complete list.
 
 For Black Friday week, run the same keywords every few hours from Thanksgiving to Cyber Monday; the [Cyber Monday deal tracker guide](https://datatooly.xyz/guides/cyber-monday-deal-tracker/) works out schedule costs. For tracking competitors' prices all year, see [competitor price monitoring](https://datatooly.xyz/guides/competitor-price-monitoring-scraper/), and for the whole sales calendar, the [holiday sales calendar and price tracking guide](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/). The free [e-commerce price tracker](https://datatooly.xyz/ecommerce-price-tracker/) page builds input for store pages.
 
 *Disclosure: I built the actor and this site. The comparison checklist works the same if you read Google Shopping by hand.*
 
-Sources: [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (modes, limits, pricing), runs `FiUR4s8DgTfDEE02e` (2026-10-18) and `G6rHaICs9Fc0Kd2MI` (2026-10-20) of that actor.
+Sources: [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (modes, limits, pricing), runs `FiUR4s8DgTfDEE02e` (2026-10-18), `G6rHaICs9Fc0Kd2MI` and `MBIjWDijo2XqByL8G` (2026-10-20, build 0.1.16) of that actor.
 
 ## Quick answers
 
@@ -12162,7 +12184,7 @@ For a handful of products, a spreadsheet and a weekly check by hand works. Past 
 
 - **US:** Amazon, Walmart and Target are supported; Best Buy, Home Depot, Lowe's, Costco and eBay are not.
 - **UK:** John Lewis, Marks & Spencer, Waitrose and Aldi are supported; `amazon.co.uk` and the other grocers are best-effort; Argos, Next, Boots and AO are not supported.
-- **Gulf:** Noon and Amazon UAE / Saudi Arabia are best-effort. In our tests on 2026-10-20, Noon UAE delivered, while Noon Saudi Arabia search pages were blocked on every route.
+- **Gulf:** Noon UAE and Amazon UAE / Saudi Arabia are best-effort, and all three delivered in our tests on 2026-10-20 (`amazon.sa` in Arabic or English). Noon Saudi Arabia is unsupported: Akamai blocked it on every route, so its inputs get a status row and aren't fetched.
 - **Anywhere:** any Shopify or WooCommerce store is supported.
 
 Pricing is pay per event. On the FREE tier a product row is $0.0048, an unchanged product in monitor mode is $0.0012 and each run has a $0.005 start fee (GOLD: $0.0008, $0.0002, $0.005). Residential traffic and browser renders cost extra on the sites that need them; the README has the full table. Apify's free plan gives $5 of usage every month, no credit card required. The actor itself has no free trial.
@@ -14048,19 +14070,19 @@ Cron for these windows (UTC; the UAE is UTC+4 and Saudi Arabia UTC+3, with no da
 
 ## Which sites can be tracked
 
-The examples use the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) actor. Its README rates these Gulf sites best-effort, and our runs on 20 October 2026 gave:
+The examples use the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) actor. Its README rates these Gulf sites best-effort, except noon Saudi Arabia (unsupported), and our runs on 20 October 2026 gave:
 
 - **noon UAE** (`noon.com/uae-en/`): delivered, in AED. noon is behind Akamai, so the actor renders a page in a browser and then uses residential connections, which carry per-MB and per-render fees.
-- **noon Saudi Arabia** (`noon.com/saudi-en/`): blocked in 3 of 3 runs. Use Amazon Saudi Arabia for Saudi prices until that changes.
+- **noon Saudi Arabia** (`noon.com/saudi-en/`, `/saudi-ar/`): **unsupported**. Akamai answered "Access Denied" on every route in the actor's October 2026 tests, Saudi residential connections and the browser included, so the README lists it as unsupported. Saudi noon inputs get a status row saying why, aren't fetched, and cost only the run's start fee. Use Amazon Saudi Arabia for Saudi prices.
 - **Amazon UAE** (`amazon.ae`): delivered, in AED, over residential connections.
-- **Amazon Saudi Arabia** (`amazon.sa`): delivered, in SAR, over datacenter connections (no traffic fee). Use English product URLs (`https://www.amazon.sa/-/en/dp/<ASIN>`): the default Arabic pages gave Arabic titles and an availability string the actor didn't map to `inStock`.
+- **Amazon Saudi Arabia** (`amazon.sa`): delivered, in SAR, over datacenter connections (no traffic fee). The default Arabic product pages parse fully: on 20 October 2026, `https://www.amazon.sa/dp/B0DGHYPFGK` came back with an Arabic title, `inStock: true` and `brandName: "Apple"`. English URLs (`https://www.amazon.sa/-/en/dp/<ASIN>`) also work if you want English titles.
 - **IKEA UAE / Saudi Arabia**: best-effort in the README; not tested today.
 
 Gulf supermarket sites such as Carrefour and Lulu aren't in the matrix and haven't been tested; Amazon UAE and Saudi Arabia grocery items are ordinary Amazon product pages, so they should behave like any other ASIN (we haven't tested grocery items specifically).
 
 ## Measure which categories moved
 
-Published campaigns quote "up to 70% off", which says nothing about the typical cut. To answer "what got cheaper?", compare two exports of the same products and group the changes by category. The actor's rows carry a `breadcrumbs` list (for example `["Home", "Electronics & Mobiles", "Mobiles & Accessories", "Mobile Phones", "Smartphones"]` on noon), which is enough to group on.
+Published campaigns quote "up to 70% off", which says nothing about the typical cut. To answer "what got cheaper?", compare two exports of the same products and group the changes by category. The actor's rows carry a `breadcrumbs` list (for example `["Home", "Electronics & Mobiles", "Mobiles & Accessories", "Mobile Phones", "Smartphones"]` on noon), which is enough to group on. Amazon UAE and Saudi Arabia rows have an empty `breadcrumbs` list, because Amazon shows no category trail on those pages, so the script files them under "(no category)"; if you track Amazon there, map those URLs to your own categories.
 
 ```python
 import json, sys
@@ -14116,7 +14138,7 @@ Apify's free plan gives $5 of usage every month, no credit card required; the ac
 
 *Disclosure: I built the Apify actor and this site. The schedule and the category script work with data from any source.*
 
-Sources: [The National: expected Ramadan 2027 and Eid al-Fitr dates in the UAE](https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/), [Gulf News: countries that began Ramadan 2026 on 18 February](https://gulfnews.com/uae/ramadan/ramadan-2026-these-countries-sighted-the-crescent-moon-today-1.500446556), [Gulf News: countries celebrating Eid al-Fitr 2026 on Friday](https://gulfnews.com/amp/story/uae%2Fwhich-countries-will-celebrate-eid-al-fitr-2026-on-friday-2-1.500479052), [Gulf News: UAE Ramadan 2026 sales](https://gulfnews.com/uae/ramadan/uae-ramadan-2026-sales-where-to-shop-for-bargains-1.500405590), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), the actor's README (supported sites, pricing, memory) and live actor runs on 2026-10-17, 2026-10-18 and 2026-10-20.
+Sources: [The National: expected Ramadan 2027 and Eid al-Fitr dates in the UAE](https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/), [Gulf News: countries that began Ramadan 2026 on 18 February](https://gulfnews.com/uae/ramadan/ramadan-2026-these-countries-sighted-the-crescent-moon-today-1.500446556), [Gulf News: countries celebrating Eid al-Fitr 2026 on Friday](https://gulfnews.com/amp/story/uae%2Fwhich-countries-will-celebrate-eid-al-fitr-2026-on-friday-2-1.500479052), [Gulf News: UAE Ramadan 2026 sales](https://gulfnews.com/uae/ramadan/uae-ramadan-2026-sales-where-to-shop-for-bargains-1.500405590), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), the actor's README (supported sites, pricing, memory) and live actor runs on 2026-10-17, 2026-10-18 and 2026-10-20 (`amazon.sa` Arabic page: run `rm7jhN0AiKNMb6V6K`, build 0.1.16).
 
 ## Quick answers
 
@@ -17348,7 +17370,7 @@ I built E-commerce Product Scraper Pro. This page tries to give a fair account o
 
 **The input.** Every field of the E-commerce Scraping Tool's input schema exists in the alternative with the same name, type and options: `detailsUrls`, `listingUrls`, `keyword`, `marketplaces`, `scrapeMode`, the AI summary fields, the review, seller and influencer sections, the Google Shopping ("search engine") section and the food-delivery section. The internal `disableFallbacks` flag is accepted and ignored.
 
-One exception as of today: the E-commerce Scraping Tool's build of 2026-10-20 added `www.walmart.com.mx` and `www.bodegaaurrera.com.mx` to its `marketplaces` and `marketplacesReviews` options. The alternative's input schema doesn't list those two yet, so an input that selects them won't validate there.
+We checked this against the E-commerce Scraping Tool's current build (0.0.120, published 2026-10-20): all 38 of its input keys and every option value of its select fields (251 `marketplaces`, 226 `marketplacesReviews`, 239 `countryCode` values and the rest) are in the alternative's input schema. That includes `www.walmart.com.mx` and `www.bodegaaurrera.com.mx`, the two Mexican values in `marketplaces` and `marketplacesReviews`. Walmart Mexico is a supported site on the alternative (datacenter, prices in MXN); Bodega Aurrera is best-effort.
 
 **The main output fields.** Product rows keep the field names the E-commerce Scraping Tool documents: `url`, `inputUrl`, `name`, `image`, `offers` (`price`, `priceCurrency`), `brand`, `description`, `additionalProperties`, `aiSummary` and `keyword`, plus the review, seller and influencer keys. The compatibility was checked against that tool's documented dataset views and samples, not field by field on its live output, so check your own integration against a sample run (script below).
 
@@ -17372,7 +17394,7 @@ The E-commerce Scraping Tool's Store page names eBay, Etsy, Best Buy, Home Depot
 
 E-commerce Product Scraper Pro marks those sites **unsupported**: eBay, Etsy, Best Buy, Home Depot, Lowe's, Costco, Alibaba, Allegro, Newegg, Argos, Mercado Livre (Brazil) and about 30 more. Inputs for them get a status row explaining why and aren't fetched or billed beyond the run's start fee. If your work depends on those marketplaces, keep using the E-commerce Scraping Tool for them. You can split your inputs and run each actor on the sites it handles.
 
-Sites the alternative lists as supported after its own cloud tests: Shopify and WooCommerce stores, Amazon (amazon.com and amazon.de supported, 22 other storefronts best-effort), Walmart, Target, Zalando, John Lewis, M&S, Aldi UK and Waitrose. Several more are best-effort; the table on the actor page lists each one.
+Sites the alternative lists as supported after its own cloud tests: Shopify and WooCommerce stores, Amazon (`amazon.com` and `amazon.de` supported, 22 other storefronts best-effort), Walmart (`walmart.com` and `walmart.com.mx`), Target, Zalando, John Lewis, M&S, Aldi UK and Waitrose. Several more are best-effort; the table on the actor page lists each one.
 
 ### Where errors go
 
@@ -17399,8 +17421,8 @@ The E-commerce Scraping Tool also has PLATINUM and DIAMOND tiers with lower pric
 
 What that means in practice:
 
-- **Datacenter sites (Shopify, WooCommerce, amazon.com, Walmart, Target and others):** the alternative is cheaper once the per-product saving covers its higher start fee. On FREE that's from 5 products per run: the start fee costs $0.005 − $0.0001 = $0.0049 more, and each product saves $0.0012. On GOLD it's from 25 products per run ($0.00493 ÷ $0.0002 = 24.7).
-- **Residential sites:** usually more expensive on the alternative. Its README example is 100 amazon.co.uk products at $0.46–$0.71 on GOLD. If all 100 needed the E-commerce Scraping Tool's residential fee, they'd cost 100 × ($0.001 + $0.0008) + $0.00007 ≈ $0.18 there.
+- **Datacenter sites (Shopify, WooCommerce, `amazon.com`, Walmart, Target and others):** the alternative is cheaper once the per-product saving covers its higher start fee. On FREE that's from 5 products per run: the start fee costs $0.005 − $0.0001 = $0.0049 more, and each product saves $0.0012. On GOLD it's from 25 products per run ($0.00493 ÷ $0.0002 = 24.7).
+- **Residential sites:** usually more expensive on the alternative. Its README example is 100 `amazon.co.uk` products at $0.46–$0.71 on GOLD. If all 100 needed the E-commerce Scraping Tool's residential fee, they'd cost 100 × ($0.001 + $0.0008) + $0.00007 ≈ $0.18 there.
 - **Browser sites (Noon, Wayfair, Sephora and others):** more expensive on the alternative, by its design: it bills each render and its traffic instead of a flat fee.
 - **Monitoring:** with `onlyChanges`, unchanged products are billed as "product checked" ($0.0012 FREE, $0.0002 GOLD) instead of a full product. The E-commerce Scraping Tool's input has no monitor-mode option.
 
@@ -17453,12 +17475,12 @@ The input is the E-commerce Scraping Tool's own field set (`detailsUrls`, `listi
 ## Migration checklist
 
 1. **Check your sites** against the supported-sites table on the [actor page](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu). Move unsupported marketplaces to a separate input that stays on the E-commerce Scraping Tool.
-2. **Check your marketplace values.** If your input selects `www.walmart.com.mx` or `www.bodegaaurrera.com.mx`, keep those on the E-commerce Scraping Tool for now.
+2. **Check your marketplace values.** Every value the E-commerce Scraping Tool offers validates on the alternative, but a value that validates isn't always a site that works. Look up each marketplace in your `marketplaces` and `marketplacesReviews` lists in the table: `www.walmart.com.mx` is supported, `www.bodegaaurrera.com.mx` best-effort, and values such as `www.ebay.com` or `www.homedepot.com` only return a status row.
 3. **Change the actor ID** everywhere it appears: API calls, saved tasks, schedules, webhooks and integrations (Make, Zapier, n8n, Google Sheets). `apify/e-commerce-scraping-tool` becomes `constructive_calm/ecommerce-product-scraper-pro`. Saved tasks belong to an actor, so create new tasks from the same input.
 4. **Run a sample on both** with a small `maxProductResults`, and compare the row counts, prices, currencies and stock flags for the same URLs.
 5. **Check output field mapping** with the script above: the fields you read, the `offers` and `brand` shapes, and any `additionalProperties` keys you depend on. Per-site extras in `additionalProperties` differ between the two.
 6. **Move error handling** from the `errors` dataset to the status dataset, and decide what counts as a failure (`blocked`, `not-found`, `restricted`, or a zero-row run).
-7. **Set a cost cap** with the run's maximum cost (`maxTotalChargeUsd` in the API), and compare the charged events of the sample run with your current costs, especially on residential and browser sites.
+7. **Set a cost cap** with the run's maximum cost (`maxTotalChargeUsd` in the API), and compare the charged events of the sample run with your current costs, especially on residential and browser sites. Read them from the run's `OUTPUT` record (`billing.chargedEvents`): the `chargedEventCounts` on the run object that `call()` returns can be incomplete.
 8. **Run both in parallel** for a few days before turning the old schedule off.
 
 ## Holiday season: switch before the sale, not during it
@@ -17477,17 +17499,17 @@ The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-pric
 
 *Disclosure: I built E-commerce Product Scraper Pro and this site. I'm not affiliated with Apify beyond publishing actors on its Store.*
 
-Sources: [E-commerce Scraping Tool on the Apify Store](https://apify.com/apify/e-commerce-scraping-tool?fpr=v77kxu) (marketplaces named, pricing headline), its public actor record and default build on the Apify API (pricing per event, input schema, 30-day users), checked 2026-10-20; the E-commerce Product Scraper Pro README; and an actor run on 2026-10-20.
+Sources: [E-commerce Scraping Tool on the Apify Store](https://apify.com/apify/e-commerce-scraping-tool?fpr=v77kxu) (marketplaces named, pricing headline), its public actor record and its `latest` build 0.0.120 on the Apify API (pricing per event, input schema, 30-day users), checked 2026-10-20; the E-commerce Product Scraper Pro README; and an actor run on 2026-10-20.
 
 ## Quick answers
 
 ### Is there an alternative to Apify's E-commerce Scraping Tool?
 
-Yes. E-commerce Product Scraper Pro (constructive_calm/ecommerce-product-scraper-pro) accepts the same 38 input fields, so an existing input JSON runs unchanged, with two new marketplace values as the exception as of 2026-10-20. It adds monitor mode, per-input caps, variants and a proxy-country option, but supports fewer sites.
+Yes. E-commerce Product Scraper Pro (constructive_calm/ecommerce-product-scraper-pro) accepts the same 38 input fields and every option value, so an existing input JSON runs unchanged. It adds monitor mode, per-input caps, variants and a proxy-country option, but supports fewer sites.
 
 ### Can I reuse my E-commerce Scraping Tool input JSON in another actor?
 
-With E-commerce Product Scraper Pro, yes: the field names, types and options are the same, and the internal `disableFallbacks` flag is accepted and ignored. On 2026-10-20 the E-commerce Scraping Tool added `www.walmart.com.mx` and `www.bodegaaurrera.com.mx` to its marketplace lists, which the alternative's input schema doesn't list yet.
+With E-commerce Product Scraper Pro, yes: the field names, types and options are the same, and the internal `disableFallbacks` flag is accepted and ignored. That includes every option value in the E-commerce Scraping Tool's current build (0.0.120 on 2026-10-20), among them `www.walmart.com.mx` and `www.bodegaaurrera.com.mx`.
 
 ### How do I switch an Apify actor in my integration?
 
@@ -19118,7 +19140,7 @@ Source: https://datatooly.xyz/guides/walmart-target-price-scraper/
 
 A Walmart or Target price scraper reads the price, was-price, stock and GTIN from product pages, or from every product on a search or category page. Both retailers work without a browser. Match the same item across the two by GTIN, not by name: Walmart printed UPCs with 12 digits and Target with 13 (a leading zero) in our runs, so strip leading zeros first.
 
-This guide uses an Apify actor that supports both retailers and shows real output from 2026-10-18 and 2026-10-20, a Python script that matches the same products on both stores, and the caveats that matter for price data.
+This guide uses an Apify actor that supports both retailers and shows real output from 2026-10-20, a Python script that matches the same products on both stores, and the caveats that matter for price data.
 
 ## What works on each retailer
 
@@ -19133,7 +19155,7 @@ From the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ec
 | Sellers | marketplace seller profiles | store contact only |
 | How pages are reached | Datacenter | Datacenter, with a crawler user agent |
 
-`walmart.ca` is best-effort. In the actor's AUTO mode, each page starts on the cheapest route that works for the site and moves to a residential proxy or a browser only when it's blocked. For Target that first route is a crawler-style request. In our October test runs, all 70 Target product rows came that way. Walmart rows came over datacenter connections 288 times out of 340 and over residential 52 times. A residential page adds a traffic fee, billed only for items that delivered.
+Walmart Mexico (`walmart.com.mx`) is supported too, with prices in MXN: product pages, category and search pages and keyword search over datacenter connections, and reviews best-effort (from the page's data). `walmart.ca` and Bodega Aurrera (`bodegaaurrera.com.mx`) are best-effort. In the actor's AUTO mode, each page starts on the cheapest route that works for the site and moves to a residential proxy or a browser only when it's blocked. For Target that first route is a crawler-style request. In our October test runs, all 70 Target product rows came that way. Walmart rows came over datacenter connections 288 times out of 340 and over residential 52 times. A residential page adds a traffic fee, billed only for items that delivered.
 
 Don't switch the scrape mode to `BROWSER` for these two. In the actor's cloud tests, Walmart answered the browser with a PerimeterX challenge, and Target rendered its pages without a price.
 
@@ -19153,20 +19175,21 @@ This input reads the first ten results of a "lego" search on each store, with mo
 }
 ```
 
-A selection of the 20 rows it returned on 2026-10-18:
+All five rows from a smaller run of the same input on 2026-10-20 (`maxItemsPerStartUrl: 3`, `maxProductResults: 5`; run `F0TqL6QA5Rd6wTf9w`), names shortened:
 
-| Store | `position` | Product | `price` | `originalPrice` | `gtin` |
-|---|---|---|---|---|---|
-| Target | 2 | LEGO Botanicals Daisies 11508 | 9.89 | null | 0673419422000 |
-| Target | 9 | LEGO Star Wars Advent Calendar 2026 75456 | 30.99 | 44.99 | 0673419422253 |
-| Target | 4 | LEGO Speed Champions Ken Block's '65 Ford Mustang | 23.99 | 29.99 | 0673419424783 |
-| Walmart | 4 | LEGO Botanicals Daisies Building Toy | 9.89 | 14.99 | 673419422000 |
-| Walmart | 1 | LEGO Creator 3 in 1 Cute Hamster with a Flower | 9.97 | 20.39 | 673419419291 |
-| Walmart | 3 | LEGO Classic Medium Creative Brick Box | 21.42 | 34.99 | 673419233590 |
+| Store | `position` | `sponsored` | Product | `price` | `originalPrice` | `gtin` |
+|---|---|---|---|---|---|---|
+| Target | 1 | null | LEGO Minifigures Shrek Series Mystery Box 71053 | 4.99 | null | 0673419424301 |
+| Target | 2 | null | LEGO Marvel Spider-Man vs. Anti-Venom Heist 30725 | 4.99 | null | 0673419421164 |
+| Target | 3 | null | LEGO Speed Champions The Fast and The Furious Toyota Supra MK4 77260 | 27.99 | 29.99 | 0673419424769 |
+| Walmart | 1 | false | LEGO Harry Potter Hogwarts Castle and Grounds 76419 | 136.99 | 169.99 | 673419375863 |
+| Walmart | 2 | false | LEGO Creator 3 in 1 Cute Hamster with a Flower - 31376 | 9.97 | 20.39 | 673419419291 |
 
-`position` is the product's rank on that search input. `originalPrice` is the was-price the page shows, and it appears only when it's higher than `price`. Notice the Daisies set: the same $9.89 on both stores, but only Walmart showed a $14.99 was-price. A was-price is a retailer's claim, not proof of a discount. See [spotting fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/).
+`position` is the product's rank on that search input. On Walmart it's the organic rank, 1 to n in the order Walmart lists the results. Walmart's ads are kept but flagged: `sponsored: true`, a separate `adPosition`, and `position: null`. They never take one of the organic slots your `maxItemsPerStartUrl` cap allows, and color or size swatches of the same item don't come back as separate products. On Target, `sponsored` is null because the actor can't tell Target's ads apart; treat it as unknown. To keep only organic results, drop the rows where `sponsored` is `true`.
 
-You can also skip the URLs and search by keyword: `"keyword": "usb c cable"` with `"marketplaces": ["www.walmart.com", "www.target.com"]` runs the same search on both stores, and each row carries the keyword.
+`originalPrice` is the was-price the page shows, and it appears only when it's higher than `price`. Walmart's hamster set shows $20.39 against $9.97. A was-price is a retailer's claim, not proof of a discount, and stores don't agree on them: the GTIN script below finds the LEGO Daisies set at $9.89 on both stores, with a was-price only on Walmart. See [spotting fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/).
+
+You can also skip the URLs and search by keyword: `"keyword": "usb c cable"` with `"marketplaces": ["www.walmart.com", "www.target.com"]` runs the same search on both stores, and each row carries the keyword. For Walmart Mexico, add `"www.walmart.com.mx"`. A Walmart search with no results returns a status row with `outcome: "not-found"` ("Walmart's search lists no results for this keyword") and isn't billed beyond the run's start fee.
 
 ## Python: match the same products on Walmart and Target
 
@@ -19223,7 +19246,7 @@ To match whole search pages instead of hand-picked URLs, run the listing input a
 |---|---|---|
 | `sku` | Walmart item id (`17091312501`) | Target's TCIN (`94756752`) |
 | `gtin` | 12-digit UPC | 13 digits, leading zero |
-| `seller` | "Walmart.com" or the marketplace seller's name | null in our runs |
+| `seller` | `"Walmart.com"` or the marketplace seller's name | null in our runs |
 | `additionalProperties` | `specifications`, `highlights`, `sellerId`, `fulfillmentType` | site extras when present |
 | `unitPrice` | when the page shows one, e.g. 0.027 per `fl oz` on a gallon of milk | when the page shows one |
 | `variants[]` | pack sizes, colors and lengths with their own prices | colors and sizes, on products that have them |
@@ -19235,7 +19258,7 @@ On Walmart, check `seller` before you compare prices. A third-party marketplace 
 - **Store and ZIP prices.** The actor has no store or ZIP code input. Rows contain the price each page serves to a visitor who hasn't chosen a store. Don't treat it as the shelf price in a particular store.
 - **Out-of-stock items.** In our test runs, some out-of-stock Walmart products came back with `inStock: false` and no price. Store `null` as "unknown", not zero.
 - **Was-prices differ by store.** As the Daisies example shows, one store may show a was-price and the other not, for the same product at the same price.
-- **Listings move.** `position` reflects the search at that moment. Sponsored and personalized placements can change it from run to run.
+- **Listings move.** `position` reflects the search at that moment, and the order can change from run to run. On Walmart, ads are flagged (`sponsored: true`) and kept out of `position`; on Target they aren't identified.
 
 ## What it costs
 
@@ -19264,7 +19287,7 @@ The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-pric
 
 *Disclosure: I built the actor and this site.*
 
-Sources: actor runs on 2026-10-18 (search input and table) and 2026-10-20 (GTIN script, milk unit price), our October 2026 cloud test runs (tier counts, out-of-stock rows), and the actor's README (supported-sites table, browser-mode note, pricing).
+Sources: actor runs on 2026-10-20 (search table: run `F0TqL6QA5Rd6wTf9w`, build 0.1.16; GTIN script; milk unit price), our October 2026 cloud test runs (tier counts, out-of-stock rows, and a zero-result Walmart search on build 0.1.16), and the actor's README (supported-sites table, browser-mode note, pricing).
 
 ## Quick answers
 
@@ -19274,7 +19297,7 @@ Match on the GTIN (UPC/EAN barcode), not the name. Walmart printed the UPC as 12
 
 ### Can I scrape Walmart search results?
 
-Yes. Pass a Walmart search URL such as `https://www.walmart.com/search?q=lego` as a listing URL, or a keyword with `www.walmart.com` as the marketplace. Each product row then carries its rank on that search as `position`.
+Yes. Pass a Walmart search URL such as `https://www.walmart.com/search?q=lego` as a listing URL, or a keyword with `www.walmart.com` as the marketplace. Each product row then carries its organic rank on that search as `position`; Walmart's ads are kept but flagged `sponsored: true`, with their own `adPosition`.
 
 ### Does the scraped Target price depend on my store or ZIP code?
 
@@ -19476,7 +19499,7 @@ Source: https://datatooly.xyz/guides/white-friday-11-11-noon-amazon-uae-prices/
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, uae
 
-The Gulf's November sales are 11.11 (Wednesday 11 November 2026; noon's 2025 sale ran 7-12 November) and the White Friday / Yellow Friday period around Friday 27 November (noon's Yellow Friday ran 20-30 November in 2025). To track them, start weekly price records on noon and Amazon UAE / Saudi Arabia in mid-October, by product URL, and check every 6 hours during each sale, in AED or SAR.
+The Gulf's November sales are 11.11 (Wednesday 11 November 2026; noon's 2025 sale ran 7-12 November) and the White Friday / Yellow Friday period around Friday 27 November (noon's Yellow Friday ran 20-30 November in 2025). To track them, start weekly price records on noon UAE and Amazon UAE / Saudi Arabia in mid-October, by product URL, and check every 6 hours during each sale, in AED or SAR.
 
 This is the Gulf page of the cluster. It covers the sale names and windows, what can actually be scraped on noon and Amazon in the UAE and Saudi Arabia (with results from live runs on 20 October 2026), the URL details that decide the currency and language, and costs. The global calendar is in the [retail sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/).
 
@@ -19494,24 +19517,25 @@ The 2026 retailer windows weren't announced on 20 October 2026. The 2025 pattern
 
 ## What can be scraped (tested 20 October 2026)
 
-All examples use the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) actor. Its README rates every Gulf site below as **best-effort**, and our own runs on 20 October 2026 gave these results:
+All examples use the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) actor. Its README rates the Gulf sites below as **best-effort**, except noon's Saudi storefront, which it lists as **unsupported**. Our own runs on 20 October 2026 gave these results:
 
 | Site | Route | Result on 2026-10-20 |
 |---|---|---|
 | noon UAE (`noon.com/uae-en/`) | browser for the first page, then residential with the browser's cookies | Delivered: 3 of 3 products in two separate runs, priced in AED |
-| noon Saudi Arabia (`noon.com/saudi-en/`) | browser, residential | **Blocked** (Akamai, HTTP 403 at the edge) in 3 of 3 runs, including one with `proxyCountry: "SA"` |
+| noon Saudi Arabia (`noon.com/saudi-en/`, `/saudi-ar/`) | none: not fetched | **Unsupported.** Akamai answered "Access Denied" on every route in the actor's October 2026 tests, including Saudi residential connections and the browser. Each input gets a status row with `outcome: "unsupported"` and costs nothing beyond the run's start fee |
 | Amazon UAE (`amazon.ae`) | residential | Delivered, AED |
-| Amazon Saudi Arabia (`amazon.sa`) | datacenter | Delivered, SAR |
+| Amazon Saudi Arabia (`amazon.sa`) | datacenter | Delivered, SAR, from Arabic and English product pages |
 | IKEA UAE / Saudi Arabia | residential | Not tested today; best-effort in the README, first page of listings only |
 
-So for Saudi prices today, use Amazon Saudi Arabia. noon's Saudi pages may come back; the actor's status rows say `blocked` and name the vendor when they don't, and blocked pages are not charged. Other Gulf retailers (Namshi, Sharaf DG, Carrefour, Lulu, Jarir, Extra) aren't in the supported-sites matrix, so we haven't tested them; any that run on Shopify or WooCommerce would fall under the actor's generic support.
+So for Saudi prices, use Amazon Saudi Arabia. The actor doesn't try noon's Saudi pages at all, so they cost no traffic or renders; the status row explains why. If a run contains only noon Saudi inputs, it ends as FAILED with that reason. Other Gulf retailers (Namshi, Sharaf DG, Carrefour, Lulu, Jarir, Extra) aren't in the supported-sites matrix, so we haven't tested them; any that run on Shopify or WooCommerce would fall under the actor's generic support.
 
 noon is protected by Akamai. The actor handles it by rendering a page in a real browser to earn the session cookies, then fetching the rest over residential connections with those cookies. Few pages need the browser: a run of 60 noon UAE product URLs on 18 October 2026 delivered all 60 with 2 browser renders and 8 billed MB of residential traffic.
 
 ## URLs: market, currency and language
 
-- **noon puts the market in the path.** `/uae-en/` is the UAE in English, `/saudi-en/` Saudi Arabia, `/egypt-en/` Egypt. The actor reads the path to set the currency (AED, SAR, EGP). The actor's `keyword` + `marketplaces: ["www.noon.com"]` search uses the UAE English site; for another market, paste that market's search URL into `listingUrls`.
-- **Amazon Saudi Arabia defaults to Arabic.** A keyword run on `amazon.sa` returned Arabic product titles and an Arabic availability string that the actor didn't map to `inStock`. Product URLs with the English path, like `https://www.amazon.sa/-/en/dp/B0DGHYPFGK`, returned English titles and `inStock: true`. Use the `/-/en/` form for product URLs if you want English rows.
+- **noon puts the market in the path.** `/uae-en/` is the UAE in English, `/egypt-en/` Egypt, `/saudi-en/` Saudi Arabia (unsupported, see above). The actor reads the path to set the currency (AED, EGP). The same product ID under `/uae-en/` and `/egypt-en/` comes back as two separate rows, one per market, so you can track both. The actor's `keyword` + `marketplaces: ["www.noon.com"]` search uses the UAE English site; for Egypt, paste that market's search URL into `listingUrls`.
+- **Amazon Saudi Arabia defaults to Arabic, and that's fine.** The default Arabic product page `https://www.amazon.sa/dp/B0DGHYPFGK` returned on 20 October 2026 an Arabic title, `price: 449`, `originalPrice: 599`, `currency: "SAR"`, `inStock: true` and `brandName: "Apple"`. The actor reads Arabic availability text (Arabic-Indic digits included) and sets `stockQty` only from an explicit low-stock phrase on the new-item offer. If you want English titles, use the `/-/en/` path, like `https://www.amazon.sa/-/en/dp/B0DGHYPFGK`; both forms work.
+- **No breadcrumbs on Amazon UAE or Saudi Arabia.** `breadcrumbs` is an empty list on `amazon.ae` and `amazon.sa` rows, because Amazon doesn't put a category trail on those pages. Group those products by your own category list.
 - **One ASIN, two storefronts.** The same ASIN often exists on `amazon.ae` and `amazon.sa`, which makes cross-market comparison easy (see below).
 
 ## Watch product URLs, not search pages
@@ -19618,7 +19642,7 @@ For runs with more than about 50 noon URLs, the README recommends 2 GB of memory
 
 *Disclosure: I built the Apify actor and this site. The comparison scripts work on prices from any source.*
 
-Sources: [Khaleej Times: 11.11 sales in the UAE (7 November 2025)](https://www.khaleejtimes.com/uae/1111-sale-dh1-deals-90-discounts-gifts), [Khaleej Times: Black, White, Yellow and Green Friday explained (21 November 2025)](https://www.khaleejtimes.com/uae/black-white-yellow-green-friday-sales-explainer), [Property Finder: UAE White Friday 2025 deals](https://www.propertyfinder.ae/blog/?p=188198), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), [Wikipedia: UAE dirham](https://en.wikipedia.org/wiki/United_Arab_Emirates_dirham) and [Saudi riyal](https://en.wikipedia.org/wiki/Saudi_riyal) (dollar pegs), the actor's README (supported sites, pricing, memory), and live actor runs on 2026-10-17 and 2026-10-20.
+Sources: [Khaleej Times: 11.11 sales in the UAE (7 November 2025)](https://www.khaleejtimes.com/uae/1111-sale-dh1-deals-90-discounts-gifts), [Khaleej Times: Black, White, Yellow and Green Friday explained (21 November 2025)](https://www.khaleejtimes.com/uae/black-white-yellow-green-friday-sales-explainer), [Property Finder: UAE White Friday 2025 deals](https://www.propertyfinder.ae/blog/?p=188198), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), [Wikipedia: UAE dirham](https://en.wikipedia.org/wiki/United_Arab_Emirates_dirham) and [Saudi riyal](https://en.wikipedia.org/wiki/Saudi_riyal) (dollar pegs), the actor's README (supported sites, pricing, memory), and live actor runs on 2026-10-17 and 2026-10-20 (`amazon.sa` Arabic page and noon Saudi status row: run `rm7jhN0AiKNMb6V6K`, build 0.1.16).
 
 ## Quick answers
 

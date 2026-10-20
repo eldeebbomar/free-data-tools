@@ -42,7 +42,7 @@
 <div class="wrap-narrow">
 <aside class="guide-cta" aria-label="Free tool"><span class="gcta-k">Free query builder</span><p class="gcta-t">E-commerce price tracker — scrape product prices, stock and variants</p><p class="gcta-s">Free price tracker builder: paste Amazon, Walmart, Target or Shopify product URLs, preview price, was-price, stock and variants, then track drops daily on Apify.</p><a class="btn btn-primary" href="../../ecommerce-price-tracker/">Build the query — free <span class="arr">→</span></a></aside>
 <div class="prose guide-body">
-<p>The Gulf&#39;s November sales are 11.11 (Wednesday 11 November 2026; noon&#39;s 2025 sale ran 7-12 November) and the White Friday / Yellow Friday period around Friday 27 November (noon&#39;s Yellow Friday ran 20-30 November in 2025). To track them, start weekly price records on noon and Amazon UAE / Saudi Arabia in mid-October, by product URL, and check every 6 hours during each sale, in AED or SAR.</p>
+<p>The Gulf&#39;s November sales are 11.11 (Wednesday 11 November 2026; noon&#39;s 2025 sale ran 7-12 November) and the White Friday / Yellow Friday period around Friday 27 November (noon&#39;s Yellow Friday ran 20-30 November in 2025). To track them, start weekly price records on noon UAE and Amazon UAE / Saudi Arabia in mid-October, by product URL, and check every 6 hours during each sale, in AED or SAR.</p>
 <p>This is the Gulf page of the cluster. It covers the sale names and windows, what can actually be scraped on noon and Amazon in the UAE and Saudi Arabia (with results from live runs on 20 October 2026), the URL details that decide the currency and language, and costs. The global calendar is in the <a href="https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/">retail sales calendar</a>.</p>
 <h2 id="three-names-one-season">Three names, one season</h2>
 <div class="table-wrap"><table>
@@ -87,7 +87,7 @@
 </tbody></table></div>
 <p>The 2026 retailer windows weren&#39;t announced on 20 October 2026. The 2025 pattern suggests the 11.11 window opens a few days before the 11th, and the Friday sales run about a week either side of the Friday. Start the baseline before either could begin: mid-October.</p>
 <h2 id="what-can-be-scraped-tested-20-october-2026">What can be scraped (tested 20 October 2026)</h2>
-<p>All examples use the <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro</a> actor. Its README rates every Gulf site below as <strong>best-effort</strong>, and our own runs on 20 October 2026 gave these results:</p>
+<p>All examples use the <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro</a> actor. Its README rates the Gulf sites below as <strong>best-effort</strong>, except noon&#39;s Saudi storefront, which it lists as <strong>unsupported</strong>. Our own runs on 20 October 2026 gave these results:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -102,9 +102,9 @@
 <td>Delivered: 3 of 3 products in two separate runs, priced in AED</td>
 </tr>
 <tr>
-<td>noon Saudi Arabia (<code>noon.com/saudi-en/</code>)</td>
-<td>browser, residential</td>
-<td><strong>Blocked</strong> (Akamai, HTTP 403 at the edge) in 3 of 3 runs, including one with <code>proxyCountry: &quot;SA&quot;</code></td>
+<td>noon Saudi Arabia (<code>noon.com/saudi-en/</code>, <code>/saudi-ar/</code>)</td>
+<td>none: not fetched</td>
+<td><strong>Unsupported.</strong> Akamai answered &quot;Access Denied&quot; on every route in the actor&#39;s October 2026 tests, including Saudi residential connections and the browser. Each input gets a status row with <code>outcome: &quot;unsupported&quot;</code> and costs nothing beyond the run&#39;s start fee</td>
 </tr>
 <tr>
 <td>Amazon UAE (<code>amazon.ae</code>)</td>
@@ -114,7 +114,7 @@
 <tr>
 <td>Amazon Saudi Arabia (<code>amazon.sa</code>)</td>
 <td>datacenter</td>
-<td>Delivered, SAR</td>
+<td>Delivered, SAR, from Arabic and English product pages</td>
 </tr>
 <tr>
 <td>IKEA UAE / Saudi Arabia</td>
@@ -122,12 +122,13 @@
 <td>Not tested today; best-effort in the README, first page of listings only</td>
 </tr>
 </tbody></table></div>
-<p>So for Saudi prices today, use Amazon Saudi Arabia. noon&#39;s Saudi pages may come back; the actor&#39;s status rows say <code>blocked</code> and name the vendor when they don&#39;t, and blocked pages are not charged. Other Gulf retailers (Namshi, Sharaf DG, Carrefour, Lulu, Jarir, Extra) aren&#39;t in the supported-sites matrix, so we haven&#39;t tested them; any that run on Shopify or WooCommerce would fall under the actor&#39;s generic support.</p>
+<p>So for Saudi prices, use Amazon Saudi Arabia. The actor doesn&#39;t try noon&#39;s Saudi pages at all, so they cost no traffic or renders; the status row explains why. If a run contains only noon Saudi inputs, it ends as FAILED with that reason. Other Gulf retailers (Namshi, Sharaf DG, Carrefour, Lulu, Jarir, Extra) aren&#39;t in the supported-sites matrix, so we haven&#39;t tested them; any that run on Shopify or WooCommerce would fall under the actor&#39;s generic support.</p>
 <p>noon is protected by Akamai. The actor handles it by rendering a page in a real browser to earn the session cookies, then fetching the rest over residential connections with those cookies. Few pages need the browser: a run of 60 noon UAE product URLs on 18 October 2026 delivered all 60 with 2 browser renders and 8 billed MB of residential traffic.</p>
 <h2 id="urls-market-currency-and-language">URLs: market, currency and language</h2>
 <ul>
-<li><strong>noon puts the market in the path.</strong> <code>/uae-en/</code> is the UAE in English, <code>/saudi-en/</code> Saudi Arabia, <code>/egypt-en/</code> Egypt. The actor reads the path to set the currency (AED, SAR, EGP). The actor&#39;s <code>keyword</code> + <code>marketplaces: [&quot;www.noon.com&quot;]</code> search uses the UAE English site; for another market, paste that market&#39;s search URL into <code>listingUrls</code>.</li>
-<li><strong>Amazon Saudi Arabia defaults to Arabic.</strong> A keyword run on <code>amazon.sa</code> returned Arabic product titles and an Arabic availability string that the actor didn&#39;t map to <code>inStock</code>. Product URLs with the English path, like <code>https://www.amazon.sa/-/en/dp/B0DGHYPFGK</code>, returned English titles and <code>inStock: true</code>. Use the <code>/-/en/</code> form for product URLs if you want English rows.</li>
+<li><strong>noon puts the market in the path.</strong> <code>/uae-en/</code> is the UAE in English, <code>/egypt-en/</code> Egypt, <code>/saudi-en/</code> Saudi Arabia (unsupported, see above). The actor reads the path to set the currency (AED, EGP). The same product ID under <code>/uae-en/</code> and <code>/egypt-en/</code> comes back as two separate rows, one per market, so you can track both. The actor&#39;s <code>keyword</code> + <code>marketplaces: [&quot;www.noon.com&quot;]</code> search uses the UAE English site; for Egypt, paste that market&#39;s search URL into <code>listingUrls</code>.</li>
+<li><strong>Amazon Saudi Arabia defaults to Arabic, and that&#39;s fine.</strong> The default Arabic product page <code>https://www.amazon.sa/dp/B0DGHYPFGK</code> returned on 20 October 2026 an Arabic title, <code>price: 449</code>, <code>originalPrice: 599</code>, <code>currency: &quot;SAR&quot;</code>, <code>inStock: true</code> and <code>brandName: &quot;Apple&quot;</code>. The actor reads Arabic availability text (Arabic-Indic digits included) and sets <code>stockQty</code> only from an explicit low-stock phrase on the new-item offer. If you want English titles, use the <code>/-/en/</code> path, like <code>https://www.amazon.sa/-/en/dp/B0DGHYPFGK</code>; both forms work.</li>
+<li><strong>No breadcrumbs on Amazon UAE or Saudi Arabia.</strong> <code>breadcrumbs</code> is an empty list on <code>amazon.ae</code> and <code>amazon.sa</code> rows, because Amazon doesn&#39;t put a category trail on those pages. Group those products by your own category list.</li>
 <li><strong>One ASIN, two storefronts.</strong> The same ASIN often exists on <code>amazon.ae</code> and <code>amazon.sa</code>, which makes cross-market comparison easy (see below).</li>
 </ul>
 <h2 id="watch-product-urls-not-search-pages">Watch product URLs, not search pages</h2>
@@ -240,7 +241,7 @@ amazon-sa    449 SAR = 119.73 USD  (25% below was-price)</code></pre></div>
 <li><a href="https://datatooly.xyz/guides/amazon-price-scraper-asin/">Amazon price scraper by ASIN</a></li>
 </ul>
 <p><em>Disclosure: I built the Apify actor and this site. The comparison scripts work on prices from any source.</em></p>
-<p>Sources: <a href="https://www.khaleejtimes.com/uae/1111-sale-dh1-deals-90-discounts-gifts" target="_blank" rel="noopener">Khaleej Times: 11.11 sales in the UAE (7 November 2025)</a>, <a href="https://www.khaleejtimes.com/uae/black-white-yellow-green-friday-sales-explainer" target="_blank" rel="noopener">Khaleej Times: Black, White, Yellow and Green Friday explained (21 November 2025)</a>, <a href="https://www.propertyfinder.ae/blog/?p=188198" target="_blank" rel="noopener">Property Finder: UAE White Friday 2025 deals</a>, <a href="https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17" target="_blank" rel="noopener">TradeArabia: Dubai Shopping Festival 2026-27</a>, <a href="https://en.wikipedia.org/wiki/United_Arab_Emirates_dirham" target="_blank" rel="noopener">Wikipedia: UAE dirham</a> and <a href="https://en.wikipedia.org/wiki/Saudi_riyal" target="_blank" rel="noopener">Saudi riyal</a> (dollar pegs), the actor&#39;s README (supported sites, pricing, memory), and live actor runs on 2026-10-17 and 2026-10-20.</p>
+<p>Sources: <a href="https://www.khaleejtimes.com/uae/1111-sale-dh1-deals-90-discounts-gifts" target="_blank" rel="noopener">Khaleej Times: 11.11 sales in the UAE (7 November 2025)</a>, <a href="https://www.khaleejtimes.com/uae/black-white-yellow-green-friday-sales-explainer" target="_blank" rel="noopener">Khaleej Times: Black, White, Yellow and Green Friday explained (21 November 2025)</a>, <a href="https://www.propertyfinder.ae/blog/?p=188198" target="_blank" rel="noopener">Property Finder: UAE White Friday 2025 deals</a>, <a href="https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17" target="_blank" rel="noopener">TradeArabia: Dubai Shopping Festival 2026-27</a>, <a href="https://en.wikipedia.org/wiki/United_Arab_Emirates_dirham" target="_blank" rel="noopener">Wikipedia: UAE dirham</a> and <a href="https://en.wikipedia.org/wiki/Saudi_riyal" target="_blank" rel="noopener">Saudi riyal</a> (dollar pegs), the actor&#39;s README (supported sites, pricing, memory), and live actor runs on 2026-10-17 and 2026-10-20 (<code>amazon.sa</code> Arabic page and noon Saudi status row: run <code>rm7jhN0AiKNMb6V6K</code>, build 0.1.16).</p>
 
 </div>
 <section class="prose guide-quick" aria-labelledby="quick-answers"><h2 id="quick-answers">Quick answers</h2>

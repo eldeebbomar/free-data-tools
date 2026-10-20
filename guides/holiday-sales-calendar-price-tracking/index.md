@@ -175,7 +175,7 @@ For a handful of products, a spreadsheet and a weekly check by hand works. Past 
 
 - **US:** Amazon, Walmart and Target are supported; Best Buy, Home Depot, Lowe's, Costco and eBay are not.
 - **UK:** John Lewis, Marks & Spencer, Waitrose and Aldi are supported; `amazon.co.uk` and the other grocers are best-effort; Argos, Next, Boots and AO are not supported.
-- **Gulf:** Noon and Amazon UAE / Saudi Arabia are best-effort. In our tests on 2026-10-20, Noon UAE delivered, while Noon Saudi Arabia search pages were blocked on every route.
+- **Gulf:** Noon UAE and Amazon UAE / Saudi Arabia are best-effort, and all three delivered in our tests on 2026-10-20 (`amazon.sa` in Arabic or English). Noon Saudi Arabia is unsupported: Akamai blocked it on every route, so its inputs get a status row and aren't fetched.
 - **Anywhere:** any Shopify or WooCommerce store is supported.
 
 Pricing is pay per event. On the FREE tier a product row is $0.0048, an unchanged product in monitor mode is $0.0012 and each run has a $0.005 start fee (GOLD: $0.0008, $0.0002, $0.005). Residential traffic and browser renders cost extra on the sites that need them; the README has the full table. Apify's free plan gives $5 of usage every month, no credit card required. The actor itself has no free trial.

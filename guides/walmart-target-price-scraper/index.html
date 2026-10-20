@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/walmart-target-price-scraper/#article","headline":"Walmart and Target Price Scraper: Search and Product Pages","description":"Scrape Walmart and Target prices from search, category and product pages: real output, GTIN matching between the two, the was-price, stock, cost and caveats.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"datePublished":"2026-10-20","dateModified":"2026-10-20","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-walmart-target-price-scraper.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/walmart-target-price-scraper/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"ecommerce, python, webscraping, datascience","about":{"@type":"SoftwareApplication","name":"E-commerce price tracker — scrape product prices, stock and variants","url":"https://datatooly.xyz/ecommerce-price-tracker/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://datatooly.xyz/guides/walmart-target-price-scraper/#webpage","url":"https://datatooly.xyz/guides/walmart-target-price-scraper/","name":"Walmart and Target Price Scraper: Search and Product Pages","description":"Scrape Walmart and Target prices from search, category and product pages: real output, GTIN matching between the two, the was-price, stock, cost and caveats.","inLanguage":"en","isPartOf":{"@id":"https://datatooly.xyz/#website"},"author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"breadcrumb":{"@id":"https://datatooly.xyz/guides/walmart-target-price-scraper/#breadcrumb"},"dateModified":"2026-10-20","primaryImageOfPage":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-walmart-target-price-scraper.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://datatooly.xyz/guides/walmart-target-price-scraper/#article"},"datePublished":"2026-10-20"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://datatooly.xyz/guides/walmart-target-price-scraper/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Tooly","item":"https://datatooly.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://datatooly.xyz/guides/"},{"@type":"ListItem","position":3,"name":"Walmart and Target Price Scraper: Search and Product Pages","item":"https://datatooly.xyz/guides/walmart-target-price-scraper/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://datatooly.xyz/guides/walmart-target-price-scraper/#quick-answers","mainEntity":[{"@type":"Question","name":"How do I compare the same product on Walmart and Target?","acceptedAnswer":{"@type":"Answer","text":"Match on the GTIN (UPC/EAN barcode), not the name. Walmart printed the UPC as 12 digits and Target as 13 with a leading zero in our runs, so strip leading zeros before comparing. Then compare the prices of matched pairs."}},{"@type":"Question","name":"Can I scrape Walmart search results?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass a Walmart search URL such as https://www.walmart.com/search?q=lego as a listing URL, or a keyword with www.walmart.com as the marketplace. Each product row then carries its rank on that search as position."}},{"@type":"Question","name":"Does the scraped Target price depend on my store or ZIP code?","acceptedAnswer":{"@type":"Answer","text":"This actor has no store or ZIP input. Rows contain the price the page serves to a visitor who hasn't chosen a store. If you need prices for a specific store, check them on the retailer's site with that store selected."}},{"@type":"Question","name":"Why doesn't browser mode work better on Walmart and Target?","acceptedAnswer":{"@type":"Answer","text":"In our cloud tests, Walmart answered a headless browser with a PerimeterX challenge, and Target rendered its pages without a price. Plain HTTP requests worked better on both, so leave the scrape mode on AUTO."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://datatooly.xyz/guides/walmart-target-price-scraper/#quick-answers","mainEntity":[{"@type":"Question","name":"How do I compare the same product on Walmart and Target?","acceptedAnswer":{"@type":"Answer","text":"Match on the GTIN (UPC/EAN barcode), not the name. Walmart printed the UPC as 12 digits and Target as 13 with a leading zero in our runs, so strip leading zeros before comparing. Then compare the prices of matched pairs."}},{"@type":"Question","name":"Can I scrape Walmart search results?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass a Walmart search URL such as https://www.walmart.com/search?q=lego as a listing URL, or a keyword with www.walmart.com as the marketplace. Each product row then carries its organic rank on that search as position; Walmart's ads are kept but flagged sponsored: true, with their own adPosition."}},{"@type":"Question","name":"Does the scraped Target price depend on my store or ZIP code?","acceptedAnswer":{"@type":"Answer","text":"This actor has no store or ZIP input. Rows contain the price the page serves to a visitor who hasn't chosen a store. If you need prices for a specific store, check them on the retailer's site with that store selected."}},{"@type":"Question","name":"Why doesn't browser mode work better on Walmart and Target?","acceptedAnswer":{"@type":"Answer","text":"In our cloud tests, Walmart answered a headless browser with a PerimeterX challenge, and Target rendered its pages without a price. Plain HTTP requests worked better on both, so leave the scrape mode on AUTO."}}]}</script>
 </head><body data-tool-id="ecommerce-price-tracker"><header class="masthead"><div class="wrap bar">
 <a class="brand" href="../../"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</a>
 <nav class="nav-links" aria-label="Main"><a href="../../">Tools</a><a href="../../guides/">Guides</a><a href="../../about/">About</a><a class="hide-sm" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All actors</a><a class="ghost hide-md" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">by Omar Eldeeb</a></nav>
@@ -43,7 +43,7 @@
 <aside class="guide-cta" aria-label="Free tool"><span class="gcta-k">Free query builder</span><p class="gcta-t">E-commerce price tracker — scrape product prices, stock and variants</p><p class="gcta-s">Free price tracker builder: paste Amazon, Walmart, Target or Shopify product URLs, preview price, was-price, stock and variants, then track drops daily on Apify.</p><a class="btn btn-primary" href="../../ecommerce-price-tracker/">Build the query — free <span class="arr">→</span></a></aside>
 <div class="prose guide-body">
 <p>A Walmart or Target price scraper reads the price, was-price, stock and GTIN from product pages, or from every product on a search or category page. Both retailers work without a browser. Match the same item across the two by GTIN, not by name: Walmart printed UPCs with 12 digits and Target with 13 (a leading zero) in our runs, so strip leading zeros first.</p>
-<p>This guide uses an Apify actor that supports both retailers and shows real output from 2026-10-18 and 2026-10-20, a Python script that matches the same products on both stores, and the caveats that matter for price data.</p>
+<p>This guide uses an Apify actor that supports both retailers and shows real output from 2026-10-20, a Python script that matches the same products on both stores, and the caveats that matter for price data.</p>
 <h2 id="what-works-on-each-retailer">What works on each retailer</h2>
 <p>From the <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro</a> supported-sites table (both listed as <strong>supported</strong>):</p>
 <div class="table-wrap"><table>
@@ -85,7 +85,7 @@
 <td>Datacenter, with a crawler user agent</td>
 </tr>
 </tbody></table></div>
-<p><code>walmart.ca</code> is best-effort. In the actor&#39;s AUTO mode, each page starts on the cheapest route that works for the site and moves to a residential proxy or a browser only when it&#39;s blocked. For Target that first route is a crawler-style request. In our October test runs, all 70 Target product rows came that way. Walmart rows came over datacenter connections 288 times out of 340 and over residential 52 times. A residential page adds a traffic fee, billed only for items that delivered.</p>
+<p>Walmart Mexico (<code>walmart.com.mx</code>) is supported too, with prices in MXN: product pages, category and search pages and keyword search over datacenter connections, and reviews best-effort (from the page&#39;s data). <code>walmart.ca</code> and Bodega Aurrera (<code>bodegaaurrera.com.mx</code>) are best-effort. In the actor&#39;s AUTO mode, each page starts on the cheapest route that works for the site and moves to a residential proxy or a browser only when it&#39;s blocked. For Target that first route is a crawler-style request. In our October test runs, all 70 Target product rows came that way. Walmart rows came over datacenter connections 288 times out of 340 and over residential 52 times. A residential page adds a traffic fee, billed only for items that delivered.</p>
 <p>Don&#39;t switch the scrape mode to <code>BROWSER</code> for these two. In the actor&#39;s cloud tests, Walmart answered the browser with a PerimeterX challenge, and Target rendered its pages without a price.</p>
 <h2 id="a-search-page-from-each-store">A search page from each store</h2>
 <p>This input reads the first ten results of a &quot;lego&quot; search on each store, with monitor mode on so the next run flags price changes:</p>
@@ -98,12 +98,13 @@
   &quot;maxProductResults&quot;: 20,
   &quot;monitorMode&quot;: true
 }</code></pre></div>
-<p>A selection of the 20 rows it returned on 2026-10-18:</p>
+<p>All five rows from a smaller run of the same input on 2026-10-20 (<code>maxItemsPerStartUrl: 3</code>, <code>maxProductResults: 5</code>; run <code>F0TqL6QA5Rd6wTf9w</code>), names shortened:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Store</th>
 <th><code>position</code></th>
+<th><code>sponsored</code></th>
 <th>Product</th>
 <th><code>price</code></th>
 <th><code>originalPrice</code></th>
@@ -112,55 +113,53 @@
 </thead>
 <tbody><tr>
 <td>Target</td>
-<td>2</td>
-<td>LEGO Botanicals Daisies 11508</td>
-<td>9.89</td>
+<td>1</td>
 <td>null</td>
-<td>0673419422000</td>
+<td>LEGO Minifigures Shrek Series Mystery Box 71053</td>
+<td>4.99</td>
+<td>null</td>
+<td>0673419424301</td>
 </tr>
 <tr>
 <td>Target</td>
-<td>9</td>
-<td>LEGO Star Wars Advent Calendar 2026 75456</td>
-<td>30.99</td>
-<td>44.99</td>
-<td>0673419422253</td>
+<td>2</td>
+<td>null</td>
+<td>LEGO Marvel Spider-Man vs. Anti-Venom Heist 30725</td>
+<td>4.99</td>
+<td>null</td>
+<td>0673419421164</td>
 </tr>
 <tr>
 <td>Target</td>
-<td>4</td>
-<td>LEGO Speed Champions Ken Block&#39;s &#39;65 Ford Mustang</td>
-<td>23.99</td>
+<td>3</td>
+<td>null</td>
+<td>LEGO Speed Champions The Fast and The Furious Toyota Supra MK4 77260</td>
+<td>27.99</td>
 <td>29.99</td>
-<td>0673419424783</td>
-</tr>
-<tr>
-<td>Walmart</td>
-<td>4</td>
-<td>LEGO Botanicals Daisies Building Toy</td>
-<td>9.89</td>
-<td>14.99</td>
-<td>673419422000</td>
+<td>0673419424769</td>
 </tr>
 <tr>
 <td>Walmart</td>
 <td>1</td>
-<td>LEGO Creator 3 in 1 Cute Hamster with a Flower</td>
+<td>false</td>
+<td>LEGO Harry Potter Hogwarts Castle and Grounds 76419</td>
+<td>136.99</td>
+<td>169.99</td>
+<td>673419375863</td>
+</tr>
+<tr>
+<td>Walmart</td>
+<td>2</td>
+<td>false</td>
+<td>LEGO Creator 3 in 1 Cute Hamster with a Flower - 31376</td>
 <td>9.97</td>
 <td>20.39</td>
 <td>673419419291</td>
 </tr>
-<tr>
-<td>Walmart</td>
-<td>3</td>
-<td>LEGO Classic Medium Creative Brick Box</td>
-<td>21.42</td>
-<td>34.99</td>
-<td>673419233590</td>
-</tr>
 </tbody></table></div>
-<p><code>position</code> is the product&#39;s rank on that search input. <code>originalPrice</code> is the was-price the page shows, and it appears only when it&#39;s higher than <code>price</code>. Notice the Daisies set: the same $9.89 on both stores, but only Walmart showed a $14.99 was-price. A was-price is a retailer&#39;s claim, not proof of a discount. See <a href="https://datatooly.xyz/guides/spot-fake-black-friday-discounts/">spotting fake Black Friday discounts</a>.</p>
-<p>You can also skip the URLs and search by keyword: <code>&quot;keyword&quot;: &quot;usb c cable&quot;</code> with <code>&quot;marketplaces&quot;: [&quot;www.walmart.com&quot;, &quot;www.target.com&quot;]</code> runs the same search on both stores, and each row carries the keyword.</p>
+<p><code>position</code> is the product&#39;s rank on that search input. On Walmart it&#39;s the organic rank, 1 to n in the order Walmart lists the results. Walmart&#39;s ads are kept but flagged: <code>sponsored: true</code>, a separate <code>adPosition</code>, and <code>position: null</code>. They never take one of the organic slots your <code>maxItemsPerStartUrl</code> cap allows, and color or size swatches of the same item don&#39;t come back as separate products. On Target, <code>sponsored</code> is null because the actor can&#39;t tell Target&#39;s ads apart; treat it as unknown. To keep only organic results, drop the rows where <code>sponsored</code> is <code>true</code>.</p>
+<p><code>originalPrice</code> is the was-price the page shows, and it appears only when it&#39;s higher than <code>price</code>. Walmart&#39;s hamster set shows $20.39 against $9.97. A was-price is a retailer&#39;s claim, not proof of a discount, and stores don&#39;t agree on them: the GTIN script below finds the LEGO Daisies set at $9.89 on both stores, with a was-price only on Walmart. See <a href="https://datatooly.xyz/guides/spot-fake-black-friday-discounts/">spotting fake Black Friday discounts</a>.</p>
+<p>You can also skip the URLs and search by keyword: <code>&quot;keyword&quot;: &quot;usb c cable&quot;</code> with <code>&quot;marketplaces&quot;: [&quot;www.walmart.com&quot;, &quot;www.target.com&quot;]</code> runs the same search on both stores, and each row carries the keyword. For Walmart Mexico, add <code>&quot;www.walmart.com.mx&quot;</code>. A Walmart search with no results returns a status row with <code>outcome: &quot;not-found&quot;</code> (&quot;Walmart&#39;s search lists no results for this keyword&quot;) and isn&#39;t billed beyond the run&#39;s start fee.</p>
 <h2 id="python-match-the-same-products-on-walmart-and-target">Python: match the same products on Walmart and Target</h2>
 <div class="code-block"><span class="code-lang">python</span><pre><code class="language-python">import os
 from collections import defaultdict
@@ -222,7 +221,7 @@ GTIN 673419422000: {'target': 9.89, 'walmart-us': 9.89} -&gt; lowest: target = w
 </tr>
 <tr>
 <td><code>seller</code></td>
-<td>&quot;Walmart.com&quot; or the marketplace seller&#39;s name</td>
+<td><code>&quot;Walmart.com&quot;</code> or the marketplace seller&#39;s name</td>
 <td>null in our runs</td>
 </tr>
 <tr>
@@ -247,7 +246,7 @@ GTIN 673419422000: {'target': 9.89, 'walmart-us': 9.89} -&gt; lowest: target = w
 <li><strong>Store and ZIP prices.</strong> The actor has no store or ZIP code input. Rows contain the price each page serves to a visitor who hasn&#39;t chosen a store. Don&#39;t treat it as the shelf price in a particular store.</li>
 <li><strong>Out-of-stock items.</strong> In our test runs, some out-of-stock Walmart products came back with <code>inStock: false</code> and no price. Store <code>null</code> as &quot;unknown&quot;, not zero.</li>
 <li><strong>Was-prices differ by store.</strong> As the Daisies example shows, one store may show a was-price and the other not, for the same product at the same price.</li>
-<li><strong>Listings move.</strong> <code>position</code> reflects the search at that moment. Sponsored and personalized placements can change it from run to run.</li>
+<li><strong>Listings move.</strong> <code>position</code> reflects the search at that moment, and the order can change from run to run. On Walmart, ads are flagged (<code>sponsored: true</code>) and kept out of <code>position</code>; on Target they aren&#39;t identified.</li>
 </ul>
 <h2 id="what-it-costs">What it costs</h2>
 <p>Pay per event, from the actor&#39;s pricing table. Both stores are usually reached without residential traffic, so the main events are:</p>
@@ -286,14 +285,14 @@ GTIN 673419422000: {'target': 9.89, 'walmart-us': 9.89} -&gt; lowest: target = w
 <h2 id="do-it-without-code">Do it without code</h2>
 <p>The free <a href="https://datatooly.xyz/ecommerce-price-tracker/">e-commerce price tracker builder</a> has a &quot;Walmart only&quot;, &quot;Target only&quot; and &quot;US: Amazon + Walmart + Target&quot; keyword option. It produces a ready-to-run input for the actor and shows a fixed example of the output, not live prices.</p>
 <p><em>Disclosure: I built the actor and this site.</em></p>
-<p>Sources: actor runs on 2026-10-18 (search input and table) and 2026-10-20 (GTIN script, milk unit price), our October 2026 cloud test runs (tier counts, out-of-stock rows), and the actor&#39;s README (supported-sites table, browser-mode note, pricing).</p>
+<p>Sources: actor runs on 2026-10-20 (search table: run <code>F0TqL6QA5Rd6wTf9w</code>, build 0.1.16; GTIN script; milk unit price), our October 2026 cloud test runs (tier counts, out-of-stock rows, and a zero-result Walmart search on build 0.1.16), and the actor&#39;s README (supported-sites table, browser-mode note, pricing).</p>
 
 </div>
 <section class="prose guide-quick" aria-labelledby="quick-answers"><h2 id="quick-answers">Quick answers</h2>
 <h3>How do I compare the same product on Walmart and Target?</h3>
 <p>Match on the GTIN (UPC/EAN barcode), not the name. Walmart printed the UPC as 12 digits and Target as 13 with a leading zero in our runs, so strip leading zeros before comparing. Then compare the prices of matched pairs.</p>
 <h3>Can I scrape Walmart search results?</h3>
-<p>Yes. Pass a Walmart search URL such as <code>https://www.walmart.com/search?q=lego</code> as a listing URL, or a keyword with <code>www.walmart.com</code> as the marketplace. Each product row then carries its rank on that search as <code>position</code>.</p>
+<p>Yes. Pass a Walmart search URL such as <code>https://www.walmart.com/search?q=lego</code> as a listing URL, or a keyword with <code>www.walmart.com</code> as the marketplace. Each product row then carries its organic rank on that search as <code>position</code>; Walmart's ads are kept but flagged <code>sponsored: true</code>, with their own <code>adPosition</code>.</p>
 <h3>Does the scraped Target price depend on my store or ZIP code?</h3>
 <p>This actor has no store or ZIP input. Rows contain the price the page serves to a visitor who hasn't chosen a store. If you need prices for a specific store, check them on the retailer's site with that store selected.</p>
 <h3>Why doesn't browser mode work better on Walmart and Target?</h3>

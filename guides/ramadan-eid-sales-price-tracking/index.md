@@ -71,19 +71,19 @@ Cron for these windows (UTC; the UAE is UTC+4 and Saudi Arabia UTC+3, with no da
 
 ## Which sites can be tracked
 
-The examples use the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) actor. Its README rates these Gulf sites best-effort, and our runs on 20 October 2026 gave:
+The examples use the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) actor. Its README rates these Gulf sites best-effort, except noon Saudi Arabia (unsupported), and our runs on 20 October 2026 gave:
 
 - **noon UAE** (`noon.com/uae-en/`): delivered, in AED. noon is behind Akamai, so the actor renders a page in a browser and then uses residential connections, which carry per-MB and per-render fees.
-- **noon Saudi Arabia** (`noon.com/saudi-en/`): blocked in 3 of 3 runs. Use Amazon Saudi Arabia for Saudi prices until that changes.
+- **noon Saudi Arabia** (`noon.com/saudi-en/`, `/saudi-ar/`): **unsupported**. Akamai answered "Access Denied" on every route in the actor's October 2026 tests, Saudi residential connections and the browser included, so the README lists it as unsupported. Saudi noon inputs get a status row saying why, aren't fetched, and cost only the run's start fee. Use Amazon Saudi Arabia for Saudi prices.
 - **Amazon UAE** (`amazon.ae`): delivered, in AED, over residential connections.
-- **Amazon Saudi Arabia** (`amazon.sa`): delivered, in SAR, over datacenter connections (no traffic fee). Use English product URLs (`https://www.amazon.sa/-/en/dp/<ASIN>`): the default Arabic pages gave Arabic titles and an availability string the actor didn't map to `inStock`.
+- **Amazon Saudi Arabia** (`amazon.sa`): delivered, in SAR, over datacenter connections (no traffic fee). The default Arabic product pages parse fully: on 20 October 2026, `https://www.amazon.sa/dp/B0DGHYPFGK` came back with an Arabic title, `inStock: true` and `brandName: "Apple"`. English URLs (`https://www.amazon.sa/-/en/dp/<ASIN>`) also work if you want English titles.
 - **IKEA UAE / Saudi Arabia**: best-effort in the README; not tested today.
 
 Gulf supermarket sites such as Carrefour and Lulu aren't in the matrix and haven't been tested; Amazon UAE and Saudi Arabia grocery items are ordinary Amazon product pages, so they should behave like any other ASIN (we haven't tested grocery items specifically).
 
 ## Measure which categories moved
 
-Published campaigns quote "up to 70% off", which says nothing about the typical cut. To answer "what got cheaper?", compare two exports of the same products and group the changes by category. The actor's rows carry a `breadcrumbs` list (for example `["Home", "Electronics & Mobiles", "Mobiles & Accessories", "Mobile Phones", "Smartphones"]` on noon), which is enough to group on.
+Published campaigns quote "up to 70% off", which says nothing about the typical cut. To answer "what got cheaper?", compare two exports of the same products and group the changes by category. The actor's rows carry a `breadcrumbs` list (for example `["Home", "Electronics & Mobiles", "Mobiles & Accessories", "Mobile Phones", "Smartphones"]` on noon), which is enough to group on. Amazon UAE and Saudi Arabia rows have an empty `breadcrumbs` list, because Amazon shows no category trail on those pages, so the script files them under "(no category)"; if you track Amazon there, map those URLs to your own categories.
 
 ```python
 import json, sys
@@ -139,7 +139,7 @@ Apify's free plan gives $5 of usage every month, no credit card required; the ac
 
 *Disclosure: I built the Apify actor and this site. The schedule and the category script work with data from any source.*
 
-Sources: [The National: expected Ramadan 2027 and Eid al-Fitr dates in the UAE](https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/), [Gulf News: countries that began Ramadan 2026 on 18 February](https://gulfnews.com/uae/ramadan/ramadan-2026-these-countries-sighted-the-crescent-moon-today-1.500446556), [Gulf News: countries celebrating Eid al-Fitr 2026 on Friday](https://gulfnews.com/amp/story/uae%2Fwhich-countries-will-celebrate-eid-al-fitr-2026-on-friday-2-1.500479052), [Gulf News: UAE Ramadan 2026 sales](https://gulfnews.com/uae/ramadan/uae-ramadan-2026-sales-where-to-shop-for-bargains-1.500405590), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), the actor's README (supported sites, pricing, memory) and live actor runs on 2026-10-17, 2026-10-18 and 2026-10-20.
+Sources: [The National: expected Ramadan 2027 and Eid al-Fitr dates in the UAE](https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/), [Gulf News: countries that began Ramadan 2026 on 18 February](https://gulfnews.com/uae/ramadan/ramadan-2026-these-countries-sighted-the-crescent-moon-today-1.500446556), [Gulf News: countries celebrating Eid al-Fitr 2026 on Friday](https://gulfnews.com/amp/story/uae%2Fwhich-countries-will-celebrate-eid-al-fitr-2026-on-friday-2-1.500479052), [Gulf News: UAE Ramadan 2026 sales](https://gulfnews.com/uae/ramadan/uae-ramadan-2026-sales-where-to-shop-for-bargains-1.500405590), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), the actor's README (supported sites, pricing, memory) and live actor runs on 2026-10-17, 2026-10-18 and 2026-10-20 (`amazon.sa` Arabic page: run `rm7jhN0AiKNMb6V6K`, build 0.1.16).
 
 ## Quick answers
 

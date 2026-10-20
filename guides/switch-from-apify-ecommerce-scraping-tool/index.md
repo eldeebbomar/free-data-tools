@@ -17,7 +17,7 @@ I built E-commerce Product Scraper Pro. This page tries to give a fair account o
 
 **The input.** Every field of the E-commerce Scraping Tool's input schema exists in the alternative with the same name, type and options: `detailsUrls`, `listingUrls`, `keyword`, `marketplaces`, `scrapeMode`, the AI summary fields, the review, seller and influencer sections, the Google Shopping ("search engine") section and the food-delivery section. The internal `disableFallbacks` flag is accepted and ignored.
 
-One exception as of today: the E-commerce Scraping Tool's build of 2026-10-20 added `www.walmart.com.mx` and `www.bodegaaurrera.com.mx` to its `marketplaces` and `marketplacesReviews` options. The alternative's input schema doesn't list those two yet, so an input that selects them won't validate there.
+We checked this against the E-commerce Scraping Tool's current build (0.0.120, published 2026-10-20): all 38 of its input keys and every option value of its select fields (251 `marketplaces`, 226 `marketplacesReviews`, 239 `countryCode` values and the rest) are in the alternative's input schema. That includes `www.walmart.com.mx` and `www.bodegaaurrera.com.mx`, the two Mexican values in `marketplaces` and `marketplacesReviews`. Walmart Mexico is a supported site on the alternative (datacenter, prices in MXN); Bodega Aurrera is best-effort.
 
 **The main output fields.** Product rows keep the field names the E-commerce Scraping Tool documents: `url`, `inputUrl`, `name`, `image`, `offers` (`price`, `priceCurrency`), `brand`, `description`, `additionalProperties`, `aiSummary` and `keyword`, plus the review, seller and influencer keys. The compatibility was checked against that tool's documented dataset views and samples, not field by field on its live output, so check your own integration against a sample run (script below).
 
@@ -41,7 +41,7 @@ The E-commerce Scraping Tool's Store page names eBay, Etsy, Best Buy, Home Depot
 
 E-commerce Product Scraper Pro marks those sites **unsupported**: eBay, Etsy, Best Buy, Home Depot, Lowe's, Costco, Alibaba, Allegro, Newegg, Argos, Mercado Livre (Brazil) and about 30 more. Inputs for them get a status row explaining why and aren't fetched or billed beyond the run's start fee. If your work depends on those marketplaces, keep using the E-commerce Scraping Tool for them. You can split your inputs and run each actor on the sites it handles.
 
-Sites the alternative lists as supported after its own cloud tests: Shopify and WooCommerce stores, Amazon (amazon.com and amazon.de supported, 22 other storefronts best-effort), Walmart, Target, Zalando, John Lewis, M&S, Aldi UK and Waitrose. Several more are best-effort; the table on the actor page lists each one.
+Sites the alternative lists as supported after its own cloud tests: Shopify and WooCommerce stores, Amazon (`amazon.com` and `amazon.de` supported, 22 other storefronts best-effort), Walmart (`walmart.com` and `walmart.com.mx`), Target, Zalando, John Lewis, M&S, Aldi UK and Waitrose. Several more are best-effort; the table on the actor page lists each one.
 
 ### Where errors go
 
@@ -68,8 +68,8 @@ The E-commerce Scraping Tool also has PLATINUM and DIAMOND tiers with lower pric
 
 What that means in practice:
 
-- **Datacenter sites (Shopify, WooCommerce, amazon.com, Walmart, Target and others):** the alternative is cheaper once the per-product saving covers its higher start fee. On FREE that's from 5 products per run: the start fee costs $0.005 − $0.0001 = $0.0049 more, and each product saves $0.0012. On GOLD it's from 25 products per run ($0.00493 ÷ $0.0002 = 24.7).
-- **Residential sites:** usually more expensive on the alternative. Its README example is 100 amazon.co.uk products at $0.46–$0.71 on GOLD. If all 100 needed the E-commerce Scraping Tool's residential fee, they'd cost 100 × ($0.001 + $0.0008) + $0.00007 ≈ $0.18 there.
+- **Datacenter sites (Shopify, WooCommerce, `amazon.com`, Walmart, Target and others):** the alternative is cheaper once the per-product saving covers its higher start fee. On FREE that's from 5 products per run: the start fee costs $0.005 − $0.0001 = $0.0049 more, and each product saves $0.0012. On GOLD it's from 25 products per run ($0.00493 ÷ $0.0002 = 24.7).
+- **Residential sites:** usually more expensive on the alternative. Its README example is 100 `amazon.co.uk` products at $0.46–$0.71 on GOLD. If all 100 needed the E-commerce Scraping Tool's residential fee, they'd cost 100 × ($0.001 + $0.0008) + $0.00007 ≈ $0.18 there.
 - **Browser sites (Noon, Wayfair, Sephora and others):** more expensive on the alternative, by its design: it bills each render and its traffic instead of a flat fee.
 - **Monitoring:** with `onlyChanges`, unchanged products are billed as "product checked" ($0.0012 FREE, $0.0002 GOLD) instead of a full product. The E-commerce Scraping Tool's input has no monitor-mode option.
 
@@ -122,12 +122,12 @@ The input is the E-commerce Scraping Tool's own field set (`detailsUrls`, `listi
 ## Migration checklist
 
 1. **Check your sites** against the supported-sites table on the [actor page](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu). Move unsupported marketplaces to a separate input that stays on the E-commerce Scraping Tool.
-2. **Check your marketplace values.** If your input selects `www.walmart.com.mx` or `www.bodegaaurrera.com.mx`, keep those on the E-commerce Scraping Tool for now.
+2. **Check your marketplace values.** Every value the E-commerce Scraping Tool offers validates on the alternative, but a value that validates isn't always a site that works. Look up each marketplace in your `marketplaces` and `marketplacesReviews` lists in the table: `www.walmart.com.mx` is supported, `www.bodegaaurrera.com.mx` best-effort, and values such as `www.ebay.com` or `www.homedepot.com` only return a status row.
 3. **Change the actor ID** everywhere it appears: API calls, saved tasks, schedules, webhooks and integrations (Make, Zapier, n8n, Google Sheets). `apify/e-commerce-scraping-tool` becomes `constructive_calm/ecommerce-product-scraper-pro`. Saved tasks belong to an actor, so create new tasks from the same input.
 4. **Run a sample on both** with a small `maxProductResults`, and compare the row counts, prices, currencies and stock flags for the same URLs.
 5. **Check output field mapping** with the script above: the fields you read, the `offers` and `brand` shapes, and any `additionalProperties` keys you depend on. Per-site extras in `additionalProperties` differ between the two.
 6. **Move error handling** from the `errors` dataset to the status dataset, and decide what counts as a failure (`blocked`, `not-found`, `restricted`, or a zero-row run).
-7. **Set a cost cap** with the run's maximum cost (`maxTotalChargeUsd` in the API), and compare the charged events of the sample run with your current costs, especially on residential and browser sites.
+7. **Set a cost cap** with the run's maximum cost (`maxTotalChargeUsd` in the API), and compare the charged events of the sample run with your current costs, especially on residential and browser sites. Read them from the run's `OUTPUT` record (`billing.chargedEvents`): the `chargedEventCounts` on the run object that `call()` returns can be incomplete.
 8. **Run both in parallel** for a few days before turning the old schedule off.
 
 ## Holiday season: switch before the sale, not during it
@@ -146,17 +146,17 @@ The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-pric
 
 *Disclosure: I built E-commerce Product Scraper Pro and this site. I'm not affiliated with Apify beyond publishing actors on its Store.*
 
-Sources: [E-commerce Scraping Tool on the Apify Store](https://apify.com/apify/e-commerce-scraping-tool?fpr=v77kxu) (marketplaces named, pricing headline), its public actor record and default build on the Apify API (pricing per event, input schema, 30-day users), checked 2026-10-20; the E-commerce Product Scraper Pro README; and an actor run on 2026-10-20.
+Sources: [E-commerce Scraping Tool on the Apify Store](https://apify.com/apify/e-commerce-scraping-tool?fpr=v77kxu) (marketplaces named, pricing headline), its public actor record and its `latest` build 0.0.120 on the Apify API (pricing per event, input schema, 30-day users), checked 2026-10-20; the E-commerce Product Scraper Pro README; and an actor run on 2026-10-20.
 
 ## Quick answers
 
 ### Is there an alternative to Apify's E-commerce Scraping Tool?
 
-Yes. E-commerce Product Scraper Pro (constructive_calm/ecommerce-product-scraper-pro) accepts the same 38 input fields, so an existing input JSON runs unchanged, with two new marketplace values as the exception as of 2026-10-20. It adds monitor mode, per-input caps, variants and a proxy-country option, but supports fewer sites.
+Yes. E-commerce Product Scraper Pro (constructive_calm/ecommerce-product-scraper-pro) accepts the same 38 input fields and every option value, so an existing input JSON runs unchanged. It adds monitor mode, per-input caps, variants and a proxy-country option, but supports fewer sites.
 
 ### Can I reuse my E-commerce Scraping Tool input JSON in another actor?
 
-With E-commerce Product Scraper Pro, yes: the field names, types and options are the same, and the internal `disableFallbacks` flag is accepted and ignored. On 2026-10-20 the E-commerce Scraping Tool added `www.walmart.com.mx` and `www.bodegaaurrera.com.mx` to its marketplace lists, which the alternative's input schema doesn't list yet.
+With E-commerce Product Scraper Pro, yes: the field names, types and options are the same, and the internal `disableFallbacks` flag is accepted and ignored. That includes every option value in the E-commerce Scraping Tool's current build (0.0.120 on 2026-10-20), among them `www.walmart.com.mx` and `www.bodegaaurrera.com.mx`.
 
 ### How do I switch an Apify actor in my integration?
 

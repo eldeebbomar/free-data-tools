@@ -93,7 +93,7 @@ walmart-us          7.99 USD  rank 1  Eastsport Unisex 19" Aero Core Backpack, S
 amazon-us          31.48 USD  rank 1  JanSport SuperBreak One Backpacks - Durable, Light
 ```
 
-The top result for the same keyword is a different product at each store ($7.99 to $66.99), so a keyword run is a discovery step, not a price comparison. Pick the exact products (same model, size and colour) and track their product URLs from then on. `position` is the product's rank on that search, which is useful if you sell the product yourself.
+The top result for the same keyword is a different product at each store ($7.99 to $66.99), so a keyword run is a discovery step, not a price comparison. Pick the exact products (same model, size and colour) and track their product URLs from then on. `position` is the product's rank on that search, which is useful if you sell the product yourself. On Walmart it's the organic rank: ads are flagged `sponsored: true` and ranked separately in `adPosition`, so they don't take the capped slot.
 
 ## Did the tax-free weekend beat the earlier sale?
 
