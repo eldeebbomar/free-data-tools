@@ -4,7 +4,7 @@
 
 - URL: https://datatooly.xyz/category/real-estate/
 - Tools: 2 (0 live, 2 query builders)
-- Updated: 2026-09-29
+- Updated: 2026-10-20
 
 ## Tools
 

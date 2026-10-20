@@ -4,7 +4,7 @@
 
 - URL: https://datatooly.xyz/category/automotive/
 - Tools: 1 (0 live, 1 query builder)
-- Updated: 2026-09-29
+- Updated: 2026-10-20
 
 ## Tools
 

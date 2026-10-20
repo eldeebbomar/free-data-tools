@@ -1,0 +1,254 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){if(navigator.webdriver){window.gtag=function(){};return;}window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-ZMND343WK1');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ZMND343WK1';document.head.appendChild(s);})();</script>
+<title>Amazon Price History Without Keepa: Build Your Own</title>
+<meta name="description" content="See Amazon price history with Keepa or camelcamelcamel, or build your own: scheduled scrapes appended to SQLite, daily min and median, and a chart. Tested code.">
+<link rel="canonical" href="https://datatooly.xyz/guides/amazon-price-history-without-keepa/">
+<meta name="author" content="Omar Eldeeb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Data Tooly"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Amazon Price History Without Keepa: Build Your Own"><meta property="og:description" content="See Amazon price history with Keepa or camelcamelcamel, or build your own: scheduled scrapes appended to SQLite, daily min and median, and a chart. Tested code."><meta property="og:url" content="https://datatooly.xyz/guides/amazon-price-history-without-keepa/">
+<meta property="og:image" content="https://datatooly.xyz/og/guide-amazon-price-history-without-keepa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Amazon Price History Without Keepa: Build Your Own">
+<meta property="article:published_time" content="2026-10-20"><meta property="article:modified_time" content="2026-10-20"><meta property="article:author" content="https://datatooly.xyz/about/"><meta property="article:tag" content="amazon"><meta property="article:tag" content="python"><meta property="article:tag" content="sqlite"><meta property="article:tag" content="webscraping">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Amazon Price History Without Keepa: Build Your Own"><meta name="twitter:description" content="See Amazon price history with Keepa or camelcamelcamel, or build your own: scheduled scrapes appended to SQLite, daily min and median, and a chart. Tested code."><meta name="twitter:image" content="https://datatooly.xyz/og/guide-amazon-price-history-without-keepa.jpg"><meta name="twitter:image:alt" content="Amazon Price History Without Keepa: Build Your Own">
+<link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0E1411">
+<link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=f6da3b46">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://datatooly.xyz/#website","name":"Data Tooly","url":"https://datatooly.xyz/","description":"Free micro-tools for developers, analysts & researchers.","inLanguage":"en","publisher":{"@id":"https://datatooly.xyz/about/#person"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://datatooly.xyz/about/#person","name":"Omar Eldeeb","url":"https://datatooly.xyz/about/","jobTitle":"Data engineer & Apify Store actor developer","sameAs":["https://apify.com/constructive_calm","https://github.com/eldeebbomar","https://dev.to/odeeb"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/amazon-price-history-without-keepa/#article","headline":"Amazon Price History Without Keepa: Build Your Own","description":"See Amazon price history with Keepa or camelcamelcamel, or build your own: scheduled scrapes appended to SQLite, daily min and median, and a chart. Tested code.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"datePublished":"2026-10-20","dateModified":"2026-10-20","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-amazon-price-history-without-keepa.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/amazon-price-history-without-keepa/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"amazon, python, sqlite, webscraping","about":{"@type":"SoftwareApplication","name":"E-commerce price tracker — scrape product prices, stock and variants","url":"https://datatooly.xyz/ecommerce-price-tracker/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://datatooly.xyz/guides/amazon-price-history-without-keepa/#webpage","url":"https://datatooly.xyz/guides/amazon-price-history-without-keepa/","name":"Amazon Price History Without Keepa: Build Your Own","description":"See Amazon price history with Keepa or camelcamelcamel, or build your own: scheduled scrapes appended to SQLite, daily min and median, and a chart. Tested code.","inLanguage":"en","isPartOf":{"@id":"https://datatooly.xyz/#website"},"author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"breadcrumb":{"@id":"https://datatooly.xyz/guides/amazon-price-history-without-keepa/#breadcrumb"},"dateModified":"2026-10-20","primaryImageOfPage":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-amazon-price-history-without-keepa.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://datatooly.xyz/guides/amazon-price-history-without-keepa/#article"},"datePublished":"2026-10-20"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://datatooly.xyz/guides/amazon-price-history-without-keepa/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Tooly","item":"https://datatooly.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://datatooly.xyz/guides/"},{"@type":"ListItem","position":3,"name":"Amazon Price History Without Keepa: Build Your Own","item":"https://datatooly.xyz/guides/amazon-price-history-without-keepa/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://datatooly.xyz/guides/amazon-price-history-without-keepa/#quick-answers","mainEntity":[{"@type":"Question","name":"How can I see the price history of an Amazon product?","acceptedAnswer":{"@type":"Answer","text":"Install a price-history extension such as Keepa or The Camelizer (camelcamelcamel's), or look the product up on their websites; both draw a chart on the Amazon product page. For history you control, schedule a scraper to record the price regularly and store each reading, which only covers the time since you started."}},{"@type":"Question","name":"Is there a free alternative to Keepa?","acceptedAnswer":{"@type":"Answer","text":"camelcamelcamel is a free Amazon price tracker with price history charts and email price-drop alerts, according to its own browser-extension listing. Keepa itself says 'No account required to start' on its extension listing. If you need the raw data in your own database, a scheduled scraper is the other route."}},{"@type":"Question","name":"Can I download Amazon price history data?","acceptedAnswer":{"@type":"Answer","text":"Keepa offers an API that requires an API key from Keepa. Otherwise, the reliable way to get raw rows is to collect them yourself on a schedule. That gives you exact timestamps and stock state, but no history from before you started."}},{"@type":"Question","name":"How often should I record Amazon prices?","acceptedAnswer":{"@type":"Answer","text":"Once a day is enough for a history and a 30-day median. Record more often (every few hours) only around events such as Prime Day or Black Friday, and summarise to one price per day before you compute medians, so a burst of checks doesn't outweigh quiet days."}}]}</script>
+</head><body data-tool-id="ecommerce-price-tracker"><header class="masthead"><div class="wrap bar">
+<a class="brand" href="../../"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</a>
+<nav class="nav-links" aria-label="Main"><a href="../../">Tools</a><a href="../../guides/">Guides</a><a href="../../about/">About</a><a class="hide-sm" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All actors</a><a class="ghost hide-md" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">by Omar Eldeeb</a></nav>
+</div></header>
+<main>
+<div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Data Tooly</a> / <a href="../../guides/">Guides</a> / <a href="../../category/ecommerce-intelligence/">E-commerce Intelligence</a></nav></div>
+<article class="guide">
+<header class="hero guide-hero" style="padding-top:40px"><div class="wrap-narrow">
+<span class="eyebrow">Guide · E-commerce Intelligence</span>
+<h1>Amazon Price History Without Keepa: Build Your Own</h1>
+<p class="lede">See Amazon price history with Keepa or camelcamelcamel, or build your own: scheduled scrapes appended to SQLite, daily min and median, and a chart. Tested code.</p>
+<p class="updated">Published <time datetime="2026-10-20">October 20, 2026</time> · Updated <time datetime="2026-10-20">October 20, 2026</time> · By <a href="../../about/">Omar Eldeeb</a></p>
+</div></header>
+<div class="wrap-narrow">
+<aside class="guide-cta" aria-label="Free tool"><span class="gcta-k">Free query builder</span><p class="gcta-t">E-commerce price tracker — scrape product prices, stock and variants</p><p class="gcta-s">Free price tracker builder: paste Amazon, Walmart, Target or Shopify product URLs, preview price, was-price, stock and variants, then track drops daily on Apify.</p><a class="btn btn-primary" href="../../ecommerce-price-tracker/">Build the query — free <span class="arr">→</span></a></aside>
+<div class="prose guide-body">
+<p>To see an Amazon product&#39;s past prices today, use Keepa or camelcamelcamel: both chart price history on the product page and send price-drop alerts. To own the data instead (any Amazon storefront or other retailer, your own schedule, raw rows in your database), schedule a scraper and append every reading to SQLite. Your own history starts the day you start, so begin before you need it.</p>
+<p>This guide covers what the two trackers offer, when your own history is the better choice, and a tested Python pipeline: <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro</a> runs on Apify, rows go into SQLite, and a report prints the daily minimum and median with a step chart.</p>
+<h2 id="what-keepa-and-camelcamelcamel-offer">What Keepa and camelcamelcamel offer</h2>
+<p>From their own browser-extension listings, checked on 2026-10-20:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Keepa</th>
+<th>camelcamelcamel (The Camelizer)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>History chart on the Amazon page</td>
+<td>Yes: &quot;View interactive price history charts directly on the Amazon product page&quot;</td>
+<td>Yes: &quot;price history charts inside Firefox when browsing products at Amazon&quot;</td>
+</tr>
+<tr>
+<td>Alerts</td>
+<td>Price drops below your target and back-in-stock</td>
+<td>Email when the price drops to your target</td>
+</tr>
+<tr>
+<td>Amazon storefronts</td>
+<td>.com, UK, Germany, France, Japan, Canada, Italy, Spain, India, Mexico, Brazil</td>
+<td>&quot;United States, Canada, (most of) Europe, Australia&quot;</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>&quot;No account required to start&quot;; see <code>keepa.com</code> for plans and prices</td>
+<td>Described as a &quot;free service&quot;</td>
+</tr>
+<tr>
+<td>Raw data</td>
+<td>API with a Keepa API key</td>
+<td>Not offered in the listing</td>
+</tr>
+</tbody></table></div>
+<p>When they&#39;ve been tracking a product for a while, their charts show prices from before you heard of it. Nothing you build today can match that. For a quick &quot;is this a good price?&quot; check on a single Amazon product, use them.</p>
+<h2 id="when-your-own-history-is-better">When your own history is better</h2>
+<ul>
+<li><strong>Other stores in the same table.</strong> Keepa and camelcamelcamel are Amazon trackers. If you compare Amazon with Walmart, Target, IKEA or Shopify stores, one pipeline that writes every store&#39;s rows to one table is simpler.</li>
+<li><strong>Your own cadence.</strong> Hourly readings in Prime Day week, daily otherwise, on exactly the products you choose.</li>
+<li><strong>Raw rows you keep.</strong> Timestamps, stock state, currency and the run that produced each reading, ready to join with your own sales or to feed a model.</li>
+<li><strong>Fields a price chart doesn&#39;t show.</strong> Each reading also carries <code>inStock</code>, <code>availability</code>, <code>stockQty</code> (&quot;only 1 left&quot;), <code>rating</code> and <code>reviewCount</code>.</li>
+</ul>
+<p>The trade-off: no backfill. If you need last year&#39;s Prime Day prices, you need a tracker that was watching last year.</p>
+<h2 id="step-1-record-amazon-prices-on-a-schedule">Step 1: record Amazon prices on a schedule</h2>
+<p>The input, with product URLs from two storefronts (the actor supports <code>amazon.com</code> and <code>amazon.de</code>; the other 22 Amazon storefronts are best-effort and often need residential traffic):</p>
+<div class="code-block"><span class="code-lang">json</span><pre><code class="language-json">{
+  &quot;detailsUrls&quot;: [
+    { &quot;url&quot;: &quot;https://www.amazon.com/dp/B088NRLMPV&quot; },
+    { &quot;url&quot;: &quot;https://www.amazon.com/dp/B09XS7JWHH&quot; },
+    { &quot;url&quot;: &quot;https://www.amazon.de/dp/B0CHYDJW36&quot; }
+  ],
+  &quot;includeVariants&quot;: false,
+  &quot;maxProductResults&quot;: 3
+}</code></pre></div>
+<p>Run on 2026-10-20, it returned the Anker USB-C cable at $9.99 (<code>InStock</code>), the Sony WH-1000XM5 at $199.99 (<code>LimitedAvailability</code>) and a LISEN USB-C cable on <code>amazon.de</code> at €6.28. Each Amazon storefront is pinned to its own currency.</p>
+<p>Save it as a task and add an <a href="https://docs.apify.com/platform/schedules?fpr=v77kxu" target="_blank" rel="noopener">Apify schedule</a> such as <code>30 7 * * *</code> (07:30 every day in the schedule&#39;s timezone; 30 runs in 30 days). Don&#39;t turn on <code>onlyChanges</code> for a history: you want a reading every day, including the days nothing changed.</p>
+<h2 id="step-2-append-every-run-to-sqlite">Step 2: append every run to SQLite</h2>
+<p>This pulls the rows of your latest successful runs from the Apify API and inserts them. The primary key (ASIN, storefront, timestamp) makes it safe to run as often as you like: rows already stored are skipped.</p>
+<div class="code-block"><span class="code-lang">python</span><pre><code class="language-python">&quot;&quot;&quot;Append every scheduled run's Amazon rows to SQLite. pip install apify-client&quot;&quot;&quot;
+import os
+import re
+import sqlite3
+
+from apify_client import ApifyClient
+
+ACTOR = &quot;constructive_calm/ecommerce-product-scraper-pro&quot;   # or your saved task's ID (see below)
+DB = sqlite3.connect(&quot;price_history.db&quot;)
+DB.execute(&quot;&quot;&quot;CREATE TABLE IF NOT EXISTS prices (
+    asin TEXT, site TEXT, scraped_at TEXT, price REAL, currency TEXT,
+    in_stock INTEGER, availability TEXT, name TEXT, run_id TEXT,
+    PRIMARY KEY (asin, site, scraped_at))&quot;&quot;&quot;)
+
+client = ApifyClient(os.environ[&quot;APIFY_TOKEN&quot;])
+runs = client.actor(ACTOR).runs().list(desc=True, limit=200, status=&quot;SUCCEEDED&quot;).items
+# For a saved task: client.task(&quot;&lt;your-task-id&gt;&quot;).runs().list(...)
+
+added = 0
+for run in runs:
+    for row in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+        m = re.search(r&quot;/dp/([A-Z0-9]{10})&quot;, row.get(&quot;url&quot;) or &quot;&quot;)
+        if row.get(&quot;recordType&quot;) != &quot;product&quot; or not m:
+            continue
+        cur = DB.execute(
+            &quot;INSERT OR IGNORE INTO prices VALUES (?,?,?,?,?,?,?,?,?)&quot;,
+            (m.group(1), row[&quot;site&quot;], row[&quot;scrapedAt&quot;], row.get(&quot;price&quot;), row.get(&quot;currency&quot;),
+             None if row.get(&quot;inStock&quot;) is None else int(row[&quot;inStock&quot;]),
+             row.get(&quot;availability&quot;), row.get(&quot;name&quot;), run[&quot;id&quot;]))
+        added += cur.rowcount
+DB.commit()
+total = DB.execute(&quot;SELECT COUNT(*), COUNT(DISTINCT asin || site) FROM prices&quot;).fetchone()
+print(f&quot;{len(runs)} runs read, {added} new rows, {total[0]} rows for {total[1]} products in the DB&quot;)</code></pre></div>
+<p>Run against my account&#39;s runs on 2026-10-20 (which include our October test runs of the actor):</p>
+<div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">200 runs read, 10 new rows, 226 rows for 94 products in the DB</code></pre></div>
+<p>A second run straight after adds 0 rows unless a new run finished in between. For a scheduled task, read <code>client.task(...)</code> runs instead of the actor&#39;s, so other jobs don&#39;t mix in.</p>
+<p>Keep <code>NULL</code> prices. One <code>amazon.de</code> reading came back with no price and the availability text &quot;Dieser Artikel kann nicht an den von dir ausgewählten Zustellungsort versendet werden&quot; (Amazon saying it can&#39;t deliver to the selected location). That isn&#39;t a price of zero and it isn&#39;t out of stock; the report below skips it.</p>
+<h2 id="step-3-daily-min-median-and-a-chart">Step 3: daily min, median and a chart</h2>
+<p>Repeated checks on one day would outweigh quiet days in a median, so the report first keeps the last reading per UTC day:</p>
+<div class="code-block"><span class="code-lang">python</span><pre><code class="language-python">&quot;&quot;&quot;Min / median / max per product from price_history.db, plus a step chart. pip install matplotlib&quot;&quot;&quot;
+import sqlite3
+import statistics
+from datetime import datetime
+
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+
+DB = sqlite3.connect(&quot;price_history.db&quot;)
+WINDOW = &quot;-30 days&quot;
+
+print(f&quot;{'product':&lt;22}{'days':&gt;5}{'min':&gt;9}{'median':&gt;9}{'max':&gt;9}{'latest':&gt;9}  vs median&quot;)
+for asin, site in DB.execute(&quot;&quot;&quot;SELECT asin, site FROM prices WHERE price IS NOT NULL
+                                GROUP BY asin, site ORDER BY COUNT(*) DESC LIMIT 6&quot;&quot;&quot;):
+    rows = DB.execute(&quot;&quot;&quot;SELECT scraped_at, price FROM prices
+                         WHERE asin=? AND site=? AND price IS NOT NULL
+                           AND scraped_at &gt;= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?)
+                         ORDER BY scraped_at&quot;&quot;&quot;, (asin, site, WINDOW)).fetchall()
+    daily = {t[:10]: p for t, p in rows}                  # last reading per UTC day
+    prices = list(daily.values())
+    if not prices:
+        continue
+    med, latest = statistics.median(prices), prices[-1]
+    print(f&quot;{site + ':' + asin:&lt;22}{len(prices):&gt;5}{min(prices):&gt;9.2f}{med:&gt;9.2f}{max(prices):&gt;9.2f}&quot;
+          f&quot;{latest:&gt;9.2f}  {100 * (latest - med) / med:+.1f}%&quot;)
+
+asin, site = &quot;B0CHYDJW36&quot;, &quot;amazon-de&quot;                    # chart one product
+rows = DB.execute(&quot;SELECT scraped_at, price FROM prices WHERE asin=? AND site=? AND price IS NOT NULL &quot;
+                  &quot;ORDER BY scraped_at&quot;, (asin, site)).fetchall()
+x = [datetime.fromisoformat(t.replace(&quot;Z&quot;, &quot;+00:00&quot;)) for t, _ in rows]
+y = [p for _, p in rows]
+fig, ax = plt.subplots(figsize=(8, 3))
+ax.step(x, y, where=&quot;post&quot;, label=&quot;price&quot;)
+daily = list({t[:10]: p for t, p in rows}.values())
+ax.axhline(statistics.median(daily), linestyle=&quot;--&quot;, label=&quot;median of daily prices&quot;)
+ax.axhline(min(daily), linestyle=&quot;:&quot;, label=&quot;min&quot;)
+ax.set_title(f&quot;{site} {asin}&quot;)
+ax.legend()
+fig.autofmt_xdate()
+fig.savefig(&quot;history.png&quot;, dpi=120, bbox_inches=&quot;tight&quot;)
+print(&quot;chart saved: history.png&quot;)</code></pre></div>
+<p>Output on 2026-10-20:</p>
+<div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">product                days      min   median      max   latest  vs median
+amazon-us:B088NRLMPV      4     9.99     9.99     9.99     9.99  +0.0%
+amazon-de:B0DXDTX47W      3    10.95    12.99    12.99    10.95  -15.7%
+amazon-de:B0CHYDJW36      3     6.28     7.99     7.99     6.28  -21.4%
+amazon-de:B0GQSYJDHM      2     5.09     5.09     5.09     5.09  +0.0%
+amazon-gb:B088NRLMPV      3     7.49     9.49     9.49     7.49  -21.1%
+amazon-de:B08D6NCQ1Z      2     9.38     9.38     9.38     9.38  +0.0%</code></pre></div>
+<p>These are three or four days of test data, so treat it as a demonstration of the mechanics, not of Amazon pricing. It already shows something real: the <code>amazon.de</code> cable read €6.28 on 17 October, €7.99 from late that evening through 18 October, and €6.28 again on 20 October. A 30-day median built on daily readings is what tells you whether a &quot;deal&quot; is below the usual price or just back to it.</p>
+<p>Two cautions for the chart. A step line assumes the price held until the next reading, so a two-day gap draws a flat line you never actually saw. And <code>vs median</code> is only meaningful once you have a few weeks of days.</p>
+<h2 id="what-it-costs">What it costs</h2>
+<p>The actor is pay per event. From the README&#39;s pricing table, a product row costs $0.0048 on FREE and $0.0008 on GOLD, plus $0.005 per run start. <code>amazon.com</code> is reached through datacenter connections with no traffic fee:</p>
+<ul>
+<li><strong>100 <code>amazon.com</code> ASINs, daily:</strong> FREE 100 × $0.0048 + $0.005 = $0.485 per day, <strong>$14.55</strong> for 30 days. GOLD 100 × $0.0008 + $0.005 = $0.085 per day, <strong>$2.55</strong> for 30 days.</li>
+<li><strong><code>amazon.co.uk</code></strong> mostly needs residential traffic, 0.3-0.5 MB per product in the README&#39;s measurements, so the README&#39;s own example for 100 <code>amazon.co.uk</code> products is $0.46-$0.71 per run on GOLD.</li>
+</ul>
+<p>Apify&#39;s free plan includes $5 of usage a month with no credit card required; the actor has no in-actor free trial.</p>
+<h2 id="amazon-specific-limits">Amazon-specific limits</h2>
+<p>From the README and our tests: storefronts outside the US often need residential traffic; <code>amazon.de</code> delivered 84% and <code>amazon.co.uk</code> 95% of deliverable products in the latest cloud tests; a page that says the product can&#39;t ship to the proxy&#39;s location is retried on another route and otherwise delivered without a price and with a note (the <code>NULL</code> row above). Expect some run-to-run variation, and read the Status dataset when a product is missing.</p>
+<h2 id="during-black-friday-and-prime-events">During Black Friday and Prime events</h2>
+<p>Amazon&#39;s big events are where a history pays off: Black Friday 2026 is Friday 27 November and Cyber Monday 30 November. In 2025 Amazon&#39;s US &quot;Black Friday Week&quot; deals started on 20 November and ran through Cyber Monday, 1 December (<a href="https://www.aboutamazon.com/news/retail/when-is-black-friday-2025" target="_blank" rel="noopener">About Amazon</a>); the 2026 dates are usually announced in the weeks before. Start daily readings now so you have about a month of baseline, then add a second, temporary schedule on the same task for the event week (for example every three hours) and delete it afterwards. Summarising to one price per day keeps that burst from skewing your medians. The <a href="https://datatooly.xyz/guides/prime-day-price-tracker/">Prime Day price tracker</a> covers Prime Day and Prime Big Deal Days, and the <a href="https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/">holiday sales calendar</a> lists every event&#39;s dates and baseline start.</p>
+<p>Related: <a href="https://datatooly.xyz/guides/amazon-price-scraper-asin/">the Amazon price scraper guide</a> (ASIN inputs across marketplaces), <a href="https://datatooly.xyz/guides/price-drop-alerts-email-slack/">price drop alerts in Slack</a>, and the <a href="https://datatooly.xyz/ecommerce-price-tracker/">e-commerce price tracker query builder</a>.</p>
+<p><em>Disclosure: I built the actor and this site. Keepa and camelcamelcamel aren&#39;t affiliated with either; the SQLite pipeline works with rows from any scraper.</em></p>
+<p>Sources: <a href="https://addons.mozilla.org/en-US/firefox/addon/keepa/" target="_blank" rel="noopener">Keepa extension listing (Firefox Add-ons)</a>, <a href="https://addons.mozilla.org/en-US/firefox/addon/the-camelizer-price-history-ch/" target="_blank" rel="noopener">The Camelizer extension listing (Firefox Add-ons)</a>, <a href="https://github.com/keepacom/api_backend" target="_blank" rel="noopener">Keepa API backend on GitHub</a>, <a href="https://www.aboutamazon.com/news/retail/when-is-black-friday-2025" target="_blank" rel="noopener">About Amazon: When is Black Friday 2025</a>, <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro README</a> (pricing, Amazon limits), <a href="https://docs.apify.com/platform/schedules?fpr=v77kxu" target="_blank" rel="noopener">Apify docs: Schedules</a>, and actor runs on 17-20 October 2026.</p>
+
+</div>
+<section class="prose guide-quick" aria-labelledby="quick-answers"><h2 id="quick-answers">Quick answers</h2>
+<h3>How can I see the price history of an Amazon product?</h3>
+<p>Install a price-history extension such as Keepa or The Camelizer (camelcamelcamel's), or look the product up on their websites; both draw a chart on the Amazon product page. For history you control, schedule a scraper to record the price regularly and store each reading, which only covers the time since you started.</p>
+<h3>Is there a free alternative to Keepa?</h3>
+<p>camelcamelcamel is a free Amazon price tracker with price history charts and email price-drop alerts, according to its own browser-extension listing. Keepa itself says 'No account required to start' on its extension listing. If you need the raw data in your own database, a scheduled scraper is the other route.</p>
+<h3>Can I download Amazon price history data?</h3>
+<p>Keepa offers an API that requires an API key from Keepa. Otherwise, the reliable way to get raw rows is to collect them yourself on a schedule. That gives you exact timestamps and stock state, but no history from before you started.</p>
+<h3>How often should I record Amazon prices?</h3>
+<p>Once a day is enough for a history and a 30-day median. Record more often (every few hours) only around events such as Prime Day or Black Friday, and summarise to one price per day before you compute medians, so a burst of checks doesn't outweigh quiet days.</p>
+</section>
+<p class="guide-end"><a href="../../ecommerce-price-tracker/">Open the free E-commerce price tracker tool →</a></p>
+</div>
+</article>
+<div class="wrap-narrow"><aside class="run-cta" data-pos="guide-run" aria-labelledby="run-cta-t">
+<span class="gcta-k">Run it on Apify</span>
+<p class="rc-t" id="run-cta-t">Run it at scale with the ecommerce-product-scraper-pro actor</p>
+<p class="rc-s">Open the actor, paste an input built with the free <a href="../../ecommerce-price-tracker/">E-commerce price tracker</a> tool, and start the run.</p>
+<div class="cta-actions"><a class="btn btn-primary" href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener" data-cta="actor">Open the actor on Apify <span class="arr">→</span></a></div>
+
+<p class="rc-f">New Apify accounts start on the free plan: $5 of usage every month to spend in Apify Store, no credit card required. After that, it's pay-as-you-go.</p>
+</aside></div>
+<section class="section" style="padding:48px 0"><div class="wrap-narrow">
+<h2 class="h3">Related guides</h2>
+<div class="guide-groups"><div class="guide-group"><h3 class="gg-h">Black Friday &amp; Cyber Monday <span class="gg-n">5</span></h3><ul><li><a href="../../guides/black-friday-price-tracker/">Black Friday Price Tracker: Watch 2026 Prices Daily</a></li><li><a href="../../guides/spot-fake-black-friday-discounts/">Fake Black Friday Deals: Check the Real Discount</a></li><li><a href="../../guides/cyber-monday-deal-tracker/">Cyber Monday Price Tracker: Hourly Checks for Nov 30</a></li><li><a href="../../guides/thanksgiving-black-friday-price-drop-timeline/">When Do Black Friday Prices Drop? The 2026 Timeline</a></li><li><a href="../../guides/black-friday-google-shopping-price-comparison/">Compare Black Friday Prices Across Stores (Google Shopping)</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Sales calendar &amp; seasonal events <span class="gg-n">7</span></h3><ul><li><a href="../../guides/holiday-sales-calendar-price-tracking/">Retail Sales Calendar 2026-2027: When to Track Prices</a></li><li><a href="../../guides/christmas-price-tracker/">Christmas Price Tracker: When to Buy Gifts Cheapest</a></li><li><a href="../../guides/boxing-day-sales-price-tracker-uk/">Boxing Day Sales Tracker UK 2026: Prices in GBP</a></li><li><a href="../../guides/prime-day-price-tracker/">Prime Day Price Tracker: ASINs, Big Deal Days, 2027</a></li><li><a href="../../guides/white-friday-11-11-noon-amazon-uae-prices/">White Friday &amp; 11.11 Tracker: Noon and Amazon UAE Prices</a></li><li><a href="../../guides/ramadan-eid-sales-price-tracking/">Ramadan Sale Price Tracker 2027: Noon &amp; Amazon UAE</a></li><li><a href="../../guides/back-to-school-price-tracker/">Back to School Price Tracker: Tax Holidays &amp; Laptops</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Price monitoring &amp; alerts <span class="gg-n">5</span></h3><ul><li><a href="../../guides/competitor-price-monitoring-scraper/">Competitor Price Monitoring: Scraper Setup and Cost</a></li><li><a href="../../guides/price-drop-alerts-email-slack/">Price Drop Alerts to Slack or Email with a Scraper</a></li><li><a href="../../guides/back-in-stock-alert-scraper/">Back in Stock Alert Scraper: Products, Sizes, Colours</a></li><li><a href="../../guides/map-price-monitoring/">MAP Monitoring: Find Minimum Advertised Price Violations</a></li><li><a href="../../guides/scrape-product-prices-json-ld-python/">Scrape Product Prices with Python from JSON-LD</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Retailers &amp; data types <span class="gg-n">6</span></h3><ul><li><a href="../../guides/amazon-price-scraper-asin/">Amazon Price Scraper: Prices by ASIN on Any Marketplace</a></li><li><a href="../../guides/walmart-target-price-scraper/">Walmart and Target Price Scraper: Search and Product Pages</a></li><li><a href="../../guides/grocery-price-tracker-scraper/">Grocery Price Tracker: Build a Basket Index in Python</a></li><li><a href="../../guides/scrape-product-variants-sizes-colors/">Scrape Product Variants: Sizes, Colors and Price per SKU</a></li><li><a href="../../guides/scrape-product-reviews-walmart-target-amazon/">Scrape Product Reviews from Walmart, Target and Amazon</a></li><li><a href="../../guides/switch-from-apify-ecommerce-scraping-tool/">Apify E-commerce Scraping Tool Alternative: Same Input</a></li></ul></div></div><div class="related"><a href="../../guides/shopify-products-json-pagination/">Shopify products.json Pagination: 250 Limit and the 25,000 Cap →</a><a href="../../guides/ai-share-of-voice-chatgpt-perplexity/">AI Share of Voice: Measure It in ChatGPT and Perplexity →</a><a href="../../guides/">All guides →</a></div>
+</div></section>
+<section class="section" style="padding:0 0 48px"><div class="wrap-narrow"><p class="disclaimer">Written by <a href="../../about/">Omar Eldeeb</a>, who also builds the tools and Apify actors mentioned here. Links to apify.com carry an affiliate parameter — see the <a href="../../about/#affiliate">disclosure</a>.</p></div></section>
+</main>
+<div class="slidein-live" aria-live="polite"><aside class="slidein" id="slidein" data-pos="slide-in" aria-labelledby="slidein-t" hidden>
+<button type="button" class="slidein-x" aria-label="Close this suggestion"><span aria-hidden="true">×</span></button>
+<p class="slidein-t" id="slidein-t">Run this exact query on Apify</p>
+<p class="slidein-s">Open the ecommerce-product-scraper-pro actor and paste the input from this page.</p>
+<a class="btn btn-primary slidein-go" href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">Open the actor <span class="arr">→</span></a>
+<p class="slidein-f">Free Apify plan: $5 of usage every month, no credit card required.</p>
+</aside></div>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div><div class="brand" style="margin-bottom:12px"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</div><p style="color:var(--muted);font-size:14px;max-width:34ch">Free micro-tools for developers, analysts &amp; researchers. The browser tools are free, no login. Each is powered by an Apify actor — free to start, then pay-as-you-go.</p></div>
+<div><h2 class="foot-h">Popular tools</h2><a href="../../company-hiring-signals/">Company Hiring Signals</a><a href="../../hacker-news-search/">Search Hacker News by keyword</a><a href="../../app-store-top-charts/">App Store Top Charts</a><a href="../../sec-edgar-search/">Search SEC EDGAR filings, financia</a><a href="../../reddit-search-builder/">Search Reddit by keyword or subred</a><a href="../../shopify-store-products/">See any Shopify store's products</a><a href="../../#tools" class="foot-accent">Browse all 29 tools →</a></div>
+<div><h2 class="foot-h">More</h2><a href="../../guides/">Guides</a><a href="../../about/">About &amp; disclosures</a><a href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All 29 actors on Apify →</a><a href="https://github.com/eldeebbomar" target="_blank" rel="noopener">GitHub</a></div>
+</div><div class="fine"><span>© Omar Eldeeb · Data Tooly</span><span class="mono">static site · no accounts · <a href="../../about/#privacy">Google Analytics</a></span></div></div></footer>
+<script src="../../assets/site.js?v=93e645d6" defer></script>
+</body></html>

@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){if(navigator.webdriver){window.gtag=function(){};return;}window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-ZMND343WK1');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ZMND343WK1';document.head.appendChild(s);})();</script>
+<title>MAP Monitoring: Find Minimum Advertised Price Violations</title>
+<meta name="description" content="How to monitor MAP: list every seller of your products from Google Shopping and retailer pages, flag advertised prices below MAP, and keep timestamped evidence.">
+<link rel="canonical" href="https://datatooly.xyz/guides/map-price-monitoring/">
+<meta name="author" content="Omar Eldeeb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Data Tooly"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="MAP Monitoring: Find Minimum Advertised Price Violations"><meta property="og:description" content="How to monitor MAP: list every seller of your products from Google Shopping and retailer pages, flag advertised prices below MAP, and keep timestamped evidence."><meta property="og:url" content="https://datatooly.xyz/guides/map-price-monitoring/">
+<meta property="og:image" content="https://datatooly.xyz/og/guide-map-price-monitoring.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MAP Monitoring: Find Minimum Advertised Price Violations">
+<meta property="article:published_time" content="2026-10-20"><meta property="article:modified_time" content="2026-10-20"><meta property="article:author" content="https://datatooly.xyz/about/"><meta property="article:tag" content="ecommerce"><meta property="article:tag" content="python"><meta property="article:tag" content="webscraping"><meta property="article:tag" content="pricing">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MAP Monitoring: Find Minimum Advertised Price Violations"><meta name="twitter:description" content="How to monitor MAP: list every seller of your products from Google Shopping and retailer pages, flag advertised prices below MAP, and keep timestamped evidence."><meta name="twitter:image" content="https://datatooly.xyz/og/guide-map-price-monitoring.jpg"><meta name="twitter:image:alt" content="MAP Monitoring: Find Minimum Advertised Price Violations">
+<link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0E1411">
+<link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=f6da3b46">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://datatooly.xyz/#website","name":"Data Tooly","url":"https://datatooly.xyz/","description":"Free micro-tools for developers, analysts & researchers.","inLanguage":"en","publisher":{"@id":"https://datatooly.xyz/about/#person"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://datatooly.xyz/about/#person","name":"Omar Eldeeb","url":"https://datatooly.xyz/about/","jobTitle":"Data engineer & Apify Store actor developer","sameAs":["https://apify.com/constructive_calm","https://github.com/eldeebbomar","https://dev.to/odeeb"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/map-price-monitoring/#article","headline":"MAP Monitoring: Find Minimum Advertised Price Violations","description":"How to monitor MAP: list every seller of your products from Google Shopping and retailer pages, flag advertised prices below MAP, and keep timestamped evidence.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"datePublished":"2026-10-20","dateModified":"2026-10-20","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-map-price-monitoring.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/map-price-monitoring/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"ecommerce, python, webscraping, pricing","about":{"@type":"SoftwareApplication","name":"E-commerce price tracker — scrape product prices, stock and variants","url":"https://datatooly.xyz/ecommerce-price-tracker/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://datatooly.xyz/guides/map-price-monitoring/#webpage","url":"https://datatooly.xyz/guides/map-price-monitoring/","name":"MAP Monitoring: Find Minimum Advertised Price Violations","description":"How to monitor MAP: list every seller of your products from Google Shopping and retailer pages, flag advertised prices below MAP, and keep timestamped evidence.","inLanguage":"en","isPartOf":{"@id":"https://datatooly.xyz/#website"},"author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"breadcrumb":{"@id":"https://datatooly.xyz/guides/map-price-monitoring/#breadcrumb"},"dateModified":"2026-10-20","primaryImageOfPage":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-map-price-monitoring.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://datatooly.xyz/guides/map-price-monitoring/#article"},"datePublished":"2026-10-20"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://datatooly.xyz/guides/map-price-monitoring/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Tooly","item":"https://datatooly.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://datatooly.xyz/guides/"},{"@type":"ListItem","position":3,"name":"MAP Monitoring: Find Minimum Advertised Price Violations","item":"https://datatooly.xyz/guides/map-price-monitoring/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://datatooly.xyz/guides/map-price-monitoring/#quick-answers","mainEntity":[{"@type":"Question","name":"What is a MAP violation?","acceptedAnswer":{"@type":"Answer","text":"A reseller advertising a product below the minimum advertised price that the brand's MAP policy sets. What counts as 'advertised' (a product page, a feed to Google Shopping, an email, a price shown only in the cart) and what happens next are defined by each brand's own policy, not by a single standard."}},{"@type":"Question","name":"Is MAP the same as the price a retailer can sell at?","acceptedAnswer":{"@type":"Answer","text":"No. MAP limits the price a reseller advertises. Policies typically leave the actual selling price to the retailer, which is why some retailers show 'see price in cart'. Check the wording of the specific policy, and ask a lawyer about how it applies to you."}},{"@type":"Question","name":"How do brands find MAP violators?","acceptedAnswer":{"@type":"Answer","text":"They list the sellers of each product (Google Shopping's seller lists, marketplace offer pages, retailer sites), compare each advertised price with the MAP, and log every violation with a timestamp, the seller, the price and a link, typically on a daily schedule. Paid MAP-monitoring services do this as a managed product; you can also script it."}},{"@type":"Question","name":"Do refurbished or used listings count toward MAP?","acceptedAnswer":{"@type":"Answer","text":"It depends on the wording of the policy. Either way, separate condition in your data: the Sellers mode output in this guide tags refurbished and used offers in a condition field so they aren't mixed in."}}]}</script>
+</head><body data-tool-id="ecommerce-price-tracker"><header class="masthead"><div class="wrap bar">
+<a class="brand" href="../../"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</a>
+<nav class="nav-links" aria-label="Main"><a href="../../">Tools</a><a href="../../guides/">Guides</a><a href="../../about/">About</a><a class="hide-sm" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All actors</a><a class="ghost hide-md" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">by Omar Eldeeb</a></nav>
+</div></header>
+<main>
+<div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Data Tooly</a> / <a href="../../guides/">Guides</a> / <a href="../../category/ecommerce-intelligence/">E-commerce Intelligence</a></nav></div>
+<article class="guide">
+<header class="hero guide-hero" style="padding-top:40px"><div class="wrap-narrow">
+<span class="eyebrow">Guide · E-commerce Intelligence</span>
+<h1>MAP Monitoring: Find Minimum Advertised Price Violations</h1>
+<p class="lede">How to monitor MAP: list every seller of your products from Google Shopping and retailer pages, flag advertised prices below MAP, and keep timestamped evidence.</p>
+<p class="updated">Published <time datetime="2026-10-20">October 20, 2026</time> · Updated <time datetime="2026-10-20">October 20, 2026</time> · By <a href="../../about/">Omar Eldeeb</a></p>
+</div></header>
+<div class="wrap-narrow">
+<aside class="guide-cta" aria-label="Free tool"><span class="gcta-k">Free query builder</span><p class="gcta-t">E-commerce price tracker — scrape product prices, stock and variants</p><p class="gcta-s">Free price tracker builder: paste Amazon, Walmart, Target or Shopify product URLs, preview price, was-price, stock and variants, then track drops daily on Apify.</p><a class="btn btn-primary" href="../../ecommerce-price-tracker/">Build the query — free <span class="arr">→</span></a></aside>
+<div class="prose guide-body">
+<p>MAP monitoring means listing every seller that advertises your products, comparing each advertised price with your minimum advertised price, and logging every price below it with the seller, the time and a link. Collect sellers per product from Google Shopping&#39;s seller list and from retailer pages, filter out used and refurbished offers, and run it daily so you have dated evidence, not screenshots from memory.</p>
+<p>This guide does that with the Google Shopping &quot;Sellers&quot; mode and retailer URLs of <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro</a>, using real seller data for the Sony WH-1000XM5 collected on 2026-10-18 and 2026-10-20. It isn&#39;t legal advice.</p>
+<h2 id="what-map-is-and-isn-t">What MAP is (and isn&#39;t)</h2>
+<p>A minimum advertised price (MAP) policy is a brand&#39;s rule about the lowest price its resellers may advertise for a product. This guide uses the US context. The US Federal Trade Commission&#39;s guide on <a href="https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/dealings-supply-chain/manufacturer-imposed-requirements" target="_blank" rel="noopener">manufacturer-imposed requirements</a> describes the typical form from a dealer&#39;s point of view, where a dealer &quot;can&#39;t participate if I advertise a price that is below the supplier&#39;s minimum advertised price&quot;, and says &quot;the law allows a manufacturer considerable leeway in setting the terms for advertising that it helps to pay for&quot;. The same page notes the FTC challenged MAP policies of five large music distributors that it found unreasonable in reach. Policies differ, so what counts as &quot;advertised&quot; and what happens after a violation comes from your own policy, and its legal side is a question for your lawyer.</p>
+<p>For monitoring, three practical points follow:</p>
+<ul>
+<li><strong>Advertised is not the same as sold.</strong> A retailer can show &quot;see price in cart&quot; and charge less at checkout. Monitoring catches what&#39;s shown.</li>
+<li><strong>Condition matters.</strong> Check whether your policy covers refurbished, renewed and used offers; either way, tag them and keep them apart from new ones.</li>
+<li><strong>Not every seller is in scope.</strong> You probably don&#39;t police the brand&#39;s own store, and some sellers may be authorised for promotions. Keep an exempt list.</li>
+</ul>
+<h2 id="source-1-google-shopping-s-seller-list">Source 1: Google Shopping&#39;s seller list</h2>
+<p>Google Shopping groups offers from many stores under one product, and the actor&#39;s <strong>Sellers</strong> mode reads that list: merchant, price, old price, stock, condition, delivery, returns and the offer link, one entry per store. It&#39;s the fastest way to see sellers you didn&#39;t know about, including stores this actor can&#39;t scrape directly (Best Buy, eBay, Lowe&#39;s and Newegg pages are unsupported, but they appear in Google&#39;s seller lists, which is a different page).</p>
+<p>The input from a run on 2026-10-18:</p>
+<div class="code-block"><span class="code-lang">json</span><pre><code class="language-json">{
+  &quot;searchEngineKeyword&quot;: &quot;Sony WH-1000XM5&quot;,
+  &quot;scrapeModeSearchEngine&quot;: &quot;Sellers&quot;,
+  &quot;countryCode&quot;: &quot;us&quot;,
+  &quot;maxSearchEngineProducts&quot;: 4,
+  &quot;maxSearchEngineSellersPerProduct&quot;: 5,
+  &quot;maxSearchEngineResults&quot;: 20
+}</code></pre></div>
+<p><code>searchEngineKeyword</code> takes up to 50 lines, one search each. Use your exact model name, or the model number, so Google groups the right product.</p>
+<p>One output row, trimmed (the offer links are long <code>google.com/goto</code> redirects to each store&#39;s offer):</p>
+<div class="code-block"><span class="code-lang">json</span><pre><code class="language-json">{
+  &quot;recordType&quot;: &quot;search-result&quot;,
+  &quot;keyword&quot;: &quot;Sony WH-1000XM5&quot;,
+  &quot;title&quot;: &quot;Sony WH-1000XM5 Noise-Canceling Wireless Headphones&quot;,
+  &quot;priceInsight&quot;: &quot;Typically $199–$300&quot;,
+  &quot;lowestOfferPrice&quot;: 228,
+  &quot;sellerCount&quot;: 4,
+  &quot;sellers&quot;: [
+    { &quot;merchantName&quot;: &quot;Store A&quot;, &quot;price&quot;: 228, &quot;originalPrice&quot;: 398, &quot;inStock&quot;: true, &quot;condition&quot;: null, &quot;bestPrice&quot;: true, &quot;url&quot;: &quot;https://www.google.com/goto?url=…&quot; },
+    { &quot;merchantName&quot;: &quot;Sony&quot;, &quot;price&quot;: 228, &quot;originalPrice&quot;: 400, &quot;inStock&quot;: true, &quot;condition&quot;: null },
+    { &quot;merchantName&quot;: &quot;Store B&quot;, &quot;price&quot;: 299, &quot;inStock&quot;: null, &quot;condition&quot;: null },
+    { &quot;merchantName&quot;: &quot;Target&quot;, &quot;price&quot;: 398.99, &quot;inStock&quot;: true, &quot;condition&quot;: null }
+  ],
+  &quot;scrapedAt&quot;: &quot;2026-10-18T09:14:51.617Z&quot;
+}</code></pre></div>
+<p>The other three products in that run included a Target &quot;refurbished&quot; offer at $189.99 and an Electronic Express offer tagged <code>used</code>: seller badges such as &quot;Refurbished&quot; and &quot;Used&quot; are split out of the merchant name into <code>condition</code>.</p>
+<h2 id="source-2-retailer-and-marketplace-pages">Source 2: retailer and marketplace pages</h2>
+<p>Google&#39;s list is a summary. To confirm on the retailer&#39;s own page, or to cover marketplace sellers Google doesn&#39;t show, scrape the product pages and searches directly on supported sites (Amazon, Walmart, Target, Shopify and WooCommerce stores, and the rest of the README matrix):</p>
+<div class="code-block"><span class="code-lang">json</span><pre><code class="language-json">{
+  &quot;detailsUrls&quot;: [{ &quot;url&quot;: &quot;https://www.amazon.com/dp/B09XS7JWHH&quot; }],
+  &quot;listingUrls&quot;: [{ &quot;url&quot;: &quot;https://www.walmart.com/search?q=sony+wh-1000xm5&quot; }],
+  &quot;maxItemsPerStartUrl&quot;: 3,
+  &quot;maxProductResults&quot;: 4
+}</code></pre></div>
+<p>Run on 2026-10-20, it returned the Amazon listing at $199.99 and three Walmart marketplace listings with their <code>seller</code> field: &quot;Video &amp; Audio Center&quot; at $288, &quot;Electronic Express&quot; at $298 (pink), and a &quot;Restored&quot; unit from &quot;Secondipity&quot; at $147.26. Product rows have no <code>condition</code> field, so for direct pages filter by title words such as &quot;Restored&quot;, &quot;Renewed&quot; or &quot;Refurbished&quot;, and by the URL (Walmart&#39;s restored listing carried <code>conditionGroupCode=2</code>).</p>
+<h2 id="flag-violations-and-keep-evidence">Flag violations and keep evidence</h2>
+<p>This reads a Sellers-mode run, skips used/refurbished offers and exempt merchants, flags prices below MAP, and appends every flag to a CSV evidence log:</p>
+<div class="code-block"><span class="code-lang">python</span><pre><code class="language-python">&quot;&quot;&quot;Flag sellers advertising below your MAP in a Google Shopping &quot;Sellers&quot; run. pip install apify-client&quot;&quot;&quot;
+import csv
+import os
+import sys
+
+from apify_client import ApifyClient
+
+MAP_USD = {&quot;Sony WH-1000XM5&quot;: 250.00}        # made-up MAP for the example; use your policy's figures
+EXEMPT = {&quot;Sony&quot;}                             # merchants you don't police (e.g. the brand's own store)
+
+run = ApifyClient(os.environ[&quot;APIFY_TOKEN&quot;]).run(os.environ[&quot;RUN_ID&quot;])
+rows = run.dataset().list_items(clean=True).items
+
+violations = []
+for row in rows:
+    if row.get(&quot;recordType&quot;) != &quot;search-result&quot;:
+        continue
+    map_price = MAP_USD.get(row[&quot;keyword&quot;])
+    for s in row.get(&quot;sellers&quot;) or []:
+        if s.get(&quot;condition&quot;):                 # &quot;refurbished&quot;, &quot;used&quot;: skip unless your policy covers them
+            continue
+        if s[&quot;merchantName&quot;] in EXEMPT or s.get(&quot;currency&quot;) != &quot;USD&quot; or s.get(&quot;price&quot;) is None:
+            continue
+        if map_price and s[&quot;price&quot;] &lt; map_price:
+            violations.append({
+                &quot;checked_at&quot;: row[&quot;scrapedAt&quot;], &quot;keyword&quot;: row[&quot;keyword&quot;], &quot;listing&quot;: row[&quot;title&quot;],
+                &quot;merchant&quot;: s[&quot;merchantName&quot;], &quot;advertised&quot;: s[&quot;price&quot;], &quot;map&quot;: map_price,
+                &quot;gap_pct&quot;: round(100 * (s[&quot;price&quot;] - map_price) / map_price, 1),
+                &quot;was_price&quot;: s.get(&quot;originalPrice&quot;), &quot;offer_link&quot;: s[&quot;url&quot;], &quot;google_page&quot;: row[&quot;url&quot;],
+                &quot;run_id&quot;: os.environ[&quot;RUN_ID&quot;],
+            })
+
+w = csv.DictWriter(sys.stdout, fieldnames=[&quot;checked_at&quot;, &quot;merchant&quot;, &quot;advertised&quot;, &quot;map&quot;, &quot;gap_pct&quot;, &quot;listing&quot;],
+                   extrasaction=&quot;ignore&quot;)
+w.writeheader()
+w.writerows(violations)
+if violations:                                 # append the full rows to your evidence log
+    new_file = not os.path.exists(&quot;map_evidence.csv&quot;)
+    with open(&quot;map_evidence.csv&quot;, &quot;a&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+        log = csv.DictWriter(f, fieldnames=list(violations[0]))
+        if new_file:
+            log.writeheader()
+        log.writerows(violations)</code></pre></div>
+<p>Output for the 2026-10-18 run (<code>RUN_ID=FiUR4s8DgTfDEE02e</code>):</p>
+<div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">checked_at,merchant,advertised,map,gap_pct,listing
+2026-10-18T09:14:51.617Z,Store A,228,250.0,-8.8,Sony WH-1000XM5 Noise-Canceling Wireless Headphones</code></pre></div>
+<p><strong>The $250 MAP is made up for this example, and the merchant names are replaced with &quot;Store A&quot; and &quot;Store B&quot;.</strong> Sony&#39;s actual policy, if it has one for this model, isn&#39;t public, and nothing here says any retailer broke one. With that test number, the script flagged one offer and correctly skipped: Sony&#39;s own store (exempt), Target&#39;s and Electronic Express&#39;s refurbished/used offers (condition), and the offers at or above $250.</p>
+<p><code>map_evidence.csv</code> keeps the full record for each flag: <code>checked_at</code>, <code>keyword</code>, <code>listing</code>, <code>merchant</code>, <code>advertised</code>, <code>map</code>, <code>gap_pct</code>, <code>was_price</code>, <code>offer_link</code>, <code>google_page</code> and <code>run_id</code>. That&#39;s the core of what a MAP enforcement email needs. For a stronger record:</p>
+<ul>
+<li><strong>Confirm on the seller&#39;s page</strong> for supported retailers (Source 2) before you act, and store that row too. Google&#39;s price can lag the store&#39;s.</li>
+<li><strong>Keep the raw rows.</strong> Export each run&#39;s dataset (JSON or CSV) to your own storage instead of relying on the run being kept on Apify.</li>
+<li><strong>Add a screenshot</strong> if your policy process needs one. The actor doesn&#39;t take screenshots, so use a browser tool on the flagged links.</li>
+<li><strong>Log repeats.</strong> The same seller below MAP on three consecutive daily checks is a different conversation from a one-hour glitch.</li>
+</ul>
+<h2 id="schedule-and-cost">Schedule and cost</h2>
+<p>Save the Sellers input as a task and add an <a href="https://docs.apify.com/platform/schedules?fpr=v77kxu" target="_blank" rel="noopener">Apify schedule</a>, for example <code>0 9 * * *</code> (09:00 daily in the schedule&#39;s timezone).</p>
+<p>The actor is pay per event. In the README&#39;s pricing table, a Google Shopping request costs $0.0045 on FREE and $0.0035 on GOLD (billed per successful request; failed ones aren&#39;t billed), a seller row $0.0024 and $0.0008, and the run start $0.005. The 2026-10-18 run billed 4 search-engine requests and 9 seller rows:</p>
+<ul>
+<li>FREE: 4 × $0.0045 + 9 × $0.0024 + $0.005 = <strong>$0.0446</strong></li>
+<li>GOLD: 4 × $0.0035 + 9 × $0.0008 + $0.005 = <strong>$0.0262</strong></li>
+</ul>
+<p>In Sellers mode each product costs one extra Google request, so cost grows with <code>maxSearchEngineProducts</code> × keywords, plus one seller row per store listed. Use <code>maxSearchEngineSellersPerProduct</code> to cap the long tail. Apify&#39;s free plan gives $5 of usage a month with no credit card; the actor has no in-actor free trial.</p>
+<h2 id="during-black-friday-and-the-holiday-season">During Black Friday and the holiday season</h2>
+<p>MAP pressure peaks when everyone discounts. Some brands also suspend or relax MAP for a set window, a &quot;MAP holiday&quot;. For example, board-game publisher Iello suspended its MAP for Black Friday weekend in 2017, letting retailers &quot;advertise games at prices below 20% off MSRP&quot; (<a href="https://icv2.com/articles/news/view/38996/iello-suspends-map-policy" target="_blank" rel="noopener">ICv2</a>). If your policy has such a window, put its dates and temporary floor into the check instead of flagging authorised promotions. For the busiest window, add a second schedule to the same task such as <code>0 */3 20-30 11 *</code>, every three hours from 20 to 30 November 2026 (88 runs in <code>America/New_York</code>; at the run size above, 88 × $0.0446 = $3.92 on FREE or 88 × $0.0262 = $2.31 on GOLD per keyword). Black Friday is Friday 27 November and Cyber Monday 30 November 2026. The <a href="https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/">holiday sales calendar</a> has every event&#39;s window, and <a href="https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/">comparing Black Friday prices across stores</a> uses the same Google Shopping data from the shopper&#39;s side.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Google Shopping&#39;s &quot;Reviews&quot; mode isn&#39;t available, and an answer for the wrong market gets one retry and is then reported as blocked (not billed). Google may truncate long product titles.</li>
+<li>Direct checks only work on supported sites; Best Buy, eBay, Home Depot, Lowe&#39;s, Costco and Newegg pages are not supported.</li>
+<li>Google&#39;s grouping isn&#39;t perfect: listings for different colours, bundles or the previous model can share a search. Check <code>title</code> before you send anything.</li>
+</ul>
+<p>Related: <a href="https://datatooly.xyz/guides/competitor-price-monitoring-scraper/">competitor price monitoring</a>, <a href="https://datatooly.xyz/guides/price-drop-alerts-email-slack/">price drop alerts in Slack</a>, and the <a href="https://datatooly.xyz/ecommerce-price-tracker/">e-commerce price tracker query builder</a>.</p>
+<p><em>Disclosure: I built the actor and this site. The flagging and evidence logic works with seller data from any source.</em></p>
+<p>Sources: <a href="https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/dealings-supply-chain/manufacturer-imposed-requirements" target="_blank" rel="noopener">FTC: Manufacturer-imposed requirements</a>, <a href="https://icv2.com/articles/news/view/38996/iello-suspends-map-policy" target="_blank" rel="noopener">ICv2: Iello suspends MAP policy (2017)</a>, <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro README</a> (Sellers mode, pricing, supported sites, limitations), <a href="https://docs.apify.com/platform/schedules?fpr=v77kxu" target="_blank" rel="noopener">Apify docs: Schedules</a>, and actor runs on 2026-10-18 and 2026-10-20.</p>
+
+</div>
+<section class="prose guide-quick" aria-labelledby="quick-answers"><h2 id="quick-answers">Quick answers</h2>
+<h3>What is a MAP violation?</h3>
+<p>A reseller advertising a product below the minimum advertised price that the brand's MAP policy sets. What counts as 'advertised' (a product page, a feed to Google Shopping, an email, a price shown only in the cart) and what happens next are defined by each brand's own policy, not by a single standard.</p>
+<h3>Is MAP the same as the price a retailer can sell at?</h3>
+<p>No. MAP limits the price a reseller advertises. Policies typically leave the actual selling price to the retailer, which is why some retailers show 'see price in cart'. Check the wording of the specific policy, and ask a lawyer about how it applies to you.</p>
+<h3>How do brands find MAP violators?</h3>
+<p>They list the sellers of each product (Google Shopping's seller lists, marketplace offer pages, retailer sites), compare each advertised price with the MAP, and log every violation with a timestamp, the seller, the price and a link, typically on a daily schedule. Paid MAP-monitoring services do this as a managed product; you can also script it.</p>
+<h3>Do refurbished or used listings count toward MAP?</h3>
+<p>It depends on the wording of the policy. Either way, separate condition in your data: the Sellers mode output in this guide tags refurbished and used offers in a <code>condition</code> field so they aren't mixed in.</p>
+</section>
+<p class="guide-end"><a href="../../ecommerce-price-tracker/">Open the free E-commerce price tracker tool →</a></p>
+</div>
+</article>
+<div class="wrap-narrow"><aside class="run-cta" data-pos="guide-run" aria-labelledby="run-cta-t">
+<span class="gcta-k">Run it on Apify</span>
+<p class="rc-t" id="run-cta-t">Run it at scale with the ecommerce-product-scraper-pro actor</p>
+<p class="rc-s">Open the actor, paste an input built with the free <a href="../../ecommerce-price-tracker/">E-commerce price tracker</a> tool, and start the run.</p>
+<div class="cta-actions"><a class="btn btn-primary" href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener" data-cta="actor">Open the actor on Apify <span class="arr">→</span></a></div>
+
+<p class="rc-f">New Apify accounts start on the free plan: $5 of usage every month to spend in Apify Store, no credit card required. After that, it's pay-as-you-go.</p>
+</aside></div>
+<section class="section" style="padding:48px 0"><div class="wrap-narrow">
+<h2 class="h3">Related guides</h2>
+<div class="guide-groups"><div class="guide-group"><h3 class="gg-h">Black Friday &amp; Cyber Monday <span class="gg-n">5</span></h3><ul><li><a href="../../guides/black-friday-price-tracker/">Black Friday Price Tracker: Watch 2026 Prices Daily</a></li><li><a href="../../guides/spot-fake-black-friday-discounts/">Fake Black Friday Deals: Check the Real Discount</a></li><li><a href="../../guides/cyber-monday-deal-tracker/">Cyber Monday Price Tracker: Hourly Checks for Nov 30</a></li><li><a href="../../guides/thanksgiving-black-friday-price-drop-timeline/">When Do Black Friday Prices Drop? The 2026 Timeline</a></li><li><a href="../../guides/black-friday-google-shopping-price-comparison/">Compare Black Friday Prices Across Stores (Google Shopping)</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Sales calendar &amp; seasonal events <span class="gg-n">7</span></h3><ul><li><a href="../../guides/holiday-sales-calendar-price-tracking/">Retail Sales Calendar 2026-2027: When to Track Prices</a></li><li><a href="../../guides/christmas-price-tracker/">Christmas Price Tracker: When to Buy Gifts Cheapest</a></li><li><a href="../../guides/boxing-day-sales-price-tracker-uk/">Boxing Day Sales Tracker UK 2026: Prices in GBP</a></li><li><a href="../../guides/prime-day-price-tracker/">Prime Day Price Tracker: ASINs, Big Deal Days, 2027</a></li><li><a href="../../guides/white-friday-11-11-noon-amazon-uae-prices/">White Friday &amp; 11.11 Tracker: Noon and Amazon UAE Prices</a></li><li><a href="../../guides/ramadan-eid-sales-price-tracking/">Ramadan Sale Price Tracker 2027: Noon &amp; Amazon UAE</a></li><li><a href="../../guides/back-to-school-price-tracker/">Back to School Price Tracker: Tax Holidays &amp; Laptops</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Price monitoring &amp; alerts <span class="gg-n">5</span></h3><ul><li><a href="../../guides/competitor-price-monitoring-scraper/">Competitor Price Monitoring: Scraper Setup and Cost</a></li><li><a href="../../guides/price-drop-alerts-email-slack/">Price Drop Alerts to Slack or Email with a Scraper</a></li><li><a href="../../guides/back-in-stock-alert-scraper/">Back in Stock Alert Scraper: Products, Sizes, Colours</a></li><li><a href="../../guides/amazon-price-history-without-keepa/">Amazon Price History Without Keepa: Build Your Own</a></li><li><a href="../../guides/scrape-product-prices-json-ld-python/">Scrape Product Prices with Python from JSON-LD</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Retailers &amp; data types <span class="gg-n">6</span></h3><ul><li><a href="../../guides/amazon-price-scraper-asin/">Amazon Price Scraper: Prices by ASIN on Any Marketplace</a></li><li><a href="../../guides/walmart-target-price-scraper/">Walmart and Target Price Scraper: Search and Product Pages</a></li><li><a href="../../guides/grocery-price-tracker-scraper/">Grocery Price Tracker: Build a Basket Index in Python</a></li><li><a href="../../guides/scrape-product-variants-sizes-colors/">Scrape Product Variants: Sizes, Colors and Price per SKU</a></li><li><a href="../../guides/scrape-product-reviews-walmart-target-amazon/">Scrape Product Reviews from Walmart, Target and Amazon</a></li><li><a href="../../guides/switch-from-apify-ecommerce-scraping-tool/">Apify E-commerce Scraping Tool Alternative: Same Input</a></li></ul></div></div><div class="related"><a href="../../guides/shopify-products-json-pagination/">Shopify products.json Pagination: 250 Limit and the 25,000 Cap →</a><a href="../../guides/ai-share-of-voice-chatgpt-perplexity/">AI Share of Voice: Measure It in ChatGPT and Perplexity →</a><a href="../../guides/">All guides →</a></div>
+</div></section>
+<section class="section" style="padding:0 0 48px"><div class="wrap-narrow"><p class="disclaimer">Written by <a href="../../about/">Omar Eldeeb</a>, who also builds the tools and Apify actors mentioned here. Links to apify.com carry an affiliate parameter — see the <a href="../../about/#affiliate">disclosure</a>.</p></div></section>
+</main>
+<div class="slidein-live" aria-live="polite"><aside class="slidein" id="slidein" data-pos="slide-in" aria-labelledby="slidein-t" hidden>
+<button type="button" class="slidein-x" aria-label="Close this suggestion"><span aria-hidden="true">×</span></button>
+<p class="slidein-t" id="slidein-t">Run this exact query on Apify</p>
+<p class="slidein-s">Open the ecommerce-product-scraper-pro actor and paste the input from this page.</p>
+<a class="btn btn-primary slidein-go" href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">Open the actor <span class="arr">→</span></a>
+<p class="slidein-f">Free Apify plan: $5 of usage every month, no credit card required.</p>
+</aside></div>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div><div class="brand" style="margin-bottom:12px"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</div><p style="color:var(--muted);font-size:14px;max-width:34ch">Free micro-tools for developers, analysts &amp; researchers. The browser tools are free, no login. Each is powered by an Apify actor — free to start, then pay-as-you-go.</p></div>
+<div><h2 class="foot-h">Popular tools</h2><a href="../../company-hiring-signals/">Company Hiring Signals</a><a href="../../hacker-news-search/">Search Hacker News by keyword</a><a href="../../app-store-top-charts/">App Store Top Charts</a><a href="../../sec-edgar-search/">Search SEC EDGAR filings, financia</a><a href="../../reddit-search-builder/">Search Reddit by keyword or subred</a><a href="../../shopify-store-products/">See any Shopify store's products</a><a href="../../#tools" class="foot-accent">Browse all 29 tools →</a></div>
+<div><h2 class="foot-h">More</h2><a href="../../guides/">Guides</a><a href="../../about/">About &amp; disclosures</a><a href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All 29 actors on Apify →</a><a href="https://github.com/eldeebbomar" target="_blank" rel="noopener">GitHub</a></div>
+</div><div class="fine"><span>© Omar Eldeeb · Data Tooly</span><span class="mono">static site · no accounts · <a href="../../about/#privacy">Google Analytics</a></span></div></div></footer>
+<script src="../../assets/site.js?v=93e645d6" defer></script>
+</body></html>

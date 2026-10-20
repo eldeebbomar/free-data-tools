@@ -1,0 +1,239 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){if(navigator.webdriver){window.gtag=function(){};return;}window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-ZMND343WK1');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ZMND343WK1';document.head.appendChild(s);})();</script>
+<title>Price Drop Alerts to Slack or Email with a Scraper</title>
+<meta name="description" content="Get price drop alerts in Slack or email: a scheduled change-only scrape, Apify&#39;s Slack and Gmail integrations, and a tested webhook handler with a threshold.">
+<link rel="canonical" href="https://datatooly.xyz/guides/price-drop-alerts-email-slack/">
+<meta name="author" content="Omar Eldeeb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Data Tooly"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Price Drop Alerts to Slack or Email with a Scraper"><meta property="og:description" content="Get price drop alerts in Slack or email: a scheduled change-only scrape, Apify&#39;s Slack and Gmail integrations, and a tested webhook handler with a threshold."><meta property="og:url" content="https://datatooly.xyz/guides/price-drop-alerts-email-slack/">
+<meta property="og:image" content="https://datatooly.xyz/og/guide-price-drop-alerts-email-slack.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Price Drop Alerts to Slack or Email with a Scraper">
+<meta property="article:published_time" content="2026-10-20"><meta property="article:modified_time" content="2026-10-20"><meta property="article:author" content="https://datatooly.xyz/about/"><meta property="article:tag" content="ecommerce"><meta property="article:tag" content="python"><meta property="article:tag" content="slack"><meta property="article:tag" content="webscraping">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Price Drop Alerts to Slack or Email with a Scraper"><meta name="twitter:description" content="Get price drop alerts in Slack or email: a scheduled change-only scrape, Apify&#39;s Slack and Gmail integrations, and a tested webhook handler with a threshold."><meta name="twitter:image" content="https://datatooly.xyz/og/guide-price-drop-alerts-email-slack.jpg"><meta name="twitter:image:alt" content="Price Drop Alerts to Slack or Email with a Scraper">
+<link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0E1411">
+<link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=f6da3b46">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://datatooly.xyz/#website","name":"Data Tooly","url":"https://datatooly.xyz/","description":"Free micro-tools for developers, analysts & researchers.","inLanguage":"en","publisher":{"@id":"https://datatooly.xyz/about/#person"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://datatooly.xyz/about/#person","name":"Omar Eldeeb","url":"https://datatooly.xyz/about/","jobTitle":"Data engineer & Apify Store actor developer","sameAs":["https://apify.com/constructive_calm","https://github.com/eldeebbomar","https://dev.to/odeeb"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/price-drop-alerts-email-slack/#article","headline":"Price Drop Alerts to Slack or Email with a Scraper","description":"Get price drop alerts in Slack or email: a scheduled change-only scrape, Apify's Slack and Gmail integrations, and a tested webhook handler with a threshold.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"datePublished":"2026-10-20","dateModified":"2026-10-20","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-price-drop-alerts-email-slack.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/price-drop-alerts-email-slack/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"ecommerce, python, slack, webscraping","about":{"@type":"SoftwareApplication","name":"E-commerce price tracker — scrape product prices, stock and variants","url":"https://datatooly.xyz/ecommerce-price-tracker/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://datatooly.xyz/guides/price-drop-alerts-email-slack/#webpage","url":"https://datatooly.xyz/guides/price-drop-alerts-email-slack/","name":"Price Drop Alerts to Slack or Email with a Scraper","description":"Get price drop alerts in Slack or email: a scheduled change-only scrape, Apify's Slack and Gmail integrations, and a tested webhook handler with a threshold.","inLanguage":"en","isPartOf":{"@id":"https://datatooly.xyz/#website"},"author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"breadcrumb":{"@id":"https://datatooly.xyz/guides/price-drop-alerts-email-slack/#breadcrumb"},"dateModified":"2026-10-20","primaryImageOfPage":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-price-drop-alerts-email-slack.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://datatooly.xyz/guides/price-drop-alerts-email-slack/#article"},"datePublished":"2026-10-20"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://datatooly.xyz/guides/price-drop-alerts-email-slack/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Tooly","item":"https://datatooly.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://datatooly.xyz/guides/"},{"@type":"ListItem","position":3,"name":"Price Drop Alerts to Slack or Email with a Scraper","item":"https://datatooly.xyz/guides/price-drop-alerts-email-slack/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://datatooly.xyz/guides/price-drop-alerts-email-slack/#quick-answers","mainEntity":[{"@type":"Question","name":"How do I get an alert when a price drops on a website?","acceptedAnswer":{"@type":"Answer","text":"Schedule a scraper to re-check the product page, compare each price with the last one it saw, and send a message only when the new price is lower by more than your threshold. Browser extensions do this for single products on a few big stores; a scheduled scraper does it for any list of supported pages and sends the alert where your team works."}},{"@type":"Question","name":"Can Apify send a Slack message when a run finishes?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Slack integration on an Actor's or task's Integrations tab posts a templated message to a channel on events you pick, such as run succeeded. The template can use run fields like {{resource.defaultDatasetId}}, but it can't filter rows, so use a webhook to your own code if you only want messages about real drops."}},{"@type":"Question","name":"Why did I get the same price alert twice?","acceptedAnswer":{"@type":"Answer","text":"Apify's docs say a webhook can occasionally be delivered more than once, and two overlapping runs of the same watchlist can both report the same change. Remember the run IDs you've already processed and don't schedule runs of the same list so close together that they overlap."}},{"@type":"Question","name":"What percentage price drop should trigger an alert?","acceptedAnswer":{"@type":"Answer","text":"Start around 5-10% for regular monitoring so rounding and small promotions don't flood the channel, and lower it only for the few products where any cut matters. During big sale weeks, raise it, because many products move at once."}}]}</script>
+</head><body data-tool-id="ecommerce-price-tracker"><header class="masthead"><div class="wrap bar">
+<a class="brand" href="../../"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</a>
+<nav class="nav-links" aria-label="Main"><a href="../../">Tools</a><a href="../../guides/">Guides</a><a href="../../about/">About</a><a class="hide-sm" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All actors</a><a class="ghost hide-md" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">by Omar Eldeeb</a></nav>
+</div></header>
+<main>
+<div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Data Tooly</a> / <a href="../../guides/">Guides</a> / <a href="../../category/ecommerce-intelligence/">E-commerce Intelligence</a></nav></div>
+<article class="guide">
+<header class="hero guide-hero" style="padding-top:40px"><div class="wrap-narrow">
+<span class="eyebrow">Guide · E-commerce Intelligence</span>
+<h1>Price Drop Alerts to Slack or Email with a Scraper</h1>
+<p class="lede">Get price drop alerts in Slack or email: a scheduled change-only scrape, Apify's Slack and Gmail integrations, and a tested webhook handler with a threshold.</p>
+<p class="updated">Published <time datetime="2026-10-20">October 20, 2026</time> · Updated <time datetime="2026-10-20">October 20, 2026</time> · By <a href="../../about/">Omar Eldeeb</a></p>
+</div></header>
+<div class="wrap-narrow">
+<aside class="guide-cta" aria-label="Free tool"><span class="gcta-k">Free query builder</span><p class="gcta-t">E-commerce price tracker — scrape product prices, stock and variants</p><p class="gcta-s">Free price tracker builder: paste Amazon, Walmart, Target or Shopify product URLs, preview price, was-price, stock and variants, then track drops daily on Apify.</p><a class="btn btn-primary" href="../../ecommerce-price-tracker/">Build the query — free <span class="arr">→</span></a></aside>
+<div class="prose guide-body">
+<p>To get price drop alerts, run a scraper on a schedule in change-only mode, then notify on the finished run. On Apify: schedule <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro</a> with <code>monitorMode</code> and <code>onlyChanges</code>, and either add the built-in Slack or Gmail integration (no code, every run) or a webhook to a small handler that posts only drops above your threshold.</p>
+<p>This page covers both, with a webhook handler I tested end-to-end on 2026-10-20 against a real run that contained a real price drop.</p>
+<h2 id="step-1-a-run-that-only-outputs-changes">Step 1: a run that only outputs changes</h2>
+<p>The alert is only as good as the diff behind it. Save this as a task (add your own product URLs; the listing URL here is the collection used for the tests below):</p>
+<div class="code-block"><span class="code-lang">json</span><pre><code class="language-json">{
+  &quot;listingUrls&quot;: [{ &quot;url&quot;: &quot;https://www.skullcandy.com/collections/headphones&quot; }],
+  &quot;maxItemsPerStartUrl&quot;: 5,
+  &quot;maxProductResults&quot;: 5,
+  &quot;monitorMode&quot;: true,
+  &quot;onlyChanges&quot;: true
+}</code></pre></div>
+<p>The first run stores a baseline and returns every product as <code>new</code>. From the second run on, unchanged products aren&#39;t written (they&#39;re billed as a cheaper &quot;product checked&quot; event), and each changed product row carries <code>changeType</code> (<code>price-down</code>, <code>price-up</code>, <code>back-in-stock</code>, <code>out-of-stock</code>, <code>changed</code>), <code>previousPrice</code>, <code>priceChange</code> and <code>priceChangePct</code>.</p>
+<p>I ran exactly this input on 2026-10-20 against a baseline from 2026-10-18 (run <code>heds8zid9ccytKKhQ</code>). It billed 3 products as checked-unchanged and wrote 2 rows: Aviator 900 ANC <code>price-down</code> from $299.99 to $229.99 (−23.33%), and Crusher ANC 2 <code>price-up</code> from $169.99 to $239.99.</p>
+<p>Then add a schedule to the task. <a href="https://docs.apify.com/platform/schedules?fpr=v77kxu" target="_blank" rel="noopener">Apify schedules</a> use cron with a timezone setting; <code>0 */4 * * *</code> checks every four hours (6 runs a day).</p>
+<h2 id="option-a-slack-or-gmail-integration-no-code">Option A: Slack or Gmail integration, no code</h2>
+<p>On the task&#39;s <strong>Integrations</strong> tab you can connect:</p>
+<ul>
+<li><strong>Slack.</strong> Click Configure on the Slack integration, log in, pick the workspace, channel, events and a message template. The template is Handlebars: per <a href="https://docs.apify.com/platform/integrations/slack?fpr=v77kxu" target="_blank" rel="noopener">Apify&#39;s Slack docs</a>, you can use <code>userId</code>, <code>eventType</code>, <code>createdAt</code>, <code>eventData</code> and <code>resource</code>, with dot notation for nested fields. A useful template:
+<code>Price check finished: {{resource.status}}. Changed products: dataset {{resource.defaultDatasetId}}</code></li>
+<li><strong>Gmail.</strong> &quot;Send results email via Gmail&quot; emails the run&#39;s results after a successful run and, per the <a href="https://docs.apify.com/platform/integrations/gmail?fpr=v77kxu" target="_blank" rel="noopener">Gmail integration docs</a>, can attach the dataset in several formats. With <code>onlyChanges</code>, the attachment is exactly the list of changed products.</li>
+</ul>
+<p>The limit: both fire on every successful run, including runs where nothing changed or everything went up. Fine for a daily digest, noisy every few hours. For &quot;only tell me about real drops&quot;, use option B.</p>
+<h2 id="option-b-a-webhook-to-your-own-handler">Option B: a webhook to your own handler</h2>
+<p>An Apify webhook sends an HTTP POST to your URL when an event happens, for example <code>ACTOR.RUN.SUCCEEDED</code>. Add it on the same Integrations tab. Facts from the <a href="https://docs.apify.com/platform/integrations/webhooks/actions?fpr=v77kxu" target="_blank" rel="noopener">webhook actions docs</a> that shape the handler:</p>
+<ul>
+<li>The default payload has the keys <code>userId</code>, <code>createdAt</code>, <code>eventType</code>, <code>eventData</code> and <code>resource</code>, and for run events <code>resource</code> is the run object, the same as the Get run API returns. So <code>resource.defaultDatasetId</code> is where the changed rows are.</li>
+<li>Requests time out after 2 minutes, so respond first and do slow work after.</li>
+<li>A non-2xx answer is retried with exponential backoff (about 1, 2, 4 minutes and so on, up to 11 retries).</li>
+<li>A webhook can be delivered more than once, so the handler must be idempotent.</li>
+</ul>
+<p>Here is the handler. It reads the run&#39;s dataset through the Apify API, keeps <code>price-down</code> rows at or past your threshold plus <code>back-in-stock</code> rows, and posts a Slack message through an <a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks" target="_blank" rel="noopener">incoming webhook</a>. Python standard library only:</p>
+<div class="code-block"><span class="code-lang">python</span><pre><code class="language-python">&quot;&quot;&quot;Receive an Apify webhook, read the run's changed products, post a Slack message. Python 3.9+, stdlib only.&quot;&quot;&quot;
+import json
+import os
+import urllib.request
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+APIFY_TOKEN = os.environ[&quot;APIFY_TOKEN&quot;]
+SLACK_WEBHOOK_URL = os.environ.get(&quot;SLACK_WEBHOOK_URL&quot;)   # unset = print the message instead
+MIN_DROP_PCT = float(os.environ.get(&quot;MIN_DROP_PCT&quot;, &quot;5&quot;))
+seen_runs = set()                                          # Apify may deliver a webhook more than once
+
+
+def dataset_items(dataset_id):
+    url = f&quot;https://api.apify.com/v2/datasets/{dataset_id}/items?clean=1&quot;
+    req = urllib.request.Request(url, headers={&quot;Authorization&quot;: f&quot;Bearer {APIFY_TOKEN}&quot;})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def alert_lines(rows):
+    lines = []
+    for row in rows:
+        if row.get(&quot;recordType&quot;) != &quot;product&quot; or &quot;identity-changed&quot; in (row.get(&quot;changes&quot;) or []):
+            continue
+        pct = row.get(&quot;priceChangePct&quot;)
+        if row.get(&quot;changeType&quot;) == &quot;price-down&quot; and pct is not None and -pct &gt;= MIN_DROP_PCT:
+            lines.append(f&quot;*{row['name']}* {row['previousPrice']:.2f} → {row['price']:.2f} {row['currency']}&quot;
+                         f&quot; ({pct:+.1f}%) &lt;{row['url']}|{row['site']}&gt;&quot;)
+        elif row.get(&quot;changeType&quot;) == &quot;back-in-stock&quot;:
+            lines.append(f&quot;*{row['name']}* is back in stock at {row['price']} {row['currency']} &lt;{row['url']}|{row['site']}&gt;&quot;)
+    return lines
+
+
+def slack_payload(run, lines):
+    text = f&quot;{len(lines)} price alert(s) from run {run['id']}&quot;
+    return {&quot;text&quot;: text,                                   # fallback for notifications
+            &quot;blocks&quot;: [{&quot;type&quot;: &quot;section&quot;, &quot;text&quot;: {&quot;type&quot;: &quot;mrkdwn&quot;, &quot;text&quot;: text}}]
+                      + [{&quot;type&quot;: &quot;section&quot;, &quot;text&quot;: {&quot;type&quot;: &quot;mrkdwn&quot;, &quot;text&quot;: line}} for line in lines[:45]]}
+
+
+def send(payload):
+    if not SLACK_WEBHOOK_URL:
+        print(json.dumps(payload, indent=1, ensure_ascii=False))
+        return
+    req = urllib.request.Request(SLACK_WEBHOOK_URL, data=json.dumps(payload).encode(),
+                                 headers={&quot;Content-Type&quot;: &quot;application/json&quot;})
+    urllib.request.urlopen(req, timeout=30).read()
+
+
+class Hook(BaseHTTPRequestHandler):
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers[&quot;Content-Length&quot;])))
+        run = body[&quot;resource&quot;]                              # the run object, from the default payload
+        self.send_response(200)                             # answer fast; Apify times out after 2 minutes
+        self.end_headers()
+        if body.get(&quot;eventType&quot;) != &quot;ACTOR.RUN.SUCCEEDED&quot; or run[&quot;id&quot;] in seen_runs:
+            return
+        seen_runs.add(run[&quot;id&quot;])
+        lines = alert_lines(dataset_items(run[&quot;defaultDatasetId&quot;]))
+        print(f&quot;run {run['id']}: {len(lines)} alert(s)&quot;)
+        if lines:
+            send(slack_payload(run, lines))
+
+
+if __name__ == &quot;__main__&quot;:
+    HTTPServer((&quot;0.0.0.0&quot;, int(os.environ.get(&quot;PORT&quot;, &quot;8000&quot;))), Hook).serve_forever()</code></pre></div>
+<p>Notes on the choices:</p>
+<ul>
+<li><strong>Rows with <code>identity-changed</code> are skipped.</strong> If a store starts serving a different product at a watched URL, the actor reports that once instead of a fake price change. Don&#39;t alert on it as a drop.</li>
+<li><strong>The threshold uses <code>priceChangePct</code></strong>, which the actor computes against the stored previous price (same currency only). Set <code>MIN_DROP_PCT</code> per channel.</li>
+<li><strong><code>lines[:45]</code></strong> keeps the message under Slack&#39;s limit of 50 blocks per message (<a href="https://docs.slack.dev/reference/block-kit/blocks" target="_blank" rel="noopener">Block Kit reference</a>).</li>
+<li><strong><code>seen_runs</code> lives in memory.</strong> For a long-running service, store processed run IDs in a file or database so a restart doesn&#39;t re-alert.</li>
+</ul>
+<h3 id="how-i-tested-it-no-real-slack-needed">How I tested it (no real Slack needed)</h3>
+<p>I ran a local mock that prints whatever is POSTed to it, started the handler with <code>SLACK_WEBHOOK_URL=http://127.0.0.1:9001/</code>, and POSTed a webhook body built the same way Apify builds the default payload, with <code>resource</code> set to the real run object of <code>heds8zid9ccytKKhQ</code>. I sent it twice to check duplicate handling. The output of curl, the handler and the mock, with the JSON compacted:</p>
+<div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">POST 1 -&gt; 200
+POST 2 -&gt; 200
+run heds8zid9ccytKKhQ: 1 alert(s)
+MOCK SLACK RECEIVED: {
+ &quot;text&quot;: &quot;1 price alert(s) from run heds8zid9ccytKKhQ&quot;,
+ &quot;blocks&quot;: [
+  { &quot;type&quot;: &quot;section&quot;, &quot;text&quot;: { &quot;type&quot;: &quot;mrkdwn&quot;, &quot;text&quot;: &quot;1 price alert(s) from run heds8zid9ccytKKhQ&quot; } },
+  { &quot;type&quot;: &quot;section&quot;, &quot;text&quot;: { &quot;type&quot;: &quot;mrkdwn&quot;,
+    &quot;text&quot;: &quot;*Aviator® 900 ANC* 299.99 → 229.99 USD (-23.3%) &lt;https://www.skullcandy.com/products/aviator-900-anc-headphones|skullcandy.com&gt;&quot; } }
+ ]
+}</code></pre></div>
+<p>One alert, sent once. The <code>price-up</code> row in the same run was correctly ignored. Leave <code>SLACK_WEBHOOK_URL</code> unset and the handler prints the payload instead, which is the easiest way to try it. To deploy, put it behind HTTPS on any small server or serverless function and paste that URL into the webhook&#39;s request URL.</p>
+<h3 id="email-instead-of-slack">Email instead of Slack</h3>
+<p>Swap <code>send()</code> for your mail provider&#39;s API, or keep Slack and add the Gmail integration for a daily digest. The filtering logic (<code>alert_lines</code>) doesn&#39;t change.</p>
+<h2 id="what-alerts-cost">What alerts cost</h2>
+<p>You pay for the runs, not the alerts. From the actor&#39;s pricing table (pay per event; FREE and GOLD are Apify plan tiers):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>FREE</th>
+<th>GOLD</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Product checked, unchanged</td>
+<td>$0.0012</td>
+<td>$0.0002</td>
+</tr>
+<tr>
+<td>Product scraped (a changed row)</td>
+<td>$0.0048</td>
+<td>$0.0008</td>
+</tr>
+<tr>
+<td>Actor start, per run</td>
+<td>$0.005</td>
+<td>$0.005</td>
+</tr>
+</tbody></table></div>
+<p>The test run above: 1 start + 1 listing page ($0.0004 FREE / $0.00021 GOLD) + 2 changed rows + 3 checks = <strong>$0.0186 on FREE, $0.00741 on GOLD</strong>. For 200 product URLs checked every four hours with nothing changing, one run is 200 × $0.0012 + $0.005 = $0.245 on FREE or 200 × $0.0002 + $0.005 = $0.045 on GOLD, times 6 runs a day. Each product that does change costs $0.0036 more on FREE ($0.0006 on GOLD) than an unchanged check. Sites reached through residential proxies also bill traffic per MB (see the README). Apify&#39;s free plan includes $5 of usage a month with no credit card; the actor has no in-actor free trial.</p>
+<h2 id="during-black-friday-and-the-holiday-season">During Black Friday and the holiday season</h2>
+<p>Two things change in the sale window. You&#39;ll want faster checks, and you&#39;ll get far more alerts. A temporary schedule <code>0 * 23-30 11 *</code> runs hourly from Monday 23 November to Monday 30 November 2026 (Cyber Monday): 192 runs in <code>America/New_York</code>. For 200 unchanged products that is 192 × $0.245 = $47.04 on FREE or 192 × $0.045 = $8.64 on GOLD, before change rows. Raise <code>MIN_DROP_PCT</code> to 15-20% for that week, or the channel turns into a feed, and remember a &quot;drop&quot; is measured against your stored previous price, not the retailer&#39;s &quot;was&quot; price. Start the baseline in October so that comparison means something. Timing by retailer is in the <a href="https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/">holiday sales calendar</a>, and <a href="https://datatooly.xyz/guides/spot-fake-black-friday-discounts/">how to spot fake Black Friday discounts</a> covers the baseline maths.</p>
+<p>Related: <a href="https://datatooly.xyz/guides/competitor-price-monitoring-scraper/">competitor price monitoring</a> (watchlists and GTIN matching), <a href="https://datatooly.xyz/guides/back-in-stock-alert-scraper/">back-in-stock alerts</a>, and the <a href="https://datatooly.xyz/ecommerce-price-tracker/">e-commerce price tracker query builder</a>, which assembles the monitor input for you.</p>
+<p><em>Disclosure: I built the actor and this site. The webhook handler works with any job that writes rows with a previous and current price.</em></p>
+<p>Sources: <a href="https://docs.apify.com/platform/integrations/webhooks/actions?fpr=v77kxu" target="_blank" rel="noopener">Apify docs: webhook actions</a> (payload, retries, timeout, duplicates), <a href="https://docs.apify.com/platform/integrations/webhooks/events?fpr=v77kxu" target="_blank" rel="noopener">Apify docs: webhook events</a>, <a href="https://docs.apify.com/platform/integrations/slack?fpr=v77kxu" target="_blank" rel="noopener">Apify docs: Slack integration</a>, <a href="https://docs.apify.com/platform/integrations/gmail?fpr=v77kxu" target="_blank" rel="noopener">Apify docs: Gmail integration</a>, <a href="https://docs.apify.com/platform/schedules?fpr=v77kxu" target="_blank" rel="noopener">Apify docs: Schedules</a>, <a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks" target="_blank" rel="noopener">Slack: sending messages using incoming webhooks</a>, <a href="https://docs.slack.dev/reference/block-kit/blocks" target="_blank" rel="noopener">Slack Block Kit blocks</a>, and the actor&#39;s README.</p>
+
+</div>
+<section class="prose guide-quick" aria-labelledby="quick-answers"><h2 id="quick-answers">Quick answers</h2>
+<h3>How do I get an alert when a price drops on a website?</h3>
+<p>Schedule a scraper to re-check the product page, compare each price with the last one it saw, and send a message only when the new price is lower by more than your threshold. Browser extensions do this for single products on a few big stores; a scheduled scraper does it for any list of supported pages and sends the alert where your team works.</p>
+<h3>Can Apify send a Slack message when a run finishes?</h3>
+<p>Yes. The Slack integration on an Actor's or task's Integrations tab posts a templated message to a channel on events you pick, such as run succeeded. The template can use run fields like <code>{{resource.defaultDatasetId}}</code>, but it can't filter rows, so use a webhook to your own code if you only want messages about real drops.</p>
+<h3>Why did I get the same price alert twice?</h3>
+<p>Apify's docs say a webhook can occasionally be delivered more than once, and two overlapping runs of the same watchlist can both report the same change. Remember the run IDs you've already processed and don't schedule runs of the same list so close together that they overlap.</p>
+<h3>What percentage price drop should trigger an alert?</h3>
+<p>Start around 5-10% for regular monitoring so rounding and small promotions don't flood the channel, and lower it only for the few products where any cut matters. During big sale weeks, raise it, because many products move at once.</p>
+</section>
+<p class="guide-end"><a href="../../ecommerce-price-tracker/">Open the free E-commerce price tracker tool →</a></p>
+</div>
+</article>
+<div class="wrap-narrow"><aside class="run-cta" data-pos="guide-run" aria-labelledby="run-cta-t">
+<span class="gcta-k">Run it on Apify</span>
+<p class="rc-t" id="run-cta-t">Run it at scale with the ecommerce-product-scraper-pro actor</p>
+<p class="rc-s">Open the actor, paste an input built with the free <a href="../../ecommerce-price-tracker/">E-commerce price tracker</a> tool, and start the run.</p>
+<div class="cta-actions"><a class="btn btn-primary" href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener" data-cta="actor">Open the actor on Apify <span class="arr">→</span></a></div>
+
+<p class="rc-f">New Apify accounts start on the free plan: $5 of usage every month to spend in Apify Store, no credit card required. After that, it's pay-as-you-go.</p>
+</aside></div>
+<section class="section" style="padding:48px 0"><div class="wrap-narrow">
+<h2 class="h3">Related guides</h2>
+<div class="guide-groups"><div class="guide-group"><h3 class="gg-h">Black Friday &amp; Cyber Monday <span class="gg-n">5</span></h3><ul><li><a href="../../guides/black-friday-price-tracker/">Black Friday Price Tracker: Watch 2026 Prices Daily</a></li><li><a href="../../guides/spot-fake-black-friday-discounts/">Fake Black Friday Deals: Check the Real Discount</a></li><li><a href="../../guides/cyber-monday-deal-tracker/">Cyber Monday Price Tracker: Hourly Checks for Nov 30</a></li><li><a href="../../guides/thanksgiving-black-friday-price-drop-timeline/">When Do Black Friday Prices Drop? The 2026 Timeline</a></li><li><a href="../../guides/black-friday-google-shopping-price-comparison/">Compare Black Friday Prices Across Stores (Google Shopping)</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Sales calendar &amp; seasonal events <span class="gg-n">7</span></h3><ul><li><a href="../../guides/holiday-sales-calendar-price-tracking/">Retail Sales Calendar 2026-2027: When to Track Prices</a></li><li><a href="../../guides/christmas-price-tracker/">Christmas Price Tracker: When to Buy Gifts Cheapest</a></li><li><a href="../../guides/boxing-day-sales-price-tracker-uk/">Boxing Day Sales Tracker UK 2026: Prices in GBP</a></li><li><a href="../../guides/prime-day-price-tracker/">Prime Day Price Tracker: ASINs, Big Deal Days, 2027</a></li><li><a href="../../guides/white-friday-11-11-noon-amazon-uae-prices/">White Friday &amp; 11.11 Tracker: Noon and Amazon UAE Prices</a></li><li><a href="../../guides/ramadan-eid-sales-price-tracking/">Ramadan Sale Price Tracker 2027: Noon &amp; Amazon UAE</a></li><li><a href="../../guides/back-to-school-price-tracker/">Back to School Price Tracker: Tax Holidays &amp; Laptops</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Price monitoring &amp; alerts <span class="gg-n">5</span></h3><ul><li><a href="../../guides/competitor-price-monitoring-scraper/">Competitor Price Monitoring: Scraper Setup and Cost</a></li><li><a href="../../guides/back-in-stock-alert-scraper/">Back in Stock Alert Scraper: Products, Sizes, Colours</a></li><li><a href="../../guides/map-price-monitoring/">MAP Monitoring: Find Minimum Advertised Price Violations</a></li><li><a href="../../guides/amazon-price-history-without-keepa/">Amazon Price History Without Keepa: Build Your Own</a></li><li><a href="../../guides/scrape-product-prices-json-ld-python/">Scrape Product Prices with Python from JSON-LD</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Retailers &amp; data types <span class="gg-n">6</span></h3><ul><li><a href="../../guides/amazon-price-scraper-asin/">Amazon Price Scraper: Prices by ASIN on Any Marketplace</a></li><li><a href="../../guides/walmart-target-price-scraper/">Walmart and Target Price Scraper: Search and Product Pages</a></li><li><a href="../../guides/grocery-price-tracker-scraper/">Grocery Price Tracker: Build a Basket Index in Python</a></li><li><a href="../../guides/scrape-product-variants-sizes-colors/">Scrape Product Variants: Sizes, Colors and Price per SKU</a></li><li><a href="../../guides/scrape-product-reviews-walmart-target-amazon/">Scrape Product Reviews from Walmart, Target and Amazon</a></li><li><a href="../../guides/switch-from-apify-ecommerce-scraping-tool/">Apify E-commerce Scraping Tool Alternative: Same Input</a></li></ul></div></div><div class="related"><a href="../../guides/shopify-products-json-pagination/">Shopify products.json Pagination: 250 Limit and the 25,000 Cap →</a><a href="../../guides/ai-share-of-voice-chatgpt-perplexity/">AI Share of Voice: Measure It in ChatGPT and Perplexity →</a><a href="../../guides/">All guides →</a></div>
+</div></section>
+<section class="section" style="padding:0 0 48px"><div class="wrap-narrow"><p class="disclaimer">Written by <a href="../../about/">Omar Eldeeb</a>, who also builds the tools and Apify actors mentioned here. Links to apify.com carry an affiliate parameter — see the <a href="../../about/#affiliate">disclosure</a>.</p></div></section>
+</main>
+<div class="slidein-live" aria-live="polite"><aside class="slidein" id="slidein" data-pos="slide-in" aria-labelledby="slidein-t" hidden>
+<button type="button" class="slidein-x" aria-label="Close this suggestion"><span aria-hidden="true">×</span></button>
+<p class="slidein-t" id="slidein-t">Run this exact query on Apify</p>
+<p class="slidein-s">Open the ecommerce-product-scraper-pro actor and paste the input from this page.</p>
+<a class="btn btn-primary slidein-go" href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">Open the actor <span class="arr">→</span></a>
+<p class="slidein-f">Free Apify plan: $5 of usage every month, no credit card required.</p>
+</aside></div>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div><div class="brand" style="margin-bottom:12px"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</div><p style="color:var(--muted);font-size:14px;max-width:34ch">Free micro-tools for developers, analysts &amp; researchers. The browser tools are free, no login. Each is powered by an Apify actor — free to start, then pay-as-you-go.</p></div>
+<div><h2 class="foot-h">Popular tools</h2><a href="../../company-hiring-signals/">Company Hiring Signals</a><a href="../../hacker-news-search/">Search Hacker News by keyword</a><a href="../../app-store-top-charts/">App Store Top Charts</a><a href="../../sec-edgar-search/">Search SEC EDGAR filings, financia</a><a href="../../reddit-search-builder/">Search Reddit by keyword or subred</a><a href="../../shopify-store-products/">See any Shopify store's products</a><a href="../../#tools" class="foot-accent">Browse all 29 tools →</a></div>
+<div><h2 class="foot-h">More</h2><a href="../../guides/">Guides</a><a href="../../about/">About &amp; disclosures</a><a href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All 29 actors on Apify →</a><a href="https://github.com/eldeebbomar" target="_blank" rel="noopener">GitHub</a></div>
+</div><div class="fine"><span>© Omar Eldeeb · Data Tooly</span><span class="mono">static site · no accounts · <a href="../../about/#privacy">Google Analytics</a></span></div></div></footer>
+<script src="../../assets/site.js?v=93e645d6" defer></script>
+</body></html>

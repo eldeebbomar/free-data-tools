@@ -1,0 +1,206 @@
+# Walmart and Target Price Scraper: Search and Product Pages
+
+> Scrape Walmart and Target prices from search, category and product pages: real output, GTIN matching between the two, the was-price, stock, cost and caveats.
+
+- URL: https://datatooly.xyz/guides/walmart-target-price-scraper/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-20
+- Updated: 2026-10-20
+- Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
+- Tags: ecommerce, python, webscraping, datascience
+
+A Walmart or Target price scraper reads the price, was-price, stock and GTIN from product pages, or from every product on a search or category page. Both retailers work without a browser. Match the same item across the two by GTIN, not by name: Walmart printed UPCs with 12 digits and Target with 13 (a leading zero) in our runs, so strip leading zeros first.
+
+This guide uses an Apify actor that supports both retailers and shows real output from 2026-10-18 and 2026-10-20, a Python script that matches the same products on both stores, and the caveats that matter for price data.
+
+## What works on each retailer
+
+From the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) supported-sites table (both listed as **supported**):
+
+| | Walmart (`walmart.com`) | Target (`target.com`) |
+|---|---|---|
+| Product pages | yes | yes |
+| Category and search pages | yes, with pagination | yes, with pagination |
+| Keyword search | yes | yes |
+| Reviews | all pages | all pages |
+| Sellers | marketplace seller profiles | store contact only |
+| How pages are reached | Datacenter | Datacenter, with a crawler user agent |
+
+`walmart.ca` is best-effort. In the actor's AUTO mode, each page starts on the cheapest route that works for the site and moves to a residential proxy or a browser only when it's blocked. For Target that first route is a crawler-style request. In our October test runs, all 70 Target product rows came that way. Walmart rows came over datacenter connections 288 times out of 340 and over residential 52 times. A residential page adds a traffic fee, billed only for items that delivered.
+
+Don't switch the scrape mode to `BROWSER` for these two. In the actor's cloud tests, Walmart answered the browser with a PerimeterX challenge, and Target rendered its pages without a price.
+
+## A search page from each store
+
+This input reads the first ten results of a "lego" search on each store, with monitor mode on so the next run flags price changes:
+
+```json
+{
+  "listingUrls": [
+    { "url": "https://www.target.com/s?searchTerm=lego" },
+    { "url": "https://www.walmart.com/search?q=lego" }
+  ],
+  "maxItemsPerStartUrl": 10,
+  "maxProductResults": 20,
+  "monitorMode": true
+}
+```
+
+A selection of the 20 rows it returned on 2026-10-18:
+
+| Store | `position` | Product | `price` | `originalPrice` | `gtin` |
+|---|---|---|---|---|---|
+| Target | 2 | LEGO Botanicals Daisies 11508 | 9.89 | null | 0673419422000 |
+| Target | 9 | LEGO Star Wars Advent Calendar 2026 75456 | 30.99 | 44.99 | 0673419422253 |
+| Target | 4 | LEGO Speed Champions Ken Block's '65 Ford Mustang | 23.99 | 29.99 | 0673419424783 |
+| Walmart | 4 | LEGO Botanicals Daisies Building Toy | 9.89 | 14.99 | 673419422000 |
+| Walmart | 1 | LEGO Creator 3 in 1 Cute Hamster with a Flower | 9.97 | 20.39 | 673419419291 |
+| Walmart | 3 | LEGO Classic Medium Creative Brick Box | 21.42 | 34.99 | 673419233590 |
+
+`position` is the product's rank on that search input. `originalPrice` is the was-price the page shows, and it appears only when it's higher than `price`. Notice the Daisies set: the same $9.89 on both stores, but only Walmart showed a $14.99 was-price. A was-price is a retailer's claim, not proof of a discount. See [spotting fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/).
+
+You can also skip the URLs and search by keyword: `"keyword": "usb c cable"` with `"marketplaces": ["www.walmart.com", "www.target.com"]` runs the same search on both stores, and each row carries the keyword.
+
+## Python: match the same products on Walmart and Target
+
+```python
+import os
+from collections import defaultdict
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_input={
+    "detailsUrls": [
+        {"url": "https://www.walmart.com/ip/LEGO-Botanicals-11508/17091312501"},
+        {"url": "https://www.target.com/p/lego-botanicals-daisies-building-toy-for-kids-11508/-/A-94756752"},
+        {"url": "https://www.walmart.com/ip/LEGO-Minifigures-71053/18839271940"},
+        {"url": "https://www.target.com/p/lego-minifigures-shrek-series-mystery-box-71053/-/A-95046345"},
+    ],
+    "maxProductResults": 4,
+})
+
+def gtin_key(g):
+    """Walmart prints UPCs as 12 digits, Target as 13 with a leading 0: compare without leading zeros."""
+    return g.lstrip("0") if g else None
+
+by_gtin = defaultdict(dict)
+for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(f"{p['site']:<11} gtin={p['gtin']:<14} {p['price']:>6} {p['currency']} was={p['originalPrice']} "
+          f"inStock={p['inStock']} seller={p['seller']} via={p['tierUsed']}  {p['name'][:40]}")
+    if gtin_key(p["gtin"]):
+        by_gtin[gtin_key(p["gtin"])][p["site"]] = p["price"]
+
+for gtin, prices in by_gtin.items():
+    if len(prices) > 1:
+        low = min(prices.values())
+        winners = [site for site, price in prices.items() if price == low]
+        print(f"GTIN {gtin}: {prices} -> lowest: {' = '.join(winners)}")
+```
+
+Output on 2026-10-20 (`pip install apify-client`, `APIFY_TOKEN` set to your Apify API token):
+
+```text
+target      gtin=0673419424301    4.99 USD was=None inStock=True seller=None via=crawler-ua  LEGO Minifigures Shrek Series Mystery Bo
+target      gtin=0673419422000    9.89 USD was=None inStock=True seller=None via=crawler-ua  LEGO Botanicals Daisies Building Toy for
+walmart-us  gtin=673419422000     9.89 USD was=14.99 inStock=True seller=Walmart.com via=datacenter  LEGO Botanicals Daisies Building Toy - B
+walmart-us  gtin=673419424301     4.97 USD was=None inStock=True seller=Walmart.com via=datacenter  LEGO Minifigures Shrek Series 1-Pack - M
+GTIN 673419424301: {'target': 4.99, 'walmart-us': 4.97} -> lowest: walmart-us
+GTIN 673419422000: {'target': 9.89, 'walmart-us': 9.89} -> lowest: target = walmart-us
+```
+
+To match whole search pages instead of hand-picked URLs, run the listing input above and feed its rows to the same `gtin_key` grouping. Products that only one store carries simply won't pair.
+
+## Fields that differ between the two
+
+| Field | Walmart | Target |
+|---|---|---|
+| `sku` | Walmart item id (`17091312501`) | Target's TCIN (`94756752`) |
+| `gtin` | 12-digit UPC | 13 digits, leading zero |
+| `seller` | "Walmart.com" or the marketplace seller's name | null in our runs |
+| `additionalProperties` | `specifications`, `highlights`, `sellerId`, `fulfillmentType` | site extras when present |
+| `unitPrice` | when the page shows one, e.g. 0.027 per `fl oz` on a gallon of milk | when the page shows one |
+| `variants[]` | pack sizes, colors and lengths with their own prices | colors and sizes, on products that have them |
+
+On Walmart, check `seller` before you compare prices. A third-party marketplace offer can be the one shown, and its price, shipping and returns aren't Walmart's. Seller profiles go in the `sellerUrls` input and return the seller's name, address, rating and published contact details.
+
+## Caveats for price data
+
+- **Store and ZIP prices.** The actor has no store or ZIP code input. Rows contain the price each page serves to a visitor who hasn't chosen a store. Don't treat it as the shelf price in a particular store.
+- **Out-of-stock items.** In our test runs, some out-of-stock Walmart products came back with `inStock: false` and no price. Store `null` as "unknown", not zero.
+- **Was-prices differ by store.** As the Daisies example shows, one store may show a was-price and the other not, for the same product at the same price.
+- **Listings move.** `position` reflects the search at that moment. Sponsored and personalized placements can change it from run to run.
+
+## What it costs
+
+Pay per event, from the actor's pricing table. Both stores are usually reached without residential traffic, so the main events are:
+
+| Event | FREE | GOLD |
+|---|---|---|
+| Actor start (per run, 1 GB) | $0.005 | $0.005 |
+| Product scraped | $0.0048 | $0.0008 |
+| Listing page scraped | $0.0004 | $0.00021 |
+
+The README's example, a 20-page category with 1,000 products: 20 × $0.00021 + 1,000 × $0.0008 + $0.005 = **$0.809** on GOLD. On FREE: 20 × $0.0004 + 1,000 × $0.0048 + $0.005 = **$4.813**. Pages that escalate to residential add $0.018 (FREE) to $0.014 (GOLD) per MB for items that delivered. Apify's free plan includes $5 of usage every month, with no credit card required. There's no free trial inside the actor.
+
+## Holiday season: one GTIN list, both stores, every day
+
+Black Friday is Friday, November 27, 2026, and Cyber Monday is November 30. If you buy or sell toys, electronics or anything both retailers stock, build one input with the Walmart and Target URLs of the same GTINs and schedule it daily from early November with `monitorMode: true`. Each run then shows which store moved first and by how much (`previousPrice`, `priceChange`), and the GTIN script above shows which store is lower that day. To compare more stores than these two, see [comparing Black Friday prices across stores](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/). For dates and lead times, see the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/).
+
+## Related guides
+
+- [Scrape product reviews from Walmart, Target and Amazon](https://datatooly.xyz/guides/scrape-product-reviews-walmart-target-amazon/).
+- [Amazon price scraper by ASIN](https://datatooly.xyz/guides/amazon-price-scraper-asin/).
+
+## Do it without code
+
+The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-price-tracker/) has a "Walmart only", "Target only" and "US: Amazon + Walmart + Target" keyword option. It produces a ready-to-run input for the actor and shows a fixed example of the output, not live prices.
+
+*Disclosure: I built the actor and this site.*
+
+Sources: actor runs on 2026-10-18 (search input and table) and 2026-10-20 (GTIN script, milk unit price), our October 2026 cloud test runs (tier counts, out-of-stock rows), and the actor's README (supported-sites table, browser-mode note, pricing).
+
+## Quick answers
+
+### How do I compare the same product on Walmart and Target?
+
+Match on the GTIN (UPC/EAN barcode), not the name. Walmart printed the UPC as 12 digits and Target as 13 with a leading zero in our runs, so strip leading zeros before comparing. Then compare the prices of matched pairs.
+
+### Can I scrape Walmart search results?
+
+Yes. Pass a Walmart search URL such as `https://www.walmart.com/search?q=lego` as a listing URL, or a keyword with `www.walmart.com` as the marketplace. Each product row then carries its rank on that search as `position`.
+
+### Does the scraped Target price depend on my store or ZIP code?
+
+This actor has no store or ZIP input. Rows contain the price the page serves to a visitor who hasn't chosen a store. If you need prices for a specific store, check them on the retailer's site with that store selected.
+
+### Why doesn't browser mode work better on Walmart and Target?
+
+In our cloud tests, Walmart answered a headless browser with a PerimeterX challenge, and Target rendered its pages without a price. Plain HTTP requests worked better on both, so leave the scrape mode on AUTO.
+
+## Related guides
+
+- [Retail Sales Calendar 2026-2027: When to Track Prices](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+- [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
+- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)
+- [Boxing Day Sales Tracker UK 2026: Prices in GBP](https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/)
+- [Christmas Price Tracker: When to Buy Gifts Cheapest](https://datatooly.xyz/guides/christmas-price-tracker/)
+- [Competitor Price Monitoring: Scraper Setup and Cost](https://datatooly.xyz/guides/competitor-price-monitoring-scraper/)
+- [Cyber Monday Price Tracker: Hourly Checks for Nov 30](https://datatooly.xyz/guides/cyber-monday-deal-tracker/)
+- [Grocery Price Tracker: Build a Basket Index in Python](https://datatooly.xyz/guides/grocery-price-tracker-scraper/)
+- [MAP Monitoring: Find Minimum Advertised Price Violations](https://datatooly.xyz/guides/map-price-monitoring/)
+- [Price Drop Alerts to Slack or Email with a Scraper](https://datatooly.xyz/guides/price-drop-alerts-email-slack/)
+- [Prime Day Price Tracker: ASINs, Big Deal Days, 2027](https://datatooly.xyz/guides/prime-day-price-tracker/)
+- [Ramadan Sale Price Tracker 2027: Noon & Amazon UAE](https://datatooly.xyz/guides/ramadan-eid-sales-price-tracking/)
+- [Scrape Product Prices with Python from JSON-LD](https://datatooly.xyz/guides/scrape-product-prices-json-ld-python/)
+- [Scrape Product Reviews from Walmart, Target and Amazon](https://datatooly.xyz/guides/scrape-product-reviews-walmart-target-amazon/)
+- [Scrape Product Variants: Sizes, Colors and Price per SKU](https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/)
+- [Fake Black Friday Deals: Check the Real Discount](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/)
+- [Apify E-commerce Scraping Tool Alternative: Same Input](https://datatooly.xyz/guides/switch-from-apify-ecommerce-scraping-tool/)
+- [When Do Black Friday Prices Drop? The 2026 Timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/)
+- [White Friday & 11.11 Tracker: Noon and Amazon UAE Prices](https://datatooly.xyz/guides/white-friday-11-11-noon-amazon-uae-prices/)
+- [Shopify products.json Pagination: 250 Limit and the 25,000 Cap](https://datatooly.xyz/guides/shopify-products-json-pagination/)
+- [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)

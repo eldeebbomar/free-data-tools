@@ -4,7 +4,7 @@
 
 - URL: https://datatooly.xyz/category/hiring-sales-signals/
 - Tools: 1 (1 live, 0 query builders)
-- Updated: 2026-09-29
+- Updated: 2026-10-20
 
 ## Tools
 

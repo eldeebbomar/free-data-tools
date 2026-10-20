@@ -3,25 +3,25 @@
 > Who builds Data Tooly, how its live tools and query builders differ, where the data comes from, plus the affiliate disclosure and privacy note.
 
 - URL: https://datatooly.xyz/about/
-- Updated: 2026-10-14
+- Updated: 2026-10-20
 
 ## Who builds it
 
-Data Tooly is built and maintained by **Omar Eldeeb**, a data engineer who publishes 28 production data-extraction actors on the Apify Store under the handle `constructive_calm`. Every tool on this site sits in front of one of those actors, and every guide is written from the experience of building them.
+Data Tooly is built and maintained by **Omar Eldeeb**, a data engineer who publishes 29 production data-extraction actors on the Apify Store under the handle `constructive_calm`. Every tool on this site sits in front of one of those actors, and every guide is written from the experience of building them.
 - [Apify Store profile](https://apify.com/constructive_calm?fpr=v77kxu) (all actors)
 - [GitHub](https://github.com/eldeebbomar)
 - [DEV Community](https://dev.to/odeeb) (articles)
 
 ## What this site is
 
-Data Tooly is a static collection of 28 free, no-login data tools grouped into 18 categories, plus 50 long-form [guides](https://datatooly.xyz/guides/). Each tool answers one concrete question about a public data source — what a company is hiring for, what an app ranks, what a Reddit search returns — and hands its exact configuration to an Apify actor when you need the same thing in bulk, on a schedule, or as clean JSON or CSV.
+Data Tooly is a static collection of 29 free, no-login data tools grouped into 18 categories, plus 74 long-form [guides](https://datatooly.xyz/guides/). Each tool answers one concrete question about a public data source — what a company is hiring for, what an app ranks, what a Reddit search returns — and hands its exact configuration to an Apify actor when you need the same thing in bulk, on a schedule, or as clean JSON or CSV.
 
 ## Live tools vs. query builders
 
 Every tool is exactly one of two kinds, and the page says which:
 - **Live tool** (5 today): genuinely fetches real data in your browser. This is only possible when the source's public API allows cross-origin browser requests and needs no header a browser cannot send.
 
-- **Query builder** (23 today): assembles a ready-to-run query and shows a fixed, bundled sample that is clearly labelled _“Example output — a fixed sample showing the data shape, NOT live results for your query.”_ A builder never presents a static sample as results for what you typed.
+- **Query builder** (24 today): assembles a ready-to-run query and shows a fixed, bundled sample that is clearly labelled _“Example output — a fixed sample showing the data shape, NOT live results for your query.”_ A builder never presents a static sample as results for what you typed.
 
 When in doubt a tool is a builder. A source is only marked live after its browser access has been tested.
 

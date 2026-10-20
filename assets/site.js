@@ -238,7 +238,13 @@
       var v = inp.value;
       if (v === "" || v == null) return;
       if (inp.getAttribute("data-type") === "number") v = Number(v);
-      if (inp.getAttribute("data-type") === "list") v = v.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+      var dt = inp.getAttribute("data-type");
+      if (dt === "list") v = v.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+      // urls: Apify requestListSources shape [{ url }]; URLs may be separated by commas, spaces or newlines
+      if (dt === "urls") v = v.split(/[\s,]+/).map(function (x) { return x.trim(); }).filter(Boolean).map(function (u) { return { url: u }; });
+      // json: select option values are JSON (true/false, or an array of enum values)
+      if (dt === "json") { try { v = JSON.parse(v); } catch (e) { return; } }
+      if (Array.isArray(v) && !v.length) return;
       out[k] = v;
     });
     return out;

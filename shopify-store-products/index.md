@@ -8,7 +8,7 @@
 - Backing Apify actor: [shopify-store-intel](https://apify.com/constructive_calm/shopify-store-intel?fpr=v77kxu) (free to start, then pay-as-you-go)
 - Run this exact query on Apify: [Export one Shopify store's product catalog (allbirds.com)](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-catalog-snapshot-single-store?fpr=v77kxu)
 - Another example on Apify: [Monitor competitor Shopify price changes](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-price-change-monitor?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-10-20
 - Full guide: [Shopify products.json Pagination: 250 Limit and the 25,000 Cap](https://datatooly.xyz/guides/shopify-products-json-pagination/)
 
 Enter a Shopify store domain and pull its live product catalog right in your browser — title, vendor, type, price, and stock status, straight from the store's public feed. Free, no login, no API key.
@@ -102,6 +102,7 @@ Yes, by paginating. /products.json caps each page at 250 products, so a 4,000-pr
 ## Related tools
 
 - [Browse all free data tools](https://datatooly.xyz/)
+- [E-commerce price tracker (Amazon, Walmart, Target)](https://datatooly.xyz/ecommerce-price-tracker/)
 - [Hacker News search](https://datatooly.xyz/hacker-news-search/)
 - [App Store top charts](https://datatooly.xyz/app-store-top-charts/)
 - [SaaS pricing tracker](https://datatooly.xyz/saas-pricing-tracker-tool/)

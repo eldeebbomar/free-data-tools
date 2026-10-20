@@ -1,0 +1,261 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){if(navigator.webdriver){window.gtag=function(){};return;}window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-ZMND343WK1');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ZMND343WK1';document.head.appendChild(s);})();</script>
+<title>Competitor Price Monitoring: Scraper Setup and Cost</title>
+<meta name="description" content="Set up competitor price monitoring with a scraper: a URL watchlist, a daily schedule, change-only rows, GTIN matching across stores, and cost per 1,000 checks.">
+<link rel="canonical" href="https://datatooly.xyz/guides/competitor-price-monitoring-scraper/">
+<meta name="author" content="Omar Eldeeb">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Data Tooly"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Competitor Price Monitoring: Scraper Setup and Cost"><meta property="og:description" content="Set up competitor price monitoring with a scraper: a URL watchlist, a daily schedule, change-only rows, GTIN matching across stores, and cost per 1,000 checks."><meta property="og:url" content="https://datatooly.xyz/guides/competitor-price-monitoring-scraper/">
+<meta property="og:image" content="https://datatooly.xyz/og/guide-competitor-price-monitoring-scraper.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Competitor Price Monitoring: Scraper Setup and Cost">
+<meta property="article:published_time" content="2026-10-20"><meta property="article:modified_time" content="2026-10-20"><meta property="article:author" content="https://datatooly.xyz/about/"><meta property="article:tag" content="ecommerce"><meta property="article:tag" content="python"><meta property="article:tag" content="webscraping"><meta property="article:tag" content="pricing">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Competitor Price Monitoring: Scraper Setup and Cost"><meta name="twitter:description" content="Set up competitor price monitoring with a scraper: a URL watchlist, a daily schedule, change-only rows, GTIN matching across stores, and cost per 1,000 checks."><meta name="twitter:image" content="https://datatooly.xyz/og/guide-competitor-price-monitoring-scraper.jpg"><meta name="twitter:image:alt" content="Competitor Price Monitoring: Scraper Setup and Cost">
+<link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0E1411">
+<link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=f6da3b46">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://datatooly.xyz/#website","name":"Data Tooly","url":"https://datatooly.xyz/","description":"Free micro-tools for developers, analysts & researchers.","inLanguage":"en","publisher":{"@id":"https://datatooly.xyz/about/#person"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://datatooly.xyz/about/#person","name":"Omar Eldeeb","url":"https://datatooly.xyz/about/","jobTitle":"Data engineer & Apify Store actor developer","sameAs":["https://apify.com/constructive_calm","https://github.com/eldeebbomar","https://dev.to/odeeb"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/competitor-price-monitoring-scraper/#article","headline":"Competitor Price Monitoring: Scraper Setup and Cost","description":"Set up competitor price monitoring with a scraper: a URL watchlist, a daily schedule, change-only rows, GTIN matching across stores, and cost per 1,000 checks.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"datePublished":"2026-10-20","dateModified":"2026-10-20","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-competitor-price-monitoring-scraper.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/competitor-price-monitoring-scraper/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"ecommerce, python, webscraping, pricing","about":{"@type":"SoftwareApplication","name":"E-commerce price tracker — scrape product prices, stock and variants","url":"https://datatooly.xyz/ecommerce-price-tracker/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://datatooly.xyz/guides/competitor-price-monitoring-scraper/#webpage","url":"https://datatooly.xyz/guides/competitor-price-monitoring-scraper/","name":"Competitor Price Monitoring: Scraper Setup and Cost","description":"Set up competitor price monitoring with a scraper: a URL watchlist, a daily schedule, change-only rows, GTIN matching across stores, and cost per 1,000 checks.","inLanguage":"en","isPartOf":{"@id":"https://datatooly.xyz/#website"},"author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"breadcrumb":{"@id":"https://datatooly.xyz/guides/competitor-price-monitoring-scraper/#breadcrumb"},"dateModified":"2026-10-20","primaryImageOfPage":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-competitor-price-monitoring-scraper.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://datatooly.xyz/guides/competitor-price-monitoring-scraper/#article"},"datePublished":"2026-10-20"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://datatooly.xyz/guides/competitor-price-monitoring-scraper/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Tooly","item":"https://datatooly.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://datatooly.xyz/guides/"},{"@type":"ListItem","position":3,"name":"Competitor Price Monitoring: Scraper Setup and Cost","item":"https://datatooly.xyz/guides/competitor-price-monitoring-scraper/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://datatooly.xyz/guides/competitor-price-monitoring-scraper/#quick-answers","mainEntity":[{"@type":"Question","name":"How often should I check competitor prices?","acceptedAnswer":{"@type":"Answer","text":"Daily is enough for most catalogs. Check every few hours only for fast-moving categories or during sale events such as Black Friday week, and go back to daily afterwards. More frequent checks mostly add cost and alerts about short-lived changes."}},{"@type":"Question","name":"Is it legal to monitor competitor prices?","acceptedAnswer":{"@type":"Answer","text":"Collecting publicly displayed prices is common practice. This isn't legal advice: read each site's terms of service, don't collect personal data, and ask a lawyer if you're unsure. The actor's README has a short legality section along the same lines."}},{"@type":"Question","name":"How do I match the same product across different online stores?","acceptedAnswer":{"@type":"Answer","text":"Use a barcode when the pages publish one: a UPC-12 on one site and an EAN-13 on another describe the same item once both are zero-padded to 14 digits (GTIN-14). Without a GTIN, fall back to brand plus manufacturer part number (MPN) or model number, and only then to a fuzzy title match you review by hand."}},{"@type":"Question","name":"What's the difference between competitor price monitoring and a price comparison site?","acceptedAnswer":{"@type":"Answer","text":"A comparison site shows shoppers today's prices. Monitoring keeps your own history for a fixed list of competitor products and flags each change (price up, price down, out of stock), so you can react and later see patterns."}}]}</script>
+</head><body data-tool-id="ecommerce-price-tracker"><header class="masthead"><div class="wrap bar">
+<a class="brand" href="../../"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</a>
+<nav class="nav-links" aria-label="Main"><a href="../../">Tools</a><a href="../../guides/">Guides</a><a href="../../about/">About</a><a class="hide-sm" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All actors</a><a class="ghost hide-md" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">by Omar Eldeeb</a></nav>
+</div></header>
+<main>
+<div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Data Tooly</a> / <a href="../../guides/">Guides</a> / <a href="../../category/ecommerce-intelligence/">E-commerce Intelligence</a></nav></div>
+<article class="guide">
+<header class="hero guide-hero" style="padding-top:40px"><div class="wrap-narrow">
+<span class="eyebrow">Guide · E-commerce Intelligence</span>
+<h1>Competitor Price Monitoring: Scraper Setup and Cost</h1>
+<p class="lede">Set up competitor price monitoring with a scraper: a URL watchlist, a daily schedule, change-only rows, GTIN matching across stores, and cost per 1,000 checks.</p>
+<p class="updated">Published <time datetime="2026-10-20">October 20, 2026</time> · Updated <time datetime="2026-10-20">October 20, 2026</time> · By <a href="../../about/">Omar Eldeeb</a></p>
+</div></header>
+<div class="wrap-narrow">
+<aside class="guide-cta" aria-label="Free tool"><span class="gcta-k">Free query builder</span><p class="gcta-t">E-commerce price tracker — scrape product prices, stock and variants</p><p class="gcta-s">Free price tracker builder: paste Amazon, Walmart, Target or Shopify product URLs, preview price, was-price, stock and variants, then track drops daily on Apify.</p><a class="btn btn-primary" href="../../ecommerce-price-tracker/">Build the query — free <span class="arr">→</span></a></aside>
+<div class="prose guide-body">
+<p>Competitor price monitoring means checking the same competitor product pages on a schedule and recording every price and stock change. Build a watchlist of product URLs (or category pages), run a scraper daily, have it compare each product with the previous run, and keep only the rows that changed. Match products across stores by GTIN. At Apify&#39;s GOLD tier, re-checking an unchanged product costs $0.0002.</p>
+<p>This guide sets that up with <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro</a> on Apify, using real output from runs on 2026-10-18 and 2026-10-20. The method (watchlist, schedule, diff, match) works with any scraper.</p>
+<h2 id="step-1-decide-what-goes-on-the-watchlist">Step 1: decide what goes on the watchlist</h2>
+<p>You have two kinds of input, and most monitors use both:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Field</th>
+<th>Good for</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Product URLs</td>
+<td><code>detailsUrls</code></td>
+<td>Your direct competitors&#39; versions of your best sellers</td>
+<td>New products never show up</td>
+</tr>
+<tr>
+<td>Category, collection or search URLs</td>
+<td><code>listingUrls</code></td>
+<td>Spotting new products and range changes</td>
+<td>Rank shifts change which products you see</td>
+</tr>
+</tbody></table></div>
+<p>Start small. Twenty to fifty products that drive your revenue tell you more than 5,000 you&#39;ll never look at. Check that each store is on the actor&#39;s <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">supported-sites matrix</a>: Shopify and WooCommerce stores, <code>amazon.com</code>, <code>amazon.de</code>, Walmart, Target, John Lewis, M&amp;S, Aldi UK, Waitrose and <code>zalando.de</code> are supported; IKEA, other Amazon and Zalando storefronts and many more are best-effort; eBay, Home Depot, Lowe&#39;s, Costco, Etsy and Best Buy are not supported (each gets a status row saying why, and nothing beyond the start fee is charged).</p>
+<p>A watchlist input with both kinds, capped while you test:</p>
+<div class="code-block"><span class="code-lang">json</span><pre><code class="language-json">{
+  &quot;detailsUrls&quot;: [
+    { &quot;url&quot;: &quot;https://www.target.com/p/lego-botanicals-daisies-building-toy-for-kids-11508/-/A-94756752&quot; },
+    { &quot;url&quot;: &quot;https://www.walmart.com/ip/LEGO-Botanicals-11508/17091312501&quot; }
+  ],
+  &quot;listingUrls&quot;: [{ &quot;url&quot;: &quot;https://www.skullcandy.com/collections/headphones&quot; }],
+  &quot;maxItemsPerStartUrl&quot;: 3,
+  &quot;maxProductResults&quot;: 5,
+  &quot;monitorMode&quot;: true,
+  &quot;onlyChanges&quot;: true
+}</code></pre></div>
+<p><code>maxItemsPerStartUrl</code> caps each input, so one big category can&#39;t eat the run, and <code>maxProductResults</code> caps the whole run (raise both once it works). <code>proxyCountry</code> is optional: set it if a store shows you the wrong currency. I ran this input on 2026-10-20: the first run returned all five products as <code>new</code>, which is the baseline.</p>
+<h2 id="step-2-turn-on-monitor-mode">Step 2: turn on monitor mode</h2>
+<p>With <code>monitorMode</code>, the actor remembers every product between runs in a named key-value store (<code>ecommerce-product-monitor</code>) and adds a change verdict to each row. With <code>onlyChanges</code> (which switches monitor mode on), unchanged products aren&#39;t written to the dataset at all. They get a status row and are billed as a cheaper &quot;product checked&quot; event.</p>
+<p><code>changeType</code> is one of <code>new</code>, <code>price-down</code>, <code>price-up</code>, <code>back-in-stock</code>, <code>out-of-stock</code>, <code>changed</code> or <code>unchanged</code>. A product page that now returns 404 is reported as <code>removed</code> in the Status dataset.</p>
+<p>Two rules matter for a monitor:</p>
+<ol>
+<li><strong>The first run is the baseline.</strong> Every product comes back as <code>new</code>.</li>
+<li><strong>The saved state belongs to the exact list of input URLs</strong> (plus <code>proxyCountry</code>). Add or remove a URL and the next run starts a new baseline. So keep one saved task per watchlist, and change caps or schedule freely: those don&#39;t reset anything.</li>
+</ol>
+<h2 id="what-a-change-row-looks-like">What a change row looks like</h2>
+<p>I baselined Skullcandy&#39;s headphones collection on 2026-10-18 and re-ran the same input on 2026-10-20 with <code>onlyChanges</code>. Of the five products checked, three were unchanged (not written, billed as checks) and two changed. One of them, trimmed:</p>
+<div class="code-block"><span class="code-lang">json</span><pre><code class="language-json">{
+  &quot;recordType&quot;: &quot;product&quot;,
+  &quot;url&quot;: &quot;https://www.skullcandy.com/products/aviator-900-anc-headphones&quot;,
+  &quot;inputUrl&quot;: &quot;https://www.skullcandy.com/collections/headphones&quot;,
+  &quot;name&quot;: &quot;Aviator® 900 ANC&quot;,
+  &quot;price&quot;: 229.99,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;originalPrice&quot;: 299.99,
+  &quot;inStock&quot;: true,
+  &quot;sku&quot;: &quot;S6AVW-T740&quot;,
+  &quot;changeType&quot;: &quot;price-down&quot;,
+  &quot;changes&quot;: [&quot;price-down&quot;, &quot;original-price-changed&quot;, &quot;variant-price-changed&quot;],
+  &quot;previousPrice&quot;: 299.99,
+  &quot;priceChange&quot;: -70,
+  &quot;priceChangePct&quot;: -23.33,
+  &quot;previousSeenAt&quot;: &quot;2026-10-18T08:04:34.964Z&quot;,
+  &quot;changedVariants&quot;: [
+    { &quot;key&quot;: &quot;sku:S6AVW-T740&quot;, &quot;name&quot;: &quot;True Black&quot;, &quot;previousPrice&quot;: 299.99, &quot;price&quot;: 229.99, &quot;previousInStock&quot;: true, &quot;inStock&quot;: true }
+  ],
+  &quot;scrapedAt&quot;: &quot;2026-10-20T09:26:11.814Z&quot;
+}</code></pre></div>
+<p>The other changed row went the opposite way: Crusher ANC 2 moved from $169.99 to $239.99 (<code>price-up</code>, +41.18%), a sale ending. <code>originalPrice</code> appearing or disappearing is how you tell a promotion starting from a list-price change. The three unchanged products appear only in the Status dataset, with the reason:</p>
+<div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">&quot;changeType&quot;: &quot;unchanged&quot;, &quot;previousPrice&quot;: 229.99,
+&quot;errorDescription&quot;: &quot;Unchanged since the last run, so not output (onlyChanges). Billed as a product check (product-checked), ...&quot;</code></pre></div>
+<h2 id="step-3-match-the-same-product-across-stores">Step 3: match the same product across stores</h2>
+<p>Competitor monitoring gets useful when you can line up the same item at several retailers. Each product row carries <code>gtin</code>, <code>sku</code>, <code>mpn</code> and <code>brandName</code> when the page states them. In the runs behind this guide, Target, Walmart and several Shopify stores published GTINs, while none of 583 Amazon rows had one (Amazon rows usually carry <code>brandName</code>, and about a third had an <code>mpn</code>).</p>
+<p>GTINs are the reliable key, with one trap: the same barcode comes back in different lengths. On 2026-10-18 Target gave <code>0673419422000</code> and Walmart gave <code>673419422000</code> for the same LEGO set. A plain string comparison misses that match. Pad both to 14 digits:</p>
+<div class="code-block"><span class="code-lang">python</span><pre><code class="language-python">&quot;&quot;&quot;Match the same product across stores by GTIN and compare prices. pip install apify-client&quot;&quot;&quot;
+import os
+import re
+from collections import defaultdict
+
+from apify_client import ApifyClient
+
+
+def gtin14(code):
+    &quot;&quot;&quot;UPC-12, EAN-13 and GTIN-14 of the same item differ only by leading zeros.&quot;&quot;&quot;
+    digits = re.sub(r&quot;\D&quot;, &quot;&quot;, str(code or &quot;&quot;))
+    return digits.zfill(14) if 8 &lt;= len(digits) &lt;= 14 else None
+
+
+run = ApifyClient(os.environ[&quot;APIFY_TOKEN&quot;]).run(os.environ[&quot;RUN_ID&quot;])
+rows = [r for r in run.dataset().list_items(clean=True).items if r.get(&quot;recordType&quot;) == &quot;product&quot;]
+
+groups = defaultdict(list)
+for r in rows:
+    key = gtin14(r.get(&quot;gtin&quot;))
+    if key and r.get(&quot;price&quot;) is not None:
+        groups[key].append(r)
+
+print(f&quot;{len(rows)} products, {sum(1 for g in groups.values() if len({r['site'] for r in g}) &gt; 1)} matched across stores&quot;)
+for key, g in groups.items():
+    if len({r[&quot;site&quot;] for r in g}) &lt; 2:
+        continue
+    g.sort(key=lambda r: r[&quot;price&quot;])
+    print(f&quot;\nGTIN {key}  {g[0]['name'][:50]}&quot;)
+    for r in g:
+        print(f&quot;  {r['site']:&lt;11} {r['price']:&gt;7.2f} {r['currency']}  raw gtin={r['gtin']}  in stock={r['inStock']}&quot;)</code></pre></div>
+<p>Output for a run over Target&#39;s and Walmart&#39;s &quot;lego&quot; search pages (10 products each) on 2026-10-18:</p>
+<div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">20 products, 2 matched across stores
+
+GTIN 00673419422000  LEGO Botanicals Daisies Building Toy for Kids 1150
+  target         9.89 USD  raw gtin=0673419422000  in stock=True
+  walmart-us     9.89 USD  raw gtin=673419422000  in stock=True
+
+GTIN 00673419424301  LEGO Minifigures Shrek Series 1-Pack - Mystery Box
+  walmart-us     4.97 USD  raw gtin=673419424301  in stock=True
+  target         4.99 USD  raw gtin=0673419424301  in stock=True</code></pre></div>
+<p>Two matches out of 20 is normal for search pages: each store ranks different products first. For real monitoring, put the matched product URLs into <code>detailsUrls</code> so the same items are checked every time. When there&#39;s no GTIN, use <code>brandName</code> plus <code>mpn</code> (Walmart&#39;s LEGO rows had the set number there, for example <code>11508</code>), and review fuzzy title matches by hand.</p>
+<h2 id="step-4-schedule-it">Step 4: schedule it</h2>
+<p>Save the input as a task in Apify Console, then add a schedule. <a href="https://docs.apify.com/platform/schedules?fpr=v77kxu" target="_blank" rel="noopener">Apify schedules</a> take cron expressions, have a timezone setting, and handle daylight-saving shifts. <code>0 6 * * *</code> runs every day at 06:00 in the schedule&#39;s timezone, so the changes are waiting when you start work.</p>
+<p>Run one schedule per watchlist, and don&#39;t let two runs of the same list overlap: both would compare against the same stored state and could report the same change twice.</p>
+<p>To get the changes somewhere you&#39;ll see them, add an integration: Slack, Gmail, a webhook to your own endpoint, or Make/Zapier/n8n. The <a href="https://datatooly.xyz/guides/price-drop-alerts-email-slack/">price drop alerts guide</a> has a tested webhook handler that only messages you about drops above a threshold.</p>
+<h2 id="what-it-costs-per-1-000-checks">What it costs per 1,000 checks</h2>
+<p>The actor is pay per event. From the README pricing table (FREE and GOLD are Apify plan tiers; BRONZE and SILVER sit in between):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>FREE</th>
+<th>GOLD</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Product checked, unchanged (<code>onlyChanges</code>)</td>
+<td>$0.0012</td>
+<td>$0.0002</td>
+</tr>
+<tr>
+<td>Product scraped (new or changed row)</td>
+<td>$0.0048</td>
+<td>$0.0008</td>
+</tr>
+<tr>
+<td>Listing page scraped</td>
+<td>$0.0004</td>
+<td>$0.00021</td>
+</tr>
+<tr>
+<td>Actor start (per run, default 1 GB)</td>
+<td>$0.005</td>
+<td>$0.005</td>
+</tr>
+</tbody></table></div>
+<p>So <strong>1,000 unchanged checks cost $1.20 on FREE and $0.20 on GOLD</strong>, and 1,000 changed or new rows cost $4.80 and $0.80.</p>
+<p>The 2026-10-20 run above billed 1 start, 1 listing page, 2 products scraped and 3 products checked. On FREE: $0.005 + $0.0004 + 2 × $0.0048 + 3 × $0.0012 = <strong>$0.0186</strong>. On GOLD: $0.005 + $0.00021 + 2 × $0.0008 + 3 × $0.0002 = <strong>$0.00741</strong>.</p>
+<p>A worked month, assuming 1,000 Shopify products checked daily and 5% of them changing each day (an assumption; your rate will differ):</p>
+<ul>
+<li>Daily run on FREE: 950 × $0.0012 + 50 × $0.0048 + $0.005 = <strong>$1.385</strong>, about <strong>$41.55</strong> for 30 days.</li>
+<li>Daily run on GOLD: 950 × $0.0002 + 50 × $0.0008 + $0.005 = <strong>$0.235</strong>, about <strong>$7.05</strong> for 30 days.</li>
+<li>The baseline run bills every product as new: 1,000 × $0.0048 + $0.005 = $4.805 on FREE, $0.805 on GOLD.</li>
+</ul>
+<p>Add listing-page fees if you watch categories. Sites reached through residential proxies (IKEA, <code>amazon.co.uk</code> and others in the README&#39;s traffic table) also bill residential MB, and with <code>onlyChanges</code> an unchanged check still pays for the traffic it used, because the page was fetched. Apify&#39;s free plan gives $5 of usage every month with no credit card required, which covers testing a small watchlist. There&#39;s no separate free trial inside the actor.</p>
+<h2 id="during-black-friday-and-the-holiday-season">During Black Friday and the holiday season</h2>
+<p>Your monitor is most valuable when your baseline already exists. If you start now (late October), you&#39;ll have about four weeks of prices before Black Friday on Friday 27 November 2026, which is what you need to tell a real cut from a raised-then-lowered price. In the sale window, add a second, temporary schedule on the same task instead of editing the daily one, for example <code>0 */3 20-30 11 *</code> (every three hours, 20 to 30 November; 88 runs in <code>America/New_York</code>). Delete it in December. The <a href="https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/">holiday sales calendar</a> has the baseline start for each event, and <a href="https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/">comparing Black Friday prices across stores</a> covers the cross-retailer view through Google Shopping.</p>
+<h2 id="limits-worth-knowing">Limits worth knowing</h2>
+<ul>
+<li>Unsupported sites (eBay, Home Depot, Lowe&#39;s, Costco, Etsy, Allegro, Newegg, Best Buy and others in the matrix) can&#39;t be monitored by direct URL with this actor.</li>
+<li>Some listings are read on the first page only (IKEA, Lidl, Sainsbury&#39;s and others; see the README&#39;s Limitations). Keep those competitors on <code>detailsUrls</code>.</li>
+<li>A run can succeed with zero rows. With <code>onlyChanges</code> that&#39;s normal on a quiet day. Read the Status dataset or the <code>OUTPUT</code> record to tell &quot;nothing changed&quot; from &quot;blocked&quot;.</li>
+</ul>
+<p>Related: <a href="https://datatooly.xyz/guides/back-in-stock-alert-scraper/">back-in-stock alerts</a>, <a href="https://datatooly.xyz/guides/map-price-monitoring/">MAP violation monitoring</a>, and the free <a href="https://datatooly.xyz/ecommerce-price-tracker/">e-commerce price tracker query builder</a>, which assembles a monitor input you can paste into the actor.</p>
+<p><em>Disclosure: I built the actor and this site. The watchlist, schedule and GTIN matching work with any scraper.</em></p>
+<p>Sources: <a href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">E-commerce Product Scraper Pro README</a> (supported sites, monitor mode, pricing table), <a href="https://docs.apify.com/platform/schedules?fpr=v77kxu" target="_blank" rel="noopener">Apify docs: Schedules</a>, <a href="https://apify.com/pricing?fpr=v77kxu" target="_blank" rel="noopener">Apify pricing</a> (free plan), and actor runs on 2026-10-18 and 2026-10-20.</p>
+
+</div>
+<section class="prose guide-quick" aria-labelledby="quick-answers"><h2 id="quick-answers">Quick answers</h2>
+<h3>How often should I check competitor prices?</h3>
+<p>Daily is enough for most catalogs. Check every few hours only for fast-moving categories or during sale events such as Black Friday week, and go back to daily afterwards. More frequent checks mostly add cost and alerts about short-lived changes.</p>
+<h3>Is it legal to monitor competitor prices?</h3>
+<p>Collecting publicly displayed prices is common practice. This isn't legal advice: read each site's terms of service, don't collect personal data, and ask a lawyer if you're unsure. The actor's README has a short legality section along the same lines.</p>
+<h3>How do I match the same product across different online stores?</h3>
+<p>Use a barcode when the pages publish one: a UPC-12 on one site and an EAN-13 on another describe the same item once both are zero-padded to 14 digits (GTIN-14). Without a GTIN, fall back to brand plus manufacturer part number (MPN) or model number, and only then to a fuzzy title match you review by hand.</p>
+<h3>What's the difference between competitor price monitoring and a price comparison site?</h3>
+<p>A comparison site shows shoppers today's prices. Monitoring keeps your own history for a fixed list of competitor products and flags each change (price up, price down, out of stock), so you can react and later see patterns.</p>
+</section>
+<p class="guide-end"><a href="../../ecommerce-price-tracker/">Open the free E-commerce price tracker tool →</a></p>
+</div>
+</article>
+<div class="wrap-narrow"><aside class="run-cta" data-pos="guide-run" aria-labelledby="run-cta-t">
+<span class="gcta-k">Run it on Apify</span>
+<p class="rc-t" id="run-cta-t">Run it at scale with the ecommerce-product-scraper-pro actor</p>
+<p class="rc-s">Open the actor, paste an input built with the free <a href="../../ecommerce-price-tracker/">E-commerce price tracker</a> tool, and start the run.</p>
+<div class="cta-actions"><a class="btn btn-primary" href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener" data-cta="actor">Open the actor on Apify <span class="arr">→</span></a></div>
+
+<p class="rc-f">New Apify accounts start on the free plan: $5 of usage every month to spend in Apify Store, no credit card required. After that, it's pay-as-you-go.</p>
+</aside></div>
+<section class="section" style="padding:48px 0"><div class="wrap-narrow">
+<h2 class="h3">Related guides</h2>
+<div class="guide-groups"><div class="guide-group"><h3 class="gg-h">Black Friday &amp; Cyber Monday <span class="gg-n">5</span></h3><ul><li><a href="../../guides/black-friday-price-tracker/">Black Friday Price Tracker: Watch 2026 Prices Daily</a></li><li><a href="../../guides/spot-fake-black-friday-discounts/">Fake Black Friday Deals: Check the Real Discount</a></li><li><a href="../../guides/cyber-monday-deal-tracker/">Cyber Monday Price Tracker: Hourly Checks for Nov 30</a></li><li><a href="../../guides/thanksgiving-black-friday-price-drop-timeline/">When Do Black Friday Prices Drop? The 2026 Timeline</a></li><li><a href="../../guides/black-friday-google-shopping-price-comparison/">Compare Black Friday Prices Across Stores (Google Shopping)</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Sales calendar &amp; seasonal events <span class="gg-n">7</span></h3><ul><li><a href="../../guides/holiday-sales-calendar-price-tracking/">Retail Sales Calendar 2026-2027: When to Track Prices</a></li><li><a href="../../guides/christmas-price-tracker/">Christmas Price Tracker: When to Buy Gifts Cheapest</a></li><li><a href="../../guides/boxing-day-sales-price-tracker-uk/">Boxing Day Sales Tracker UK 2026: Prices in GBP</a></li><li><a href="../../guides/prime-day-price-tracker/">Prime Day Price Tracker: ASINs, Big Deal Days, 2027</a></li><li><a href="../../guides/white-friday-11-11-noon-amazon-uae-prices/">White Friday &amp; 11.11 Tracker: Noon and Amazon UAE Prices</a></li><li><a href="../../guides/ramadan-eid-sales-price-tracking/">Ramadan Sale Price Tracker 2027: Noon &amp; Amazon UAE</a></li><li><a href="../../guides/back-to-school-price-tracker/">Back to School Price Tracker: Tax Holidays &amp; Laptops</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Price monitoring &amp; alerts <span class="gg-n">5</span></h3><ul><li><a href="../../guides/price-drop-alerts-email-slack/">Price Drop Alerts to Slack or Email with a Scraper</a></li><li><a href="../../guides/back-in-stock-alert-scraper/">Back in Stock Alert Scraper: Products, Sizes, Colours</a></li><li><a href="../../guides/map-price-monitoring/">MAP Monitoring: Find Minimum Advertised Price Violations</a></li><li><a href="../../guides/amazon-price-history-without-keepa/">Amazon Price History Without Keepa: Build Your Own</a></li><li><a href="../../guides/scrape-product-prices-json-ld-python/">Scrape Product Prices with Python from JSON-LD</a></li></ul></div><div class="guide-group"><h3 class="gg-h">Retailers &amp; data types <span class="gg-n">6</span></h3><ul><li><a href="../../guides/amazon-price-scraper-asin/">Amazon Price Scraper: Prices by ASIN on Any Marketplace</a></li><li><a href="../../guides/walmart-target-price-scraper/">Walmart and Target Price Scraper: Search and Product Pages</a></li><li><a href="../../guides/grocery-price-tracker-scraper/">Grocery Price Tracker: Build a Basket Index in Python</a></li><li><a href="../../guides/scrape-product-variants-sizes-colors/">Scrape Product Variants: Sizes, Colors and Price per SKU</a></li><li><a href="../../guides/scrape-product-reviews-walmart-target-amazon/">Scrape Product Reviews from Walmart, Target and Amazon</a></li><li><a href="../../guides/switch-from-apify-ecommerce-scraping-tool/">Apify E-commerce Scraping Tool Alternative: Same Input</a></li></ul></div></div><div class="related"><a href="../../guides/shopify-products-json-pagination/">Shopify products.json Pagination: 250 Limit and the 25,000 Cap →</a><a href="../../guides/ai-share-of-voice-chatgpt-perplexity/">AI Share of Voice: Measure It in ChatGPT and Perplexity →</a><a href="../../guides/">All guides →</a></div>
+</div></section>
+<section class="section" style="padding:0 0 48px"><div class="wrap-narrow"><p class="disclaimer">Written by <a href="../../about/">Omar Eldeeb</a>, who also builds the tools and Apify actors mentioned here. Links to apify.com carry an affiliate parameter — see the <a href="../../about/#affiliate">disclosure</a>.</p></div></section>
+</main>
+<div class="slidein-live" aria-live="polite"><aside class="slidein" id="slidein" data-pos="slide-in" aria-labelledby="slidein-t" hidden>
+<button type="button" class="slidein-x" aria-label="Close this suggestion"><span aria-hidden="true">×</span></button>
+<p class="slidein-t" id="slidein-t">Run this exact query on Apify</p>
+<p class="slidein-s">Open the ecommerce-product-scraper-pro actor and paste the input from this page.</p>
+<a class="btn btn-primary slidein-go" href="https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu" target="_blank" rel="noopener">Open the actor <span class="arr">→</span></a>
+<p class="slidein-f">Free Apify plan: $5 of usage every month, no credit card required.</p>
+</aside></div>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div><div class="brand" style="margin-bottom:12px"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</div><p style="color:var(--muted);font-size:14px;max-width:34ch">Free micro-tools for developers, analysts &amp; researchers. The browser tools are free, no login. Each is powered by an Apify actor — free to start, then pay-as-you-go.</p></div>
+<div><h2 class="foot-h">Popular tools</h2><a href="../../company-hiring-signals/">Company Hiring Signals</a><a href="../../hacker-news-search/">Search Hacker News by keyword</a><a href="../../app-store-top-charts/">App Store Top Charts</a><a href="../../sec-edgar-search/">Search SEC EDGAR filings, financia</a><a href="../../reddit-search-builder/">Search Reddit by keyword or subred</a><a href="../../shopify-store-products/">See any Shopify store's products</a><a href="../../#tools" class="foot-accent">Browse all 29 tools →</a></div>
+<div><h2 class="foot-h">More</h2><a href="../../guides/">Guides</a><a href="../../about/">About &amp; disclosures</a><a href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All 29 actors on Apify →</a><a href="https://github.com/eldeebbomar" target="_blank" rel="noopener">GitHub</a></div>
+</div><div class="fine"><span>© Omar Eldeeb · Data Tooly</span><span class="mono">static site · no accounts · <a href="../../about/#privacy">Google Analytics</a></span></div></div></footer>
+<script src="../../assets/site.js?v=93e645d6" defer></script>
+</body></html>
