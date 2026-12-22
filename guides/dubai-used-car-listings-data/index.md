@@ -5,15 +5,24 @@
 - URL: https://datatooly.xyz/guides/dubai-used-car-listings-data/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-06-30
+- Updated: 2026-12-22
 - Free tool: [Gulf used-car listings — search & export](https://datatooly.xyz/gulf-used-car-search/)
 - Run this exact query on Apify: [Scrape used cars listed in Dubai](https://apify.com/constructive_calm/gulf-used-car-scraper/examples/uae-cars-dubai-city-listings?fpr=v77kxu)
 - Another example on Apify: [Scrape used cars across DubiCars and Dubizzle UAE](https://apify.com/constructive_calm/gulf-used-car-scraper/examples/uae-cars-whole-market-both-platforms?fpr=v77kxu)
 - Tags: webscraping, datascience, api, automotive
 
-If you need **Dubai used car listings data** — make, model, year, price, mileage, location, and dealer for thousands of vehicles — the good news is that the major Gulf marketplaces are far friendlier to extraction than most modern web apps. The listings render server-side, and the detail pages carry structured data you can parse without a headless browser. This post walks through the actual shape of that data on DubiCars and Dubizzle Motors, with a runnable example you can adapt today.
+Dubai used car listings data (make, model, year, price, mileage, location and dealer) comes mainly from DubiCars and Dubizzle Motors. DubiCars detail pages carry schema.org JSON-LD, and Dubizzle Motors is a Next.js site whose pages embed their data in a `__NEXT_DATA__` script. Both now block plain HTTP clients, so extraction needs browser-grade requests.
 
-I've spent time poking at all three. Here's what's true, what's easy, and where you'll hit a wall.
+I've spent time poking at DubiCars, YallaMotor and Dubizzle Motors. Here's what's true, what's easy, and where you'll hit a wall.
+
+| | DubiCars | Dubizzle Motors |
+|---|---|---|
+| Type | Dedicated car portal | General classifieds, Next.js app |
+| Where the data is | JSON-LD on detail pages, server-rendered listing grid | `__NEXT_DATA__` JSON |
+| Main fields | Price in AED, year, mileage in km, emirate, regional spec, dealer | The listing objects under `props.pageProps` |
+| Plain HTTP request on 22 December 2026 | HTTP 403, Cloudflare "Just a moment..." page | HTTP 200 with a "Pardon Our Interruption" page and no listings |
+
+Checked on 22 December 2026: from a home connection, neither site returned listing data to a plain HTTP client. The parsing code below applies to the page HTML once you have it, for example saved from a browser.
 
 ## The landscape: three platforms, three data shapes
 
@@ -130,7 +139,7 @@ extractVehicle(target)
   });
 ```
 
-Run it against a detail URL and you get a clean object. The pattern is deliberately defensive: malformed JSON-LD blocks are skipped, both `@graph` and bare-object forms are handled, and missing fields come back as `null` instead of throwing. That matters at scale, because no marketplace annotates every listing identically.
+Run it against a detail URL and, if the site returns the real page, you get a clean object. If the request is blocked, the script stops with `Extraction failed: HTTP 403`. The pattern is deliberately defensive: malformed JSON-LD blocks are skipped, both `@graph` and bare-object forms are handled, and missing fields come back as `null` instead of throwing. That matters at scale, because no marketplace annotates every listing identically.
 
 ## When there's no JSON-LD: read the embedded state
 
@@ -145,7 +154,7 @@ function extractNextData(html) {
 }
 ```
 
-The honest catch: **Dubizzle sits behind a WAF.** Plain datacenter requests get challenged or blocked, and naive `fetch` calls are often detected by their TLS fingerprint, headers notwithstanding. Reaching it reliably needs a request library that mimics a real browser's TLS handshake plus residential or well-rotated proxies, and a respectful crawl rate. DubiCars is far more forgiving — start there if you're learning.
+The honest catch: **Dubizzle sits behind a WAF.** Plain datacenter requests get challenged or blocked, and naive `fetch` calls are often detected by their TLS fingerprint, headers notwithstanding. Reaching it reliably needs a request library that mimics a real browser's TLS handshake plus residential or well-rotated proxies, and a respectful crawl rate. DubiCars is not an easier start: on 22 December 2026 its used-car listing page returned HTTP 403 with a Cloudflare challenge to a plain client.
 
 A few ground rules regardless of platform: keep concurrency low, cache pages you've already fetched, identify yourself honestly in your User-Agent where reasonable, and check each site's terms before you collect at volume.
 
@@ -154,18 +163,18 @@ A few ground rules regardless of platform: keep concurrency low, cache pages you
 Selector drift, WAF challenges, proxy rotation, and bilingual (English/Arabic) field normalization add up. If you just want the data, I built two things to skip the maintenance:
 
 - A free **[Gulf Used Car query builder](https://datatooly.xyz/gulf-used-car-search/)** that lets you pick a platform and preview the output shape before you commit to anything. (It's a query/preview builder — it doesn't scrape live in your browser.)
-- The **[Gulf Used Car Scraper](https://apify.com/constructive_calm/gulf-used-car-scraper?fpr=v77kxu)** on Apify, which handles DubiCars and Dubizzle Motors end to end — JSON-LD parsing, `__NEXT_DATA__` extraction, the WAF handling, and normalized output. It's free to start, then pay-as-you-go.
+- The **[Gulf Used Car Scraper](https://apify.com/constructive_calm/gulf-used-car-scraper?fpr=v77kxu)** on Apify, which handles DubiCars and Dubizzle Motors end to end — JSON-LD parsing, `__NEXT_DATA__` extraction, the WAF handling, and normalized output. It's pay-per-event. Apify's free plan includes $5 of usage a month, no credit card required.
 
 *Disclosure: I build and maintain both tools, and the Apify link is an affiliate link.*
 
 ## Wrapping up
 
-The reason **Dubai used car listings data** is approachable comes down to one thing: these marketplaces publish structured data on purpose. Read the JSON-LD when it's there, fall back to `__NEXT_DATA__` when it isn't, write defensive parsers that tolerate missing fields, and treat Dubizzle's WAF with respect. Start with the runnable script above against DubiCars, and you'll have normalized listings flowing in an afternoon.
+The reason **Dubai used car listings data** is approachable comes down to one thing: these marketplaces publish structured data on purpose. Read the JSON-LD when it's there, fall back to `__NEXT_DATA__` when it isn't, write defensive parsers that tolerate missing fields, and plan for blocking on both sites. When checked on 22 December 2026, neither DubiCars nor Dubizzle Motors returned listings to a plain HTTP client, so solve page access first and then apply the parsing code above.
 
 ## Related guides
 
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)

@@ -4,7 +4,7 @@
 
 - URL: https://datatooly.xyz/category/patents-ip/
 - Tools: 1 (0 live, 1 query builder)
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 
 ## Tools
 

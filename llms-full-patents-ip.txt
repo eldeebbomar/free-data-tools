@@ -1,0 +1,268 @@
+# Data Tooly — Patents & IP
+
+> 2 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/google-patents-search-builder/
+
+# Search Google Patents by company, inventor, or keyword — the structured way
+
+> Google Patents search lets you query 100+ patent offices (USPTO, EPO, WIPO, JPO, CNIPA) by keyword, assignee/company, inventor, CPC classification, or date. The free site is ideal for reading single patents but caps its CSV download at the first 1,000 results per query. For bulk, repeatable landscape work, use a structured query builder plus a server-side export pipeline.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Patents & IP](https://datatooly.xyz/category/patents-ip/)
+- URL: https://datatooly.xyz/google-patents-search-builder/
+- Backing Apify actor: [google-patents-intelligence](https://apify.com/constructive_calm/google-patents-intelligence?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Search AI patents by keyword across US and EU offices](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-ai-patents-keyword-search-us-ep?fpr=v77kxu)
+- Another example on Apify: [Pull a company's granted US patent portfolio by assignee](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-company-portfolio-sweep-by-assignee?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [How to Export Google Patents to CSV (Honest Guide to Every Real Path)](https://datatooly.xyz/guides/export-google-patents-to-csv/)
+
+Compose a precise patent query — by keyword, assignee (company), or inventor — and see an example of the clean, structured records the actor returns: titles, assignees, filing/grant dates, citation counts, and legal status across USPTO, EPO, WIPO and 100+ offices.
+
+## Key takeaways
+
+- Google Patents indexes 120+ million patent publications from 100+ offices worldwide, including USPTO, EPO, WIPO, JPO and CNIPA, with machine-translated full text.
+- Google's built-in Download (CSV) button is documented to return only the top 1,000 results of any single query, and fewer may be returned.
+- For bulk access, Google publishes the Google Patents Public Datasets on BigQuery, which need SQL and a Google Cloud project. We found no documented search API for patents.google.com itself.
+- Search by company uses the assignee: operator, search by inventor uses inventor:, and both can be stacked with keyword, CPC, country and before:/after: date filters.
+- Because Google Patents does not send a permissive CORS header, browsers block other sites from reading its results — so this free tool is an honest query builder + sample-data preview, not a live scraper.
+- Google Patents' native CSV omits abstracts, full claims, citations and legal status. Those omitted fields are exactly what IP analysts need, so enriched server-side extraction is usually required.
+- BigQuery on-demand queries are free for the first 1 TiB per month, then $6.25 per TiB, but you must write SQL to use the patent data.
+
+## How it works
+
+### 1. Compose the right query
+
+Patent search is fiddly — keyword vs. assignee vs. inventor each behave differently. This builder produces a clean, valid run configuration you can copy and run instantly.
+
+### 2. See what you'll get
+
+The sample shows the actual fields the actor returns per patent: title, abstract, assignee, filing/publication/priority dates, legal status, claims count, and backward/forward citation counts — not just a link.
+
+### 3. Run it across 100+ patent offices
+
+Google Patents Intelligence covers USPTO, EPO, WIPO, JPO, CNIPA, KIPO and more in one query, with deep enrichment and a monitor mode for new filings by a competitor or in a CPC class.
+
+## How to use it
+
+1. **Pick your search dimension** — Choose how to search Google Patents: by keyword, company/assignee, inventor, CPC classification, or a combination. Enter the exact terms (e.g. assignee:"Acme Corp", inventor:"Jane Doe", a keyword phrase, or a CPC code).
+2. **Add filters to scope the query** — Narrow the result set with country/office filters (US, EP, WO, JP, CN), a priority- or publication-date range via before:/after:, and patent status. Tight scoping keeps each query under the 1,000-row native cap and produces cleaner landscapes.
+3. **Build the structured query and preview fields** — The free builder assembles a valid run configuration and previews the structured output fields (title, assignee, inventor, dates, IDs, and enriched fields) using sample data, since Google Patents' lack of CORS prevents a live in-browser fetch.
+4. **Review the sample-data preview** — Inspect the previewed rows to confirm the fields and shape match what your analysis needs before committing to a real run. Adjust operators or filters and rebuild until the structure is right.
+5. **Run live and export** — Hand the same config to the Google Patents Intelligence actor to run live across 100+ offices, deep-enrich each record with citations, legal status and claims, paginate past the 1,000 cap, and export to CSV, JSON, Excel, or API.
+
+## Example output
+
+Real output captured on December 22, 2026 from the google-patents-intelligence actor. Your results will differ.
+
+| title | assigneeCurrent | patentId | filingDate | grantDate |
+| --- | --- | --- | --- | --- |
+| Intelligent automated assistant | Apple Inc | US12165635B2 | 2022-04-28 | 2024-12-10 |
+| Artificial intelligence based channel state information framework | Apple Inc | US12088380B2 | 2021-11-19 | 2024-09-10 |
+| Generating a customized machine-learning model to perform tasks using artificial intelligence | Apple Inc | EP3791338B1 | 2019-05-07 | 2023-12-27 |
+| Artificial intelligence controller that procedurally tailors itself to an application | Apple Inc | US20240135251A1 | 2023-12-20 |  |
+| Channel estimation using artificial intelligence | Apple Inc | US12452109B2 | 2021-06-07 | 2025-10-21 |
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "search",
+  "maxResults": 50,
+  "enrichmentDepth": "deep"
+}
+```
+
+## Key facts
+
+- Google Patents includes over 120 million patent publications from more than 100 patent offices around the world. (Source: [Google Patents Help: coverage](https://support.google.com/faqs/answer/7049585))
+- Google Patents' built-in Download (CSV) feature returns only the top 1,000 results of a query, and Google notes fewer than 1,000 may be returned. (Source: [Google Patents Help: downloading results](https://support.google.com/faqs/answer/7049588))
+- Google publishes its patent data in bulk as the Google Patents Public Datasets on BigQuery, which you query with SQL. (Source: [google/patents-public-data on GitHub](https://github.com/google/patents-public-data))
+- BigQuery on-demand queries are free for the first 1 TiB per month, then cost $6.25 per TiB. (Source: [Google Cloud: BigQuery pricing](https://cloud.google.com/bigquery/pricing))
+- Google Patents supports AND, OR and a minus sign to exclude terms. Its proximity operators (NEAR, ADJ, WITH, SAME) affect how results are ranked, not which results match. (Source: [Google Patents Help: search syntax](https://support.google.com/faqs/answer/7049475))
+
+## FAQ
+
+### Does Google Patents have an API?
+
+We found no documented public API for searching patents.google.com. For bulk access, Google publishes the Google Patents Public Datasets on BigQuery, which need SQL and a Google Cloud project (free for the first 1 TiB of queries per month, then $6.25 per TiB). For search and export without SQL, people use a scraping actor or a third-party API that returns structured JSON or CSV per query.
+
+### How do I export Google Patents results to CSV?
+
+On a Google Patents results page there is a Download (CSV) button, but Google documents it as returning only the top 1,000 results, and it includes limited columns (title, assignee, inventor, dates, IDs) without claims, citations, or legal status. For larger or enriched exports, split queries under 1,000 rows or run a dedicated pipeline that paginates and structures every field.
+
+### How do I search Google Patents by company or assignee?
+
+Use the assignee: operator, e.g. assignee:"Apple Inc", or the Assignee field in advanced search (it autocompletes). Assignee names are not normalized, so one company can appear under several spellings, subsidiaries, and acquisitions. Robust patent search by assignee means searching multiple name variants and deduplicating by patent family before exporting.
+
+### How do I search Google Patents by inventor?
+
+Use inventor:"First Last" in the search box or the Inventor field in advanced search. Combine it with assignee, keyword and date filters, e.g. inventor:"Jane Doe" assignee:"Acme" after:priority:20200101. Inventor names have spelling variants and homonyms, so verify hits against assignee and CPC classification before treating an inventor portfolio as complete.
+
+### Why can't a website search Google Patents live in my browser?
+
+Google Patents' query endpoint does not send a permissive Access-Control-Allow-Origin header for third-party origins, so the browser blocks JavaScript on another site from reading the response. This free tool is honest about it: it builds a valid query config and previews the structured fields with sample data, while the actual live fetch runs server-side in the paid actor.
+
+### What is the best Google Patents API alternative for bulk download?
+
+If you need more than 1,000 rows, multiple offices, or fields Google's CSV omits (claims, forward/backward citations, legal status), the practical alternatives are the BigQuery public dataset (SQL-based) or a server-side extraction actor that runs the search, paginates, enriches each record, and exports CSV/JSON/Excel/API. The actor route avoids SQL and returns analysis-ready rows.
+
+### How many results can you download from Google Patents at once?
+
+Google's built-in CSV download returns only the top 1,000 results of any single query, and Google notes fewer may be returned. The web UI itself also caps pagination at roughly 100 pages of 10 results. To capture more, narrow the query into sub-1,000 slices (by year, country, or CPC) and merge them, or use a pipeline that paginates beyond the cap into one deduplicated export.
+
+### Does Google Patents cover non-US patents like EPO, WIPO, and CNIPA?
+
+Yes. Google Patents indexes 100+ patent-issuing authorities, including the USPTO (US), EPO (European), WIPO (PCT/WO), JPO (Japan) and CNIPA (China), with machine-translated full text for many. For cross-office competitive intelligence, search by patent family rather than single publications so the same invention filed in several offices is counted once.
+
+### Is scraping Google Patents allowed?
+
+Google Patents is a public-facing site and the underlying patents are government-published. Many teams extract it for research and competitive intelligence, but you should review Google's Terms of Service, rate-limit requests, and avoid overloading the service. A managed actor with proxy rotation and polite pacing reduces the operational and compliance burden versus ad-hoc scripts.
+
+### What fields does Google Patents' CSV miss that analysts need?
+
+The native CSV gives title, assignee, inventor, key dates and patent numbers, but typically omits the abstract, full claims, forward/backward citations, current legal status (granted/expired/lapsed), CPC detail, and family members. Those omitted fields are exactly what IP analysts use to judge patent strength, freedom-to-operate, and white space, so enriched extraction is usually required for real analysis.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [Clinical trials search](https://datatooly.xyz/clinical-trials-search/)
+- [Peptide market intel](https://datatooly.xyz/peptide-market-intel-tool/)
+- [Fantasy Premier League data](https://datatooly.xyz/fpl-intelligence-tool/)
+
+---
+
+Source: https://datatooly.xyz/guides/export-google-patents-to-csv/
+
+# How to Export Google Patents to CSV (Honest Guide to Every Real Path)
+
+> A precise, no-hype guide to exporting Google Patents search results to CSV — the built-in 1,000-row cap, the BigQuery bulk path, and why browser scraping fails.
+
+- URL: https://datatooly.xyz/guides/export-google-patents-to-csv/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-05-31
+- Updated: 2026-12-22
+- Free tool: [Search Google Patents by company, inventor, or keyword — the structured way](https://datatooly.xyz/google-patents-search-builder/)
+- Run this exact query on Apify: [Bulk-export basic patent metadata](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-cheap-basic-bulk-metadata-export?fpr=v77kxu)
+- Another example on Apify: [Search AI patents by keyword across US and EU offices](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-ai-patents-keyword-search-us-ep?fpr=v77kxu)
+- Tags: python, api, datascience, tutorial
+
+Google Patents can export search results to CSV with its built-in Download (CSV) link, but only the top 1,000 results. For more, query the `patents-public-data.patents.publications` table in BigQuery, which needs SQL and a Google Cloud project; the first 1 TiB of query data each month is free. Google Patents has no public REST API.
+
+Let me start with the single most important thing, because it shapes every decision below:
+
+> **Google Patents has no public REST API.** There is no documented, supported HTTP endpoint you can hit to query patents programmatically. This is the root cause of nearly every frustration people run into.
+
+| Path | Row limit | What it needs | Cost |
+|---|---|---|---|
+| Download (CSV) link | Top 1,000 results | A browser | Free |
+| BigQuery `patents-public-data` | None | SQL and a Google Cloud project | First 1 TiB of query data a month free, then $6.25 per TiB (US on-demand rate, checked 22 December 2026) |
+| Server-side scraper | Depends on the tool | Your own backend or a hosted scraper | Hosting or per-result fees |
+| `fetch()` from another website | Doesn't work | — | Blocked by CORS |
+
+With that established, here are the three real paths, from simplest to most powerful.
+
+## Path 1: The built-in CSV download (fast, but capped at 1,000)
+
+Google Patents *does* have an export button, and for small jobs it's perfect. Run a search at [patents.google.com](https://patents.google.com), then look for the **Download (CSV)** link near the results.
+
+It works. But it has a hard ceiling:
+
+> **The built-in CSV export returns only the top 1,000 results.** If your query matches 40,000 patents, you get the first 1,000 by relevance and nothing more.
+
+The exported columns are also fairly thin — typically id, title, assignee, inventor, priority/filing/publication/grant dates, and result link. You do **not** get the abstract, the claims text, the full citation graph, or detailed legal-status events. For a quick competitor snapshot, this is fine. For analysis, it's a teaser.
+
+A practical tip: tighten your query so the 1,000 you get are the 1,000 you want. Combine fields:
+
+```
+(assignee:"Tesla") AND (inventor:"Straubel") AND before:priority:20200101
+```
+
+Google Patents supports field-qualified search — `assignee:`, `inventor:`, `before:`/`after:` with `priority`/`filing`/`publication`, country codes, CPC classifications, and free text. Narrowing first is the difference between a useful 1,000-row export and a useless one.
+
+## Path 2: BigQuery — the only Google-supported bulk path
+
+When 1,000 rows isn't enough, there is exactly one path Google itself supports for bulk patent data, and it's a good one: the **`patents-public-data`** dataset on Google BigQuery.
+
+This is a genuinely first-class resource. The main table, `patents-public-data.patents.publications`, contains bibliographic information on tens of millions of patent publications worldwide, with structured fields for assignees, inventors, titles, abstracts, claims, CPC/IPC classifications, citations, and priority/filing/publication dates — far richer than the CSV button.
+
+Two things to know before you commit:
+
+1. **It requires SQL.** There's no point-and-click here. You write queries.
+2. **Pricing is generous but real.** On-demand BigQuery gives you the **first 1 TiB of query data processed free every month**; beyond that, queries are billed per TiB scanned (on-demand US pricing is $6.25/TiB — check the [official BigQuery pricing page](https://cloud.google.com/bigquery/pricing) for the rate that applies to you). The patents tables are large, so a careless `SELECT *` can chew through your free tier in a single query. Always select only the columns you need and filter early.
+
+Here's a real, runnable example. It pulls US patents matching an assignee, flattens the repeated fields (titles and assignees are nested arrays in this schema), and writes a clean CSV. You'll need a Google Cloud project and `pip install google-cloud-bigquery pandas db-dtypes`.
+
+```python
+from google.cloud import bigquery
+
+client = bigquery.Client(project="your-gcp-project-id")
+
+# title_localized and assignee_harmonized are REPEATED records, so UNNEST them.
+# Filter by country and date FIRST to limit the bytes scanned (and the cost).
+query = """
+SELECT
+  pub.publication_number,
+  title.text          AS title,
+  assignee.name       AS assignee,
+  pub.filing_date,
+  pub.publication_date,
+  pub.grant_date
+FROM `patents-public-data.patents.publications` AS pub,
+  UNNEST(pub.title_localized)      AS title,
+  UNNEST(pub.assignee_harmonized)  AS assignee
+WHERE pub.country_code = 'US'
+  AND title.language = 'en'
+  AND assignee.name LIKE '%TESLA%'
+  AND pub.filing_date BETWEEN 20150101 AND 20231231
+"""
+
+# Dry run FIRST — see how many bytes this will scan before you pay a cent.
+dry = client.query(query, job_config=bigquery.QueryJobConfig(dry_run=True))
+print(f"This query will scan {dry.total_bytes_processed / 1e9:.2f} GB")
+
+# If that looks acceptable, run it for real.
+df = client.query(query).to_dataframe()
+df.to_csv("tesla_patents.csv", index=False)
+print(f"Exported {len(df)} rows to tesla_patents.csv")
+```
+
+The `dry_run` step is the habit that saves your bill. It returns the exact byte count *without* running the query, so you always know the cost before you spend it. Dates in this dataset are stored as integers in `YYYYMMDD` form (e.g. `20150101`), which trips up newcomers — note the comparison style above.
+
+BigQuery is the right answer for academic analysis, large-scale landscaping, and anything where you control a GCP project and are comfortable with SQL. Its main downsides: the SQL learning curve for the nested schema, and the fact that some legal-status events and full citation context require joining additional tables.
+
+## Path 3 (the one people *expect* to work): browser scraping — and why it doesn't
+
+This is where most tutorials go wrong, so let me be precise.
+
+Google Patents search is powered internally by an XHR endpoint (the one your browser hits as you type a query). The intuitive idea is: "I'll just `fetch()` that endpoint from a little web page and read the JSON." It feels like it should work. It does not, and here's the exact reason:
+
+> **The query endpoint does not send a permissive CORS header.** A browser running on any other origin cannot read the response — the browser blocks it before your JavaScript ever sees the data.
+
+This isn't a bug you can header-hack around from client-side JS; CORS is enforced by the browser, not the server. So a pure in-browser scraper served from your own domain is a dead end. Combined with "no public REST API," this is why client-side patent tools can only ever *build* a query and show you a curated sample — a browser on another origin can't read live results, so the fetch has to happen server-side.
+
+To actually fetch results at scale you need a **server-side** process (your own backend, a cloud function, or a hosted scraper) that makes the request without a browser's CORS enforcement, handles pagination, parses the response, and respects rate limits. That's real work, and it's the gap the two tools below fill.
+
+## Tying it together: a builder + a scraper
+
+If you just need to construct a precise query and preview what the data looks like — without writing SQL or standing up a backend — the free [Google Patents Search Builder](https://datatooly.xyz/google-patents-search-builder/) lets you compose searches by assignee, inventor, and keyword and see a real sample of the structured output. Because of the CORS reality above, it's honest about what it is: a **query builder with a real sample preview**, not a live in-browser scraper. It's a great way to nail your query before you spend BigQuery bytes or kick off a larger run.
+
+When you need the full export — thousands of rows, across 100+ patent offices, *with* the fields the built-in CSV omits — the [Google Patents Intelligence actor on Apify](https://apify.com/constructive_calm/google-patents-intelligence?fpr=v77kxu) (disclosure: I build it, and the free Search Builder above) runs the live search server-side and returns the citation graph, legal status, and claims count as CSV, JSON, Excel, or an API endpoint. It's the do-this-at-scale option for the cases where the 1,000-row cap bites and you'd rather not maintain SQL pipelines or your own scraping infrastructure.
+
+## Which path should you pick?
+
+- **A quick competitor snapshot, under 1,000 results?** Use the built-in CSV button. Narrow your query first.
+- **Large-scale analysis and you know SQL?** BigQuery's `patents-public-data` is the gold standard. Dry-run every query.
+- **Thousands of enriched rows without SQL or servers?** A hosted scraper is the pragmatic choice.
+
+A closing note on doing this responsibly: scraping any site, Google Patents included, lives under its Terms of Service and applicable law. For bulk needs, the BigQuery dataset is the explicitly Google-supported route and the cleanest one to stand behind — prefer it when SQL is on the table, and keep request volumes reasonable when you don't. Build the right query once, and the export takes care of itself.
+
+## Related guides
+
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+- [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)

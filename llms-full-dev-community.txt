@@ -1,0 +1,1187 @@
+# Data Tooly — Dev & Community
+
+> 6 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/hacker-news-search/
+
+# Search Hacker News by keyword — live, with points and comments
+
+> The Hacker News search API is the public Algolia-powered endpoint at hn.algolia.com/api/v1, which full-text-searches every HN story, comment, Ask/Show HN and poll with no key and no auth. This page runs it live in your browser — type a keyword and get real matching stories with points, comments, author and date, plus tag, sort and minimum-points filters.
+
+- Type: Live tool (fetches real data in your browser)
+- Category: [Dev & Community](https://datatooly.xyz/category/dev-community/)
+- URL: https://datatooly.xyz/hacker-news-search/
+- Backing Apify actor: [hacker-news-scraper](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
+- Another example on Apify: [Search Hacker News stories within a date range](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-date-ranged-research-corpus?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [The Hacker News Search API: Free, No-Key, and Surprisingly Powerful](https://datatooly.xyz/guides/hacker-news-search-api/)
+- More guides: [HN Algolia API Reference: Search, Tags, Filters, Limits](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/)
+- More guides: [Get All Comments for a Hacker News Story with the API](https://datatooly.xyz/guides/hacker-news-api-get-all-comments/)
+- More guides: [Hacker News Firebase API vs Algolia: Which One to Use](https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/)
+- More guides: [Search Hacker News by Date Range or Points (API)](https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/)
+
+Type a keyword and search Hacker News live, right here in your browser — real matching stories with points, comments, author, and date. Filter by type, sort by relevance or date, set a minimum score. Free, no login, no API key.
+
+## Key takeaways
+
+- This tool is genuinely live: it queries the public HN Algolia API directly from your browser (CORS-open, no key) and returns real, current results — not a cached sample.
+- The HN search API has two endpoints: /search (sorted by relevance, then points, then comments) and /search_by_date (newest first). Both are free, no API key, no auth.
+- Filter by tag (story, comment, ask_hn, show_hn, poll, front_page, author_X) and by numericFilters (points, num_comments, created_at_i Unix timestamp).
+- The HN Search API allows 10,000 requests per hour from one IP address and pages only through the first 1,000 results of a query: fine for ad-hoc search, a wall for scale.
+- Use the Firebase API for raw/real-time front-page and item data; use Algolia for keyword search and full comment trees — most projects combine both.
+- For scale, monitoring, full nested comment trees, user profiles and the monthly Who-is-hiring parser, the Hacker News Scraper actor (free to start, then pay-as-you-go) handles pagination, retries and CSV/JSON/API export.
+
+## How it works
+
+### 1. Real Hacker News results, live
+
+This searches the public HN Algolia API directly from your browser — the same index that powers hn.algolia.com — so what you see is live, not a fixed sample. Points, comment counts, author and date come straight from the API.
+
+### 2. Filter the way researchers do
+
+Scope to Stories, Comments, Ask HN or Show HN; sort by relevance or newest; set a minimum score to cut to front-page-worthy items. Great for tracking a launch, a competitor, or sentiment on a topic.
+
+### 3. Go deep + at scale with the actor
+
+The Hacker News Scraper actor adds 9 modes — top/new/best, full nested comment trees, a user's whole history, and an auto-parser for the monthly 'Who is hiring?' thread — plus date/score/domain filters and JSON/CSV/API export.
+
+## How to use it
+
+1. **Type your keyword** — Enter a search term in the box above — a product name, company, technology, or topic. The tool queries the public HN Algolia API directly from your browser the moment you submit.
+2. **Pick a tag filter** — Narrow to stories, comments, Ask HN, or Show HN using the tag control. This maps to the API's tags parameter (story, comment, ask_hn, show_hn) so you only see the content type you care about.
+3. **Choose relevance or date sort** — Switch between relevance (the /search endpoint, ranked by points and comments) and newest-first (the /search_by_date endpoint). Use date sort when you are monitoring fresh mentions.
+4. **Set a minimum points floor** — Use the min-points filter to hide low-signal posts. This applies the API's numericFilters=points>N constraint so only stories above your threshold appear.
+5. **Scale up with the actor** — When you need full comment trees, user profiles, the Who-is-hiring parser, or thousands of rows exported to CSV/JSON/API, switch to the Hacker News Scraper actor — free to start, then pay-as-you-go, with pagination and retries handled for you.
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "search",
+  "maxItems": 30
+}
+```
+
+## Key facts
+
+- The HN search API exposes two endpoints: /search (sorted by relevance, then points, then number of comments) and /search_by_date (most recent first). (Source: [HN Search API documentation](https://hn.algolia.com/api))
+- The HN Search API allows 10,000 requests per hour from a single IP address, and pages only through the first 1,000 results of a query. (Source: [HN Search API documentation](https://hn.algolia.com/api))
+- The HN Search API answers read-only searches without an API key or login. (Source: [HN Search API documentation](https://hn.algolia.com/api))
+- Supported tag filters include story, comment, ask_hn, show_hn, poll, front_page, and author_USERNAME / story_ID prefixes. (Source: [HN Search API documentation](https://hn.algolia.com/api))
+- The December 2026 "Ask HN: Who is hiring?" thread had 318 top-level comments on 22 December 2026. The five threads before it had between 265 and 319. (Source: [Hacker News: December 2026 thread](https://news.ycombinator.com/item?id=50716606))
+- The Hacker News Scraper actor supports 9 modes. The first 10 events of every run are free, then it is pay-as-you-go. (Source: [Hacker News Scraper on Apify](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu))
+
+## FAQ
+
+### Does the Hacker News search API require an API key?
+
+No. The public HN search API, powered by Algolia at hn.algolia.com/api/v1, needs no API key and no authentication for read-only search. You can call /search or /search_by_date directly with a query string and tags. That is exactly what the live tool on this page does — it hits the endpoint from your browser with no credentials. For heavy or scheduled extraction you still need your own infrastructure for pagination, retries and rate-limit handling.
+
+### What is the rate limit on the HN Algolia API?
+
+The API documentation sets the limit at 10,000 requests per hour from a single IP address. Separately, each query pages only through its first 1,000 results. That is generous for interactive search, but to collect more than 1,000 matches you have to split the query, for example into date ranges with created_at_i.
+
+### How do I search Hacker News by keyword?
+
+Call GET hn.algolia.com/api/v1/search?query=YOUR_KEYWORD for relevance-ranked results, or /search_by_date?query=YOUR_KEYWORD for newest-first. Add &tags=story to limit to stories, &tags=comment for comments, or &tags=ask_hn / show_hn for those threads. Add numericFilters=points>100 to set a floor. The live tool above wraps all of this in a form, so you can type a keyword and pick filters without writing any code.
+
+### Is this tool actually live or just a sample?
+
+It is genuinely live. The tool fetches results from the public HN Algolia API in your own browser at the moment you search, so what you see is the current index, including stories posted minutes ago. There is no cached snapshot and no fixed sample set. The HN endpoint returns permissive CORS headers, which is what allows a static page to call it directly client-side.
+
+### What is the difference between the HN Firebase API and the Algolia API?
+
+They serve different jobs. The official Firebase API (hacker-news.firebaseio.com) gives raw items and real-time front-page/new streams via server-sent events, but has no search. The Algolia API adds full-text search, tag filtering and numeric filters, and returns an item's full comment tree in one call. Most projects combine both: Algolia to find stories by keyword, then Algolia /items/:id to pull the whole discussion.
+
+### Can I filter HN search by points, date, or author?
+
+Yes. Use numericFilters to set thresholds: points>100, num_comments>50, or created_at_i ranges using Unix timestamps for date windows. Use the author_USERNAME tag to limit to one submitter (for example tags=story,author_pg). Tags separated by commas are combined with AND; put them in parentheses for OR, for example author_pg,(story,poll). The live tool above exposes tag, sort and minimum-points controls directly.
+
+### How do I monitor Hacker News for keyword or brand mentions?
+
+For one-off checks, run a keyword search here and sort by date. For continuous monitoring, you poll /search_by_date on a schedule and diff new objectIDs, or use the Hacker News Scraper actor's monitor-style modes with date and score filters and export to CSV/JSON/API. Free and paid alert services also exist (e.g. F5Bot for free email alerts); the actor route is the build-your-own option with full data ownership and structured export.
+
+### How do I scrape the monthly 'Who is hiring?' thread?
+
+The Ask HN: Who is hiring? thread posts on the first of each month and draws roughly 300 top-level comments (318 on the December 2026 thread as of 22 December 2026). You can fetch it via Algolia /items/:id to get the full comment tree, then parse each comment's first line (commonly Company | Role | Location | Remote). The Hacker News Scraper actor has a dedicated hiring_threads mode that returns the thread as structured job rows so you skip writing the parser yourself.
+
+### What does the live tool give me versus the Hacker News Scraper actor?
+
+The live tool answers a single keyword query instantly in your browser: matching stories with points, comments, author and date, plus tag, sort and min-points filters. The Hacker News Scraper actor is the scale path — 9 modes (top/new/best/ask/show/jobs/search/user/hiring_threads), full nested comment trees, user profiles, the Who-is-hiring parser, date/score/domain filters and CSV/JSON/API export. It is free to start, then pay-as-you-go, with the first 10 events of every run free.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [App Store top charts](https://datatooly.xyz/app-store-top-charts/)
+- [Shopify product scraper](https://datatooly.xyz/shopify-store-products/)
+- [SaaS pricing tracker](https://datatooly.xyz/saas-pricing-tracker-tool/)
+
+---
+
+Source: https://datatooly.xyz/guides/hacker-news-algolia-api-reference/
+
+# HN Algolia API Reference: Search, Tags, Filters, Limits
+
+> The Hacker News Algolia API in one page: /search vs /search_by_date, every tag, numericFilters, hitsPerPage, the 1,000-hit cap, /items and /users. Tested live.
+
+- URL: https://datatooly.xyz/guides/hacker-news-algolia-api-reference/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-10-14
+- Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
+- Run this exact query on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
+- Another example on Apify: [Search Hacker News comments by one author](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-search-comments-by-author?fpr=v77kxu)
+- Tags: api, python, webdev, datascience
+
+The Hacker News Algolia API is a free, keyless REST API at `https://hn.algolia.com/api/v1/`. Use `/search` for relevance order or `/search_by_date` for newest first. Filter with `tags` (story, comment, show_hn, ask_hn, author_NAME, story_ID) and `numericFilters` on `points`, `num_comments` and `created_at_i`. One query returns at most 1,000 hits.
+
+This page is the reference I wanted when I built on it: every endpoint and parameter, what each one does, and the limits. Each example below was run against the live API on 2026-10-14. The official documentation is the [HN Search API page](https://hn.algolia.com/api), which is short; Algolia's general search parameters apply on top of it.
+
+## The four endpoints
+
+| Endpoint | Returns | Notes |
+|---|---|---|
+| `GET /api/v1/search?query=...` | Hits sorted by relevance, then points, then number of comments | The official page gives that sort order. |
+| `GET /api/v1/search_by_date?query=...` | Hits sorted newest first | Same parameters as `/search`. |
+| `GET /api/v1/items/:id` | One item with its whole comment tree nested in `children` | A missing ID returns HTTP 404 with `{"error":"Not Found","status":404}`. |
+| `GET /api/v1/users/:username` | `username`, `karma`, `about` | A missing user returned HTTP 500 (an HTML error page), not 404. |
+
+Every response is JSON and the API sends `Access-Control-Allow-Origin: *`, so browser `fetch()` works without a proxy.
+
+## Search parameters
+
+| Parameter | Example | What it does |
+|---|---|---|
+| `query` | `query=sqlite` | Full-text search. Wrap a phrase in double quotes for an exact phrase: `"rust compiler"` matched 202 stories, against 1,068 for the two words unquoted. |
+| `tags` | `tags=story` | Filters by type, author or story. See the next section. |
+| `numericFilters` | `numericFilters=points>100` | Filters on `created_at_i`, `points` or `num_comments` with `<`, `<=`, `=`, `>`, `>=`. |
+| `page` | `page=2` | Zero-based page number. |
+| `hitsPerPage` | `hitsPerPage=100` | Defaults to 20. Values above 1,000 are cut to 1,000. |
+| `restrictSearchableAttributes` | `restrictSearchableAttributes=url` | The official page's example for matching URLs only. |
+| `attributesToRetrieve` | `attributesToRetrieve=title,points` | Algolia parameter. Trims each hit to those fields (plus `objectID` and `_highlightResult`). |
+| `typoTolerance` | `typoTolerance=false` | Algolia parameter. Turns off fuzzy matching. |
+
+The official page says "The complete list of search parameters is available in Algolia Search API documentation." The two Algolia parameters above are the ones I tested; others may be restricted by the index settings.
+
+## Tags
+
+The official list is `story`, `comment`, `poll`, `pollopt`, `show_hn`, `ask_hn`, `front_page`, `author_:USERNAME` and `story_:ID`. In practice you write `author_pg` and `story_8863`, with no colon.
+
+| Tag | Matches | Tested |
+|---|---|---|
+| `story` | Submissions (including Show HN and Ask HN, which also carry `show_hn` or `ask_hn`) | yes |
+| `comment` | Comments | yes |
+| `show_hn`, `ask_hn` | Show HN and Ask HN posts | yes |
+| `front_page` | Stories on the front page right now | 30 hits; 29 of them were also in the Firebase `topstories` top 30 at the same moment |
+| `poll`, `pollopt` | Polls and poll options | yes |
+| `author_pg` | Items by user `pg` | 10,723 items |
+| `story_8863` | The story and every comment in its thread | 72 hits (1 story + 71 comments) |
+| `job` | Job posts | Works, though it isn't in the official list |
+| `launch_hn` | Launch HN posts | Works, though it isn't in the official list |
+
+**Combining tags.** Commas mean AND. Parentheses mean OR. The official example: `tags=author_pg,(story,poll)` means author is pg AND (type is story OR poll).
+
+```text
+tags=story,author_pg          stories by pg              (699 hits)
+tags=author_pg,(story,comment) stories or comments by pg (10,684 hits)
+tags=comment,story_38309611   every comment in one thread (2,530 hits)
+```
+
+## numericFilters
+
+The filterable fields are `created_at_i` (Unix seconds), `points` and `num_comments`. Commas mean AND. Parentheses mean OR, as with tags.
+
+```bash
+# Stories with more than 1,000 points: 2,684 hits
+curl -s "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=points%3E1000&hitsPerPage=3"
+
+# At least 500 points AND at least 500 comments: 3,593 hits
+curl -s "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=points%3E%3D500,num_comments%3E%3D500"
+
+# More than 5,000 points OR more than 4,000 comments: 7 hits
+curl -s "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=(points%3E5000,num_comments%3E4000)"
+```
+
+`%3E` is `>` and `%3D` is `=`. Python's `requests` and JavaScript's `URLSearchParams` encode these for you.
+
+**Watch out:** a misspelled field doesn't raise an error. `numericFilters=score>10` returned HTTP 200 with 0 hits. HN's Firebase API calls the field `score`, but here it is `points`.
+
+## The response
+
+```json
+{
+  "hits": [ ... ],
+  "nbHits": 60688,
+  "page": 0,
+  "nbPages": 500,
+  "hitsPerPage": 2,
+  "exhaustiveNbHits": false,
+  "query": "rust",
+  "params": "query=rust&tags=story&hitsPerPage=2&advancedSyntax=true&analyticsTags=backend",
+  "processingTimeMS": 18
+}
+```
+
+That was `query=rust&tags=story&hitsPerPage=2`. Note `advancedSyntax=true` in `params`: the server adds it, which is why quoted phrases work.
+
+Fields in each hit:
+
+| Field | Story | Comment | Notes |
+|---|---|---|---|
+| `objectID` | yes | yes | The HN item ID, as a string. |
+| `title`, `url` | yes | | `url` is missing for Ask HN text posts. |
+| `story_text` | Ask HN, text posts | | HTML. |
+| `comment_text` | | yes | HTML. |
+| `author`, `created_at`, `created_at_i` | yes | yes | `created_at_i` is Unix seconds. |
+| `points`, `num_comments` | yes | | Null on comments. |
+| `story_id`, `parent_id` | `story_id` | both | Comments also carry `story_title` and `story_url`. |
+| `children` | yes | | IDs of the top-level replies only. |
+| `updated_at` | yes | yes | When Algolia last refreshed the record. |
+| `_tags`, `_highlightResult` | yes | yes | Tags, and the matched text wrapped in `<em>`. |
+
+**Don't treat `nbHits` as a count when `exhaustiveNbHits` is false.** On 2026-10-14, `tags=comment` with no query reported 303,748 hits, while `tags=story` reported 45,522,013. HN has far more comments than stories, so both are estimates. With a narrow filter, `exhaustiveNbHits` came back `true` and the count matched the real total: a one-day window summed correctly across seven days.
+
+## The 1,000-hit cap
+
+`nbPages` never goes past what 1,000 hits allow. Asking for page 50 at 20 per page (hit 1,001 onward) returned HTTP 200, no hits, and this message:
+
+```text
+you can only fetch the 1000 hits for this query. You can extend the number of hits returned via the paginationLimitedTo index parameter or use the browse method.
+```
+
+You can't change `paginationLimitedTo` or use `browse` on someone else's index, so the fix is to narrow the query. Split it into `created_at_i` windows that each hold 1,000 hits or fewer. [Search Hacker News by date range or points](https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/) has a script that splits windows automatically.
+
+## Python: a small client
+
+```python
+import time
+import requests
+
+BASE = "https://hn.algolia.com/api/v1"
+s = requests.Session()
+
+def hn(path, **params):
+    for attempt in range(4):
+        r = s.get(f"{BASE}/{path}", params=params, timeout=30)
+        if r.status_code == 200:
+            return r.json()
+        if r.status_code == 404:
+            return None
+        time.sleep(2 ** attempt)  # 1, 2, 4 s on 429 or 5xx
+    r.raise_for_status()
+
+top = hn("search", tags="story", numericFilters="points>1000", hitsPerPage=3)
+for h in top["hits"]:
+    print(h["points"], h["num_comments"], h["title"])
+
+latest = hn("search_by_date", query="sqlite", tags="comment", hitsPerPage=1)["hits"][0]
+print(latest["created_at"], latest["story_title"])
+
+print(hn("users/pg"))
+print(hn("items/999999999"))
+```
+
+Output on 2026-10-14 (the comment line changes every few minutes):
+
+```text
+6015 436 Stephen Hawking has died
+5771 967 A Message to Our Customers
+5710 2530 OpenAI's board has fired Sam Altman
+2026-10-14T15:01:57Z Strafe: A new open-source, E2E Encrypted, and federated alternative to Discord
+{'about': 'Bug fixer.', 'karma': 157316, 'username': 'pg'}
+None
+```
+
+With no `query`, `/search` puts the highest-scoring stories first, so it doubles as an "all-time top stories" endpoint.
+
+## Limits and behaviour
+
+| Topic | What I found |
+|---|---|
+| Rate limit | "10,000 per hour" per IP, from the official API page. |
+| Authentication | None. |
+| CORS | `Access-Control-Allow-Origin: *`. |
+| Freshness | The newest item in `/search_by_date` had the same ID as Firebase's `maxitem`, 27 seconds after it was posted. Points and comment counts on the five top stories matched the Firebase API exactly. |
+| Page size | Default 20, maximum 1,000. |
+| Depth | 1,000 hits per query. |
+| Missing user | HTTP 500, so treat a 500 from `/users/` as "maybe missing", not only as an outage. |
+
+## Related guides for this API
+
+- [The Hacker News Search API: free, no key](https://datatooly.xyz/guides/hacker-news-search-api/), the shorter introduction.
+- [Get all comments for a Hacker News story](https://datatooly.xyz/guides/hacker-news-api-get-all-comments/), for `/items` and the comment tree.
+- [Hacker News Firebase API vs Algolia](https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/), for which API to use when.
+- [Search Hacker News by date range or points](https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/), for queries past 1,000 hits.
+
+## Do it without code
+
+The free [Hacker News search tool](https://datatooly.xyz/hacker-news-search/) calls this API live from your browser. Type a keyword, pick a type (story, comment, Show HN, Ask HN), sort by relevance or date and set a minimum score. You get real results with points, comments, author and date, and no key.
+
+## At scale
+
+The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify uses both official APIs. It has nine modes: top, new, best, ask, show and job lists, keyword search, a user's submissions, and the monthly "Who is hiring?" threads as job rows. It can attach comment trees and author karma, filter by score, comment count, date and domain, and export JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+
+*Disclosure: I build the datatooly tool and the Apify actor. Everything above works with the public API alone.*
+
+Sources: [HN Search API (official page)](https://hn.algolia.com/api), [Algolia search API parameters](https://www.algolia.com/doc/api-reference/search-api-parameters), [Hacker News API (Firebase) on GitHub](https://github.com/HackerNews/API), and live responses from `hn.algolia.com/api/v1` on 2026-10-14.
+
+## Quick answers
+
+### What is HN Algolia?
+
+HN Search, at `hn.algolia.com`, is the Hacker News search engine run by Algolia. Its public REST API lives at `https://hn.algolia.com/api/v1/` and has four endpoints: `/search`, `/search_by_date`, `/items/:id` and `/users/:username`. It needs no API key and sends `Access-Control-Allow-Origin: *`, so it also works from browser JavaScript.
+
+### What is the HN Algolia API rate limit?
+
+The official API page says: "We are limiting the number of API requests from a single IP to 10,000 per hour." It also says to contact Algolia support if you think your IP was blocked by mistake. There is no API key, so the limit is per IP.
+
+### How do I get more than 1,000 results from the HN Algolia API?
+
+You can't page past 1,000 hits for one query. `hitsPerPage` is capped at 1,000, and a request past that point returns no hits and the message "you can only fetch the 1000 hits for this query". Split the query into `created_at_i` time windows that each hold 1,000 hits or fewer, and combine the results.
+
+### What is the difference between search and search_by_date on HN Algolia?
+
+`/search` sorts by relevance, then points, then number of comments. `/search_by_date` sorts newest first. Both take the same parameters (`query`, `tags`, `numericFilters`, `page`, `hitsPerPage`).
+
+## Related guides
+
+- [The Hacker News Search API: Free, No-Key, and Surprisingly Powerful](https://datatooly.xyz/guides/hacker-news-search-api/)
+- [Get All Comments for a Hacker News Story with the API](https://datatooly.xyz/guides/hacker-news-api-get-all-comments/)
+- [Hacker News Firebase API vs Algolia: Which One to Use](https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/)
+- [Search Hacker News by Date Range or Points (API)](https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/hacker-news-api-get-all-comments/
+
+# Get All Comments for a Hacker News Story with the API
+
+> Three ways to download every comment on a Hacker News thread: the Algolia item tree, the search index and the Firebase API. Tested Python, and what each misses.
+
+- URL: https://datatooly.xyz/guides/hacker-news-api-get-all-comments/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-10-14
+- Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
+- Run this exact query on Apify: [Export HN stories with their full comment trees](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-stories-with-comment-trees-rag?fpr=v77kxu)
+- Another example on Apify: [Export HN comments as a flat, spreadsheet-ready list](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-flat-comments-spreadsheet-export?fpr=v77kxu)
+- Tags: python, api, webscraping, datascience
+
+To get every comment on a Hacker News story, request `https://hn.algolia.com/api/v1/items/{story_id}`. It returns the story with the full comment tree nested in `children`, in one call, with no key. It skips deleted and dead comments and every reply under them. For a complete set, use the search index (`tags=comment,story_{id}`) or walk the official Firebase API.
+
+I tested all three methods on two threads on 2026-10-14: the 2007 Dropbox launch post (71 comments) and "OpenAI's board has fired Sam Altman" (2,530 comments). The counts don't agree, and the reason matters if you are building a dataset.
+
+## Three methods compared
+
+| Method | Requests | Big thread: comments returned | Time (big thread) | Gaps |
+|---|---|---|---|---|
+| Algolia `/items/{id}` | 1 | 2,450 | 1.8 s | No deleted or dead comments, and none of their replies |
+| Algolia search, `tags=comment,story_{id}` | 1 per 1,000 comments, or more | 2,530 | 21.8 s | Flat list (rebuild the tree from `parent_id`), no deleted or dead items |
+| Firebase `/v0/item/{id}.json` | 1 per comment | 2,734 items, 204 of them deleted or dead | 53.9 s with 16 threads | None; it's the source of truth |
+
+The Firebase story reported `descendants: 2530`, and 2,734 items minus 204 deleted or dead is 2,530. So `descendants` (and Algolia's `num_comments`) counts live comments.
+
+**Where the item tree loses comments.** The tree was 80 short. I checked every one of the 80: each was a live reply whose parent comment was deleted or dead. The tree prunes the whole branch at the removed comment. The search index had all 80. Asking `/items/38312257` for one of them directly worked too, so the data is there; it just isn't attached to the tree.
+
+On small threads the difference is usually zero. The Dropbox thread has 71 live comments and the tree returned 71.
+
+## What the item tree looks like
+
+`GET https://hn.algolia.com/api/v1/items/8863` returns the story at the top, with the same fields on every node:
+
+| Field | Story | Comment |
+|---|---|---|
+| `id`, `type` | `8863`, `story` | `8865`, `comment` |
+| `author`, `created_at`, `created_at_i` | yes | yes |
+| `title`, `url`, `points` | yes | `null` |
+| `text` | `null` for link posts | HTML |
+| `parent_id`, `story_id` | `null`, `8863` | parent's ID, `8863` |
+| `children` | top-level comments | replies, nested |
+
+Comment text is HTML: paragraphs are separated by `<p>`, links are `<a href>`, and quotes and apostrophes are entity-encoded (`&#x27;`). The script below converts it to plain text.
+
+## Python: all three methods
+
+```python
+import csv
+import html
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import requests
+
+ALGOLIA = "https://hn.algolia.com/api/v1/items/{}"
+FIREBASE = "https://hacker-news.firebaseio.com/v0/item/{}.json"
+s = requests.Session()
+
+
+def get_json(url, attempts=4):
+    for i in range(attempts):
+        try:
+            r = s.get(url, timeout=60)
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code == 404:
+                return None
+        except requests.RequestException:
+            pass
+        time.sleep(2 ** i)
+    raise RuntimeError(f"failed: {url}")
+
+
+def to_text(fragment):
+    """HN comment HTML -> plain text (<p> becomes a blank line)."""
+    t = re.sub(r"<p>", "\n\n", fragment or "")
+    t = re.sub(r"<[^>]+>", "", t)
+    return html.unescape(t).strip()
+
+
+def comments_algolia(story_id):
+    """One request: the whole tree. Flattened depth-first, in thread order."""
+    root = get_json(ALGOLIA.format(story_id))
+    rows = []
+
+    def walk(node, depth):
+        for c in node.get("children", []):
+            rows.append({"id": c["id"], "parent": c["parent_id"], "depth": depth,
+                         "author": c["author"], "created_at": c["created_at"],
+                         "text": to_text(c["text"])})
+            walk(c, depth + 1)
+
+    walk(root, 1)
+    return root, rows
+
+
+def comments_search(story_id, start=0, end=2**31):
+    """Flat list from the search index (tags=comment,story_ID). Includes replies
+    whose parent was deleted. Splits the time window while a slice has > 1,000 hits."""
+    r = s.get("https://hn.algolia.com/api/v1/search_by_date", timeout=60, params={
+        "tags": f"comment,story_{story_id}", "hitsPerPage": 1000,
+        "numericFilters": f"created_at_i>={start},created_at_i<{end}"}).json()
+    if r["nbHits"] <= 1000:
+        return [{"id": int(h["objectID"]), "parent": h["parent_id"], "author": h["author"],
+                 "created_at": h["created_at"], "text": to_text(h["comment_text"])}
+                for h in r["hits"]]
+    mid = (start + end) // 2
+    return comments_search(story_id, start, mid) + comments_search(story_id, mid, end)
+
+
+def comments_firebase(story_id, workers=16):
+    """Official API: one request per comment, level by level. Keeps deleted
+    and dead items so you can see what the Algolia tree leaves out."""
+    story = get_json(FIREBASE.format(story_id))
+    rows, level, depth = [], [(k, story_id) for k in story.get("kids", [])], 1
+    with ThreadPoolExecutor(workers) as ex:
+        while level:
+            items = list(ex.map(lambda pair: get_json(FIREBASE.format(pair[0])), level))
+            nxt = []
+            for item in items:
+                if not item:
+                    continue
+                rows.append({"id": item["id"], "parent": item.get("parent"), "depth": depth,
+                             "author": item.get("by"), "time": item.get("time"),
+                             "deleted": item.get("deleted", False), "dead": item.get("dead", False),
+                             "text": to_text(item.get("text"))})
+                nxt += [(k, item["id"]) for k in item.get("kids", [])]
+            level, depth = nxt, depth + 1
+    return story, rows
+
+
+if __name__ == "__main__":
+    story_id = 8863  # "My YC app: Dropbox - Throw away your USB drive"
+
+    t0 = time.time()
+    root, rows = comments_algolia(story_id)
+    print(f"Algolia: {root['title']!r} -> {len(rows)} comments, "
+          f"max depth {max(r['depth'] for r in rows)}, {time.time() - t0:.1f}s")
+    print(rows[0]["author"], "|", rows[0]["text"][:70])
+
+    with open(f"hn_{story_id}_comments.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=rows[0].keys())
+        w.writeheader()
+        w.writerows(rows)
+
+    t0 = time.time()
+    story, fb_rows = comments_firebase(story_id)
+    gone = sum(1 for r in fb_rows if r["deleted"] or r["dead"])
+    print(f"Firebase: descendants={story['descendants']} -> {len(fb_rows)} items "
+          f"({gone} deleted or dead), {time.time() - t0:.1f}s")
+
+    big = 38309611  # "OpenAI's board has fired Sam Altman"
+    t0 = time.time()
+    root, rows = comments_algolia(big)
+    print(f"Algolia, big thread: {len(rows)} comments, max depth "
+          f"{max(r['depth'] for r in rows)}, {time.time() - t0:.1f}s")
+    t0 = time.time()
+    flat = comments_search(big, start=root["created_at_i"], end=int(time.time()) + 60)
+    print(f"Search index, big thread: {len(flat)} comments, {time.time() - t0:.1f}s")
+    t0 = time.time()
+    story, fb_rows = comments_firebase(big)
+    gone = sum(1 for r in fb_rows if r["deleted"] or r["dead"])
+    print(f"Firebase, big thread: descendants={story['descendants']} -> {len(fb_rows)} items "
+          f"({gone} deleted or dead), {time.time() - t0:.1f}s")
+```
+
+Output on 2026-10-14:
+
+```text
+Algolia: 'My YC app: Dropbox - Throw away your USB drive' -> 71 comments, max depth 5, 1.1s
+dhouston | oh, and a mac port is coming :)
+Firebase: descendants=71 -> 72 items (1 deleted or dead), 5.6s
+Algolia, big thread: 2450 comments, max depth 14, 1.8s
+Search index, big thread: 2530 comments, 21.8s
+Firebase, big thread: descendants=2530 -> 2734 items (204 deleted or dead), 53.9s
+```
+
+And the first rows of `hn_8863_comments.csv`:
+
+```csv
+id,parent,depth,author,created_at,text
+8865,8863,1,dhouston,2007-04-04T19:22:55.000Z,"oh, and a mac port is coming :)"
+9007,8865,2,vlad,2007-04-05T01:48:11.000Z,"Drew, this is awesome!  All of the features you mentioned are exactly what people need."
+```
+
+## Which method to use
+
+- **Reading or summarising a thread:** `/items/{id}`. One fast request, already in thread order. The missing branches hang off removed comments, which a reader on the site sees collapsed or flagged anyway.
+- **A dataset that should match `num_comments`:** the search index. It returned exactly 2,530 on the big thread. Rebuild the tree from `parent_id` if you need it, and expect replies whose parent isn't in your set.
+- **Moderation research, or anything that needs removed items:** Firebase. It's the only one that returns deleted and dead items, flagged with `deleted: true` or `dead: true`. It's also the slowest: one request per comment.
+
+## Pitfalls
+
+- **The search split needs a sensible window.** One query returns at most 1,000 hits, so the function halves the time window until each slice fits. Starting the window at the story's own `created_at_i` saves requests; a window from 1970 still worked but took longer.
+- **Order isn't guaranteed across methods.** The item tree is in display order. The search index is newest first. Firebase `kids` are in ranked display order, but the script reads them level by level. Sort by `created_at` or rebuild the tree if order matters.
+- **Firebase answers a missing ID with `null` and HTTP 200.** `get_json` returns `None` for it, and the walker skips it.
+- **A thread keeps growing while it's on the front page.** Comments posted between your requests won't match a count you read earlier. For a fixed snapshot, record the time you started and filter by `created_at_i` afterwards.
+- **"Who is hiring?" threads** are posted by the account `whoishiring`. Find this month's with `/search_by_date?tags=story,author_whoishiring`; on 2026-10-14 the newest was "Ask HN: Who is hiring? (October 2026)" (ID 49922569, 389 comments). Job posts are the top-level comments, so take `depth == 1` from the tree.
+
+## Related guides for this API
+
+- [HN Algolia API reference](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/): every parameter, tag and limit.
+- [Hacker News Firebase API vs Algolia](https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/).
+- [Search Hacker News by date range or points](https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/), which uses the same window-splitting idea.
+- [The Hacker News Search API: free, no key](https://datatooly.xyz/guides/hacker-news-search-api/).
+
+## Do it without code
+
+The free [Hacker News search tool](https://datatooly.xyz/hacker-news-search/) searches stories and comments live in your browser, with points, comment counts, author and date. Set the type to comments to see which threads discuss a topic, then use a story's ID with the code above.
+
+## At scale
+
+The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify attaches comment trees to stories (`includeComments`, with a `maxCommentDepth` cap), can flatten them into rows, and can add each author's karma. It walks the official Firebase API level by level, so replies under deleted comments aren't lost. Its `hiring_threads` mode turns the monthly "Who is hiring?" thread into job rows. It exports JSON, CSV or Excel, and it's free to start, then pay-as-you-go.
+
+*Disclosure: I build the datatooly tool and the Apify actor. The script above needs neither.*
+
+Sources: [HN Search API (official page)](https://hn.algolia.com/api), [Hacker News API (Firebase) on GitHub](https://github.com/HackerNews/API), and live responses from both APIs on 2026-10-14.
+
+## Quick answers
+
+### How do I get all comments on a Hacker News post?
+
+Call `https://hn.algolia.com/api/v1/items/{story_id}`. One request returns the story with every comment nested in `children`, and no API key is needed. It leaves out deleted and dead comments and the replies under them. For those replies, page through `/search_by_date?tags=comment,story_{id}`, or walk the official Firebase API item by item.
+
+### Does the Hacker News API return the comment tree?
+
+The Algolia API does: `/api/v1/items/:id` returns the whole tree nested in `children`. The official Firebase API doesn't. Each item lists only its direct reply IDs in `kids`, so you fetch `/v0/item/{id}.json` for every comment yourself, one request each.
+
+### Why does my Hacker News comment count not match num_comments?
+
+`num_comments` (Algolia) and `descendants` (Firebase) count live comments. The Algolia item tree also drops live replies whose parent comment was deleted or flagged dead. On one 2,530-comment thread the tree held 2,450, and all 80 missing comments sat under a deleted or dead parent.
+
+## Related guides
+
+- [The Hacker News Search API: Free, No-Key, and Surprisingly Powerful](https://datatooly.xyz/guides/hacker-news-search-api/)
+- [HN Algolia API Reference: Search, Tags, Filters, Limits](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/)
+- [Hacker News Firebase API vs Algolia: Which One to Use](https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/)
+- [Search Hacker News by Date Range or Points (API)](https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/
+
+# Hacker News Firebase API vs Algolia: Which One to Use
+
+> HN's official Firebase API (topstories, item, user) vs the Algolia search API: endpoints, rate limits, freshness and speed, tested side by side in Python.
+
+- URL: https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-10-14
+- Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
+- Run this exact query on Apify: [Scrape the Hacker News front page (top stories)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-top-front-page-stories?fpr=v77kxu)
+- Another example on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
+- Tags: api, python, webdev, datascience
+
+Use the official Firebase API (`https://hacker-news.firebaseio.com/v0/`) for the front-page ranking (`topstories`), live lists and exact item lookups. Use the Algolia API (`https://hn.algolia.com/api/v1/`) for anything you need to search or filter by keyword, author, points or date. Firebase has no search and returns IDs you fetch one by one. Algolia returns full records in one call.
+
+Both are free, need no key, and send `Access-Control-Allow-Origin: *`. I ran the same tasks through both on 2026-10-14. Here is how they differ.
+
+## Side by side
+
+| | Firebase (official) | Algolia (HN Search) |
+|---|---|---|
+| Base URL | `https://hacker-news.firebaseio.com/v0/` | `https://hn.algolia.com/api/v1/` |
+| Docs | [HackerNews/API on GitHub](https://github.com/HackerNews/API) | [HN Search API page](https://hn.algolia.com/api) |
+| Run by | Hacker News, on Firebase | Algolia |
+| Search, filters | None | Full-text query, `tags`, `numericFilters` |
+| Front-page ranking | `topstories`, in rank order | `tags=front_page`: the same set, not in rank order |
+| Response shape | Lists of IDs, then one item per request | Full hits, up to 1,000 per request |
+| Comment trees | `kids` IDs only; walk them yourself | `/items/{id}` returns the nested tree |
+| Deleted and dead items | Returned, flagged `deleted` / `dead` | Not returned |
+| Rate limit | "There is currently no rate limit." | "10,000 per hour" per IP |
+| Field names | `by`, `score`, `time`, `descendants`, `kids` | `author`, `points`, `created_at_i`, `num_comments`, `children` |
+
+## Firebase endpoints
+
+Every path ends in `.json`. Without it, the server answered HTTP 301.
+
+| Endpoint | Returns | Count on 2026-10-14 |
+|---|---|---|
+| `/v0/topstories.json` | Front-page ranking, including jobs | 500 IDs (docs: up to 500) |
+| `/v0/newstories.json` | Newest stories | 500 IDs (docs: up to 500) |
+| `/v0/beststories.json` | Best stories | 200 IDs |
+| `/v0/askstories.json` | Latest Ask HN | 22 IDs (docs: up to 200) |
+| `/v0/showstories.json` | Latest Show HN | 177 IDs (docs: up to 200) |
+| `/v0/jobstories.json` | Latest jobs | 31 IDs (docs: up to 200) |
+| `/v0/item/{id}.json` | One story, comment, job, poll or poll option | |
+| `/v0/user/{id}.json` | `id`, `created`, `karma`, `about`, `submitted` | Usernames are case-sensitive: `PG` returned `null` |
+| `/v0/maxitem.json` | The highest item ID | 50090563 at the time |
+| `/v0/updates.json` | `items` and `profiles` that changed recently | 97 items, 26 profiles |
+
+The item fields, per the official docs: `id`, `deleted`, `type`, `by`, `time`, `text`, `dead`, `parent`, `poll`, `kids`, `url`, `score`, `title`, `parts` and `descendants`. The docs say `kids` are "in ranked display order" and `descendants` is "the total comment count" of a story or poll. Only `id` is guaranteed; a field that doesn't apply is absent, not `null`.
+
+Firebase also accepts its REST query parameters. `topstories.json?orderBy="$key"&limitToFirst=3` returned only the first three IDs, and `?print=pretty` indents the output.
+
+## Same task, both APIs
+
+Fetching the current front page:
+
+```python
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import requests
+
+FB = "https://hacker-news.firebaseio.com/v0"
+ALGOLIA = "https://hn.algolia.com/api/v1"
+s = requests.Session()
+
+
+def fb(path):
+    r = s.get(f"{FB}/{path}.json", timeout=30)
+    r.raise_for_status()
+    return r.json()  # a missing item is HTTP 200 with the body `null`
+
+
+# Official API: the ranked list, then one request per story.
+t0 = time.time()
+ids = fb("topstories")[:30]
+with ThreadPoolExecutor(10) as ex:
+    stories = [x for x in ex.map(lambda i: fb(f"item/{i}"), ids) if x]
+print(f"Firebase: {len(stories)} stories in {time.time() - t0:.1f}s ({len(ids) + 1} requests)")
+for rank, st in enumerate(stories[:3], 1):
+    print(f"  #{rank} {st['score']} pts, {st.get('descendants', 0)} comments: {st['title']}")
+
+# Algolia: one request for the stories on the front page now (not in rank order).
+t0 = time.time()
+hits = s.get(f"{ALGOLIA}/search", params={"tags": "front_page", "hitsPerPage": 50}, timeout=30).json()["hits"]
+print(f"Algolia front_page: {len(hits)} stories in {time.time() - t0:.1f}s (1 request)")
+print(f"  same IDs as Firebase top 30: {len({int(h['objectID']) for h in hits} & set(ids))}")
+
+# Firebase list endpoints and how many IDs each returned today.
+for name in ["topstories", "newstories", "beststories", "askstories", "showstories", "jobstories"]:
+    print(f"{name:<12} {len(fb(name))} ids")
+```
+
+Output on 2026-10-14:
+
+```text
+Firebase: 30 stories in 14.2s (31 requests)
+  #1 524 pts, 211 comments: Iosevka is an open-source, sans-serif and slab-serif monospace font
+  #2 25 pts, 3 comments: Submarine cable resilience
+  #3 134 pts, 39 comments: Pg_vectorsearch: An index that is faster than pgvector's IVFFlat and HNSW
+Algolia front_page: 30 stories in 3.0s (1 request)
+  same IDs as Firebase top 30: 28
+topstories   500 ids
+newstories   500 ids
+beststories  200 ids
+askstories   22 ids
+showstories  177 ids
+jobstories   31 ids
+```
+
+Request times vary a lot from run to run. In an earlier test the same thread pool fetched 200 Firebase items in 4.4 seconds. The shape is what matters: Firebase is one request per item, and Algolia is one request per page of up to 1,000 items.
+
+The two front pages overlapped on 28 of 30 IDs in this run and on 29 of 30 in an earlier one. The front page changes from minute to minute, and the two requests weren't simultaneous. If you need the exact ranking, `topstories` is the source: it's ordered, and `front_page` isn't.
+
+## Freshness
+
+On 2026-10-14 the newest item in Algolia's `/search_by_date` had the same ID as Firebase's `maxitem`, 27 seconds after it was posted. Points and comment counts for the five top stories matched exactly between the two APIs. On that day Algolia was effectively live. Firebase is still the source of truth: Algolia indexes what Firebase publishes, so if the two ever disagree, trust Firebase.
+
+## Rate behaviour
+
+- **Firebase:** the README says "There is currently no rate limit." That's not an invitation to hammer it. Use a small thread pool, as above, and cache items that no longer change (old stories and comments).
+- **Algolia:** the API page says "We are limiting the number of API requests from a single IP to 10,000 per hour." That's about 2.7 requests per second, sustained. Because one request can return 1,000 hits, you rarely need that many.
+- **Neither publishes an error format for throttling.** Back off and retry on 429 and 5xx.
+
+## Which one to use
+
+| Task | Use |
+|---|---|
+| Front page in rank order | Firebase `topstories` |
+| New, Ask, Show or job lists as HN shows them | Firebase list endpoints |
+| Search by keyword, author, domain or points | Algolia `/search` |
+| Everything posted between two dates | Algolia `/search_by_date` with `created_at_i` |
+| A whole comment thread fast | Algolia `/items/{id}` |
+| A complete thread including removed comments | Firebase, walking `kids` |
+| A user's karma and submissions | Firebase `/user/{id}` (`submitted` lists every item ID); Algolia `/users/{name}` returns only karma and about |
+| Watching for changes | Firebase `/updates` or `maxitem` |
+
+Most real projects use both. Find IDs with Algolia, then read the authoritative item from Firebase when it matters.
+
+## Related guides for this API
+
+- [HN Algolia API reference](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/).
+- [Get all comments for a Hacker News story](https://datatooly.xyz/guides/hacker-news-api-get-all-comments/), which compares all three ways of reading a thread.
+- [Search Hacker News by date range or points](https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/).
+- [The Hacker News Search API: free, no key](https://datatooly.xyz/guides/hacker-news-search-api/).
+
+## Do it without code
+
+The free [Hacker News search tool](https://datatooly.xyz/hacker-news-search/) runs Algolia searches live in your browser: keyword, type (story, comment, Show HN, Ask HN), relevance or date order, and a minimum score.
+
+## At scale
+
+The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify combines both APIs. Its list modes (top, new, best, ask, show and job) read the Firebase rankings, its search mode uses Algolia, and it can attach comment trees, author karma, and filters on score, comments, date and domain. It also parses the monthly "Who is hiring?" thread into job rows. It exports JSON, CSV or Excel, and it's free to start, then pay-as-you-go.
+
+*Disclosure: I build the datatooly tool and the Apify actor. Both APIs work fine without them.*
+
+Sources: [Hacker News API on GitHub (official)](https://github.com/HackerNews/API), [HN Search API](https://hn.algolia.com/api), and live responses from both APIs on 2026-10-14.
+
+## Quick answers
+
+### Where is the official Hacker News API documentation?
+
+The official Hacker News API is documented in the `HackerNews/API` repository on GitHub. Its base URL is `https://hacker-news.firebaseio.com/v0/`, with endpoints such as `/item/{id}.json`, `/user/{id}.json`, `/maxitem.json`, `/topstories.json`, `/newstories.json`, `/beststories.json`, `/askstories.json`, `/showstories.json`, `/jobstories.json` and `/updates.json`.
+
+### How many stories does the Hacker News topstories endpoint return?
+
+Up to 500 IDs, according to the official docs; `newstories` also returns up to 500, and `askstories`, `showstories` and `jobstories` up to 200 each. On 2026-10-14 the endpoints returned 500 (top), 500 (new), 200 (best), 22 (ask), 177 (show) and 31 (job) IDs. They are IDs only: fetch each with `/v0/item/{id}.json`.
+
+### Does the Hacker News API have a rate limit?
+
+The official Firebase API's README says "There is currently no rate limit." The Algolia search API, a separate service, says it limits each IP to 10,000 requests per hour.
+
+### Can I search Hacker News with the Firebase API?
+
+No. The Firebase API has no search, keyword or filter endpoint, only lists of IDs and lookups by ID. To search by keyword, author, points or date, use the Algolia API at `https://hn.algolia.com/api/v1/search`.
+
+## Related guides
+
+- [The Hacker News Search API: Free, No-Key, and Surprisingly Powerful](https://datatooly.xyz/guides/hacker-news-search-api/)
+- [HN Algolia API Reference: Search, Tags, Filters, Limits](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/)
+- [Get All Comments for a Hacker News Story with the API](https://datatooly.xyz/guides/hacker-news-api-get-all-comments/)
+- [Search Hacker News by Date Range or Points (API)](https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/hacker-news-search-api/
+
+# The Hacker News Search API: Free, No-Key, and Surprisingly Powerful
+
+> A practical guide to the free, no-key Hacker News search API (hn.algolia.com): tags, numeric filters, relevance vs. date sorting, and runnable code.
+
+- URL: https://datatooly.xyz/guides/hacker-news-search-api/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-06-01
+- Updated: 2026-12-22
+- Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
+- Run this exact query on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
+- Another example on Apify: [Search Hacker News stories within a date range](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-date-ranged-research-corpus?fpr=v77kxu)
+- Tags: api, javascript, webdev, datascience
+
+The Hacker News search API is Algolia's free endpoint at `https://hn.algolia.com/api/v1/`. It needs no API key. Use `/search` for relevance order or `/search_by_date` for newest first, and filter with `tags` and `numericFilters`. You can page through about 1,000 results per query, and the limit is 10,000 requests per hour per IP.
+
+This post walks through how it actually works, with code you can paste and run right now. Everything below is verified against the live endpoint, not copied from stale docs.
+
+| Parameter or path | What it does | Example |
+|---|---|---|
+| `/search` | Relevance order | `/search?query=rust` |
+| `/search_by_date` | Newest first | `/search_by_date?query=rust&tags=story` |
+| `query` | Full-text search | `query=rust` |
+| `tags` | Item type or author; comma = AND, parentheses = OR | `tags=(story,poll),author_pg` |
+| `numericFilters` | Filter on `points`, `num_comments`, `created_at_i` | `numericFilters=points>100,num_comments>20` |
+| `page`, `hitsPerPage` | Zero-indexed page, up to 1,000 hits per page | `page=0&hitsPerPage=100` |
+| `/items/{id}` | One item with its nested comments | `/items/42000000` |
+
+Checked on 22 December 2026: both search endpoints answered without a key, `hitsPerPage=1000` returned 1,000 hits, and paging past the first 1,000 returned none. The 10,000-per-hour limit is stated on the [HN Search API page](https://hn.algolia.com/api).
+
+## Two endpoints: relevance vs. recency
+
+There are two search endpoints, and the difference matters more than people expect:
+
+- **`/search`** — ranked by *relevance* (Algolia's text-relevance scoring, weighted by points/comments). Use this when you're searching for a topic.
+- **`/search_by_date`** — ranked by *recency* (newest first). Use this when you're building a feed, a monitor, or anything time-sensitive.
+
+A subtle gotcha: `/search` reorders by relevance, so a query like `created_at_i>...` won't give you a clean chronological list. If you want "the newest N items matching X," reach for `/search_by_date`.
+
+## A runnable example
+
+Here's a real `fetch()` call. It finds story-type posts mentioning "rust" with more than 100 points, newest first:
+
+```js
+const params = new URLSearchParams({
+  query: "rust",
+  tags: "story",
+  numericFilters: "points>100",
+  hitsPerPage: "20",
+});
+
+const url = `https://hn.algolia.com/api/v1/search_by_date?${params}`;
+const res = await fetch(url);
+const data = await res.json();
+
+console.log(`${data.nbHits} total matches, showing ${data.hits.length}`);
+for (const hit of data.hits) {
+  console.log(`${hit.points}pts  ${hit.title}`);
+  console.log(`  https://news.ycombinator.com/item?id=${hit.objectID}`);
+}
+```
+
+And the same thing as a one-liner with `curl`:
+
+```bash
+curl "https://hn.algolia.com/api/v1/search_by_date?query=rust&tags=story&numericFilters=points%3E100&hitsPerPage=20"
+```
+
+(`%3E` is just a URL-encoded `>`. In a browser/`fetch`, `URLSearchParams` encodes it for you.)
+
+Each hit in the `hits` array contains the fields you'd want: `objectID` (the HN item id), `title`, `url`, `author`, `points`, `num_comments`, `created_at`, and `created_at_i` (the Unix timestamp — handy for filtering). The response envelope also gives you `nbHits`, `page`, `nbPages`, and `hitsPerPage` for pagination.
+
+## Tags: the most useful parameter
+
+The `tags` parameter is how you scope what *kind* of item you want. The supported values:
+
+- `story` — link/text submissions
+- `comment` — individual comments
+- `ask_hn` — Ask HN posts
+- `show_hn` — Show HN posts
+- `poll` — polls
+- `author_<username>` — items by a specific user, e.g. `author_pg`
+
+Tags combine with logic. A **comma** means AND; **parentheses** mean OR. So:
+
+```
+tags=story,author_pg            → stories by pg
+tags=(story,poll),author_pg     → stories OR polls by pg
+tags=show_hn,(story,comment)    → Show HN items that are stories or comments
+```
+
+This is genuinely powerful. Want every Ask HN post by a particular user? `tags=ask_hn,author_jl`. Want only top-level submissions and never comments? Just `tags=story`.
+
+## Numeric filters: points, comments, and time ranges
+
+`numericFilters` lets you filter on numeric fields server-side, so you don't pull 1,000 rows just to discard 980. Supported operators are `<`, `<=`, `=`, `>`, `>=`, and you can comma-separate multiple conditions (AND):
+
+```
+numericFilters=points>500
+numericFilters=num_comments>50
+numericFilters=points>100,num_comments>20
+```
+
+The time field `created_at_i` is a Unix timestamp, which makes date-range queries easy. To get high-signal stories from a specific window:
+
+```js
+const since = Math.floor(Date.now() / 1000) - 7 * 24 * 3600; // last 7 days
+const params = new URLSearchParams({
+  tags: "story",
+  numericFilters: `points>200,created_at_i>${since}`,
+  hitsPerPage: "30",
+});
+const res = await fetch(
+  `https://hn.algolia.com/api/v1/search?${params}`
+);
+const { hits } = await res.json();
+```
+
+This pattern — `points>N` plus a `created_at_i` floor — is the backbone of most "what's hot this week" dashboards built on HN.
+
+## Pagination and the limits to know about
+
+Pagination is straightforward: pass `page` (zero-indexed) and `hitsPerPage` (max 1000, though smaller pages are kinder). Read `nbPages` from the response to know when to stop.
+
+Two limits are worth internalizing so you don't design something that quietly breaks:
+
+1. **~1,000 retrievable results per query.** This is Algolia's standard pagination ceiling — you can page through results, but only down to roughly the first 1,000. If you need *everything* matching a broad query, you can't just deep-paginate; you have to **slice by time** instead. Run several narrower `created_at_i` ranges and stitch the results together.
+
+2. **A rate limit of 10,000 requests per hour per IP.** The official HN Search API page (hn.algolia.com/api) states this limit. Treat it as a ceiling, not a target: add backoff, cache responses, and don't hammer it.
+
+Neither limit is a problem for normal use, but both shape how you architect a large backfill.
+
+## Drilling into a single item (and the "Who is hiring?" thread)
+
+The search index returns flat hits. To get the full nested comment tree for any item, use the items endpoint:
+
+```bash
+curl "https://hn.algolia.com/api/v1/items/42000000"
+```
+
+This returns the post and a recursive `children` array of comments — perfect for the monthly **"Who is hiring?"** thread, which typically carries ~400–900 job-posting comments. Grab the thread's `objectID`, hit `/items/:id`, and walk `children` to pull every job comment in one shot.
+
+## Don't forget: the Firebase API has no search
+
+Hacker News also publishes an [official Firebase API](https://github.com/HackerNews/API) at `https://hacker-news.firebaseio.com/v0/`. It's great for live data — top stories, new stories, individual item lookups by id, user profiles — but it has **no search capability whatsoever**. You can't query it by keyword, points, or date.
+
+The practical move is to **combine the two**: use the Algolia search API to discover item ids matching your criteria, then optionally hit Firebase for the freshest real-time state of those items. Search where you need search; go to Firebase where you need authority and freshness.
+
+## Try it without writing code first
+
+If you just want to poke at queries and see real results before wiring anything up, I built a free browser tool that runs this exact API live: **[datatooly.xyz/hacker-news-search](https://datatooly.xyz/hacker-news-search/)**. It's not a canned demo — it fires the request straight from your browser (the Algolia endpoint echoes the request origin for CORS), so the results are the live index. Tweak the query, tags, and filters and watch the JSON come back.
+
+## When you need the heavy version
+
+The raw API is perfect for targeted queries. But once you're doing serious extraction — full nested comment trees across thousands of items, a parsed "Who is hiring?" feed, user profiles, or export to CSV — the pagination cap and rate budget start to bite, and you end up rebuilding the same plumbing.
+
+That's what pushed me to package it as the **[Hacker News Scraper actor on Apify](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu)**. It has 9 modes (top / new / best / ask / show / jobs / search / user / hiring_threads), pulls full nested comment trees and user profiles, includes a dedicated "Who is hiring?" parser, supports date/score/domain filters, and exports JSON, CSV, or via API. It's **free to start, then pay-as-you-go** — the first 10 chargeable events of every run are free, and the run-start fee always applies.
+
+*Disclosure: I built both the free tool and the actor.*
+
+## TL;DR
+
+- Base URL: `https://hn.algolia.com/api/v1/` — no key, no auth.
+- `/search` = relevance, `/search_by_date` = newest first.
+- `tags` scopes type (`story`, `comment`, `ask_hn`, `show_hn`, `poll`, `author_X`); comma = AND, parentheses = OR.
+- `numericFilters` filters on `points`, `num_comments`, `created_at_i`.
+- Watch the ~1,000-results-per-query cap (slice by time) and the documented 10,000 requests/hour per-IP rate limit.
+- Use `/items/:id` for full comment trees; combine with the search-less Firebase API for live state.
+
+Go build something. The index is wide open.
+
+## Related guides
+
+- [HN Algolia API Reference: Search, Tags, Filters, Limits](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/)
+- [Get All Comments for a Hacker News Story with the API](https://datatooly.xyz/guides/hacker-news-api-get-all-comments/)
+- [Hacker News Firebase API vs Algolia: Which One to Use](https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/)
+- [Search Hacker News by Date Range or Points (API)](https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/
+
+# Search Hacker News by Date Range or Points (API)
+
+> Find Hacker News stories between two dates or above a points threshold with the free Algolia API, and get past the 1,000-result cap. Tested Python and JS.
+
+- URL: https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-10-14
+- Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
+- Run this exact query on Apify: [Search Hacker News stories within a date range](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-date-ranged-research-corpus?fpr=v77kxu)
+- Another example on Apify: [Build a Hacker News digest above a points threshold](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-best-stories-digest?fpr=v77kxu)
+- Tags: python, javascript, api, datascience
+
+To search Hacker News by date, call `https://hn.algolia.com/api/v1/search_by_date` with `numericFilters=created_at_i>=START,created_at_i<END` in Unix seconds. To filter by score, add `points>100` to the same parameter, comma-separated. Use `/search` instead when you want the highest-scoring stories first. No API key is needed. One query returns at most 1,000 hits, so split long ranges.
+
+Every example below ran against the live API on 2026-10-14. For the full parameter list, see the [HN Algolia API reference](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/).
+
+## The filters you need
+
+| Goal | Parameters |
+|---|---|
+| Posted in September 2026 (UTC) | `numericFilters=created_at_i>=1788220800,created_at_i<1790812800` |
+| At least 100 points | `numericFilters=points>=100` |
+| Busy discussions | `numericFilters=num_comments>=200` |
+| Both | `numericFilters=points>=100,num_comments>=200` (comma = AND) |
+| Either | `numericFilters=(points>5000,num_comments>4000)` (parentheses = OR) |
+| Stories only | `tags=story` |
+| Show HN or Ask HN | `tags=show_hn` or `tags=ask_hn` |
+| Newest first | the `/search_by_date` endpoint |
+| Highest score first | the `/search` endpoint with an empty `query` |
+
+`created_at_i` is in seconds, not milliseconds, and in UTC. The official page's own example is `search_by_date?tags=story&numericFilters=created_at_i>X,created_at_i<Y`.
+
+**Which endpoint sorts how.** The same September window gave a different first page on each endpoint. `/search_by_date` returned stories from the last minutes of the window, each with a handful of points. `/search` returned the month's biggest stories. The official page says `/search` is "sorted by relevance, then points, then number of comments", and with no query, relevance is a tie, so points decide.
+
+## The top stories of a month, with curl
+
+```bash
+# Top 5 stories of September 2026 (UTC) by points
+curl -s "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=created_at_i%3E%3D1788220800,created_at_i%3C1790812800&hitsPerPage=5&attributesToRetrieve=title,points,created_at" \
+  | python -c "import sys, json; [print(h['points'], h['created_at'][:10], h['title']) for h in json.load(sys.stdin)['hits']]"
+```
+
+```text
+2391 2026-09-15 Show HN: An e-ink frame that hears birds and draws them as 1800s illustrations
+2301 2026-09-04 Discovery of a new OpenAI agent message board
+2279 2026-09-03 GPT-6 Astra
+2230 2026-09-03 .name Termination
+2054 2026-09-08 Navier-Stokes – Tristan Buckmaster [pdf]
+```
+
+`%3E%3D` is `>=` and `%3C` is `<`. To get the timestamps in Python, use `int(datetime(2026, 9, 1, tzinfo=timezone.utc).timestamp())`; that gives `1788220800`.
+
+## The last 7 days, in JavaScript
+
+The API sends `Access-Control-Allow-Origin: *`, so this works in a browser as well as in Node 18+.
+
+```js
+// Stories from the last 7 days with 300+ points, highest first.
+const since = Math.floor(Date.now() / 1000) - 7 * 24 * 3600;
+const params = new URLSearchParams({
+  tags: "story",
+  numericFilters: `created_at_i>${since},points>=300`,
+  hitsPerPage: "5",
+});
+const res = await fetch(`https://hn.algolia.com/api/v1/search?${params}`);
+const { hits, nbHits } = await res.json();
+console.log(`${nbHits} stories`);
+for (const h of hits) console.log(h.points, h.created_at.slice(0, 10), h.title);
+```
+
+Output on 2026-10-14:
+
+```text
+98 stories
+2123 2026-10-07 Margaret Hamilton has died
+1440 2026-10-09 Triple-A Minesweeper
+1407 2026-10-13 Gemini 4 Argon
+1384 2026-10-09 Cloudflare acquires Deno
+1134 2026-10-08 Why isn't the industry freaking out about DeepSeek 4.1 Flash?
+```
+
+## More than 1,000 results: split the window
+
+A single query stops at 1,000 hits. Past that, the API returns no hits and the message "you can only fetch the 1000 hits for this query". The fix is to cut the date range into slices that each hold 1,000 or fewer and join them. This function does it automatically by halving any window that is too big:
+
+```python
+import time
+from datetime import datetime, timezone
+
+import requests
+
+API = "https://hn.algolia.com/api/v1/search_by_date"
+s = requests.Session()
+
+
+def ts(day):
+    """'2025-01-01' -> Unix seconds (UTC)."""
+    return int(datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+
+
+def get(params, attempts=4):
+    for i in range(attempts):
+        r = s.get(API, params=params, timeout=30)
+        if r.status_code == 200:
+            return r.json()
+        time.sleep(2 ** i)  # 1, 2, 4 s on 429/5xx
+    r.raise_for_status()
+
+
+def search_window(tags, start, end, extra="", query=""):
+    """Every hit with start <= created_at_i < end. Splits the window while a
+    slice holds more than 1,000 hits, because deeper pages are refused."""
+    nf = f"created_at_i>={start},created_at_i<{end}" + (f",{extra}" if extra else "")
+    first = get({"query": query, "tags": tags, "numericFilters": nf, "hitsPerPage": 1000})
+    if first["nbHits"] <= 1000:
+        return first["hits"]
+    mid = (start + end) // 2
+    return (search_window(tags, start, mid, extra, query)
+            + search_window(tags, mid, end, extra, query))
+
+
+if __name__ == "__main__":
+    t0 = time.time()
+    hits = search_window("show_hn", ts("2025-01-01"), ts("2026-01-01"), extra="points>=100")
+    ids = {h["objectID"] for h in hits}
+    print(f"{len(hits)} Show HN posts with 100+ points in 2025 "
+          f"({len(ids)} unique) in {time.time() - t0:.1f}s")
+    for h in sorted(hits, key=lambda h: -h["points"])[:5]:
+        print(h["points"], h["created_at"][:10], h["title"])
+
+    # A window that needs splitting: every story posted in one week.
+    t0 = time.time()
+    week = search_window("story", ts("2026-09-01"), ts("2026-09-08"))
+    print(f"{len(week)} stories posted 2026-09-01..07 in {time.time() - t0:.1f}s")
+```
+
+Output on 2026-10-14:
+
+```text
+742 Show HN posts with 100+ points in 2025 (742 unique) in 3.5s
+3346 2025-12-09 Show HN: Gemini Pro 3 imagines the HN front page 10 years from now
+3237 2025-01-22 Show HN: I made an open-source laptop from scratch
+1581 2025-02-26 Show HN: I got laid off from Meta and created a minor hit on Steam
+1557 2025-12-20 Show HN: Jmail – Google Suite for Epstein files
+1539 2025-06-27 Show HN: I'm an airline pilot – I built interactive graphs/globes of my flights
+7020 stories posted 2026-09-01..07 in 18.5s
+```
+
+The first query fit in one request. The second didn't: 7,020 stories in one week, so the function split the week into slices. As a check, I asked for each of the seven days separately; their `nbHits` added up to exactly 7,020, and every returned ID was unique and inside the window.
+
+## Pitfalls
+
+- **Half-open windows.** Use `>=` at the start and `<` at the end, as above. With `>=` and `<=` on both ends, an item posted exactly on a boundary second lands in two slices.
+- **Trust `nbHits` only when it's exact.** For broad queries the response sets `exhaustiveNbHits: false`, and the count is an estimate. The splitting function only compares `nbHits` with 1,000 on narrow windows, where the counts I saw were exact.
+- **`points` is current, not historical.** A story's points keep changing while it's active, and the filter uses the latest value. "Stories that had 100 points on day one" isn't something this API can answer.
+- **A wrong field name fails silently.** `numericFilters=score>10` returned 0 hits and no error. The fields are `created_at_i`, `points` and `num_comments`.
+- **Time zones.** Timestamps are UTC. "September" in New York starts four hours later than in UTC; build your boundaries in the time zone you mean.
+- **Rate limit.** Splitting multiplies requests. The official limit is 10,000 per hour per IP, and the one-week split above used 17 requests.
+
+## Related guides for this API
+
+- [HN Algolia API reference](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/): all endpoints, tags and limits.
+- [Get all comments for a Hacker News story](https://datatooly.xyz/guides/hacker-news-api-get-all-comments/).
+- [Hacker News Firebase API vs Algolia](https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/).
+- [The Hacker News Search API: free, no key](https://datatooly.xyz/guides/hacker-news-search-api/).
+
+## Do it without code
+
+The free [Hacker News search tool](https://datatooly.xyz/hacker-news-search/) runs these searches live in your browser. Type a keyword, choose stories, comments, Show HN or Ask HN, sort by relevance or date, and set a minimum score. The results are real, with points, comment counts, author and date.
+
+## At scale
+
+The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify takes the same filters as inputs: a keyword, a date range in Unix seconds (`dateFromUnix`, `dateToUnix`), minimum score and comments, and a domain filter. It returns flat rows you can export as JSON, CSV or Excel, optionally with comment trees and author karma, and it runs on a schedule. It's free to start, then pay-as-you-go.
+
+*Disclosure: I build the datatooly tool and the Apify actor. The scripts above use only the public API.*
+
+Sources: [HN Search API (official page)](https://hn.algolia.com/api), [Algolia: numericFilters](https://www.algolia.com/doc/api-reference/api-parameters/numericFilters), and live responses from `hn.algolia.com/api/v1` on 2026-10-14.
+
+## Quick answers
+
+### How do I search Hacker News by date?
+
+Use `https://hn.algolia.com/api/v1/search_by_date` with `numericFilters=created_at_i>=START,created_at_i<END`, where START and END are Unix timestamps in seconds (UTC). Add `tags=story` for stories only and `query=` for a keyword. Results come newest first.
+
+### How do I find the top Hacker News stories of a month?
+
+Call `/api/v1/search` (not `search_by_date`) with `tags=story` and a `created_at_i` window for the month, and leave `query` empty. `/search` ranks by relevance, then points, then comments, so with no query the highest-scoring stories come first.
+
+### How do I search Hacker News for posts with more than 100 points?
+
+Add `numericFilters=points>100` (URL-encoded as `points%3E100`) to `/api/v1/search` or `/api/v1/search_by_date`. Combine conditions with commas for AND, for example `points>100,num_comments>50`. The field is `points`; `score` silently returns nothing.
+
+### Can I use Hacker News search with a date range on the website?
+
+Yes. HN Search at `hn.algolia.com` has a date-range menu (last 24 hours, past week, past month, past year, or a custom range) and sorting by date or popularity. The API gives you the same filters with `created_at_i`, and no 1,000-result ceiling if you split the range.
+
+## Related guides
+
+- [The Hacker News Search API: Free, No-Key, and Surprisingly Powerful](https://datatooly.xyz/guides/hacker-news-search-api/)
+- [HN Algolia API Reference: Search, Tags, Filters, Limits](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/)
+- [Get All Comments for a Hacker News Story with the API](https://datatooly.xyz/guides/hacker-news-api-get-all-comments/)
+- [Hacker News Firebase API vs Algolia: Which One to Use](https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)

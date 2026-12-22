@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Find H-1B & green-card visa sponsors + salary data](https://datatooly.xyz/visa-sponsor-finder/)
 - Run this exact query on Apify: [Find PERM green card sponsors for software engineers](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/perm-green-card-sponsors-software-engineer?fpr=v77kxu)
 - Another example on Apify: [Find PERM green card sponsors for data engineers](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/perm-green-card-sponsors-data-engineer?fpr=v77kxu)
@@ -17,15 +17,17 @@ Sponsor sites like h1bgrader and visasponsorhub build their lists from these sam
 
 ## The source: OFLC disclosure files
 
-The DOL's Office of Foreign Labor Certification (OFLC) publishes case-level disclosure data for its programs on one page:
+The DOL's Office of Foreign Labor Certification (OFLC) publishes case-level disclosure data for its programs on [one page](https://www.dol.gov/agencies/eta/foreign-labor/performance):
 
 ```
 https://www.dol.gov/agencies/eta/foreign-labor/performance
 ```
 
+Checked on 22 December 2026: the page now also lists `PERM_Disclosure_Data_FY2026_Q4.xlsx`. The figures in this guide come from the Q3 file.
+
 A few points you need to know before you start:
 
-- **It's a bulk file, not an API.** Each program publishes an `.xlsx` per fiscal year. The current year's file is replaced each quarter with a cumulative year-to-date version.
+- **It's a bulk file, not an API.** PERM has one `.xlsx` per fiscal year, and the current year's file is replaced each quarter with a cumulative year-to-date version. The H-1B LCA data is different: the page lists four quarterly files for fiscal 2026.
 - **The FY2026 files moved.** Older files are linked under `/sites/dolgov/files/ETA/oflc/pdfs/...`. The FY2026 disclosure files are linked from the same page under `https://www.dol.gov/media/`, for example `https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q3.xlsx`. A scraper that only matches the old path pattern will quietly miss the newest data.
 - **It's big.** `PERM_Disclosure_Data_FY2026_Q3.xlsx` is 156,267,808 bytes: one sheet, 137 columns, 112,550 cases. Its decision dates run from 2025-10-01 to 2026-06-30, which is fiscal 2026 through Q3.
 - **PERM is the first step, not the green card.** A certified PERM case is the DOL's labor certification. The employer still has to file with USCIS afterwards. A certification is solid evidence that an employer sponsors a role. It isn't proof that anyone received a green card.
@@ -165,7 +167,7 @@ If you want to plan the query before downloading anything, the free [visa sponso
 
 ## At scale
 
-One file and one city is a notebook job. Repeating it across fiscal years and programs (PERM plus H-1B LCA), handling column changes between form versions, and noticing new quarterly files is a small pipeline. The [Visa Sponsor Tracker actor](https://apify.com/constructive_calm/visa-sponsor-tracker?fpr=v77kxu) on Apify reads the same OFLC disclosure files. It has `sponsor-finder`, `company-check`, `salary-lookup` and `bulk-export` modes, converts wages to annual figures, and caches the files between runs. Each filing row records the `sourceFile` it came from. Whichever tool you use, check that field to confirm which fiscal year and quarter a result reflects. The actor is free to start, then pay-as-you-go.
+One file and one city is a notebook job. Repeating it across fiscal years and programs (PERM plus H-1B LCA), handling column changes between form versions, and noticing new quarterly files is a small pipeline. The [Visa Sponsor Tracker actor](https://apify.com/constructive_calm/visa-sponsor-tracker?fpr=v77kxu) on Apify reads the same OFLC disclosure files. It has `sponsor-finder`, `company-check`, `salary-lookup` and `bulk-export` modes, converts wages to annual figures, and caches the files between runs. Each filing row records the `sourceFile` it came from. Whichever tool you use, check that field to confirm which fiscal year and quarter a result reflects. The actor is pay-per-event with no free trial. Apify's free plan includes $5 of usage a month, no credit card required.
 
 *Disclosure: I build the datatooly builder and the Apify actor. The DOL source facts and the code above work without either.*
 
@@ -201,4 +203,4 @@ Employer names are free text in the source. Trailing spaces, punctuation and sub
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

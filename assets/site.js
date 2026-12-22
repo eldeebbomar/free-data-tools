@@ -167,7 +167,7 @@
     box.appendChild(el("p", "pr-t", msg));
     var acts = el("div", "pr-actions");
     var a = el("a", "btn btn-primary", "Open the " + pr.actorName + " actor on Apify ");
-    a.href = pr.actorHref; a.target = "_blank"; a.rel = "noopener";
+    a.href = pr.actorHref; a.target = "_blank"; a.rel = pr.actorRel || "sponsored nofollow noopener";
     var arr = el("span", "arr", "→"); a.appendChild(arr);
     acts.appendChild(a);
     var c = el("a", "pr-copy", "Copy this run's input ↓");
@@ -221,6 +221,21 @@
     return out;
   }
   /* @partner-links:end */
+
+  /* @cell-text:start — pure (no DOM); build.mjs and _verify_all.mjs evaluate this block for the static tables.
+     Sample values as readable text: lists are joined, objects show their obvious name field, else compact JSON. */
+  function cellText(v) {
+    if (v == null) return "";
+    if (typeof v !== "object") return String(v);
+    if (Array.isArray(v)) return v.map(cellText).filter(Boolean).join(", ");
+    var names = ["title", "name", "webName", "planName", "label"];
+    for (var i = 0; i < names.length; i++) {
+      var x = v[names[i]];
+      if ((typeof x === "string" && x) || typeof x === "number") return String(x);
+    }
+    return JSON.stringify(v);
+  }
+  /* @cell-text:end */
 
   function highlightJSON(obj) {
     var json = JSON.stringify(obj, null, 2);
@@ -331,7 +346,7 @@
         ul.appendChild(li);
       });
       out.appendChild(ul);
-      if (jobs.length > 8) { var more = el("div", "term-hint"); more.style.marginTop = "12px"; more.textContent = "+ " + (jobs.length - 8) + " more roles. The actor pulls them all — across 25,000+ companies — with AI intent tags + weekly change alerts."; out.appendChild(more); }
+      if (jobs.length > 8) { var more = el("div", "term-hint"); more.style.marginTop = "12px"; more.textContent = "+ " + (jobs.length - 8) + " more roles. The actor pulls them all, for every company you list, with optional AI intent tags and change tracking between runs."; out.appendChild(more); }
       // feed the CTA input with this company
       var tmpl = (TOOL && TOOL.inputTemplate) || {};
       var demoBox = $("#json-code");
@@ -580,20 +595,23 @@
     renderPartnerLinks(out);
     if (!TOOL || !TOOL.sampleUrl) return;
     fetch(TOOL.sampleUrl).then(function (r) { return r.json(); }).then(function (rows) {
+      if (!Array.isArray(rows) || !rows.length) return;   // no sample to show: the built query above is the result
       var head = el("div", "example-head");
-      head.innerHTML = '<span class="example-badge">Example output</span> A fixed sample showing the <b>data shape</b> the actor returns — not live results for your query.';
+      head.innerHTML = '<span class="example-badge">Example output</span> ' + (TOOL.sampleCaption
+        ? esc(TOOL.sampleCaption) + " Not live results for your query."
+        : "A fixed sample showing the <b>data shape</b> the actor returns — not live results for your query.");
       out.appendChild(head);
       var ul = el("ul", "result-list");
       rows.slice(0, 6).forEach(function (row) {
         var li = el("li", "result-item");
         var f = TOOL.sampleFields || Object.keys(row).slice(0, 3);
-        li.innerHTML = '<div class="rt">' + esc(row[f[0]] || "—") + '</div><div class="rm">' +
-          f.slice(1).map(function (k) { return "<span>" + esc(k) + ": <b>" + esc(row[k] != null ? row[k] : "—") + "</b></span>"; }).join("") + '</div>';
+        li.innerHTML = '<div class="rt">' + esc(cellText(row[f[0]]) || "—") + '</div><div class="rm">' +
+          f.slice(1).map(function (k) { return "<span>" + esc(k) + ": <b>" + esc(cellText(row[k]) || "—") + "</b></span>"; }).join("") + '</div>';
         ul.appendChild(li);
       });
       out.appendChild(ul);
       var note = el("div", "term-hint"); note.style.marginTop = "12px";
-      note.textContent = "↑ Fixed example — the same rows every time, not your live results. To run the exact query you built above, paste it into the actor (free to start, then pay-as-you-go); it fetches live at scale and exports JSON/CSV/API.";
+      note.textContent = "↑ Fixed example — the same rows every time, not your live results. To run the exact query you built above, paste it into the actor; it fetches live at scale and exports JSON/CSV/API.";
       out.appendChild(note);
     }).catch(function () { /* the built query is already shown above; the example sample is optional */ });
   }

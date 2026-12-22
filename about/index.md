@@ -3,7 +3,7 @@
 > Who builds Data Tooly, how its live tools and query builders differ, where the data comes from, plus the affiliate disclosure and privacy note.
 
 - URL: https://datatooly.xyz/about/
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 
 ## Who builds it
 
@@ -14,15 +14,16 @@ Data Tooly is built and maintained by **Omar Eldeeb**, a data engineer who publi
 
 ## What this site is
 
-Data Tooly is a static collection of 29 free, no-login data tools grouped into 18 categories, plus 74 long-form [guides](https://datatooly.xyz/guides/). Each tool answers one concrete question about a public data source — what a company is hiring for, what an app ranks, what a Reddit search returns — and hands its exact configuration to an Apify actor when you need the same thing in bulk, on a schedule, or as clean JSON or CSV.
+Data Tooly is a static collection of 29 free, no-login data tools grouped into 18 categories, plus 70 long-form [guides](https://datatooly.xyz/guides/). Each tool answers one concrete question about a public data source — what a company is hiring for, what an app ranks, what a Reddit search returns — and hands its exact configuration to an Apify actor when you need the same thing in bulk, on a schedule, or as clean JSON or CSV.
 
 ## Live tools vs. query builders
 
 Every tool is exactly one of two kinds, and the page says which:
 - **Live tool** (5 today): genuinely fetches real data in your browser. This is only possible when the source's public API allows cross-origin browser requests and needs no header a browser cannot send.
 
-- **Query builder** (24 today): assembles a ready-to-run query and shows a fixed, bundled sample that is clearly labelled _“Example output — a fixed sample showing the data shape, NOT live results for your query.”_ A builder never presents a static sample as results for what you typed.
+- **Query builder** (23 today): assembles a ready-to-run query and, where a sample is available, shows a fixed, bundled one that is labelled as example output: real rows captured on a stated date, or placeholder rows that only show the field shape. A builder never presents a static sample as results for what you typed.
 
+Paused because the data source is offline: [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (since 3 November 2026).
 When in doubt a tool is a builder. A source is only marked live after its browser access has been tested.
 
 ## Where the data comes from
@@ -33,11 +34,11 @@ The live tools call public sources directly from your browser — there is no se
 - [Search ClinicalTrials.gov live](https://datatooly.xyz/clinical-trials-search/) — reads the official ClinicalTrials.gov v2 API directly from your browser.
 - [See any Shopify store's products](https://datatooly.xyz/shopify-store-products/) — reads each Shopify store's public /products.json endpoint directly from your browser.
 
-The example tables on query-builder pages are fixed samples bundled with the site to show the output shape of the matching actor. The actors themselves run on Apify and collect **public** data only; respect each source's terms when you use them.
+The example tables on query-builder pages are fixed samples bundled with the site to show the output shape of the matching actor; each table says what its rows are. The actors themselves run on Apify and collect **public** data only; respect each source's terms when you use them.
 
 ## Affiliate disclosure
 
-Links to apify.com on this site carry an affiliate parameter (`fpr=v77kxu`). If you sign up for Apify through one of them, the site may earn a commission from Apify at no extra cost to you. Separately, Omar Eldeeb publishes the actors the tools link to, so running them on Apify's pay-as-you-go pricing also generates revenue for the author. The browser tools themselves are free and stay free.
+Links to apify.com on this site carry an affiliate parameter (`fpr=v77kxu`). If you sign up for Apify through one of them, the site may earn a commission from Apify at no extra cost to you; those links are marked `rel="sponsored"`. Separately, Omar Eldeeb publishes the actors the tools link to, so running them on Apify's pay-as-you-go pricing also generates revenue for the author. The browser tools themselves are free and stay free.
 On crypto pages only — the tools [Search & export Cointelegraph crypto news](https://datatooly.xyz/crypto-news-search/) and [Scan DEX pairs for MEV & sandwich risk](https://datatooly.xyz/mev-pair-scanner-tool/), plus their guides — links to Defined (defined.fi), a DEX token-chart and trading app, carry the referral code `ref=CUKLU`. If you sign up through one of them, the site earns a share of the trading fees Defined collects from you, at no extra cost to you. These links are marked as sponsored, appear nowhere else on the site, and are not financial advice: crypto trading is high-risk and you can lose money.
 
 ## Privacy

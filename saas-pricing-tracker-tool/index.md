@@ -1,14 +1,14 @@
 # Track SaaS pricing & plan changes
 
-> To track competitor SaaS pricing, point a pricing-page scraper at your rivals' URLs and capture plan names, monthly/annual prices, features, and limits as structured data, then re-run on a schedule to detect changes. This free tool builds the ready-to-run query and previews the exact output shape; you run it live on the backing Apify actor (free to start, then pay-as-you-go).
+> To track competitor SaaS pricing, point a pricing-page scraper at your rivals' URLs and capture plan names, monthly/annual prices, features, and limits as structured data, then re-run on a schedule to detect changes. This free tool builds the ready-to-run query and previews the exact output shape; you run it live on the backing Apify actor ($0.09 per company plus a $0.04 start fee per run).
 
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [SaaS & SEO](https://datatooly.xyz/category/saas-seo/)
 - URL: https://datatooly.xyz/saas-pricing-tracker-tool/
-- Backing Apify actor: [saas-pricing-tracker](https://apify.com/constructive_calm/saas-pricing-tracker?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [saas-pricing-tracker](https://apify.com/constructive_calm/saas-pricing-tracker?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape a competitor's SaaS pricing page](https://apify.com/constructive_calm/saas-pricing-tracker/examples/saas-pricing-track-competitor-pricing-pages?fpr=v77kxu)
 - Another example on Apify: [Monitor competitor pricing changes monthly](https://apify.com/constructive_calm/saas-pricing-tracker/examples/saas-pricing-monitor-competitor-price-changes?fpr=v77kxu)
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 - Full guide: [Scrape Monthly vs Annual SaaS Prices From Pricing-Page JSON-LD](https://datatooly.xyz/guides/scrape-saas-pricing-monthly-annual-json-ld/)
 
 Paste competitors' homepage or pricing URLs and preview the structured pricing data the actor extracts: plans, prices, free-tier and enterprise flags, ready to re-run for change alerts.
@@ -19,22 +19,8 @@ Paste competitors' homepage or pricing URLs and preview the structured pricing d
 - Enter competitor homepage or pricing URLs; with discoverPricingPage enabled the actor finds the /pricing page automatically so you do not have to hunt for it.
 - Output is structured JSON per company: companyName, pricingPageUrl, hasFreeTier, totalPlansFound, an extractionConfidence rating, and a plans array with planName, priceMonthly, priceAnnualPerMonth, currency, features, featureLimits, isFree, isEnterprise, and trialDays.
 - With detectChanges on, scheduled re-runs compare against prior results and flag added/removed plans, price moves, and feature shifts via a hasChanges flag and a changes array.
-- SaaS pricing tends to be revisited regularly rather than left static, so periodic monitoring generally beats one-off snapshots.
+- Pricing pages change without notice, so scheduled checks catch moves that a one-off snapshot misses.
 - Public pricing pages are generally legal to scrape, but you should respect each site's terms of service and robots.txt and avoid overloading servers.
-
-## How it works
-
-### 1. Add competitor URLs
-
-Enter your competitors' homepage or pricing-page URLs into startUrls. Add as many rivals as you want to compare in a single run; you can mix homepages and direct /pricing links.
-
-### 2. Enable pricing-page discovery
-
-Keep discoverPricingPage on so the actor automatically finds each company's /pricing page from its homepage. Turn it off only if you are passing exact pricing URLs and want to skip discovery.
-
-### 3. Turn on change detection
-
-Leave detectChanges enabled and persist results to a named dataset. Each re-run then compares against the prior snapshot and flags added or removed plans, price moves, and feature shifts.
 
 ## How to use it
 
@@ -46,15 +32,12 @@ Leave detectChanges enabled and persist results to a named dataset. Each re-run 
 
 ## Example output
 
-A fixed sample of the fields the saas-pricing-tracker actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the saas-pricing-tracker actor. Your results will differ.
 
 | companyName | totalPlansFound | hasFreeTier | hasEnterprisePlan | defaultCurrency |
 | --- | --- | --- | --- | --- |
-| Acme Analytics | 4 | true | true | USD |
-| Sample CRM | 3 | false | true | USD |
-| Placeholder Docs | 3 | true | false | USD |
-| Demo Support Desk | 3 | false | true | USD |
-| Example Mailer | 3 | true | false | USD |
+| Slack | 4 | true | true | USD |
+| Notion | 4 | true | true | USD |
 
 ## Ready-to-run actor input
 
@@ -68,11 +51,7 @@ A fixed sample of the fields the saas-pricing-tracker actor returns — example 
 
 ## Key facts
 
-- Most SaaS companies are reported to review their pricing at least once a year, with faster-moving teams revisiting it quarterly. (Source: Directional figure from third-party SaaS pricing commentary and vendor surveys (typically self-selected samples); not first-party measurement and not independently verified here.)
-- In Visualping's own analysis of competitor pricing-page monitors, a large share flagged at least one change within roughly a month. (Source: Vendor-published analysis from Visualping (visualping.io); first-party to the vendor and not independently verified here.)
-- Larger SaaS vendors are commonly reported to build mid-single-digit annual price increases into contracts at renewal. (Source: Directional pattern from third-party SaaS pricing commentary; specific vendor terms vary by contract and are not independently verified here.)
-- Competitive-intelligence vendors report that a majority of teams using sales battlecards see improved win rates. (Source: From competitive-intelligence vendor survey material (self-reported, selection-biased samples); treat as directional marketing data, not independent measurement.)
-- The backing Apify actor is pay-as-you-go: $0.01 per GB of run memory at start ($0.04 at the default 4 GB) plus $0.09 per company analyzed, so tracking 10 competitors is on the order of $0.94 per run. AI-enhanced extraction, if enabled, may add a small per-result fee on pages where it is needed. (Source: Per-event rates from the actor's README and input schema; check the Apify Store page for current rates, which may change.)
+- The backing actor charges $0.09 per company row plus a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB), so tracking 10 competitors costs $0.94 per run. (Source: [SaaS Pricing Tracker on Apify](https://apify.com/constructive_calm/saas-pricing-tracker?fpr=v77kxu))
 
 ## FAQ
 
@@ -82,7 +61,7 @@ List your competitors' homepage or pricing URLs, enable auto-discovery of the pr
 
 ### Is this tool free?
 
-The query builder on this page is free to use: you configure the run, preview the example output shape, and copy a ready-to-run config. Actually executing the scrape happens on the backing Apify actor. New Apify accounts include platform free usage credits to get started, after which it is pay-as-you-go. The actor charges a small fee per run start plus a per-company-analyzed fee, so cost scales with how many competitors you track per run. AI-enhanced extraction, if enabled, may add a small per-result fee on pages where it is needed.
+The query builder on this page is free to use: you configure the run, preview the example output shape, and copy a ready-to-run config. Actually executing the scrape happens on the backing Apify actor. New Apify accounts include platform free usage credits to get started, after which it is pay-as-you-go. The actor charges $0.09 per company row plus a start fee of $0.04 per run at the default 4 GB memory, so 10 competitors cost $0.94 per run.
 
 ### Does this page return live competitor pricing in my browser?
 
@@ -98,11 +77,11 @@ Enable detectChanges and persist results to a named dataset. On each scheduled r
 
 ### How often do SaaS companies change their pricing?
 
-For many SaaS companies, pricing is an ongoing process rather than a once-a-year event. Industry commentary and vendor surveys (which tend to reflect self-selected, higher-growth teams) suggest that most SaaS companies revisit pricing at least annually, with faster-moving teams re-evaluating quarterly, and that larger vendors often build modest annual increases into renewals. Treat those figures as directional rather than precise. Because changes are frequent and rarely announced, weekly-to-monthly monitoring catches packaging and tier shifts you would otherwise miss.
+There is no single answer, and we have no reliable industry-wide figure to quote. Some companies leave a pricing page untouched for a year, others adjust plans and packaging often, and changes are rarely announced. A weekly or monthly scheduled run with change detection shows you how often your own competitors actually do it.
 
 ### Is it legal to scrape competitor pricing pages?
 
-Publicly visible pricing data is generally legal to collect, and courts have repeatedly held that accessing public web data is not inherently illegal. The caveats matter: respect each site's terms of service and robots.txt, do not bypass logins or technical barriers, avoid scraping personal data, and do not overload servers. This tool targets public pricing pages only. For your specific situation and jurisdiction, confirm with your own legal counsel.
+Pricing pages are public, but whether you may collect them automatically depends on the site's terms and your local law. Some basics apply everywhere: respect each site's terms of service and robots.txt, do not bypass logins or technical barriers, avoid scraping personal data, and do not overload servers. This tool targets public pricing pages only. For your specific situation and jurisdiction, confirm with your own legal counsel.
 
 ### Can it send alerts to Slack or a webhook when prices change?
 

@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/fpl-api-price-change-data-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Predict tonight's FPL price risers and fallers](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-price-change-risers-fallers-tonight?fpr=v77kxu)
 - Another example on Apify: [Track high-confidence FPL price rises only](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-high-confidence-price-rises?fpr=v77kxu)
@@ -17,13 +17,15 @@ Most FPL price-change tutorials still teach the old approach: estimate a player'
 
 ## Where the data lives, and its limits
 
-Everything is in one request: `https://fantasy.premierleague.com/api/bootstrap-static/`. It returns every player (`elements`), all 20 teams, the 38 gameweeks (`events`), and game settings. When I fetched it on 29 September 2026 it held 667 players, and every one of them carried these five fields:
+Everything is in one request: [`https://fantasy.premierleague.com/api/bootstrap-static/`](https://fantasy.premierleague.com/api/bootstrap-static/). It returns every player (`elements`), all 20 teams, the 38 gameweeks (`events`), and game settings. When I fetched it on 29 September 2026 it held 667 players, and every one of them carried these five fields:
 
 - `price_change_percent`
 - `price_change_hourly_rate`
 - `price_change_projections`
 - `price_change_locked_until`
 - `price_change_calibrating`
+
+Checked on 22 December 2026: all 686 players in the response carried these five fields.
 
 Know the limits before you build on it:
 
@@ -127,7 +129,7 @@ If you want an FPL query without writing Python, the free [FPL query builder](ht
 
 ## At scale
 
-The [FPL Intelligence actor on Apify](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) runs these calls server-side on a schedule, with no CORS problems and no cron job to maintain. It covers captain and transfer picks, a wildcard optimizer, mini-league differentials, manager dashboards, live gameweek tracking, and historical seasons from the community vaastav archive. One thing to know: its `price_change_predictor` mode uses the net-transfer heuristic, not the official fields in this guide, so treat it as a second opinion next to FPL's own projection. Pricing is pay-per-event: the first 10 chargeable events in each run are free, then it's pay-as-you-go.
+The [FPL Intelligence actor on Apify](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) runs these calls server-side on a schedule, with no CORS problems and no cron job to maintain. It covers captain and transfer picks, a wildcard optimizer, mini-league differentials, manager dashboards, live gameweek tracking, and historical seasons from the community vaastav archive. One thing to know: its `price_change_predictor` mode uses the net-transfer heuristic, not the official fields in this guide, so treat it as a second opinion next to FPL's own projection. Pricing is pay-per-event with no free events: every event is charged from the first one. Apify's free monthly credit can cover trial runs.
 
 *Disclosure: I built the query builder and the actor. The Python above works on its own without either of them.*
 
@@ -147,7 +149,7 @@ No. `bootstrap-static` is public and unauthenticated. You do need to call it fro
 
 ### Can I get historical FPL price change progress?
 
-Not from the API. It reports only the current state. Save a snapshot on a schedule, as the script's ledger does. For past seasons' prices, weekly per-player data (including `value`) exists in the community vaastav/Fantasy-Premier-League archive on GitHub.
+Not from the API. It reports only the current state. Save a snapshot on a schedule, as the script's ledger does. For past seasons' prices, weekly per-player data (including `value`) exists in the community [vaastav/Fantasy-Premier-League](https://github.com/vaastav/Fantasy-Premier-League) archive on GitHub.
 
 ### Why are all the price change fields zero or calibrating?
 
@@ -165,5 +167,5 @@ All sit under `https://fantasy.premierleague.com/api/`: `bootstrap-static/` (pla
 - [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
 - [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
 - [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
-- [Understat xG Data Export: Pull Expected Goals with Python + CSV](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)

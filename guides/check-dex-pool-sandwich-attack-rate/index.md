@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Scan DEX pairs for MEV & sandwich risk](https://datatooly.xyz/mev-pair-scanner-tool/)
 - Run this exact query on Apify: [Pre-trade MEV safety check on a known pool](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu)
 - Another example on Apify: [Scan a token's top DEX pools for MEV risk (Ethereum)](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-scan-token-top-pools-ethereum?fpr=v77kxu)
@@ -25,7 +25,7 @@ Most "how to detect sandwich attacks" material has you rebuild the detector: pul
 - `feeRegimeClassification`: gas-dominated (gas >50% of fees), mev-dominated (tips >20%), or pool-fee-dominated
 - `totalFees` = `poolFees + baseFees + priorityFees + builderTips + l1DataFees`, all in USD
 
-Limits worth knowing: you need an API key. Codex's pricing page currently lists a free plan with 10,000 requests a month at 5 requests per second, after a $1 one-time activation fee. One 24-hour scan of one pool costs one request. The key goes in the `Authorization` header as-is, with no `Bearer` prefix.
+Limits worth knowing: you need an API key. Codex's [pricing page](https://www.codex.io/pricing) lists a plan with 10,000 compute units a month at 5 requests per second, after a $1 one-time activation fee (checked 22 December 2026). Compute units depend on the operation and the data it returns. One 24-hour scan of one pool is one request. The key goes in the `Authorization` header as-is, with no `Bearer` prefix.
 
 ## Runnable Python
 
@@ -134,7 +134,7 @@ To find pool addresses, Codex's `filterPairs` query ranks pairs by `volumeUSD24`
 4. **Numbers are strings.** `sandwichRate`, every fee field, `liquidity` and `volume` come back as decimal strings. `transactions` is an integer.
 5. **Don't average the hourly rates without weighting.** Hours with 10 trades and hours with 2,000 trades count equally in a plain mean, and one quiet hour with a single sandwich skews the result. Weight by transactions.
 6. **Case matters off-EVM.** EVM addresses work in any case. Solana base58 addresses are case-sensitive, so never lowercase them.
-7. **Bar limits.** Codex documents a maximum of 1,500 datapoints per `getBars` request. For long windows at fine resolution, page through time.
+7. **Bar limits.** [Codex documents](https://docs.codex.io/api-reference/queries/getbars) a maximum of 1,500 datapoints per `getBars` request. For long windows at fine resolution, page through time.
 
 For trade-level history on EVM chains, Dune's curated `dex.sandwiches` and `dex.sandwiched` tables record the attacker and victim legs, and you query them with SQL. That approach suits forensic work. Codex is the quicker option for a live, per-pool check.
 
@@ -144,7 +144,7 @@ The free [MEV pair scanner query builder](https://datatooly.xyz/mev-pair-scanner
 
 ## At scale
 
-The [MEV Risk Scanner actor on Apify](https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu) wraps this query with Codex access included, so you don't need your own key. It scans up to 20 pools per run across chains, attaches a `data_availability` map to every row so you can tell nulls from zeros, lists the low-risk hours, and can add an optional one-line AI verdict. You can schedule it for a daily MEV leaderboard. It's free to start, then pay-as-you-go per pool scanned. One difference from the script above: the actor's `sandwich_rate_24h` is a simple average of the hourly values, not a transaction-weighted one.
+The [MEV Risk Scanner actor on Apify](https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu) wraps this query with Codex access included, so you don't need your own key. It scans up to 20 pools per run across chains, attaches a `data_availability` map to every row so you can tell nulls from zeros, lists the low-risk hours, and can add an optional one-line AI verdict. You can schedule it for a daily MEV leaderboard. It's pay-per-event, charged per run and per pool with MEV data. Apify's free plan includes $5 of usage a month, no credit card required. One difference from the script above: the actor's `sandwich_rate_24h` is a simple average of the hourly values, not a transaction-weighted one.
 
 *Disclosure: I built the query builder and the actor. The script above works on its own with a free Codex key.*
 
@@ -156,7 +156,7 @@ There's no official benchmark. Compare pools that trade the same pair: a pool wh
 
 ### Is there a free API for sandwich attack data?
 
-Codex's free plan (10,000 requests a month per its pricing page, after a $1 activation fee) includes `getBars` with `sandwichRate`. Dune's `dex.sandwiches` tables can be queried with SQL on a Dune account. Both are free to start.
+Codex's entry plan (10,000 compute units a month per its pricing page, after a $1 activation fee) includes `getBars` with `sandwichRate`. Dune's `dex.sandwiches` tables can be queried with SQL on a Dune account.
 
 ### Why is `builderTips` null on Base or Arbitrum?
 

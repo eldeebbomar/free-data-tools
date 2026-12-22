@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/shopify-products-json-pagination/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [See any Shopify store's products — live, free, no app](https://datatooly.xyz/shopify-store-products/)
 - Run this exact query on Apify: [Export one Shopify store's product catalog (allbirds.com)](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-catalog-snapshot-single-store?fpr=v77kxu)
 - Another example on Apify: [Scrape competitor Shopify catalogs side by side](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-multi-store-competitor-catalog?fpr=v77kxu)
@@ -15,6 +15,8 @@ To paginate a Shopify store's public `/products.json`, request `?limit=250&page=
 
 That's the whole answer. The rest of this guide shows a runnable export script and what each response looks like. It also covers why the advice you'll find elsewhere often mixes this up with Shopify's authenticated Admin API. Every behavior below was tested on live stores on 2026-09-29.
 
+Checked on 22 December 2026: on `www.allbirds.com`, `limit=500` returned 250 products, no `limit` returned 30, and `limit=250&page=101` returned HTTP 400 with the 25,000 message.
+
 ## Two different "products" APIs
 
 Most confusion comes from mixing up two different endpoints:
@@ -23,7 +25,7 @@ Most confusion comes from mixing up two different endpoints:
 |---|---|---|
 | URL | `https://{store}/products.json` | `https://{store}.myshopify.com/admin/api/{version}/products.json` |
 | Auth | None, it's public | Access token from the store owner |
-| Pagination | `page` numbers | Cursor (`page_info` in the `Link` header) |
+| Pagination | `page` numbers | [Cursor](https://shopify.dev/docs/api/admin-rest/usage/pagination) (`page_info` in the `Link` header) |
 | Who can use it | Anyone, on any store that leaves it open | Only the store's owner or installed apps |
 
 Forum answers saying "`page` is deprecated, use `page_info`" are about the Admin API. The public storefront endpoint still pages by number. It has no `Link` header, no total count and no cursor. An empty `products` array is the only end signal.
@@ -186,5 +188,5 @@ The store blocks non-browser clients with a WAF or CDN rule, or is password-prot
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)

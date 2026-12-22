@@ -5,13 +5,12 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [E-commerce Intelligence](https://datatooly.xyz/category/ecommerce-intelligence/)
 - URL: https://datatooly.xyz/ecommerce-price-tracker/
-- Backing Apify actor: [ecommerce-product-scraper-pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (free to start, then pay-as-you-go)
-- Updated: 2026-10-20
+- Backing Apify actor: [ecommerce-product-scraper-pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Updated: 2026-12-22
 - Full guide: [Retail Sales Calendar 2026-2027: When to Track Prices](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/)
 - More guides: [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - More guides: [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - More guides: [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- More guides: [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - More guides: [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
 - More guides: [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)
 - More guides: [Boxing Day Sales Tracker UK 2026: Prices in GBP](https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/)
@@ -21,8 +20,6 @@
 - More guides: [Grocery Price Tracker: Build a Basket Index in Python](https://datatooly.xyz/guides/grocery-price-tracker-scraper/)
 - More guides: [MAP Monitoring: Find Minimum Advertised Price Violations](https://datatooly.xyz/guides/map-price-monitoring/)
 - More guides: [Price Drop Alerts to Slack or Email with a Scraper](https://datatooly.xyz/guides/price-drop-alerts-email-slack/)
-- More guides: [Prime Day Price Tracker: ASINs, Big Deal Days, 2027](https://datatooly.xyz/guides/prime-day-price-tracker/)
-- More guides: [Ramadan Sale Price Tracker 2027: Noon & Amazon UAE](https://datatooly.xyz/guides/ramadan-eid-sales-price-tracking/)
 - More guides: [Scrape Product Prices with Python from JSON-LD](https://datatooly.xyz/guides/scrape-product-prices-json-ld-python/)
 - More guides: [Scrape Product Reviews from Walmart, Target and Amazon](https://datatooly.xyz/guides/scrape-product-reviews-walmart-target-amazon/)
 - More guides: [Scrape Product Variants: Sizes, Colors and Price per SKU](https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/)
@@ -30,7 +27,6 @@
 - More guides: [Apify E-commerce Scraping Tool Alternative: Same Input](https://datatooly.xyz/guides/switch-from-apify-ecommerce-scraping-tool/)
 - More guides: [When Do Black Friday Prices Drop? The 2026 Timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/)
 - More guides: [Walmart and Target Price Scraper: Search and Product Pages](https://datatooly.xyz/guides/walmart-target-price-scraper/)
-- More guides: [White Friday & 11.11 Tracker: Noon and Amazon UAE Prices](https://datatooly.xyz/guides/white-friday-11-11-noon-amazon-uae-prices/)
 
 Paste product URLs from Amazon, Walmart, Target, John Lewis or any Shopify store (or a keyword plus marketplaces) and build a ready-to-run product price tracker: every run returns the price, the was-price, the currency, stock and variants, and monitor mode flags price drops, price rises and back-in-stock against the previous run. Starting a daily baseline before Black Friday (Friday, November 27, 2026) lets you check whether a holiday "deal" is really below the recent price.
 
@@ -67,15 +63,15 @@ Black Friday 2026 is Friday, November 27 and Cyber Monday is November 30. Schedu
 
 ## Example output
 
-A fixed sample of the fields the ecommerce-product-scraper-pro actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the ecommerce-product-scraper-pro actor. Your results will differ.
 
 | name | site | price | currency | originalPrice | inStock |
 | --- | --- | --- | --- | --- | --- |
-| Crusher® ANC 2 | skullcandy.com | 169.99 | USD | 239.99 | true |
-| LEGO Speed Champions Ken Block's '65 Ford Mustang Hoonicorn V1 77262 | target | 23.99 | USD | 29.99 | true |
-| Anker Braided USB-C to USB-C Cable (6ft, 60W) Black | walmart-us | 7.97 | USD |  | true |
-| UGREEN USB C Kabel 100W Ladekabel USB-C PD 3.0 Schnellladekabel | amazon-de | 9.38 | EUR | 13.99 | true |
-| Sage Barista Express Impress Bean to Cup Coffee Machine | johnlewis | 599.95 | GBP |  | true |
+| Crusher® 540 Active | skullcandy.com | 209.99 | USD |  | true |
+| Men's Dasher NZ - Natural Black (Blizzard Sole) | allbirds.com | 98 | USD | 140 | true |
+| Men's Dasher NZ - Blizzard (Blizzard Sole) | allbirds.com | 112 | USD | 140 | true |
+| Men's Dasher NZ - Natural Black (Natural Black Sole) | allbirds.com | 98 | USD | 140 | true |
+| Men's Dasher NZ - Dark Eucalyptus (Dark Eucalyptus Sole) | allbirds.com | 112 | USD | 140 | true |
 
 ## Ready-to-run actor input
 
@@ -101,11 +97,10 @@ A fixed sample of the fields the ecommerce-product-scraper-pro actor returns —
 
 ## Key facts
 
-- Shopify and WooCommerce stores, Amazon US, Walmart, Target, Zalando, John Lewis, Marks & Spencer and Aldi UK were reached over datacenter connections, so products from them carry no residential traffic fee. (Source: E-commerce Product Scraper Pro README, residential-traffic table measured in the author's cloud tests, October 2026.)
-- 100 Amazon US products cost $0.085 on Apify's GOLD tier: 100 × $0.0008 per product plus the $0.005 run start. (Source: Pricing examples in the actor's README (generated from its pay-per-event price list), October 2026.)
-- In the latest cloud tests, Amazon Germany delivered 84% and Amazon UK 95% of deliverable products; Amazon occasionally serves empty pages or captchas, so yields vary from run to run. (Source: Limitations section of the actor's README, cloud tests October 2026.)
-- Black Friday 2026 falls on Friday, November 27 (the day after U.S. Thanksgiving, the fourth Thursday of November) and Cyber Monday on Monday, November 30. (Source: Calendar dates for 2026; U.S. federal law fixes Thanksgiving as the fourth Thursday of November.)
-- The example rows on this page are real product rows (trimmed) from the actor's cloud runs on 18 to 20 October 2026, across Skullcandy, Target, Walmart, Amazon US, John Lewis and Amazon Germany. (Source: Author's Apify run datasets, October 2026; the fields shown are unchanged, long fields were removed.)
+- Shopify and WooCommerce stores, Amazon US, Walmart, Target, Zalando, John Lewis, Marks & Spencer and Aldi UK were reached over datacenter connections, so products from them carry no residential traffic fee. (Source: [E-commerce Product Scraper Pro on Apify](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu))
+- 100 Amazon US products cost $0.085 on Apify's GOLD tier: 100 × $0.0008 per product plus the $0.005 run start. (Source: [E-commerce Product Scraper Pro on Apify](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu))
+- In the latest cloud tests, Amazon Germany delivered 84% and Amazon UK 95% of deliverable products; Amazon occasionally serves empty pages or captchas, so yields vary from run to run. (Source: [E-commerce Product Scraper Pro on Apify](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu))
+- U.S. Thanksgiving 2026 falls on Thursday, November 26, so Black Friday is November 27 and Cyber Monday is November 30. (Source: [U.S. Office of Personnel Management: federal holidays](https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/))
 
 ## FAQ
 
@@ -115,7 +110,7 @@ Put the product page URLs in the actor's detailsUrls field, switch monitorMode o
 
 ### Does this page show live prices for my URLs?
 
-No. Retailer product pages cannot be read from a visitor's browser, so this page is a query builder. It turns your URLs and options into a ready-to-run input and shows a fixed example of the output: real product rows trimmed from the actor's own cloud runs on 18 to 20 October 2026. To get live prices, paste the input into the actor on Apify and start the run.
+No. Retailer product pages cannot be read from a visitor's browser, so this page is a query builder. It turns your URLs and options into a ready-to-run input and shows a fixed example of the output: real product rows trimmed from one of the actor's own cloud runs on 22 December 2026. To get live prices, paste the input into the actor on Apify and start the run.
 
 ### Which stores and marketplaces does the price tracker support?
 

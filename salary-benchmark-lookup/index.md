@@ -5,10 +5,10 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Jobs & Visas](https://datatooly.xyz/category/jobs-visas/)
 - URL: https://datatooly.xyz/salary-benchmark-lookup/
-- Backing Apify actor: [salarybench-iq](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [salarybench-iq](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Benchmark US H-1B software engineer salaries](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-h1b-software-engineer-benchmark?fpr=v77kxu)
 - Another example on Apify: [Benchmark product manager salaries in New York City](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-product-manager-nyc?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/)
 
 Enter a role and location and preview the salary percentiles SalaryBench IQ computes from public H-1B and PERM wage filings, P10 to P90 per role and city.
@@ -21,21 +21,7 @@ Enter a role and location and preview the salary percentiles SalaryBench IQ comp
 - Honest scope: this is visa-sponsored wage data (a real-salary signal but a subset of all US jobs) and it is the base offered wage, excluding bonus and equity.
 - Role is the only field you type (mode is preset); employer, city, state, visaTypes (default H-1B), fiscalYears, minSalary/maxSalary, and maxItems are optional filters.
 - The page is a query BUILDER — it outputs a ready-to-run config plus a fixed example output shape; it does not run live searches in the browser.
-- The actor is free to start and then pay-as-you-go using your Apify platform credits.
-
-## How it works
-
-### 1. Enter the role you want to benchmark
-
-Type the job title into the required role field, for example 'Software Engineer,' 'Data Scientist,' or 'Product Manager.' This is the one mandatory input and drives the whole query.
-
-### 2. Add location and employer filters
-
-Optionally narrow by city, state, and employer. Location matters because the DOL prevailing wage is defined per occupation per area, so a city or state filter gives you a location-adjusted range instead of a blended national figure.
-
-### 3. Choose visa types and fiscal years
-
-Set visaTypes (defaults to H-1B; add H-1B1, E-3, or PERM as needed) and pick fiscalYears to control how recent the data is. Optionally bound results with minSalary, maxSalary, and maxItems.
+- The actor charges $0.004 per benchmark row and $0.003 per sample filing, plus a start fee of $0.04 at the default 4 GB memory. The first 10 result rows are free once per Apify account.
 
 ## How to use it
 
@@ -47,15 +33,12 @@ Set visaTypes (defaults to H-1B; add H-1B1, E-3, or PERM as needed) and pick fis
 
 ## Example output
 
-A fixed sample of the fields the salarybench-iq actor returns — example data, not live results.
+Real output captured on December 12, 2026 from the salarybench-iq actor. Your results will differ.
 
 | role | city | state | medianSalary | count |
 | --- | --- | --- | --- | --- |
-| software engineer | Seattle | WA | 158000 | 5120 |
-| software engineer | San Jose | CA | 170000 | 6840 |
-| software engineer | Austin | TX | 135000 | 2210 |
-| software engineer | New York | NY | 155000 | 3975 |
-| software engineer | Chicago | IL | 126000 | 1480 |
+| software engineer | San Francisco | CA | 221187 | 596 |
+| software engineer | South San Francisco | CA | 190400 | 13 |
 
 ## Ready-to-run actor input
 
@@ -72,11 +55,10 @@ A fixed sample of the fields the salarybench-iq actor returns — example data, 
 
 ## Key facts
 
-- The DOL Office of Foreign Labor Certification (OFLC) publishes public disclosure files covering the PERM, LCA (H-1B/H-1B1/E-3), H-2A, H-2B, CW-1, and Prevailing Wage programs. (Source: DOL OFLC Performance Data page (dol.gov/agencies/eta/foreign-labor/performance), verified 2026.)
-- H-1B employers must make the rate of pay, the actual-wage system, and the prevailing wage rate and its source available to the public. (Source: DOL Wage and Hour Division Fact Sheet #62F on H-1B public-view recordkeeping, verified 2026.)
-- Each LCA record includes job title, SOC code, prevailing wage, the offered/actual wage, a wage level of I–IV, worksite location, and employer information. (Source: DOL OFLC LCA disclosure record layout and performance data, verified 2026.)
-- The disclosed figure is the offered wage on the filing (base salary) and does not include stock, bonus, or other monetary benefits, and reflects job offers rather than confirmed final compensation. (Source: DOL Form ETA-9035 (LCA) wage definition; analysis of LCA disclosure databases, verified 2026.)
-- DOL releases the disclosure files quarterly, typically about a month after each fiscal-year quarter ends, with each release cumulative for the fiscal year. (Source: DOL OFLC disclosure-data release notes and quarterly cadence, verified 2026.)
+- The DOL Office of Foreign Labor Certification (OFLC) publishes public disclosure files covering the PERM, LCA (H-1B/H-1B1/E-3), H-2A, H-2B, CW-1, and Prevailing Wage programs. (Source: [U.S. Department of Labor: OFLC performance data](https://www.dol.gov/agencies/eta/foreign-labor/performance))
+- H-1B employers must make the rate of pay, the actual-wage system, and the prevailing wage rate and its source available to the public. (Source: [20 CFR 655.760 (Cornell Legal Information Institute)](https://www.law.cornell.edu/cfr/text/20/655.760))
+- The salaries are the wages on official DOL filings, not total compensation: they do not include bonus, stock or benefits. (Source: [SalaryBench IQ on Apify](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu))
+- The Department of Labor publishes the disclosure files quarterly, and each file is cumulative for the fiscal year. (Source: [U.S. Department of Labor: OFLC performance data](https://www.dol.gov/agencies/eta/foreign-labor/performance))
 
 ## FAQ
 
@@ -86,7 +68,7 @@ They use the same public DOL disclosure data but answer different questions. vis
 
 ### Where does the salary data come from?
 
-From the U.S. Department of Labor's Office of Foreign Labor Certification (OFLC) public disclosure files. When an employer sponsors a foreign worker, it must file a Labor Condition Application (LCA) for H-1B/H-1B1/E-3 roles or a PERM application for green-card roles, and report the offered/required wage. The DOL publishes these filings as public disclosure datasets, typically released quarterly (about a month after each fiscal-year quarter ends).
+From the U.S. Department of Labor's Office of Foreign Labor Certification (OFLC) public disclosure files. When an employer sponsors a foreign worker, it must file a Labor Condition Application (LCA) for H-1B/H-1B1/E-3 roles or a PERM application for green-card roles, and report the offered/required wage. The DOL publishes these filings as public disclosure datasets, released quarterly.
 
 ### Is this the actual salary the worker received?
 
@@ -110,7 +92,7 @@ Because the same role pays very differently across metro areas, and the DOL data
 
 ### How current is the data?
 
-The DOL releases public disclosure files quarterly, usually about a month after each fiscal-year quarter closes, and each release is cumulative for that fiscal year. You can target specific fiscal years with the fiscalYears input. Because a small share of cases can change on appeal or redetermination, the most recent quarter is the freshest but also the most subject to minor later revision.
+The DOL releases public disclosure files quarterly, and each release is cumulative for that fiscal year. You can target specific fiscal years with the fiscalYears input. Because a small share of cases can change on appeal or redetermination, the most recent quarter is the freshest but also the most subject to minor later revision.
 
 ### Does this page return live salary results in my browser?
 

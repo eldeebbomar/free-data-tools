@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/amazon-price-scraper-asin/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: amazon, python, webscraping, ecommerce
 
@@ -15,7 +15,7 @@ This guide shows a Python script that prices one ASIN on three marketplaces thro
 
 ## The URL pattern and the marketplaces
 
-An ASIN is Amazon's 10-character product id. The shortest stable product URL is `/dp/<ASIN>` on the marketplace's domain:
+An ASIN is Amazon's [10-character product id](https://sell.amazon.com/blog/what-is-an-asin). The shortest stable product URL is `/dp/<ASIN>` on the marketplace's domain:
 
 - `https://www.amazon.com/dp/B0DBTV5QF5`
 - `https://www.amazon.co.uk/dp/B0DXDTX47W`
@@ -146,7 +146,7 @@ How to avoid wrong rows:
 
 A scraper that doesn't sign in sees the signed-out page. That has consequences:
 
-- **Prime-exclusive prices** (for example during Prime Big Deal Days) are offered to members. They aren't the `price` in a signed-out row. See the [Prime Day price tracker](https://datatooly.xyz/guides/prime-day-price-tracker/) for how to handle member-only events.
+- **Prime-exclusive prices** (for example during Prime Big Deal Days) are offered to members. They aren't the `price` in a signed-out row. See the Prime Day notes in the [retail sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) for how to handle member-only events.
 - **Clip-on coupons and Subscribe & Save discounts** are typically shown next to the price, not taken off it.
 - **The buy-box price is one offer.** Other sellers may sell the same ASIN for less. The row's `seller` tells you whose offer it is.
 
@@ -157,7 +157,7 @@ For Black Friday (Friday, November 27, 2026) and Cyber Monday (November 30), the
 ## Related guides
 
 - [Amazon price history without Keepa](https://datatooly.xyz/guides/amazon-price-history-without-keepa/).
-- [Prime Day price tracker](https://datatooly.xyz/guides/prime-day-price-tracker/).
+- [Retail sales calendar 2026-2027](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/), including Prime Day.
 
 ## Do it without code
 
@@ -194,7 +194,6 @@ Yes. Scrape the product pages on a schedule and keep each run's prices; that bui
 - [Retail Sales Calendar 2026-2027: When to Track Prices](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/)
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
 - [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)
 - [Boxing Day Sales Tracker UK 2026: Prices in GBP](https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/)
@@ -204,8 +203,6 @@ Yes. Scrape the product pages on a schedule and keep each run's prices; that bui
 - [Grocery Price Tracker: Build a Basket Index in Python](https://datatooly.xyz/guides/grocery-price-tracker-scraper/)
 - [MAP Monitoring: Find Minimum Advertised Price Violations](https://datatooly.xyz/guides/map-price-monitoring/)
 - [Price Drop Alerts to Slack or Email with a Scraper](https://datatooly.xyz/guides/price-drop-alerts-email-slack/)
-- [Prime Day Price Tracker: ASINs, Big Deal Days, 2027](https://datatooly.xyz/guides/prime-day-price-tracker/)
-- [Ramadan Sale Price Tracker 2027: Noon & Amazon UAE](https://datatooly.xyz/guides/ramadan-eid-sales-price-tracking/)
 - [Scrape Product Prices with Python from JSON-LD](https://datatooly.xyz/guides/scrape-product-prices-json-ld-python/)
 - [Scrape Product Reviews from Walmart, Target and Amazon](https://datatooly.xyz/guides/scrape-product-reviews-walmart-target-amazon/)
 - [Scrape Product Variants: Sizes, Colors and Price per SKU](https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/)
@@ -213,6 +210,5 @@ Yes. Scrape the product pages on a schedule and keep each run's prices; that bui
 - [Apify E-commerce Scraping Tool Alternative: Same Input](https://datatooly.xyz/guides/switch-from-apify-ecommerce-scraping-tool/)
 - [When Do Black Friday Prices Drop? The 2026 Timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/)
 - [Walmart and Target Price Scraper: Search and Product Pages](https://datatooly.xyz/guides/walmart-target-price-scraper/)
-- [White Friday & 11.11 Tracker: Noon and Amazon UAE Prices](https://datatooly.xyz/guides/white-friday-11-11-noon-amazon-uae-prices/)
 - [Shopify products.json Pagination: 250 Limit and the 25,000 Cap](https://datatooly.xyz/guides/shopify-products-json-pagination/)
 - [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)

@@ -1,87 +1,90 @@
 [
   {
-    "adArchiveId": "1200000000000000",
-    "pageName": "Stride Running Co.",
+    "adArchiveId": "1143404374711391",
+    "pageName": "Nike",
+    "isActive": false,
+    "startDate": 1794988800,
+    "publisherPlatform": [
+      "FACEBOOK",
+      "INSTAGRAM",
+      "AUDIENCE_NETWORK",
+      "THREADS"
+    ],
+    "displayFormat": "DPA",
+    "bodyText": "It’s go time. Nike Black Friday Days are here with up to 40% off selected styles. Find your next favourite. Ends on December 1st.",
+    "ctaText": "Shop now",
+    "country": "US",
+    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=nike&search_type=keyword_unordered&media_type=all",
+    "scrapedAt": "2026-12-22T20:11:19.891Z"
+  },
+  {
+    "adArchiveId": "3422506447952881",
+    "pageName": "Nike",
     "isActive": true,
-    "startDate": 1756684800,
+    "startDate": 1794988800,
     "publisherPlatform": [
       "FACEBOOK",
       "INSTAGRAM"
     ],
-    "displayFormat": "IMAGE",
-    "bodyText": "Our lightest trail shoe yet. Built for long miles and rocky descents.",
-    "ctaText": "Shop Now",
-    "linkUrl": "https://www.example.com/landing-1",
+    "displayFormat": "DPA",
+    "bodyText": "Get the gear not afraid to put in the work.",
+    "ctaText": "Shop now",
     "country": "US",
-    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=running%20shoes",
-    "scrapedAt": "2026-09-29T08:00:00.000Z"
+    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=nike&search_type=keyword_unordered&media_type=all",
+    "scrapedAt": "2026-12-22T20:11:20.503Z"
   },
   {
-    "adArchiveId": "1200000000007919",
-    "pageName": "Stride Running Co.",
+    "adArchiveId": "962050096457659",
+    "pageName": "Depop",
     "isActive": true,
-    "startDate": 1754006400,
-    "publisherPlatform": [
-      "INSTAGRAM"
-    ],
-    "displayFormat": "VIDEO",
-    "bodyText": "Free returns for 60 days. Find your fit with our online size guide.",
-    "ctaText": "Learn More",
-    "linkUrl": "https://www.example.com/landing-2",
-    "country": "US",
-    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=running%20shoes",
-    "scrapedAt": "2026-09-29T08:00:00.000Z"
-  },
-  {
-    "adArchiveId": "1200000000015838",
-    "pageName": "PaceLab Fitness",
-    "isActive": true,
-    "startDate": 1757462400,
-    "publisherPlatform": [
-      "FACEBOOK"
-    ],
-    "displayFormat": "IMAGE",
-    "bodyText": "Train for your first half marathon with a 12-week plan built by coaches.",
-    "ctaText": "Sign Up",
-    "linkUrl": "https://www.example.com/landing-3",
-    "country": "US",
-    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=running%20shoes",
-    "scrapedAt": "2026-09-29T08:00:00.000Z"
-  },
-  {
-    "adArchiveId": "1200000000023757",
-    "pageName": "Northfield Outdoor Gear",
-    "isActive": false,
-    "startDate": 1751328000,
+    "startDate": 1779433200,
     "publisherPlatform": [
       "FACEBOOK",
       "INSTAGRAM",
       "MESSENGER"
     ],
-    "displayFormat": "DCO",
-    "bodyText": "End-of-season sale: up to 40% off running jackets.",
-    "ctaText": "Shop Now",
-    "linkUrl": "https://www.example.com/landing-4",
+    "displayFormat": "DPA",
+    "bodyText": "Free Depop Shipping just dropped. Go find something you love.",
+    "ctaText": "Download",
     "country": "US",
-    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=running%20shoes",
-    "scrapedAt": "2026-09-29T08:00:00.000Z"
+    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=nike&search_type=keyword_unordered&media_type=all",
+    "scrapedAt": "2026-12-22T20:11:21.180Z"
   },
   {
-    "adArchiveId": "1200000000031676",
-    "pageName": "Kinetic Sole",
-    "isActive": true,
-    "startDate": 1758067200,
+    "adArchiveId": "1312145407654856",
+    "pageName": "King County Metro Transit",
+    "isActive": false,
+    "startDate": 1782198000,
     "publisherPlatform": [
       "FACEBOOK",
       "INSTAGRAM",
-      "AUDIENCE_NETWORK"
+      "AUDIENCE_NETWORK",
+      "WHATSAPP",
+      "THREADS"
     ],
-    "displayFormat": "VIDEO",
-    "bodyText": "Recycled materials, same cushioning. Meet the new everyday runner.",
-    "ctaText": "Shop Now",
-    "linkUrl": "https://www.example.com/landing-5",
+    "displayFormat": "IMAGE",
+    "bodyText": "Skip the parking stress. Ride Trailhead Direct to Mt. Si and Issaquah Alps this summer.",
+    "ctaText": "Learn more",
     "country": "US",
-    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=running%20shoes",
-    "scrapedAt": "2026-09-29T08:00:00.000Z"
+    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=nike&search_type=keyword_unordered&media_type=all",
+    "scrapedAt": "2026-12-22T20:11:21.680Z"
+  },
+  {
+    "adArchiveId": "1700063364126216",
+    "pageName": "Intersport Elverys",
+    "isActive": false,
+    "startDate": 1728457200,
+    "publisherPlatform": [
+      "FACEBOOK",
+      "INSTAGRAM",
+      "AUDIENCE_NETWORK",
+      "MESSENGER"
+    ],
+    "displayFormat": "DPA",
+    "bodyText": "Shop our best offers online NOW and get FREE standard delivery on orders over €70! 🔥",
+    "ctaText": "Shop now",
+    "country": "US",
+    "sourceUrl": "https://www.facebook.com/ads/library/?active_status=all&ad_type=all&country=US&q=nike&search_type=keyword_unordered&media_type=all",
+    "scrapedAt": "2026-12-22T20:11:23.161Z"
   }
 ]

@@ -1,0 +1,619 @@
+# Data Tooly — Lead Generation
+
+> 5 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/category/lead-generation/
+
+# Lead generation data tools
+
+> LinkedIn has no public API for profile data, but public profile pages can be read without logging in. The tools in this category are query builders for finding and extracting that public data: they assemble a ready-to-run configuration and show a fixed example of the structured output, such as name, headline, work history, education, recent posts and articles. They do not fetch live profiles in your browser. The extraction runs on the backing Apify actor, and only public information is collected; respect LinkedIn's terms and local data-protection rules.
+
+- URL: https://datatooly.xyz/category/lead-generation/
+- Tools: 2 (0 live, 2 query builders)
+- Updated: 2026-12-22
+
+## Tools
+
+- [Extract LinkedIn profiles — posts & articles](https://datatooly.xyz/linkedin-profile-lookup/) (query builder): Free query builder for a LinkedIn profile scraper: paste profile URLs, preview the JSON output shape, then run it on Apify — no cookies or login.
+- [Find LinkedIn profiles by job title and location](https://datatooly.xyz/linkedin-people-search/) (query builder): Free LinkedIn people search builder: enter job titles and locations, preview name, headline, company and profile URL rows, then run it on Apify. No cookies.
+
+## Guides
+
+- [LinkedIn X-Ray Search for Recently Updated Profiles (Past Week)](https://datatooly.xyz/guides/linkedin-x-ray-search-recently-updated-profiles/): Add Google's past-week filter to a LinkedIn X-ray search to surface recently re-indexed profiles, then dedupe by slug so each run shows only new people.
+- [How to Build a LinkedIn Profile Scraper: The Honest Technical Guide](https://datatooly.xyz/guides/build-linkedin-profile-scraper/): A practical, honest guide to building a LinkedIn profile scraper: why there's no public API, how public pages embed JSON-LD, and the legal reality.
+
+## Other categories
+
+- [Hiring & Sales Signals](https://datatooly.xyz/category/hiring-sales-signals/)
+- [Patents & IP](https://datatooly.xyz/category/patents-ip/)
+- [Social & Community](https://datatooly.xyz/category/social-community/)
+- [Dev & Community](https://datatooly.xyz/category/dev-community/)
+- [App Intelligence](https://datatooly.xyz/category/app-intelligence/)
+- [Health & Pharma](https://datatooly.xyz/category/health-pharma/)
+- [E-commerce Intelligence](https://datatooly.xyz/category/ecommerce-intelligence/)
+- [News & Crypto](https://datatooly.xyz/category/news-crypto/)
+- [Real Estate](https://datatooly.xyz/category/real-estate/)
+- [Ads Intelligence](https://datatooly.xyz/category/ads-intelligence/)
+- [Sports Analytics](https://datatooly.xyz/category/sports-analytics/)
+- [Automotive](https://datatooly.xyz/category/automotive/)
+- [AI & SEO](https://datatooly.xyz/category/ai-seo/)
+- [Crypto & DeFi](https://datatooly.xyz/category/crypto-defi/)
+- [SaaS & SEO](https://datatooly.xyz/category/saas-seo/)
+- [Finance & Filings](https://datatooly.xyz/category/finance-filings/)
+- [Jobs & Visas](https://datatooly.xyz/category/jobs-visas/)
+
+---
+
+Source: https://datatooly.xyz/linkedin-profile-lookup/
+
+# Extract LinkedIn profiles — posts & articles
+
+> A LinkedIn profile scraper extracts public profile data (name, current employer, location, education, recent posts and articles) without logging in. This free tool builds a ready-to-run query and previews the exact JSON output shape; it does not fetch live results in your browser. Run the query on the backing Apify actor (LinkedIn Profile Pro), which is pay-as-you-go; your first 10 resolved profiles are free once per Apify account.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Lead Generation](https://datatooly.xyz/category/lead-generation/)
+- URL: https://datatooly.xyz/linkedin-profile-lookup/
+- Backing Apify actor: [linkedin-profile-pro](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Scrape a LinkedIn profile by URL (no login)](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-scrape-profile-by-url?fpr=v77kxu)
+- Another example on Apify: [Pull a profile's recent LinkedIn posts](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-recent-posts-for-outreach?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [How to Build a LinkedIn Profile Scraper: The Honest Technical Guide](https://datatooly.xyz/guides/build-linkedin-profile-scraper/)
+
+Paste public LinkedIn profile URLs and preview the records the actor extracts without logging in: name, headline, location, followers, work history and recent posts.
+
+## Key takeaways
+
+- This is a query builder: paste LinkedIn profile URLs or slugs, set options, and copy a ready-to-run config plus see a fixed example of the output shape — it does not return live data in the browser.
+- The backing actor (LinkedIn Profile Pro by constructive_calm) is cookie-free and login-free: it parses public JSON-LD embedded in profile pages, so no LinkedIn account or session cookie is needed.
+- Output includes the name, current employer, country, schools, follower count, up to ~10 recent posts and up to ~10 published articles. Headline and job titles are usually empty, because LinkedIn hides them from logged-out visitors.
+- Pricing is pay-as-you-go on Apify: $4.00 per 1,000 profiles resolved, and your first 10 resolved profiles are free once per Apify account (a lifetime allowance, not per run) (Apify also gives new accounts platform free credits to start).
+- Cookie-free architecture has limits: skills, certifications, per-reaction breakdowns, and comment-thread bodies are not available — that data only loads behind a login wall.
+- Public does not mean unrestricted: LinkedIn's Terms of Service and privacy laws such as GDPR still apply. Collect only public data you have a reason to use.
+
+## How to use it
+
+1. **Add profile URLs or slugs** — Paste one or more public LinkedIn profile URLs (e.g. linkedin.com/in/username) or bare slugs into the profileUrls field. The builder accepts both formats and automatically deduplicates repeats so you aren't charged twice.
+2. **Set your options** — Keep includeRecentPosts on to bundle each person's recent posts and articles at no extra charge, and set maxItems to cap how many profiles the run processes (the actor defaults to 500).
+3. **Preview the output shape** — Review the fixed example output to confirm the JSON fields you'll receive — name, current employer, country, education, posts and articles — so you know the shape before spending anything.
+4. **Copy the generated query** — Copy the ready-to-run input config that the builder produces. This is the exact JSON you'll paste into the backing Apify actor.
+5. **Run it live on the actor** — Open LinkedIn Profile Pro on Apify (by constructive_calm), paste the config, and run. Your first 10 resolved profiles are free once per Apify account, so validate results before scaling — then it's pay-as-you-go at $4.00 per 1,000 profiles resolved.
+
+## Example output
+
+Placeholder rows that show the field shape only; no real person's data is published here.
+
+| name | headline | country | city | followers |
+| --- | --- | --- | --- | --- |
+| Example Person 1 | Example Job Title at Example Company Ltd | Example Country | Example City | 100 |
+| Example Person 2 | Example Job Title at Example Company Ltd | Example Country | Example City | 100 |
+| Example Person 3 | Example Job Title at Example Company Ltd | Example Country | Example City | 100 |
+| Example Person 4 | Example Job Title at Example Company Ltd | Example Country | Example City | 100 |
+| Example Person 5 | Example Job Title at Example Company Ltd | Example Country | Example City | 100 |
+
+## Ready-to-run actor input
+
+```json
+{
+  "includeRecentPosts": true,
+  "maxItems": 50
+}
+```
+
+## Key facts
+
+- The backing actor charges $4.00 per 1,000 profiles resolved ($0.004 per profile), and your first 10 resolved profiles are free once per Apify account (a lifetime allowance, not per run). (Source: [LinkedIn Profile Pro on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu))
+- The actor extracts up to roughly 10 recent posts and up to roughly 10 published articles per public profile — the set exposed by the cookie-free page rather than a profile's full posting history. (Source: [LinkedIn Profile Pro on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu))
+- In hiQ Labs v. LinkedIn (April 2022), the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. It was not a final ruling that scraping is legal. (Source: [Ninth Circuit opinion, 18 April 2022](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/18/17-16783.pdf))
+- The actor does not return skills, certifications or the text of comment threads, because the logged-out data it reads does not include them. (Source: [LinkedIn Profile Pro on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu))
+
+## FAQ
+
+### How do I find public LinkedIn profiles with consent?
+
+Without logging in you only see a member's public profile, and each member controls it: LinkedIn's public profile settings (linkedin.com/public-profile/settings) let members opt out of appearing on search tools like Google or Bing and choose which sections are public. Public is not the same as consent for every use. A 2023 joint statement by 12 data-protection authorities, including the UK ICO, says publicly accessible personal information is still subject to data protection and privacy laws in most jurisdictions. If your use needs consent, for example outreach or storing profiles, ask the person, and keep only what you need.
+
+### What is a LinkedIn profile scraper?
+
+A LinkedIn profile scraper is a tool that extracts structured data from public LinkedIn profile pages — name, current employer, location, education, follower counts, recent posts and articles — and returns it as JSON. This page is a query builder: you paste profile URLs and it generates a ready-to-run config plus a preview of the output shape. The actual extraction runs on the backing Apify actor, not in your browser.
+
+### Does this tool scrape LinkedIn live in my browser?
+
+No. This is a query builder, not a live scraper. It assembles a ready-to-run query and shows a fixed example of the JSON output shape so you know exactly what fields you'll get. LinkedIn is anti-bot and not CORS-open, so live in-browser fetching is not possible. To get real data, run the generated query on the backing Apify actor, LinkedIn Profile Pro.
+
+### Do I need to log in or provide LinkedIn cookies?
+
+No. The backing actor is cookie-free and login-free. It works by parsing the public JSON-LD structured data that LinkedIn embeds in profile pages, fetched over plain HTTP requests. Because no account session is involved, there is no LinkedIn account to flag or ban from the scraping itself. You only need public profile URLs or bare slugs as input.
+
+### How much does the LinkedIn profile scraper cost?
+
+The backing Apify actor is pay-as-you-go: $4.00 per 1,000 profiles resolved ($0.004 per profile). Your first 10 resolved profiles are free once per Apify account (a lifetime allowance, not per run), and new Apify accounts also get platform free credits to start. Recent posts and articles are bundled into that per-profile charge with no extra per-post fee. You are not charged for invalid slugs, soft-blocks, empty responses, or duplicate inputs.
+
+### What data fields does it return?
+
+For each profile: name, current employer, country and location, the employers and schools listed (with education years), a shortened About, photo URL and follower count. It also returns up to roughly 10 recent posts with full text and likes, plus up to roughly 10 published articles. Headline and job titles are usually empty. Skills, certifications, per-reaction breakdowns and comment-thread bodies are not available without a login.
+
+### Is scraping LinkedIn profiles legal?
+
+In hiQ Labs v. LinkedIn (April 2022) the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. That is not a final ruling that scraping is legal. Scraping public data can still breach LinkedIn's Terms of Service, which carries civil risk (cease-and-desist letters, account or IP blocks). This is general information, not legal advice: collect only public data, respect privacy laws like GDPR, avoid login-gated content, and consult a lawyer for your specific use case.
+
+### How accurate or reliable is the extraction?
+
+Not every profile resolves. Misses come from temporary blocks, profiles whose owners switched off public visibility, and pages without the structured data the actor reads. You are not charged for profiles that do not resolve. You can raise maxRetriesPerProfile (default 5, up to 10) or turn on the residential proxy fallback, which adds cost, to retry stubborn profiles.
+
+### Can I scrape posts and articles too, or just the profile?
+
+Both. The actor bundles recent posts and articles into each profile result at no extra charge. Toggle includeRecentPosts and includeArticles (both default to true). The actor extracts up to roughly 10 recent posts and up to roughly 10 published articles per profile — that is what the public, cookie-free page exposes, not a profile's complete posting history. For the full archive you'd need a logged-in session, which this actor deliberately avoids.
+
+### Can it find email addresses or phone numbers?
+
+No. This actor extracts public profile data, posts, and articles only — it does not perform email or phone enrichment. Public LinkedIn profiles don't expose contact details in their JSON-LD, so emails and phone numbers are out of scope. Tools that claim email lookup typically rely on separate enrichment databases, which are priced and sourced differently.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [Threads profile scraper](https://datatooly.xyz/threads-profile-search/)
+- [Threads keyword monitor](https://datatooly.xyz/threads-keyword-monitor/)
+- [Reddit search tool](https://datatooly.xyz/reddit-search-builder/)
+- [Telegram channel scraper](https://datatooly.xyz/telegram-channel-search/)
+- [find LinkedIn profiles by job title and location](https://datatooly.xyz/linkedin-people-search/)
+
+---
+
+Source: https://datatooly.xyz/linkedin-people-search/
+
+# Find LinkedIn profiles by job title and location
+
+> To find LinkedIn profiles by job title and location, search LinkedIn's public profile pages through a public search index for each title-and-city pair, then collect each person's name, headline, company and profile URL. This free builder writes that run input and previews the output shape; the backing Apify actor runs it with no LinkedIn login or cookies and charges per profile delivered, never per search page.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Lead Generation](https://datatooly.xyz/category/lead-generation/)
+- URL: https://datatooly.xyz/linkedin-people-search/
+- Backing Apify actor: [linkedin-people-finder](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Find people on LinkedIn by job title and location](https://apify.com/constructive_calm/linkedin-people-finder/examples/find-candidates-by-job-title-and-location?fpr=v77kxu)
+- Another example on Apify: [Get only new people every run (weekly fresh leads)](https://apify.com/constructive_calm/linkedin-people-finder/examples/weekly-fresh-leads-no-duplicates?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [LinkedIn X-Ray Search for Recently Updated Profiles (Past Week)](https://datatooly.xyz/guides/linkedin-x-ray-search-recently-updated-profiles/)
+
+Enter job titles and locations and preview the LinkedIn people the actor finds (name, headline, current company and profile URL) with no LinkedIn login or cookies.
+
+## Key takeaways
+
+- This is a query builder: enter job titles and locations (or raw search queries), copy a ready-to-run input and preview a fixed example of the output. It does not fetch live LinkedIn data in your browser.
+- The backing actor (LinkedIn People Search by constructive_calm) finds public profiles through a public search index and opens them cookie-free. No LinkedIn account, login or session cookie is used.
+- Billing is per profile delivered: $0.002 per short profile and $0.004 per full profile, plus $0.01 per run. Search pages and deduplicated profiles are never billed.
+- A public search index shows only part of LinkedIn. Widen coverage with more titles, more cities and synonym expansion rather than expecting one search to return everyone.
+- Freshness windows (past_week, past_month) keep only recently re-indexed profiles, but the current search index dates few LinkedIn profiles, so they return far fewer people. dedupeMode auto returns only people you have not been given before.
+- Location is a text match, so every row carries locationConfidence (exact, mentioned or unknown) and you can filter out people who merely mention the city.
+
+## How it works
+
+### 1. Titles × locations
+
+Enter one or more job titles and one or more locations. The actor searches every title in every location, so 2 titles and 2 cities become 4 search combinations. For full control, add raw search queries instead, e.g. "Head of Talent" "Berlin" -recruiter.
+
+### 2. Short or full
+
+Short mode returns name, headline, current title, company and profile URL from the public search index ($2 per 1,000 profiles). Full mode also opens each profile for the about section, work history, education and follower counts ($4 per 1,000); a profile that will not open is billed at the Short price.
+
+### 3. Fresh people, no repeats
+
+Set freshness to past_week or past_month to keep only profiles re-indexed recently — often a sign the person changed jobs or headline. On the actor, dedupeMode auto remembers everyone it has already given you, so a weekly scheduled run returns only new people.
+
+## How to use it
+
+1. **Enter job titles and locations** — Add one or more job titles (e.g. Registered Nurse, ICU Nurse) and one or more locations (e.g. Dubai, Abu Dhabi). Every title is searched in every location.
+2. **Add raw queries if you need them** — For full control, add raw search queries such as "Head of Talent" "Berlin" -recruiter. They run before the title and location combinations.
+3. **Pick mode and freshness** — Choose Short ($2 per 1,000) for discovery and monitoring, or Full ($4 per 1,000) to open each profile for about, work history and education. Set freshness to past_week or past_month to keep recently re-indexed profiles only.
+4. **Cap the run** — Set maxProfiles. It is a hard cap on rows returned, and because you pay per row it is also your cost cap.
+5. **Run it on Apify and export** — Copy the input, paste it into the LinkedIn People Search actor, run it, and download the dataset as CSV, JSON or Excel, or pull it over the Apify API into your ATS or CRM.
+
+## Example output
+
+Placeholder rows that show the field shape only; no real person's data is published here.
+
+| name | headline | currentCompany | locationConfidence | enriched |
+| --- | --- | --- | --- | --- |
+| Example Person 1 | Example Job Title at Example Company Ltd | Example Company Ltd | exact | true |
+| Example Person 2 | Example Job Title at Example Company Ltd | Example Company Ltd | exact | true |
+| Example Person 3 | Example Job Title at Example Company Ltd | Example Company Ltd | mentioned | true |
+| Example Person 4 | Example Job Title at Example Company Ltd | Example Company Ltd | unknown | false |
+| Example Person 5 | Example Job Title at Example Company Ltd | Example Company Ltd | exact | false |
+
+## Ready-to-run actor input
+
+```json
+{
+  "jobTitles": [
+    "Registered Nurse"
+  ],
+  "locations": [
+    "Dubai"
+  ],
+  "mode": "full",
+  "freshness": "any",
+  "maxProfiles": 100
+}
+```
+
+## Key facts
+
+- The actor charges $0.01 per run, $0.002 per short profile and $0.004 per full profile; search pages and deduplicated profiles are never billed, and there is no separate free-trial tier. (Source: [LinkedIn People Finder on Apify](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu))
+- Full mode opens profiles successfully roughly 80% of the time; the rest are returned with enriched: false and billed at the Short price. (Source: [LinkedIn People Finder on Apify](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu))
+- Location matching is text-based; every row carries locationConfidence of exact, mentioned or unknown instead of silently dropping people who only mention the city. (Source: [LinkedIn People Finder on Apify](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu))
+
+## FAQ
+
+### How do I find LinkedIn profiles by job title and location?
+
+Enter the job titles and the cities, regions or countries you care about, for example Registered Nurse in Dubai and Abu Dhabi. The backing actor searches every title in every location through a public search index restricted to LinkedIn profile pages, and returns one row per person with name, headline, current title, current company, location and profile URL. This page builds that run input for you and shows the output shape before you spend anything.
+
+### Does this tool search LinkedIn live in my browser?
+
+No. It is a query builder. LinkedIn does not allow other websites to read its pages from a visitor's browser, so this page assembles a ready-to-run input and shows a fixed example of the output (the example people are fictional). To get real results, paste the input into the LinkedIn People Search actor on Apify and run it there.
+
+### Do I need a LinkedIn account, login or cookies?
+
+No. The actor discovers people through a public search index and, in Full mode, opens each public profile page without any LinkedIn session. There is no account to connect, no cookie to paste and no session to keep alive, so no LinkedIn account is put at risk by the scraping itself. Profiles whose owners have switched off public visibility cannot be reached at all.
+
+### How much does a LinkedIn people search cost?
+
+The actor is pay-per-event: $0.01 per run, $0.002 per short profile ($2 per 1,000) and $0.004 per full profile ($4 per 1,000). Search pages, duplicates removed by deduplication and empty results are never billed, and a profile that cannot be opened in Full mode is billed at the Short price. There is no separate free-trial tier; Apify's free monthly platform credit covers small test runs.
+
+### What fields do I get for each person?
+
+Every row has profileUrl, slug, name, headline, currentTitle, currentCompany, location (raw, normalized and countryCode), locationConfidence, snippet and enriched, plus a _meta block showing which query found the person. Full mode adds about, workHistory (employer and company page URL; role titles and dates are usually blank on public profiles), education, followers and connections.
+
+### How many people can one search return?
+
+It depends on the job title and place, and we do not promise a number. A public search index holds only part of LinkedIn, so one title-and-city search returns far fewer people than a logged-in LinkedIn search. To reach more people, add more job titles and locations, turn on expandSynonyms (title variants and nearby cities), and let deduplication collapse the overlap.
+
+### Can I find the employees of a specific company?
+
+Only approximately. The actor has no company filter, but you can add a raw search query that combines a role with the company name, such as "Software Engineer" "Acme Corp". That is a text match against public headlines and snippets, so it finds people who mention the company, not a verified employee list. Check currentCompany on each row before relying on it.
+
+### Can I filter by seniority, company size or industry?
+
+No. Seniority, years of experience, company headcount, function and industry facets live inside LinkedIn's logged-in search, which this actor deliberately does not use. You get job title and location, plus whatever you can express in a raw query string. If your workflow depends on those facets, a session-based product will fit better.
+
+### Does it return email addresses or phone numbers?
+
+No. The actor returns public profile data only. It does not guess, infer or buy email addresses, and public LinkedIn profiles do not expose contact details.
+
+### Is it legal to collect LinkedIn profiles this way?
+
+The actor reads only public profile pages through a public search index, with no login, no authentication bypass and no connection-gated data. Using the output is a separate question: the rows are personal data about real people, so under GDPR, UK GDPR or similar rules you are the controller and need a lawful basis, transparency and a retention policy, and LinkedIn's Terms of Service still apply. This is general information, not legal advice.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [extract full LinkedIn profiles, posts and articles from URLs](https://datatooly.xyz/linkedin-profile-lookup/)
+- [see which companies are hiring right now](https://datatooly.xyz/company-hiring-signals/)
+- [benchmark what a role pays](https://datatooly.xyz/salary-benchmark-lookup/)
+- [find H-1B visa sponsors by role and city](https://datatooly.xyz/visa-sponsor-finder/)
+
+---
+
+Source: https://datatooly.xyz/guides/linkedin-x-ray-search-recently-updated-profiles/
+
+# LinkedIn X-Ray Search for Recently Updated Profiles (Past Week)
+
+> Add Google's past-week filter to a LinkedIn X-ray search to surface recently re-indexed profiles, then dedupe by slug so each run shows only new people.
+
+- URL: https://datatooly.xyz/guides/linkedin-x-ray-search-recently-updated-profiles/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-09-29
+- Updated: 2026-12-22
+- Free tool: [Find LinkedIn profiles by job title and location](https://datatooly.xyz/linkedin-people-search/)
+- Run this exact query on Apify: [Find people who recently changed jobs or updated their profile](https://apify.com/constructive_calm/linkedin-people-finder/examples/find-people-who-recently-updated-profiles?fpr=v77kxu)
+- Another example on Apify: [Find people on LinkedIn by job title and location](https://apify.com/constructive_calm/linkedin-people-finder/examples/find-candidates-by-job-title-and-location?fpr=v77kxu)
+- Tags: linkedin, recruiting, python, career
+
+To run a LinkedIn X-ray search for recently updated profiles, add Google's time filter to a `site:linkedin.com/in` query: pick **Tools → Past week** or append `&tbs=qdr:w` to the URL (`qdr:m` for past month). Only profiles Google has re-indexed in that window come back. A profile often gets re-crawled after it changes, so this works as a rough job-change signal. Dedupe by profile slug to see only new people each week.
+
+That's the core technique. Below is how to build the queries so they stay precise, a small script that generates them and dedupes what you collect, and a clear list of what this public route can't see.
+
+## How an X-ray search works
+
+LinkedIn's own people search needs you to be logged in. Public profiles, though, are indexed by search engines, and an X-ray search asks Google for them directly:
+
+```text
+site:linkedin.com/in "Data Engineer" "Lisbon" -recruiter -hiring
+```
+
+- `site:linkedin.com/in` limits results to personal profiles. Company pages (`/company/`), posts (`/posts/`) and schools fall out.
+- Quote **every** term, even single words. Unquoted, Google stems and substitutes ("engineer" pulls in "engineering", a city pulls in its country), which quietly widens the search past what you asked for.
+- `-recruiter -hiring` removes the recruiters who put the same title and city in their own headlines.
+
+Google documents `site:`, quoted phrases and `-` in its [search operator help](https://support.google.com/websearch/answer/2466433).
+
+The time filter is a URL parameter: `tbs=qdr:w` is the past week and `tbs=qdr:m` the past month. It's the same filter as the Tools menu.
+
+## What "recently updated" really means
+
+The filter keeps pages Google has indexed recently. It doesn't read any "last updated" date from LinkedIn. In practice, Google re-crawls a public profile when something on it changes (a new employer, a rewritten headline, an "open to work" line), so a past-week slice tends to be enriched for people who just moved. It's a proxy, not proof. Some re-crawls are routine, and some changes take longer than a week to be picked up. Treat the result as a shortlist to read, not a list of confirmed job changes.
+
+## Runnable Python: build the queries, dedupe the results
+
+The script below does two things you'd otherwise do by hand. It turns titles × locations into ready-to-open Google URLs with the freshness filter applied. Then it normalizes whatever profile links you collect, so the same person isn't counted twice across country subdomains, letter case, tracking parameters and trailing slashes.
+
+```python
+from itertools import product
+from urllib.parse import urlencode, urlparse, unquote
+
+FRESHNESS = {"any": None, "past_month": "qdr:m", "past_week": "qdr:w"}
+
+def xray_queries(titles, locations, exclude=(), freshness="past_week"):
+    """One Google URL per title x location, every term quoted, profiles only (/in/)."""
+    urls = []
+    for title, loc in product(titles, locations):
+        q = " ".join(["site:linkedin.com/in", f'"{title}"', f'"{loc}"', *[f"-{w}" for w in exclude]])
+        params = {"q": q}
+        if FRESHNESS[freshness]:
+            params["tbs"] = FRESHNESS[freshness]
+        urls.append("https://www.google.com/search?" + urlencode(params))
+    return urls
+
+def profile_key(url):
+    """Canonical key for dedupe: country subdomains, case, query strings and trailing slashes collapse."""
+    u = urlparse(url.strip())
+    host = u.hostname or ""
+    if not (host == "linkedin.com" or host.endswith(".linkedin.com")):   # rejects notlinkedin.com
+        return None
+    parts = [p for p in u.path.split("/") if p]
+    if len(parts) < 2 or parts[0].lower() != "in":
+        return None                                                       # company/school/post pages
+    return unquote(parts[1]).lower()
+
+if __name__ == "__main__":
+    for url in xray_queries(["Data Engineer", "Analytics Engineer"], ["Lisbon", "Porto"],
+                            exclude=["recruiter", "hiring"]):
+        print(url)
+
+    seen = set()   # persist this between runs (a file, a DB table) to get "new people only"
+    pasted = [
+        "https://pt.linkedin.com/in/jane-example-123a45b",
+        "https://www.linkedin.com/in/Jane-Example-123a45b/?originalSubdomain=pt",
+        "https://www.linkedin.com/company/example-corp",
+        "https://notlinkedin.com/in/fake",
+    ]
+    for link in pasted:
+        key = profile_key(link)
+        status = "skip" if key is None else ("dupe" if key in seen else "new")
+        if key:
+            seen.add(key)
+        print(f"{status:5} {key}  <- {link}")
+```
+
+Running it prints four search URLs, then:
+
+```text
+new   jane-example-123a45b  <- https://pt.linkedin.com/in/jane-example-123a45b
+dupe  jane-example-123a45b  <- https://www.linkedin.com/in/Jane-Example-123a45b/?originalSubdomain=pt
+skip  None  <- https://www.linkedin.com/company/example-corp
+skip  None  <- https://notlinkedin.com/in/fake
+```
+
+(The profile links are fictional.) Open the URLs in your browser and collect the profile links. Save `seen` between weekly sessions, and next week only genuinely new people count.
+
+The host check uses an exact match or a leading-dot suffix on purpose. A looser pattern like "ends with linkedin.com" also accepts `notlinkedin.com`.
+
+## Why the script doesn't fetch Google for you
+
+A plain HTTP request to `google.com/search` now gets a page that requires JavaScript, not results. I checked this while writing: the response contained the `enablejs` / `noscript` interstitial and zero profile links. Scripted scraping of Google's result pages is also against Google's terms. Run the queries by hand, use an official search API, or use a hosted tool that handles discovery. Don't point a loop of `requests.get` at Google.
+
+## What one result gives you
+
+| Field | Where it comes from | Reliability |
+|---|---|---|
+| Profile URL / slug | Result link | High. Vanity slugs are case-insensitive, so lowercase them. |
+| Name | Result title, before the first separator | High |
+| Headline | Result title or snippet | High. This is the field to filter on. |
+| Current employer | "Role at Company" in the headline, or the snippet | Patchy. Google truncates titles, so a cut-off employer name looks plausible and is wrong. |
+| Country | Country subdomain such as `pt.` or `ae.` | Useful hint, not an address |
+| Location | Snippet text | A text match, not a geo filter |
+
+## Pitfalls
+
+- **One query has a ceiling.** A public-index site search tops out at a few hundred results (roughly 300–400 per query in the actor's measurements). You widen coverage by asking different questions (title variants, neighbouring cities, both freshness windows), not by paging deeper.
+- **Location is text, not geography.** People whose headline merely *mentions* your city match too. Tag each person by whether the evidence came from their location field or just a mention, rather than silently mixing the two.
+- **Truncated titles corrupt employers.** "Registered Nurse at Dubai Health …" is not an employer name. Recover the employer from the snippet, or leave it empty.
+- **Only vanity URLs are public.** ID-style links (`/in/ACoAAA…`) resolve only for logged-in users. If a spreadsheet gives you those, find the column with the public vanity URL.
+- **Private profiles don't exist here.** When an owner switches public visibility off, the profile isn't indexed and can't be reached without an account. That's the design working, not a bug to route around.
+- **Headline beats title.** Public profiles often blank role titles and dates in the experience section. The headline is almost always present.
+- **It's still personal data.** Public doesn't mean unregulated. Under GDPR and similar laws you need a lawful basis for storing and contacting these people, and LinkedIn's terms still apply.
+
+## Do it without code
+
+The free [LinkedIn people search builder](https://datatooly.xyz/linkedin-people-search/) takes job titles, locations, optional raw queries, a mode and a freshness window (any, past month or past week), and produces a ready-to-run input with a fixed example of the output shape. The example people are fictional. It's a query builder: LinkedIn doesn't allow other sites to read it from your browser, so it doesn't return live profiles.
+
+## At scale
+
+[LinkedIn People Search on Apify](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu) runs the discovery for you through a public search index, with no LinkedIn login, account or cookies. It turns titles × locations into quoted queries, can expand title synonyms and nearby cities, and applies `freshness: "past_week"` or `"past_month"`. Every row carries `locationConfidence` (`exact`, `mentioned` or `unknown`). Short mode returns name, headline, current title, company and URL. Full mode also opens each public profile for about, work history, education and follower counts. Set `dedupeMode: "auto"` with a weekly Apify schedule and each run returns only people you haven't been given before. The seen-set lives in a named key-value store in your own account. It's pay-as-you-go per profile delivered plus a start fee, with no separate free trial. Apify's free plan includes $5 of usage a month, no credit card required. Search pages and deduplicated profiles are never billed.
+
+*Disclosure: I built the query builder and the actor. The script above works on its own.*
+
+## FAQ
+
+### How do I find recently updated LinkedIn profiles?
+
+Run an X-ray search (`site:linkedin.com/in "Title" "City"`) and apply Google's time filter: Tools → Past week, or `&tbs=qdr:w` in the URL. You get profiles Google re-indexed in that window, which leans toward people who recently changed something on their profile.
+
+### Does the past-week filter mean the person changed jobs?
+
+No. It means Google re-indexed the public page recently. Profile changes are a common reason for that, so the slice is useful for spotting movers, but check each headline and employer before acting on it.
+
+### Can I do a LinkedIn X-ray search without logging in?
+
+Yes. X-ray searching uses Google's index of public profiles, so no LinkedIn account is involved. You'll only see profiles whose owners made them public, and only what those public pages show.
+
+### Why do I only get a few hundred results for a search?
+
+A site search over a public index has a hard ceiling per query. Split one broad search into several narrower ones (title variants, individual cities, different freshness windows) and dedupe the merged results by slug.
+
+### Can I export X-ray results to CSV?
+
+Collect the profile URLs, normalize them to slugs, and write name, headline, URL and the query that found each person to a CSV. The script above handles normalization and dedupe. A hosted tool can return the same rows as CSV or JSON directly.
+
+## Related guides
+
+- [How to Build a LinkedIn Profile Scraper: The Honest Technical Guide](https://datatooly.xyz/guides/build-linkedin-profile-scraper/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+- [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+
+---
+
+Source: https://datatooly.xyz/guides/build-linkedin-profile-scraper/
+
+# How to Build a LinkedIn Profile Scraper: The Honest Technical Guide
+
+> A practical, honest guide to building a LinkedIn profile scraper: why there's no public API, how public pages embed JSON-LD, and the legal reality.
+
+- URL: https://datatooly.xyz/guides/build-linkedin-profile-scraper/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-06-13
+- Updated: 2026-12-22
+- Free tool: [Extract LinkedIn profiles — posts & articles](https://datatooly.xyz/linkedin-profile-lookup/)
+- Run this exact query on Apify: [Scrape a LinkedIn profile by URL (no login)](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-scrape-profile-by-url?fpr=v77kxu)
+- Another example on Apify: [Bulk-enrich a list of LinkedIn profiles](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-bulk-profile-enrichment-clay?fpr=v77kxu)
+- Tags: api, webscraping, datascience, leadgen
+
+LinkedIn has no open API for reading other people's profiles. To build a LinkedIn profile scraper, request the public profile page without logging in and parse its JSON-LD: a `<script type="application/ld+json">` block with a schema.org `Person`, sometimes nested in a `ProfilePage`. LinkedIn's user agreement prohibits scraping, so check the legal position first.
+
+This article is the honest version. I will show you where public profile data genuinely lives, a correct code pattern for reading it, and the legal nuance you need to understand before you point any automation at LinkedIn. No fabricated benchmarks, no "100% undetectable" nonsense.
+
+| JSON-LD key | What it holds |
+|---|---|
+| `@type` | `Person`, or `ProfilePage` with the person under `mainEntity` |
+| `name` | Full name |
+| `jobTitle`, `description` | Headline; use whichever is present |
+| `image` | A URL string, or an object with `contentUrl` |
+| `sameAs` | Linked profile URLs |
+
+## There is no open public API for profiles
+
+Let's get this out of the way first, because it shapes every decision downstream.
+
+LinkedIn has an API, but it is **not** a general-purpose way to read other people's profiles. Public/open access to profile data was removed back in **2015**. What remains in the self-service developer portal is narrow: "Sign in with LinkedIn" gives you the *authenticated user's own* name, headline, and photo — and only with their consent. Anything richer (the Profile API, full work history, connections) is gated behind the **LinkedIn Partner Program**, requires approval, and ships with hard restrictions.
+
+A few details that surprise people:
+
+- The Profile API restricts data retention — under the partner terms you generally may **not cache or store** profile data beyond short, strictly time-limited windows.
+- The API Terms of Use explicitly **prohibit** scraping, combining LinkedIn data with other sources, reselling data, and using the API for lead generation.
+
+So if your goal is "read public profile pages at scale for research or enrichment," the official API simply does not offer that product. That is not a loophole you are missing — it is a deliberate design choice. Which leads to the real question: what *is* publicly available on the page itself?
+
+## What a public LinkedIn profile actually exposes
+
+Open a LinkedIn profile in an incognito window — no login — and you will see a public version of the page. That HTML is rendered for search engines and social-preview crawlers, and like most modern sites built for SEO, it embeds **structured data** using [schema.org](https://schema.org/ProfilePage) vocabulary in JSON-LD format.
+
+Concretely, public profile pages carry a `<script type="application/ld+json">` block describing a `Person` (often nested inside a `ProfilePage` via its `mainEntity` property). Google has recommended JSON-LD for [profile-page structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page) since 2017, and LinkedIn populates it, likely because it wants those rich search results.
+
+This matters enormously for a scraper. Instead of writing brittle CSS selectors against an obfuscated, frequently-changing DOM, you parse a **machine-readable JSON object** that the site publishes for search engines. It is more stable, more complete, and far less likely to silently break on a redesign.
+
+## A correct pattern for reading the JSON-LD
+
+Here is a minimal, runnable Node.js example that extracts and parses JSON-LD from an HTML document. I am showing the *parsing* logic — the part most tutorials get wrong — rather than encouraging you to hammer LinkedIn directly.
+
+```js
+import { load } from "cheerio";
+
+/**
+ * Extract a Person object from a profile page's JSON-LD.
+ * Handles both shapes seen in the wild:
+ *   1. A bare Person at the top level
+ *   2. A ProfilePage whose `mainEntity` is the Person
+ */
+function extractPerson(html) {
+  const $ = load(html);
+  const blocks = $('script[type="application/ld+json"]')
+    .map((_, el) => $(el).contents().text())
+    .get();
+
+  for (const raw of blocks) {
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      continue; // skip malformed blocks instead of crashing the run
+    }
+
+    // JSON-LD may be a single object or a @graph array
+    const nodes = Array.isArray(data)
+      ? data
+      : Array.isArray(data["@graph"])
+        ? data["@graph"]
+        : [data];
+
+    for (const node of nodes) {
+      if (node["@type"] === "Person") return node;
+      if (node["@type"] === "ProfilePage" && node.mainEntity?.["@type"] === "Person") {
+        return node.mainEntity;
+      }
+    }
+  }
+  return null;
+}
+
+const person = extractPerson(html);
+if (person) {
+  console.log({
+    name: person.name,
+    headline: person.jobTitle ?? person.description,
+    image: typeof person.image === "string" ? person.image : person.image?.contentUrl,
+    sameAs: person.sameAs, // linked social/profile URLs
+  });
+}
+```
+
+Two things to notice. First, the function tolerates **both** the bare-`Person` shape and the `ProfilePage.mainEntity` shape — real pages drift between them, and a scraper that assumes only one will return nulls the day the markup changes. Second, malformed JSON-LD is skipped, not fatal. Defensive parsing is the difference between an enrichment job that quietly drops one row and one that kills the whole batch.
+
+What this snippet does **not** show is fetching. That is intentional, because *how* you request the page is where both the engineering and the law get interesting.
+
+## The fetching problem (and the trick that helps)
+
+A plain `fetch()` from a datacenter IP with a generic user agent usually gets you an interstitial or a login wall, not the public HTML. The page you see in incognito is served to *recognized crawlers*.
+
+The pragmatic approach is to identify your client as one of the social-preview bots LinkedIn already whitelists for link unfurling — for example the `facebookexternalhit/1.1` user agent — and route the request through a proxy so you are not firing thousands of calls from one address. That combination tends to return the SSR HTML with the JSON-LD intact, **cookie-free** (no logged-in session, no fake accounts). That is exactly the technique the actor I mention at the end uses: social-preview UA plus a datacenter proxy, parse the JSON-LD, then augment with a few DOM-extracted engagement counts for recent posts.
+
+The reason this is worth doing carefully rather than aggressively brings us to the part nobody should skip.
+
+## The legal reality: hiQ v. LinkedIn
+
+You cannot write honestly about a **LinkedIn profile scraper** without the `hiQ v. LinkedIn` saga, and it is routinely misquoted in both directions. Here is what actually happened.
+
+In April 2022, the Ninth Circuit [reaffirmed a narrow reading](https://www.jenner.com/en/news-insights/publications/client-alert-data-scraping-in-hiq-v-linkedin-the-ninth-circuit-reaffirms-narrow-interpretation-of-cfaa) of the Computer Fraud and Abuse Act (CFAA). The core holding: when a site *generally permits public access* to data, scraping that public data is **likely not** "access without authorization" under the CFAA. That is the line everyone celebrates — and it is real.
+
+But the story did not end there. In late 2022 the case [resolved with a stipulated $500,000 judgment against hiQ](https://www.privacyworld.blog/2022/12/linkedins-data-scraping-battle-with-hiq-labs-ends-with-proposed-judgment/). The district court had found that LinkedIn's **user agreement** — which prohibits scraping and fake accounts — was enforceable as a matter of **contract**. hiQ also caught CFAA liability tied specifically to using *fake accounts to reach password-protected pages*.
+
+The honest takeaway is two-sided:
+
+- Scraping genuinely **public** data is, in the Ninth Circuit, unlikely to be a *CFAA* (anti-hacking) violation.
+- That is **not blanket permission**. Terms-of-service breach-of-contract claims are a separate and live risk, logging in or using fake accounts changes the analysis entirely, and this is **evolving case law** — not settled, nationwide green light. Privacy regimes like GDPR add another independent layer if you touch EU residents' data.
+
+Treat "public + no login + respect the ToS posture + minimize footprint + know your jurisdiction" as the baseline, and get your own legal advice for anything commercial. Anyone who tells you scraping LinkedIn is flatly "legal" or flatly "illegal" is oversimplifying a genuinely nuanced area.
+
+## A faster way to prototype the output
+
+If you want to see the exact shape of the data before writing any code, I built a free **[LinkedIn Profile Lookup query builder](https://datatooly.xyz/linkedin-profile-lookup/)**. Important: it is a *query builder*, not a live scraper — it assembles a ready-to-run input config and previews the JSON output shape (name, headline, work history, education, recent posts, articles) right in the page. It does **not** fetch live results in your browser. It is just the fastest way to design your query and know what fields you will get back.
+
+When you are ready to actually run extraction at scale, that config drops straight into the **[LinkedIn Profile Pro actor on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu)**, which implements the cookie-free JSON-LD approach described above (social-preview UA + datacenter proxy, with residential fallback). It returns the parsed profile plus up to roughly ten recent posts and articles per profile, and it is **free to start, then pay-as-you-go** — your first 10 resolved profiles are free once per Apify account for testing, and you are not charged for duplicates or invalid slugs.
+
+*Disclosure: I built both the query builder and the Apify actor linked above.*
+
+## Wrapping up
+
+The durable lesson is that a good **LinkedIn profile scraper** is mostly an exercise in reading the structured data a public page already publishes — not in defeating LinkedIn — and in respecting a legal boundary that is narrower and more nuanced than the headlines suggest. Parse the JSON-LD defensively, handle both `Person` shapes, stay on genuinely public surfaces, never use fake logins, and keep the ToS and `hiQ` precedent in mind. Do that, and you have an enrichment pipeline that is both robust and defensible.
+
+**Sources:** [Ninth Circuit / CFAA analysis (Jenner & Block)](https://www.jenner.com/en/news-insights/publications/client-alert-data-scraping-in-hiq-v-linkedin-the-ninth-circuit-reaffirms-narrow-interpretation-of-cfaa), [hiQ settlement and breach-of-contract finding (Privacy World)](https://www.privacyworld.blog/2022/12/linkedins-data-scraping-battle-with-hiq-labs-ends-with-proposed-judgment/), [LinkedIn API Terms of Use](https://www.linkedin.com/legal/l/api-terms-of-use), [schema.org ProfilePage](https://schema.org/ProfilePage), [Google profile-page structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page).
+
+## Related guides
+
+- [LinkedIn X-Ray Search for Recently Updated Profiles (Past Week)](https://datatooly.xyz/guides/linkedin-x-ray-search-recently-updated-profiles/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+- [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

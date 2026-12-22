@@ -5,15 +5,24 @@
 - URL: https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Scrape Threads profiles, posts & hashtags](https://datatooly.xyz/threads-profile-search/)
 - Run this exact query on Apify: [Scrape Threads profile data, bio and follower counts](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-profile-data?fpr=v77kxu)
 - Another example on Apify: [Scrape recent Threads posts from a list of users](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-user-posts?fpr=v77kxu)
 - Tags: api, webscraping, socialmedia, datascience
 
-If you want to build a **Threads scraper**, the first thing to get straight is *what Threads actually is in 2026* — because the surface has changed under everyone's feet. Threads is Meta's X-competitor, and it is no longer a small experiment: Meta reported it crossed **400 million monthly active users** in August 2025. That growth is exactly why marketers, researchers, and data teams suddenly want programmatic access to profiles, posts, and hashtags.
+To build a Threads scraper, request public profile pages at `https://www.threads.com/@username` as a link-preview crawler and parse the JSON embedded in the server-rendered HTML. Profiles and recent posts load without login; search, hashtags and reply trees return only a sample. Meta's official Threads API covers publishing and limited reading, and needs a registered app.
 
 This guide is the honest version. I'll show you what loads without authentication, what doesn't, where Meta's official API helps versus where it doesn't, and a runnable code example you can adapt today.
+
+| Data | Logged out | How complete |
+|---|---|---|
+| Profile | Yes | Name, handle, bio, follower count, links |
+| A user's posts | Yes | Recent posts |
+| Reply trees | Partly | Roughly 15–30 public posts that quote or reference the post |
+| Keyword search and hashtags | Partly | A top sample, not an archive |
+
+Checked on 22 December 2026: `threads.net/@zuck` redirected (301) to `threads.com`, and a request with a normal browser user agent got a page with no JSON-LD in it. Meta documents its link-preview user agent, `facebookexternalhit/1.1`, on its [web crawlers page](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers).
 
 ## Fact #1: It's threads.com now, not threads.net
 
@@ -31,7 +40,7 @@ PROFILE_URL = "https://www.threads.com/@zuck"
 
 This is the part people get wrong in both directions, so let's be precise.
 
-Meta *does* publish an official **Threads API**, opened to developers in 2024. It is genuinely useful for some things: publishing posts on behalf of an authenticated user, tokenless **oEmbed** for embedding public posts, and a limited ability to search public posts by author or media type. But it is **not an open data firehose**. To use it meaningfully you register a Meta Developer App and go through App Review, and the read surface is narrow and account-scoped — it's built for "let my app post and embed," not "let me pull arbitrary public profiles and their post history at scale."
+Meta *does* publish an official [Threads API](https://developers.facebook.com/documentation/threads/overview), opened to developers in 2024. It is genuinely useful for some things: publishing posts on behalf of an authenticated user, tokenless **oEmbed** for embedding public posts, and a limited ability to search public posts by author or media type. But it is **not an open data firehose**. To use it meaningfully you register a Meta Developer App and go through App Review, and the read surface is narrow and account-scoped — it's built for "let my app post and embed," not "let me pull arbitrary public profiles and their post history at scale."
 
 So when someone says "just use the API," the honest answer is: the official API solves *publishing* well and *bulk public reading* poorly. For competitive research, audience analysis, or trend tracking across accounts you don't own, you're going to read the public web surface instead. Which brings us to the good news.
 
@@ -115,7 +124,7 @@ The code above works, but going from "fetches one profile" to "handles both JSON
 
 First, a free **[Threads query builder](https://datatooly.xyz/threads-profile-search/)**. Important honest caveat: it is a *query builder*, **not** a live in-browser scraper. Threads isn't CORS-open, so nothing fetches live results in your tab. You pick a mode, type usernames or a query, set limits, and it previews the exact **output shape** so you know the field structure before you run anything. It's the fastest way to design your schema.
 
-Second, the backing **[Threads Scraper actor on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu)** runs the configured job for real. It uses the cookie-free SSR approach described here (no login, no cookie management), supports all six modes above including monitor-deltas and bio-contact extraction, and is **free to start, then pay-as-you-go** — the first 10 chargeable events per run are free, so you can validate output on real data before spending anything.
+Second, the backing **[Threads Scraper actor on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu)** runs the configured job for real. It uses the cookie-free SSR approach described here (no login, no cookie management), supports all six modes above including monitor-deltas and bio-contact extraction, and is **free to start, then pay-as-you-go** — your first 10 chargeable events are free once per Apify account (not per run), so you can validate output on real data before spending anything.
 
 *Disclosure: I built the query-builder tool and the Apify actor referenced above.*
 

@@ -4,7 +4,7 @@
 
 - URL: https://datatooly.xyz/category/social-community/
 - Tools: 5 (0 live, 5 query builders)
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 
 ## Tools
 
@@ -12,7 +12,7 @@
 - [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/) (query builder): Build a ready-to-run config to scrape Telegram channel posts, views, and reactions. Preview the output shape, then run it live on the Apify actor.
 - [Scrape Threads profiles, posts & hashtags](https://datatooly.xyz/threads-profile-search/) (query builder): Free Threads scraper query builder. Configure profile, posts & hashtag scrapes, preview the output shape, then run live on Apify. No login needed.
 - [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/) (query builder): Build a Threads keyword or hashtag search, then schedule monitoring for new matching posts. Cookie-free public-web config for the Apify actor. Free to start.
-- [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/) (query builder): Scrape YouTube Shorts by channel, keyword, hashtag, or URL. Get exact view, like, and comment counts, viral scores, and 360p downloads — no API key or quota.
+- [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/) (query builder): Scrape YouTube Shorts by channel, keyword, hashtag, or URL. Get view, like and comment counts, a viral score and engagement rate, with no API key or quota.
 
 ## Guides
 

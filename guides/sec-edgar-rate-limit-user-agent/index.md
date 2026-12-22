@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Another example on Apify: [Run a daily change-detection filing monitor](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-incremental-daily-monitor?fpr=v77kxu)
@@ -154,7 +154,7 @@ One download instead of tens of thousands of requests keeps you within the rules
 
 ## Can a browser call the SEC APIs?
 
-Not in a way that meets the rule. A web page can't choose the User-Agent its browser sends, so it can't declare itself the way the SEC asks. Run SEC requests server-side, which is why the free tool below is a query builder rather than a live search.
+Not reliably in a way that meets the rule. [Chrome silently drops a custom User-Agent from Fetch requests](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header), so a web page can't count on declaring itself the way the SEC asks. Run SEC requests server-side, which is why the free tool below is a query builder rather than a live search.
 
 ## Related guides for this API
 

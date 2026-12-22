@@ -1,0 +1,311 @@
+# Data Tooly — Hiring & Sales Signals
+
+> 2 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/company-hiring-signals/
+
+# Company Hiring Signals — read buying intent from job postings
+
+> Company hiring signals are inferences about a business's strategy and budget drawn from its open job postings. The mix of roles a company is recruiting for reveals where it's investing: heavy engineering hiring signals a product build-out, a surge in sales/BD roles signals go-to-market expansion, and data/AI roles signal an analytics push. Because a job posting is a documented commitment of money, hiring is among the most reliable B2B buying signals.
+
+- Type: Live tool (fetches real data in your browser)
+- Category: [Hiring & Sales Signals](https://datatooly.xyz/category/hiring-sales-signals/)
+- URL: https://datatooly.xyz/company-hiring-signals/
+- Backing Apify actor: [ats-hiring-intent-scraper](https://apify.com/constructive_calm/ats-hiring-intent-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Scrape a Greenhouse job board by company slug (Stripe, Databricks)](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-scrape-greenhouse-board-by-slug?fpr=v77kxu)
+- Another example on Apify: [Generate B2B hiring-intent signals from a prospect list](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-hiring-intent-signals-prospect-list?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [Read Company Hiring Signals From Public Job Board APIs (with code)](https://datatooly.xyz/guides/company-hiring-signals-job-board-apis/)
+
+Type a company name. Get its live open roles straight from Greenhouse, plus an instant read on where it's investing — sales, engineering, data, or leadership. Free, no login, no API key.
+
+## Key takeaways
+
+- A hiring signal is the strategic intent you read from a company's open roles — the departments it's growing point to where it's spending next.
+- Hiring outranks anonymous web-visit intent data because a job posting is public, verifiable, and tied to a real budget commitment, not an inferred page view.
+- The Greenhouse Job Board API (https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs) is public, read-only, and requires no authentication — it returns every open role as JSON.
+- Common signal-to-intent mappings: engineering hires = product build-out, sales/BD hires = revenue expansion, data/ML hires = AI initiative, finance/ops hires = fundraising or M&A.
+- This free tool reads live Greenhouse roles for one company and classifies the intent instantly; the paid actor checks the list of companies you give it across Greenhouse, Lever, Ashby, SmartRecruiters and Workday, and its monitor mode returns only changes since the last run.
+- Hiring signals are strongest when combined with funding and technographic data — hiring tells you direction, a funding round tells you budget timing.
+- A company hiring a named tool (e.g. a 'Salesforce Administrator') discloses its tech stack, which doubles as a technographic signal for vendors and competitors.
+
+## How it works
+
+### 1. Live roles from Greenhouse
+
+Thousands of companies run hiring on Greenhouse and expose a public Job Board API that returns Access-Control-Allow-Origin: *. This tool reads it directly in your browser — no key, no backend — and lists the open roles for the company you type.
+
+### 2. An instant hiring signal
+
+Job titles are demand signals. A spike in Account Executive roles means a sales expansion; a wave of ML/Data roles means an AI push. The tool buckets the open roles and surfaces the dominant signal — the same logic the full actor applies at scale with an AI classifier.
+
+### 3. From one company to your whole market
+
+This page does one company, one snapshot. The ATS Hiring Intent actor checks every company you list, by domain, across Greenhouse, Lever, Ashby, SmartRecruiters and Workday, can tag each one with an AI buying-intent label, and in monitor mode reports new, changed and closed roles between runs.
+
+## How to use it
+
+1. **Enter a company name** — Type the name of the company you want to research into the free in-browser tool. It will attempt to resolve the company's Greenhouse board token automatically.
+2. **Fetch live open roles** — The tool queries the public Greenhouse Job Board API and pulls the company's current open positions — title, department, and location — directly in your browser, with no login.
+3. **Read the hiring-intent signal** — Review the auto-generated intent label (such as expanding-sales, engineering-build-out, or data-and-ai-push) that summarizes what the role mix suggests the company is investing in.
+4. **Interpret the department mix** — Scan which departments are growing: engineering points to a product build-out, sales to revenue expansion, data/AI to an analytics initiative, finance/ops to a possible fundraise or M&A.
+5. **Scale with the paid actor** — To monitor thousands of companies across five ATS platforms with an AI classifier and weekly change alerts, run the ATS Hiring Intent actor on Apify, which works server-side without browser CORS limits.
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "signals",
+  "atsTargets": [
+    "greenhouse:stripe"
+  ],
+  "maxItems": 200
+}
+```
+
+## Key facts
+
+- The Greenhouse Job Board API is a public, read-only REST API at https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs that requires no authentication and returns all open roles as JSON. (Source: [Greenhouse Job Board API documentation](https://docs.greenhouse.io/job-board.html))
+- Appending ?content=true to the Greenhouse jobs endpoint adds each job's full post description, department and office to the response. (Source: [Greenhouse Job Board API documentation](https://docs.greenhouse.io/job-board.html))
+- Lever's Postings API makes all job postings in the published state publicly viewable. (Source: [Lever Postings API documentation](https://github.com/lever/postings-api))
+- The paid ATS Hiring Intent actor reads the companies you list across Greenhouse, Lever, Ashby, SmartRecruiters and Workday, adds AI intent tags, and has a monitor mode that returns only changes since the previous run. (Source: [ATS Hiring Intent on Apify](https://apify.com/constructive_calm/ats-hiring-intent-scraper?fpr=v77kxu))
+
+## FAQ
+
+### What are company hiring signals?
+
+Company hiring signals are strategic insights derived from a company's open job postings. The pattern of roles — which departments are expanding and which titles appear — acts as a leading indicator of where the business is investing. A spike in engineering roles signals a product build-out; a wave of sales hires signals go-to-market expansion; data and ML roles signal an AI or analytics initiative. Because each posting commits real budget, the signal is concrete rather than speculative.
+
+### Is hiring a reliable buying signal in B2B sales?
+
+Yes. Unlike anonymous web-visit intent data, a job posting is public, verifiable, and tied to an actual budget allocation, which makes it one of the most reliable intent signals available. The caveat is interpretation: hiring tells you direction, not exact timing or budget size. Reps get the best results pairing a hiring signal with a funding round or technographic data — hiring shows what they're building, funding shows when the money lands.
+
+### How do I find out what a company is hiring for, for free?
+
+Check the company's careers page, LinkedIn Jobs, Glassdoor, or the public APIs behind modern applicant tracking systems. Companies on Greenhouse, Lever, and Ashby expose every open role as structured JSON with no login. This page's free tool does it for you: type a company name, and it reads the live Greenhouse Job Board API and returns the open roles plus an instant hiring-intent classification.
+
+### What is the Greenhouse Job Board API?
+
+The Greenhouse Job Board API is a public, read-only REST API that powers companies' careers pages. The endpoint is https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs and it returns all open jobs as JSON — title, location, departments, last-updated date, and apply URL — with no authentication. Add ?content=true to include the full post description, department and office of each job. It is distinct from Greenhouse's Harvest API, which is key-gated and exposes private recruiting data.
+
+### What does the department a company hires into reveal?
+
+The hiring department is a map of strategic priorities. Engineering hiring points to a product or platform build-out. Sales, BD, and SDR roles point to revenue and market expansion. Data, ML, and AI roles point to an analytics or AI push. Finance and ops hires frequently precede a fundraise or M&A. Roles in a new city signal geographic expansion, and a posting that names a specific tool reveals the company's tech stack.
+
+### How do I find a company's Greenhouse board token?
+
+The board token is the company identifier in the API path and usually matches the company name in lowercase. The easiest way to find it is the careers-page URL: boards.greenhouse.io/{board_token}. For example, a board at boards.greenhouse.io/stripe uses the token 'stripe'. This free tool tries to resolve the token from the company name you enter so you don't have to look it up manually.
+
+### Can a website read the Greenhouse API directly in the browser?
+
+Yes, for Greenhouse specifically. The Greenhouse Job Board API returns the header Access-Control-Allow-Origin: * (verified), so this free tool fetches a company's live open roles directly in your browser — no server, no key. Not every source allows this: Reddit and Google Patents send no permissive CORS header, so browsers block reading them. For those sources, and to sweep thousands of boards at once, the paid ATS Hiring Intent actor runs server-side on Apify without browser CORS limits.
+
+### What ATS platforms expose public job data besides Greenhouse?
+
+Lever exposes a public postings API (api.lever.co/v0/postings/{company}?mode=json), Ashby offers a public job board API (api.ashbyhq.com/posting-api/job-board/{org}), and SmartRecruiters has a public Posting API. Workday is the hard one: its job boards use tenant-specific CXS endpoints on wd1/wd3/wd5 subdomains with POST-based pagination, so it's far less standardized. The paid actor normalizes all five into one schema.
+
+### What's the difference between the free tool and the paid ATS Hiring Intent actor?
+
+The free tool checks one company at a time against the Greenhouse Job Board API and returns its open roles with an instant hiring-intent label — ideal for a quick lookup. The paid actor takes a list of company domains, reads their open roles on Greenhouse, Lever, Ashby, SmartRecruiters and Workday, and adds AI intent tags. Schedule its monitor mode, for example weekly, to get only the roles that opened, closed or changed since the last run.
+
+### Why is hiring data better than traditional intent data?
+
+Traditional intent data infers interest from anonymous web behavior or third-party content consumption, which is probabilistic and often noisy. A job posting is the opposite: it's a public, documented decision to spend money on a capability. That makes hiring signals verifiable and attributable to a named company. The trade-off is that hiring data needs interpretation to map a role to a specific buying need — which is exactly what an intent classifier automates.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [H-1B salary lookup](https://datatooly.xyz/salary-benchmark-lookup/)
+- [H-1B visa sponsor finder](https://datatooly.xyz/visa-sponsor-finder/)
+- [Fantasy Premier League data](https://datatooly.xyz/fpl-intelligence-tool/)
+- [source people on LinkedIn by job title and city](https://datatooly.xyz/linkedin-people-search/)
+
+---
+
+Source: https://datatooly.xyz/guides/company-hiring-signals-job-board-apis/
+
+# Read Company Hiring Signals From Public Job Board APIs (with code)
+
+> Open job postings leak strategy. Learn to read company hiring signals from the public, no-auth Greenhouse API with a runnable JS classifier.
+
+- URL: https://datatooly.xyz/guides/company-hiring-signals-job-board-apis/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-05-31
+- Updated: 2026-12-22
+- Free tool: [Company Hiring Signals — read buying intent from job postings](https://datatooly.xyz/company-hiring-signals/)
+- Run this exact query on Apify: [Scrape all open jobs across Greenhouse, Lever and Ashby](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-scrape-greenhouse-lever-ashby-open-jobs?fpr=v77kxu)
+- Another example on Apify: [Generate B2B hiring-intent signals from a prospect list](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-hiring-intent-signals-prospect-list?fpr=v77kxu)
+- Tags: webdev, javascript, api, sales
+
+To read company hiring signals, fetch a company's open roles from its public job board API and count them by type. Greenhouse serves them at `https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs` with no API key; Lever, Ashby and SmartRecruiters have similar public endpoints. Changes in the role mix from week to week tell you more than one day's totals.
+
+This article shows you how to do that, with a snippet that actually runs in a browser console.
+
+| ATS | Public endpoint (GET, no key) | Where the jobs are | Docs |
+|---|---|---|---|
+| Greenhouse | `https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs` | `jobs[]`: `title`, `location.name`, `updated_at`, `absolute_url` | [Job Board API](https://docs.greenhouse.io/job-board.html) |
+| Lever | `https://api.lever.co/v0/postings/{company}?mode=json` | Top-level array: `text`, `categories`, `createdAt`, `hostedUrl` | [Postings API](https://github.com/lever/postings-api) |
+| Ashby | `https://api.ashbyhq.com/posting-api/job-board/{name}` | `jobs[]`: `title`, `department`, `team`, `location`, `publishedAt`, `jobUrl` | [Job Postings API](https://developers.ashbyhq.com/docs/public-job-posting-api) |
+| SmartRecruiters | `https://api.smartrecruiters.com/v1/companies/{company}/postings` | `content[]`, with `offset`, `limit` and `totalFound` | [Posting API](https://developers.smartrecruiters.com/docs/posting-api) |
+
+Checked on 22 December 2026: all four endpoints answered HTTP 200 without a key and sent `Access-Control-Allow-Origin: *` (tested with the Stripe, Palantir, Ashby and SmartRecruiters boards; Stripe's listed 728 open roles).
+
+## Why open roles encode strategy
+
+Headcount is the clearest expression of intent a company has. Every requisition is a funded decision someone fought for in a planning meeting. So the *mix* of roles, not just the count, tells a story:
+
+- **A wave of Account Executives and Sales Engineers** → they have a product that works and are pouring fuel on go-to-market. Likely just raised, or hitting a revenue inflection.
+- **A spike in backend / infra / platform engineers** → scaling pains. The thing is growing faster than the architecture can handle.
+- **New "AI", "ML", or "Applied Scientist" titles where there were none** → a strategic bet that didn't exist last quarter.
+- **Roles concentrated in a new city or country** → geographic expansion. A "Country Manager, Germany" is a market-entry announcement disguised as a job post.
+- **Recruiters and People Ops hiring** → they expect to hire a *lot* soon. Recruiting hires are often a leading indicator of broader expansion.
+- **First Compliance / Legal / Finance leadership** → maturing toward a fundraise, audit, or exit.
+
+This is exactly the kind of intelligence that sales teams pay for under the label "hiring intent" or "buying signals." You can derive a useful slice of it yourself.
+
+## The data source: public ATS job boards
+
+Greenhouse runs a dedicated read-only API for board content. The shape is dead simple:
+
+```
+GET https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs
+```
+
+The `board_token` is usually the company's slug — `stripe`, `airbnb`, etc. No API key, no OAuth, no header dance. It returns `200 OK` with `Content-Type: application/json` and, crucially for front-end code, `Access-Control-Allow-Origin: *`. That wildcard CORS header means the request genuinely succeeds from a browser on any origin — you can paste the fetch below straight into DevTools and it works.
+
+Here's the response shape (illustrative values — run it yourself for live data), so you know what you're parsing:
+
+```json
+{
+  "jobs": [
+    {
+      "id": 1234567,
+      "title": "Account Executive, Enterprise",
+      "updated_at": "2026-05-20T16:58:18-04:00",
+      "location": { "name": "San Francisco, CA" },
+      "absolute_url": "https://example.com/jobs/search?gh_jid=1234567"
+    }
+  ]
+}
+```
+
+Each job gives you `title`, `location.name`, `updated_at`, and a link. That's all you need to map role mix to intent.
+
+## Fetch + classify in ~50 lines
+
+Below is a self-contained function. It pulls a board, buckets each role into a category by keyword, and returns a sorted intent profile plus a naive "primary signal." Drop it in your browser console with any Greenhouse board token.
+
+```js
+const SIGNALS = {
+  sales:       /\b(account executive|ae|sales|business development|bdr|sdr|revenue)\b/i,
+  marketing:   /\b(marketing|growth|demand gen|content|brand|seo)\b/i,
+  engineering: /\b(engineer|developer|sre|devops|infrastructure|platform|backend|frontend)\b/i,
+  ai_ml:       /\b(machine learning|ml engineer|applied scientist|\bai\b|research scientist|nlp)\b/i,
+  product:     /\b(product manager|\bpm\b|product designer|ux|ui designer)\b/i,
+  recruiting:  /\b(recruiter|talent|people ops|hr business partner)\b/i,
+  finance_legal:/\b(finance|accounting|controller|legal|counsel|compliance)\b/i,
+  support:     /\b(support|customer success|csm|implementation|onboarding)\b/i,
+};
+
+function classify(title) {
+  for (const [label, re] of Object.entries(SIGNALS)) {
+    if (re.test(title)) return label;
+  }
+  return "other";
+}
+
+async function hiringSignals(boardToken) {
+  const url = `https://boards-api.greenhouse.io/v1/boards/${boardToken}/jobs`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Board "${boardToken}" returned ${res.status}`);
+  const { jobs } = await res.json();
+
+  const counts = {};
+  const byCity = {};
+  for (const job of jobs) {
+    const cat = classify(job.title);
+    counts[cat] = (counts[cat] || 0) + 1;
+    const city = job.location?.name || "Unknown";
+    byCity[city] = (byCity[city] || 0) + 1;
+  }
+
+  const profile = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const topCities = Object.entries(byCity).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+  return {
+    board: boardToken,
+    totalRoles: jobs.length,
+    roleMix: profile,
+    topLocations: topCities,
+    primarySignal: profile[0]?.[0],
+  };
+}
+
+// Try it:
+hiringSignals("stripe").then(console.log);
+```
+
+Run it and you get something shaped like this (example numbers — boards change daily, so your run will differ):
+
+```
+{
+  board: "stripe",
+  totalRoles: 470,
+  roleMix: [["engineering", 160], ["sales", 70], ["product", 40], ...],
+  topLocations: [["San Francisco, CA", 64], ["New York, NY", 38], ...],
+  primarySignal: "engineering"
+}
+```
+
+Note `primarySignal` is just `roleMix[0][0]` — the highest-count category — and `classify()` files each title under its *first* matching pattern, so treat both as a rough first read, not gospel. From there, the interesting analysis isn't the snapshot — it's the **delta**. Save today's `roleMix` and diff it next week. A category that jumps from 3 to 18 roles is the signal. A new city appearing in `topLocations` is the signal. Absolute counts are noisy; *changes* are where intent lives.
+
+## Sharpen the read
+
+A few things to layer on once the basics work:
+
+- **Weight by recency.** Roles with a fresh `updated_at` reflect current priorities more than ones reposted for months. Filter to roles updated in the last 30 days.
+- **Watch for *firsts*.** The first role in a category (first "Enterprise AE", first "Solutions Architect") often matters more than the tenth. Track which categories crossed from zero.
+- **Seniority skew.** A batch of "Head of" / "Director" / "VP" postings signals a layer being built out — usually ahead of an org's scaling phase.
+- **Cross-reference with funding.** Sales-and-marketing hiring spikes that line up with a recent raise are the strongest go-to-market-expansion tell.
+
+The regexes above are deliberately simple. Real titles are messy ("Staff Software Engineer, Payments Risk Platform"), and a keyword bucket will misfile some. For anything beyond exploration, an LLM classifier handling each title against your taxonomy is far more robust than brittle patterns — but start with regex to understand your data.
+
+## Want to eyeball one company right now?
+
+If you just want to point at a single Greenhouse board and see the role mix without writing code, there's a free browser tool that runs the same idea live: [datatooly.xyz/company-hiring-signals](https://datatooly.xyz/company-hiring-signals/) (disclosure: I built it, and the Apify actor mentioned later). It fetches the public board client-side (thanks to that wildcard CORS header) and renders the intent breakdown. Good for a quick check on one prospect.
+
+## The other ATS platforms (and the hard one)
+
+Greenhouse is the easiest, but it's not alone. Several major ATS platforms expose public job boards:
+
+> Endpoint shapes and headers drift over time — test each ATS before depending on it in production.
+
+- **Lever** — `https://api.lever.co/v0/postings/{company}?mode=json` returns a plain JSON array with `text`, `categories.team`, `categories.location`, and `hostedUrl`.
+- **Ashby** — a public posting API keyed by job-board name, and it also sends `Access-Control-Allow-Origin: *`.
+- **SmartRecruiters** — a public postings endpoint per company.
+
+Each has a slightly different response shape, so you'd normalize them into one schema (title, location, team, updated date, url) before classifying.
+
+Then there's **Workday**, which is the genuinely hard one. Workday tenants serve postings through a per-tenant CXS endpoint that you have to discover, and pagination is done via POST with an offset body rather than a clean GET — no friendly wildcard CORS, no single base URL. A meaningful share of large enterprises run on Workday, so any "company hiring signals" pipeline that ignores it has a blind spot exactly where the biggest budgets are.
+
+## Doing this at scale
+
+Reading one board by hand is a five-minute task. Tracking a long list of companies, normalizing four-plus ATS schemas (including the Workday pagination dance), running an AI classifier over messy titles, and diffing week-over-week to fire alerts when a category spikes — that's a data pipeline, not a console snippet.
+
+If you'd rather not build and maintain all of that, the [ATS Hiring-Intent Scraper on Apify](https://apify.com/constructive_calm/ats-hiring-intent-scraper?fpr=v77kxu) does the heavy lifting: you give it company domains or ATS board names, and it reads those companies' boards on the major ATS platforms, classifies role mix into intent categories, and is built for running on a schedule so you catch the *changes* rather than just snapshots. Useful if hiring signals feed a sales or research workflow and you need them reliably, not as a one-off.
+
+But for learning the concept and prototyping on a handful of targets, the fetch-and-classify snippet above is all you need — and it's a genuinely fun afternoon of code.
+
+---
+
+One honest note: these endpoints are public because companies *want* their jobs found, but they're meant for candidates, not bulk harvesting. Keep request rates polite, cache aggressively, respect each platform's Terms of Service and `robots.txt`, and don't republish personal data. Read the strategy, not the people.
+
+## Related guides
+
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+- [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)

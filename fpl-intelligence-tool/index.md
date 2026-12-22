@@ -5,10 +5,10 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Sports Analytics](https://datatooly.xyz/category/sports-analytics/)
 - URL: https://datatooly.xyz/fpl-intelligence-tool/
-- Backing Apify actor: [fpl-intelligence](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [fpl-intelligence](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Get FPL gameweek captain, transfer and differential picks](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-gameweek-captain-transfer-picks?fpr=v77kxu)
 - Another example on Apify: [Predict tonight's FPL price risers and fallers](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-price-change-risers-fallers-tonight?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/)
 - More guides: [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
 - More guides: [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
@@ -24,22 +24,8 @@ Pick a mode and gameweek and preview the ranked captain, transfer and differenti
 - This page is a query builder: it maps your inputs to a ready-to-run config and shows a fixed example output shape, not live results.
 - Common endpoints: bootstrap-static/ for all players and teams, and entry/{manager_id}/event/{event_id}/picks/ for a manager's gameweek squad.
 - The backing Apify actor (constructive_calm/fpl-intelligence) runs the call server-side across modes like gameweek_picks and manager_dashboard.
-- The actor is free to start, then pay-as-you-go via pay-per-event, with the first 10 chargeable events per run free.
+- The actor is pay-per-event with no free events: a weekly picks run costs $0.06 at the default 1 GB memory. Apify's free plan includes $5 of usage a month.
 - FPL's data is free for non-commercial use; check Premier League terms before any monetised project.
-
-## How it works
-
-### 1. Choose a mode
-
-Pick what you want from the Fantasy Premier League API. The default mode is gameweek_picks (top captain, transfer, and differential candidates); manager_dashboard builds a specific manager's season view, combining picks, history, and transfers data keyed off entry/{manager_id}/.
-
-### 2. Set the gameweek and parameters
-
-Enter the gameweek number (event_id), for example 1, and set picksTopN (how many ranked rows to return, e.g. 20). For manager modes, also supply your manager ID found before '/history' in your FPL URL.
-
-### 3. Build and preview the query
-
-The builder assembles a ready-to-run config and shows a fixed example of the output shape, such as a captain_pick row with player, fixture, pickScore, and reasonTags. This is a preview, not live data, because the FPL API blocks browser CORS.
 
 ## How to use it
 
@@ -47,19 +33,19 @@ The builder assembles a ready-to-run config and shows a fixed example of the out
 2. **Set the gameweek and parameters** — Enter the gameweek number (event_id), for example 1, and set picksTopN (how many ranked rows to return, e.g. 20). For manager modes, also supply your manager ID found before '/history' in your FPL URL.
 3. **Build and preview the query** — The builder assembles a ready-to-run config and shows a fixed example of the output shape, such as a captain_pick row with player, fixture, pickScore, and reasonTags. This is a preview, not live data, because the FPL API blocks browser CORS.
 4. **Copy the config** — Copy the generated JSON input. It is the exact input the backing actor expects, so there is no guesswork translating endpoints or query parameters yourself.
-5. **Run it live on the actor** — Paste the config into the constructive_calm/fpl-intelligence actor on Apify and run it. The actor calls the FPL API server-side (avoiding CORS) and returns real rows. It is free to start, then pay-as-you-go.
+5. **Run it live on the actor** — Paste the config into the constructive_calm/fpl-intelligence actor on Apify and run it. The actor calls the FPL API server-side (avoiding CORS) and returns real rows. A weekly picks run costs $0.06.
 
 ## Example output
 
-A fixed sample of the fields the fpl-intelligence actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the fpl-intelligence actor. Your results will differ.
 
 | player | type | rank | pickScore | reasonTags |
 | --- | --- | --- | --- | --- |
-| {"webName":"Vellano","team":{"shortName":"MCI"},"position":"FWD","cost":14.5,"selectedByPercent":58.2,"epNext":7.9} | captain_pick | 1 | 92.4 | ["good_form","easy_fixture","home_advantage","high_ep_next"] |
-| {"webName":"Okafor","team":{"shortName":"LIV"},"position":"MID","cost":13,"selectedByPercent":41.7,"epNext":7.1} | captain_pick | 2 | 88.1 | ["good_form","set_piece_taker","xgi_leader","high_ep_next"] |
-| {"webName":"Brennan","team":{"shortName":"ARS"},"position":"MID","cost":10,"selectedByPercent":29.5,"epNext":6.4} | captain_pick | 3 | 81.6 | ["easy_fixture","home_advantage","high_ep_next"] |
-| {"webName":"Castellan","team":{"shortName":"CHE"},"position":"MID","cost":9.5,"selectedByPercent":18.3,"epNext":5.8} | captain_pick | 4 | 74.9 | ["set_piece_taker","xgi_leader"] |
-| {"webName":"Lindqvist","team":{"shortName":"NEW"},"position":"FWD","cost":8.5,"selectedByPercent":6.1,"epNext":5.6} | captain_pick | 5 | 70.2 | ["easy_fixture","low_ownership"] |
+| B.Fernandes | captain_pick | 1 | 76 | good_form, set_piece_taker, home_advantage, xgi_leader, high_ep_next, current_dreamteam |
+| Haaland | captain_pick | 2 | 74 | good_form, set_piece_taker, xgi_leader, high_ep_next, current_dreamteam |
+| Barnes | captain_pick | 3 | 69.3 | good_form, set_piece_taker, home_advantage, high_ep_next, current_dreamteam |
+| Calvert-Lewin | captain_pick | 4 | 63.4 | good_form, set_piece_taker, xgi_leader, high_ep_next |
+| Groß | captain_pick | 5 | 58.9 | set_piece_taker, easy_fixture, current_dreamteam |
 
 ## Ready-to-run actor input
 
@@ -72,11 +58,11 @@ A fixed sample of the fields the fpl-intelligence actor returns — example data
 
 ## Key facts
 
-- The Fantasy Premier League API base URL is https://fantasy.premierleague.com/api/, with the bootstrap-static/ endpoint returning all players, teams, and gameweek summaries. (Source: Consistent with community FPL API guides and the backing actor's README.)
-- The FPL API does not support CORS (no Access-Control-Allow-Origin header), so it cannot be called from a browser front end and must be reached server-side or via a proxy. (Source: Reported across community FPL API guides; consistent with MDN's CORS missing-allow-origin documentation.)
-- A manager's gameweek squad comes from entry/{manager_id}/event/{event_id}/picks/, returning active_chip, automatic_subs, entry_history, and a picks array. (Source: Consistent with the live FPL API response shape and community FPL API guides.)
-- There is no official documentation or a published list of FPL API endpoints; it is reverse-engineered and treated as unofficial. (Source: Noted across multiple community FPL API guides; the backing actor's README also flags it as not officially documented.)
-- The backing Apify actor uses pay-per-event pricing. A typical weekly picks run lists at roughly six cents, but the actor's first 10 chargeable events per run are free, so a casual weekly run usually costs only the $0.01 run-start fee. (Source: From the actor's README (constructive_calm/fpl-intelligence); confirm current pricing before running.)
+- The Fantasy Premier League API base URL is https://fantasy.premierleague.com/api/, with the bootstrap-static/ endpoint returning all players, teams, and gameweek summaries. (Source: [FPL API: bootstrap-static](https://fantasy.premierleague.com/api/bootstrap-static/))
+- The FPL API returns no Access-Control-Allow-Origin header, so a page on another website cannot read it from the browser. (Source: [FPL API: bootstrap-static](https://fantasy.premierleague.com/api/bootstrap-static/))
+- A manager's gameweek squad comes from entry/{manager_id}/event/{event_id}/picks/, returning active_chip, automatic_subs, entry_history, and a picks array. (Source: [FPL API: example picks response](https://fantasy.premierleague.com/api/entry/1000000/event/1/picks/))
+- The FPL API is public but not officially documented. (Source: [FPL Intelligence on Apify](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu))
+- A weekly picks run on the backing actor costs $0.06 at the default 1 GB memory: a $0.01 start fee plus $0.05 for the picks. There are no free events. (Source: [FPL Intelligence on Apify](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu))
 
 ## FAQ
 
@@ -90,7 +76,7 @@ There are public JSON endpoints under https://fantasy.premierleague.com/api/, bu
 
 ### Is the Fantasy Premier League API free to use?
 
-The FPL endpoints themselves are free and require no API key for public data, but community guidance is that they are intended for non-commercial use only. If your project earns money, review the Premier League's terms first. Note that the backing Apify actor used here is free to start, then pay-as-you-go via pay-per-event, separate from the FPL API itself being free.
+The FPL endpoints themselves are free and require no API key for public data, but community guidance is that they are intended for non-commercial use only. If your project earns money, review the Premier League's terms first. The backing Apify actor used here is separate and charges per event.
 
 ### Why can't I call the FPL API directly from my browser?
 
@@ -114,7 +100,7 @@ This page builds and previews a query: you choose a mode, gameweek, and top-N, a
 
 ### How much does the backing FPL actor cost?
 
-The Apify actor is free to start, then pay-as-you-go on a pay-per-event model. Per its README, events are priced individually (for example gameweek-picks-fetched and manager-dashboard-fetched). Its list price for a typical weekly picks run is about six cents, but the actor also gives the first 10 chargeable events per run free, so a casual weekly run usually costs only the $0.01 run-start fee. Confirm current pricing on the actor's Apify Store page before running.
+The Apify actor is pay-per-event. A weekly picks run costs $0.06 at the default 1 GB memory: a $0.01 start fee plus $0.05 for the gameweek picks. Other modes have their own prices. The actor has no free events, but Apify's free plan includes $5 of usage a month. Confirm current pricing on the actor's Apify Store page before running.
 
 ### Can I get historical FPL seasons from the API?
 

@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/scrape-saas-pricing-monthly-annual-json-ld/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Track SaaS pricing & plan changes](https://datatooly.xyz/saas-pricing-tracker-tool/)
 - Run this exact query on Apify: [Scrape a competitor's SaaS pricing page](https://apify.com/constructive_calm/saas-pricing-tracker/examples/saas-pricing-track-competitor-pricing-pages?fpr=v77kxu)
 - Another example on Apify: [Fast static SaaS pricing scrape](https://apify.com/constructive_calm/saas-pricing-tracker/examples/saas-pricing-fast-static-pricing-scrape?fpr=v77kxu)
@@ -160,8 +160,8 @@ To test it, edit one price in the snapshot file by hand and run it again. You'll
 | `@type: "Offer"` | anywhere in the tree, often under `Product.offers` or `@graph` | One plan, or one plan in one currency |
 | `name` | Offer | Plan name, sometimes with a currency suffix, like "Standard Plan (USD)" |
 | `price`, `priceCurrency` | Offer | A single headline price |
-| `priceSpecification` | Offer | An object **or a list** of `UnitPriceSpecification` |
-| `unitCode` | spec | UN/CEFACT unit: `MON` = month, `ANN` = year |
+| `priceSpecification` | Offer | An object **or a list** of [`UnitPriceSpecification`](https://schema.org/UnitPriceSpecification) |
+| `unitCode` | spec | [UN/CEFACT unit](https://schema.org/unitCode): `MON` = month, `ANN` = year |
 | `billingDuration` | spec | ISO 8601 duration: `P1M` monthly, `P1Y` yearly |
 | `unitText` | spec | Free text such as "seat/month". Read it before comparing. |
 | `description` | Offer or spec | Often says "per seat, billed annually" |
@@ -182,7 +182,7 @@ The free [SaaS pricing tracker query builder](https://datatooly.xyz/saas-pricing
 
 ## At scale
 
-[SaaS Pricing & Feature Tracker on Apify](https://apify.com/constructive_calm/saas-pricing-tracker?fpr=v77kxu) handles the pages that JSON-LD doesn't cover. It finds the pricing page from a homepage, tries structured data, comparison tables and plan cards, and keeps the most confident result. It reads monthly and annual prices from data attributes and hidden toggle elements, falls back to a real browser for client-rendered pages, and can use AI vision when extraction comes back incomplete. Each plan gets `priceMonthly`, `priceAnnualPerMonth`, `currency`, `features` and `isEnterprise`, plus a `priceSource` (JSON-LD, card, table, promo or AI), promo fields (`hasPromo`, `promoPrice`, `promoText`) and an `extractionConfidence` rating. With a named dataset, scheduled runs flag added or removed plans, price moves and feature changes, and can POST them to a webhook. A `country` input sets which market's prices you see. It's free to start, then pay-as-you-go.
+[SaaS Pricing & Feature Tracker on Apify](https://apify.com/constructive_calm/saas-pricing-tracker?fpr=v77kxu) handles the pages that JSON-LD doesn't cover. It finds the pricing page from a homepage, tries structured data, comparison tables and plan cards, and keeps the most confident result. It reads monthly and annual prices from data attributes and hidden toggle elements, falls back to a real browser for client-rendered pages, and can use AI vision when extraction comes back incomplete. Each plan gets `priceMonthly`, `priceAnnualPerMonth`, `currency`, `features` and `isEnterprise`, plus a `priceSource` (JSON-LD, card, table, promo or AI), promo fields (`hasPromo`, `promoPrice`, `promoText`) and an `extractionConfidence` rating. With a named dataset, scheduled runs flag added or removed plans, price moves and feature changes, and can POST them to a webhook. A `country` input sets which market's prices you see. It's pay-per-event. Apify's free plan includes $5 of usage a month, no credit card required.
 
 *Disclosure: I built the query builder and the actor. The scripts above work on their own.*
 
@@ -213,5 +213,5 @@ Pricing pages are published for anyone to read, but legality depends on your jur
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)

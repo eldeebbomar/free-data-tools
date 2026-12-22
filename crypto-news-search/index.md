@@ -5,10 +5,10 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [News & Crypto](https://datatooly.xyz/category/news-crypto/)
 - URL: https://datatooly.xyz/crypto-news-search/
-- Backing Apify actor: [crypto-news-scraper](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [crypto-news-scraper](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Get the latest crypto news from Cointelegraph](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-latest-crypto-news-feed?fpr=v77kxu)
 - Another example on Apify: [Scrape Bitcoin news articles with full text](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-bitcoin-news-full-text?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [Cointelegraph API: Get Crypto News as JSON Without a Key](https://datatooly.xyz/guides/cointelegraph-api-crypto-news-json/)
 
 Live token and pool charts: [Defined](https://www.defined.fi/tokens?ref=CUKLU) (referral link — the site earns a share of trading fees if you sign up; not financial advice).
@@ -21,22 +21,8 @@ Search Cointelegraph by keyword and language edition and preview the article rec
 - The backing crypto-news-scraper actor pulls from Cointelegraph's GraphQL API across 15 language codes (en, tr, de, es, fr, it, jp, kr, br, cn, ar, my, in, tw, ru); Malay (my) is currently unavailable, and the actor stops a Malay run with a clear message.
 - Four inputs drive a query: search_query (keyword, empty = latest), language, article_count (5-100,000), and fetch_full_text.
 - Each article returns title, summary (leadText), optional full body, author, category, ISO + human dates, cover image, badges, and optional view count.
-- The backing actor uses pay-as-you-go pricing (pay-per-event, billed per article saved) and failed requests are not charged; Apify itself gives new accounts free platform credits to start.
+- The backing actor charges $6 per 1,000 articles saved plus a small start fee ($0.04 at the default 4 GB memory), and failed requests are not charged. Apify's free plan includes $5 of usage a month.
 - Use scraped articles for internal research, sentiment analysis, and monitoring, not republishing, articles are copyrighted; review Cointelegraph's Terms first.
-
-## How it works
-
-### 1. Enter a search query
-
-Type a keyword into search_query, for example bitcoin, ETF, or a project name. Leave it empty to pull the latest Cointelegraph articles instead of a keyword search.
-
-### 2. Pick a language edition
-
-Set the language field to one of the codes the actor accepts (default en). Malay (my) is currently unavailable: the actor stops a Malay run with a clear message instead of returning an empty dataset. Each run targets a single Cointelegraph language edition, such as ar for Arabic or jp for Japanese.
-
-### 3. Set how many articles and whether to include full text
-
-Choose article_count (5 to 100,000) and toggle fetch_full_text. Full text returns complete article bodies (for up to 10,000 articles per run); turn it off for lighter, faster metadata-only runs.
 
 ## How to use it
 
@@ -48,15 +34,15 @@ Choose article_count (5 to 100,000) and toggle fetch_full_text. Full text return
 
 ## Example output
 
-A fixed sample of the fields the crypto-news-scraper actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the crypto-news-scraper actor. Your results will differ.
 
 | post_url | postTranslate | views |
 | --- | --- | --- |
-| https://cointelegraph.com/news/bitcoin-etf-inflows-weekly-example | {"title":"Bitcoin ETF inflows climb for a third straight week","published":"2026-09-28T14:05:00.000Z"} | 18420 |
-| https://cointelegraph.com/news/ethereum-staking-yields-example | {"title":"Ethereum staking yields shift after validator queue clears","published":"2026-09-27T09:30:00.000Z"} | 9210 |
-| https://cointelegraph.com/news/stablecoin-supply-record-example | {"title":"Stablecoin supply reaches a new high as trading volumes recover","published":"2026-09-26T17:45:00.000Z"} | 12760 |
-| https://cointelegraph.com/news/defi-lending-rates-example | {"title":"DeFi lending rates drift lower as borrowing demand cools","published":"2026-09-25T11:10:00.000Z"} | 6340 |
-| https://cointelegraph.com/news/bitcoin-miners-hashrate-example | {"title":"Bitcoin miners add hashrate ahead of difficulty adjustment","published":"2026-09-24T08:20:00.000Z"} | 7985 |
+| https://cointelegraph.com/news/vaneck-tokenized-money-market-fund-stablecoin-genius-act | VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout | 74 |
+| https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal | USDC issuer Circle commits $300M to Arc derivatives deal with Variational | 350 |
+| https://cointelegraph.com/news/stacks-quantum-resistant-bitcoin-transactions-q1-2027 | Stacks moves up post-quantum upgrade target to Q1 2027 | 324 |
+| https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc | South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin | 798 |
+| https://cointelegraph.com/news/eclipse-wind-down-two-years-mainnet-launch | Eclipse announces wind-down 2 years after mainnet launch | 523 |
 
 ## Ready-to-run actor input
 
@@ -70,11 +56,11 @@ A fixed sample of the fields the crypto-news-scraper actor returns — example d
 
 ## Key facts
 
-- The backing actor scrapes Cointelegraph across 15 language codes (en, tr, de, es, fr, it, jp, kr, br, cn, ar, my, in, tw, ru); Malay (my) is currently unavailable, and the actor stops a Malay run with a clear message. (Source: From the actor's input schema and README for constructive_calm/crypto-news-scraper.)
-- article_count is configurable from a minimum of 5 to a maximum of 100,000, with a default of 10. (Source: From the actor's input schema (constructive_calm/crypto-news-scraper).)
-- Pricing is pay-per-event at $6.00 per 1,000 articles saved, and failed requests are not charged. (Source: From the actor's README pricing section (constructive_calm/crypto-news-scraper).)
-- Each article can return title, summary (leadText), optional full body, author, category, ISO + human-readable dates, cover image, badges, and optional view count. (Source: Field list taken from the actor's README data table; the README notes some fields may be null.)
-- The actor queries Cointelegraph's GraphQL API directly rather than rendering pages in a browser, keeping compute overhead low. (Source: Described in the actor's README; consistent with Cointelegraph exposing a GraphQL backend.)
+- The backing actor scrapes Cointelegraph across 15 language codes (en, tr, de, es, fr, it, jp, kr, br, cn, ar, my, in, tw, ru); Malay (my) is currently unavailable, and the actor stops a Malay run with a clear message. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
+- article_count is configurable from a minimum of 5 to a maximum of 100,000, with a default of 10. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
+- Pricing is $6.00 per 1,000 articles saved, plus a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB). Failed requests are not charged. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
+- Each article can return title, summary (leadText), optional full body, author, category, ISO + human-readable dates, cover image, badges, and optional view count. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
+- The actor queries Cointelegraph's GraphQL API directly rather than rendering pages in a browser. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -84,7 +70,7 @@ No. This page is a query builder. You configure a keyword, language, and article
 
 ### Is the Cointelegraph scraper free?
 
-The query builder on this page is free to use. The backing Apify actor uses pay-per-event pricing billed per article successfully saved, and failed requests are not charged, so you only pay for results. Apify does not bundle a tool-specific free article allowance, but new Apify accounts receive platform-wide free credits you can put toward small test runs before scaling up to thousands of articles.
+The query builder on this page is free to use. The backing Apify actor charges $6 per 1,000 articles saved plus a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB). Failed requests are not charged. Apify does not bundle a tool-specific free article allowance, but new Apify accounts receive platform-wide free credits you can put toward small test runs before scaling up to thousands of articles.
 
 ### What languages does the Cointelegraph scraper support?
 

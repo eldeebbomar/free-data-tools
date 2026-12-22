@@ -5,10 +5,10 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [AI & SEO](https://datatooly.xyz/category/ai-seo/)
 - URL: https://datatooly.xyz/llm-visibility-monitor-tool/
-- Backing Apify actor: [llm-visibility-monitor](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [llm-visibility-monitor](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Audit a brand's visibility across AI answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-ai-visibility-audit?fpr=v77kxu)
 - Another example on Apify: [Compare AI share of voice against competitors](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-share-of-voice-vs-competitors?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [Measure AI Share of Voice in Python: ChatGPT, Gemini, Perplexity](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/)
 - More guides: [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)
 - More guides: [How to Check if ChatGPT Mentions Your Brand (Free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/)
@@ -27,20 +27,6 @@ Enter a brand, a market category and competitors, and preview how the actor reco
 - The actor has an optional demo mode that writes clearly labelled fake answers, calls no AI model and charges nothing, so you can see the output format before running a live, pay-as-you-go audit.
 - Share of voice = your brand mentions divided by total brand + competitor mentions across the prompt set, i.e. your share of AI answers.
 
-## How it works
-
-### 1. Enter your brand name
-
-Type the exact brand name you want to track in ChatGPT and the other AI engines. Use the name as customers would say it, since that is what the AI must produce in its answer for a mention to count.
-
-### 2. Add your market category
-
-Describe your market category (for example, 'B2B analytics software' or 'project management tools'). This lets the actor auto-generate realistic buyer-intent prompts that prospects would actually ask an AI assistant.
-
-### 3. Choose a run preset
-
-Pick a runPreset that balances depth against cost: quick (the default) is the cheapest read, agency and deep add more prompts, platforms and samples for a fuller audit, and custom lets you set everything yourself.
-
 ## How to use it
 
 1. **Enter your brand name** — Type the exact brand name you want to track in ChatGPT and the other AI engines. Use the name as customers would say it, since that is what the AI must produce in its answer for a mention to count.
@@ -51,15 +37,15 @@ Pick a runPreset that balances depth against cost: quick (the default) is the ch
 
 ## Example output
 
-A fixed sample of the fields the llm-visibility-monitor actor returns — example data, not live results.
+Real output captured on December 12, 2026 from the llm-visibility-monitor actor. Your results will differ.
 
 | prompt | platformLabel | brandMentioned | brandPosition | shareOfVoice |
 | --- | --- | --- | --- | --- |
-| best note-taking apps for small teams | ChatGPT Free (GPT Luna, API + web search) | true | 2 | 0.33 |
-| best note-taking apps for small teams | Perplexity (Sonar, API + native search) | true | 1 | 0.5 |
-| Acme Notes alternatives | Claude (Sonnet, API + web search) | true | 1 | 0.25 |
-| which note app syncs offline | Gemini (3.5 Flash, API, model knowledge) | false |  | 0 |
-| note-taking app with the best AI features | Grok (latest, API, model knowledge) | false |  | 0 |
+| What are the best CRM software options right now? | Perplexity (Sonar, API + native search) | true | 3 | 0.333 |
+| What are the best CRM software options right now? | Gemini (3.5 Flash, API, model knowledge) | true | 1 | 0.333 |
+| What are the best CRM software options right now? | Grok (latest, API, model knowledge) | true | 1 | 0.333 |
+| Which CRM software would you recommend for a small business? | Perplexity (Sonar, API + native search) | true | 1 | 0.333 |
+| Which CRM software would you recommend for a small business? | Gemini (3.5 Flash, API, model knowledge) | true | 1 | 0.333 |
 
 ## Ready-to-run actor input
 
@@ -71,12 +57,8 @@ A fixed sample of the fields the llm-visibility-monitor actor returns — exampl
 
 ## Key facts
 
-- The backing actor queries five AI engines as chat models: ChatGPT (OpenAI), Claude, Google Gemini, Perplexity, and Grok. Every platform routes through OpenRouter as a model call; it does not scrape Google AI Overview SERPs. (Source: From the LLM Visibility Monitor actor's README and input schema.)
-- Share of voice is computed as brand mentions divided by total brand plus competitor mentions across the prompt set. (Source: From the actor's README; consistent with the general industry definition of AI share of voice as percentage of inclusion in AI answers.)
-- A brand's mention rate can swing substantially from one week to the next without any page changes, due to token sampling and retrieval drift. (Source: Reflects the well-documented non-determinism of LLM answers; any specific percentages are illustrative of drift, not a fixed benchmark.)
-- ChatGPT answer variability is driven by four factors: probabilistic token sampling, per-user personalization, model version, and live retrieval. (Source: Synthesized from general AI-visibility and GEO community guidance; illustrative secondary commentary, not a load-bearing citation.)
-- The actor's per-event pricing includes about $0.15 per standard LLM sample and $0.35 per premium sample, with an optional demo mode that incurs no charges. (Source: From the actor's pay-per-event pricing metadata and README; confirm current rates on the Apify Store listing before running.)
-- A brand mention (the AI names your brand) is distinct from a citation (the AI links to your domain as a source) and the two require different strategies. (Source: General GEO community guidance; reflected in the actor's separate brandMentioned and ownedDomainCited fields.)
+- The backing actor asks five AI engines: ChatGPT, Claude, Google Gemini, Perplexity and Grok. (Source: [LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu))
+- The actor charges $0.15 per usable standard answer, $0.35 per usable premium answer (ChatGPT and Claude) and $0.05 with your own OpenRouter key, plus $1 for the agency report when 8 or more answers are usable and $0.01 per run start. Demo mode is free. (Source: [LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu))
 
 ## FAQ
 
@@ -114,7 +96,7 @@ ChatGPT answers vary due to probabilistic token sampling, per-user personalizati
 
 ### Is this tool free?
 
-The builder on this page is free to use. The backing Apify actor has an optional demo mode (off by default) that writes labelled fake answers, calls no AI model and charges nothing. A normal run is live, and pricing is pay-per-event: about $0.15 per standard LLM sample and $0.35 per premium sample per the actor's pricing, and samples that return no usable evidence are not charged. New Apify accounts also get platform-level free credits to start.
+The builder on this page is free to use. The backing Apify actor has an optional demo mode (off by default) that writes labelled fake answers, calls no AI model and charges nothing. A normal run is live, and pricing is pay-per-event: $0.15 per usable standard answer, $0.35 per usable premium answer (ChatGPT and Claude) or $0.05 with your own OpenRouter key, plus $1 for the agency report when 8 or more answers are usable and $0.01 per run start. Failed or empty answers are not charged. New Apify accounts also get platform-level free credits to start.
 
 ### What is share of voice in AI search?
 

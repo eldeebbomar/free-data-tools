@@ -1,103 +1,102 @@
 [
   {
     "recordType": "post",
-    "postId": "3700000000000000000",
-    "url": "https://www.threads.com/@jane.example/post/EXAMPLE1",
-    "username": "jane.example",
-    "text": "Tried three web scraping tools this week, the one with built-in retries saved me hours.",
-    "takenAt": "2026-09-28T12:00:00.000Z",
-    "likeCount": 214,
-    "replyCount": 31,
-    "repostCount": 11,
-    "quoteCount": 4,
-    "mediaUrls": [],
-    "depth": 0,
-    "matchedQuery": "web scraping",
-    "serpTypes": [
-      "default"
-    ],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://www.threads.com/search?q=web%20scraping"
-  },
-  {
-    "recordType": "post",
-    "postId": "3700000000000007919",
-    "url": "https://www.threads.com/@omar.sample/post/EXAMPLE2",
-    "username": "omar.sample",
-    "text": "Is anyone using the Threads API for scheduled posts yet? Curious about rate limits.",
-    "takenAt": "2026-09-28T10:30:00.000Z",
-    "likeCount": 96,
-    "replyCount": 44,
-    "repostCount": 5,
-    "quoteCount": 2,
-    "mediaUrls": [],
-    "depth": 0,
-    "matchedQuery": "threads api",
-    "serpTypes": [
-      "default",
-      "recent"
-    ],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://www.threads.com/search?q=threads%20api"
-  },
-  {
-    "recordType": "post",
-    "postId": "3700000000000015838",
-    "url": "https://www.threads.com/@priya.placeholder/post/EXAMPLE3",
-    "username": "priya.placeholder",
-    "text": "Hot take: most scraping projects fail on maintenance, not on the first version.",
-    "takenAt": "2026-09-28T09:00:00.000Z",
-    "likeCount": 388,
-    "replyCount": 57,
-    "repostCount": 19,
-    "quoteCount": 6,
-    "mediaUrls": [],
-    "depth": 0,
-    "matchedQuery": "web scraping",
-    "serpTypes": [
-      "default"
-    ],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://www.threads.com/search?q=web%20scraping"
-  },
-  {
-    "recordType": "post",
-    "postId": "3700000000000023757",
-    "url": "https://www.threads.com/@alex.demo/post/EXAMPLE4",
-    "username": "alex.demo",
-    "text": "Shipped a small tool that exports my saved posts to CSV. Link in bio.",
-    "takenAt": "2026-09-28T07:30:00.000Z",
-    "likeCount": 41,
-    "replyCount": 9,
-    "repostCount": 2,
+    "postId": "1",
+    "url": "https://www.example.com/@example-handle-1/post/1",
+    "username": "example-handle-1",
+    "text": "Example post text 1",
+    "takenAt": "2026-01-01T00:00:00.000Z",
+    "likeCount": 100,
+    "replyCount": 10,
+    "repostCount": 1,
     "quoteCount": 1,
     "mediaUrls": [],
     "depth": 0,
-    "matchedQuery": "threads api",
+    "matchedQuery": "example keyword",
     "serpTypes": [
-      "recent"
+      "default"
     ],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://www.threads.com/search?q=threads%20api"
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/search?q=example%20keyword"
   },
   {
     "recordType": "post",
-    "postId": "3700000000000031676",
-    "url": "https://www.threads.com/@maria.muster/post/EXAMPLE5",
-    "username": "maria.muster",
-    "text": "What is your go-to stack for monitoring brand mentions?",
-    "takenAt": "2026-09-28T06:00:00.000Z",
-    "likeCount": 73,
-    "replyCount": 26,
-    "repostCount": 4,
+    "postId": "2",
+    "url": "https://www.example.com/@example-handle-2/post/2",
+    "username": "example-handle-2",
+    "text": "Example post text 2",
+    "takenAt": "2026-01-01T00:00:00.000Z",
+    "likeCount": 100,
+    "replyCount": 10,
+    "repostCount": 1,
     "quoteCount": 1,
     "mediaUrls": [],
     "depth": 0,
-    "matchedQuery": "web scraping",
+    "matchedQuery": "example keyword",
     "serpTypes": [
-      "recent"
+      "default"
     ],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://www.threads.com/search?q=web%20scraping"
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/search?q=example%20keyword"
+  },
+  {
+    "recordType": "post",
+    "postId": "3",
+    "url": "https://www.example.com/@example-handle-3/post/3",
+    "username": "example-handle-3",
+    "text": "Example post text 3",
+    "takenAt": "2026-01-01T00:00:00.000Z",
+    "likeCount": 100,
+    "replyCount": 10,
+    "repostCount": 1,
+    "quoteCount": 1,
+    "mediaUrls": [],
+    "depth": 0,
+    "matchedQuery": "example keyword",
+    "serpTypes": [
+      "default"
+    ],
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/search?q=example%20keyword"
+  },
+  {
+    "recordType": "post",
+    "postId": "4",
+    "url": "https://www.example.com/@example-handle-4/post/4",
+    "username": "example-handle-4",
+    "text": "Example post text 4",
+    "takenAt": "2026-01-01T00:00:00.000Z",
+    "likeCount": 100,
+    "replyCount": 10,
+    "repostCount": 1,
+    "quoteCount": 1,
+    "mediaUrls": [],
+    "depth": 0,
+    "matchedQuery": "example keyword",
+    "serpTypes": [
+      "default"
+    ],
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/search?q=example%20keyword"
+  },
+  {
+    "recordType": "post",
+    "postId": "5",
+    "url": "https://www.example.com/@example-handle-5/post/5",
+    "username": "example-handle-5",
+    "text": "Example post text 5",
+    "takenAt": "2026-01-01T00:00:00.000Z",
+    "likeCount": 100,
+    "replyCount": 10,
+    "repostCount": 1,
+    "quoteCount": 1,
+    "mediaUrls": [],
+    "depth": 0,
+    "matchedQuery": "example keyword",
+    "serpTypes": [
+      "default"
+    ],
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/search?q=example%20keyword"
   }
 ]

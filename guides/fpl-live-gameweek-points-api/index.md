@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/fpl-live-gameweek-points-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Get a live FPL gameweek points snapshot](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-live-gameweek-points-snapshot?fpr=v77kxu)
 - Another example on Apify: [Poll live FPL points throughout a gameweek](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-live-tracker-poll-during-gameweek?fpr=v77kxu)
@@ -224,7 +224,7 @@ The free [FPL query builder](https://datatooly.xyz/fpl-intelligence-tool/) build
 
 ## At scale
 
-The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify has a `live_tracker` mode that takes a gameweek plus manager or league IDs and returns live points per manager and live standings per league, as a single snapshot or refreshed on an interval. Other modes cover captain and transfer picks, a wildcard optimizer, mini-league intel and manager dashboards. It exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify has a `live_tracker` mode that takes a gameweek plus manager or league IDs and returns live points per manager and live standings per league, as a single snapshot or refreshed on an interval. Other modes cover captain and transfer picks, a wildcard optimizer, mini-league intel and manager dashboards. It exports JSON, CSV or Excel. It's pay-per-event with no free events. Apify's free monthly credit can cover trial runs.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. The script above needs neither.*
 
@@ -254,5 +254,5 @@ No. `entry_history.points` is the gameweek score before the hit, and `event_tran
 - [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
 - [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
 - [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
-- [Understat xG Data Export: Pull Expected Goals with Python + CSV](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)

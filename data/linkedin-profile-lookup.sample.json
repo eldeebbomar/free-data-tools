@@ -1,15 +1,15 @@
 [
   {
-    "name": "Jane Example",
-    "headline": "Head of Product at Example Analytics",
-    "country": "US",
-    "city": "Austin",
-    "url": "https://linkedin.example.com/in/jane-example",
-    "followers": 4210,
-    "connections": 500,
+    "name": "Example Person 1",
+    "headline": "Example Job Title at Example Company Ltd",
+    "country": "Example Country",
+    "city": "Example City",
+    "url": "https://www.example.com/in/example-person-1",
+    "followers": 100,
+    "connections": 100,
     "workHistory": [
       {
-        "company": "Example Analytics",
+        "company": "Example Company Ltd",
         "companyLinkedInUrl": null,
         "title": null,
         "startDate": null,
@@ -18,19 +18,19 @@
       }
     ],
     "recentPosts": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z"
+    "fetchedAt": "2026-01-01T00:00:00.000Z"
   },
   {
-    "name": "Omar Sample",
-    "headline": "Senior Data Engineer | Streaming pipelines",
-    "country": "AE",
-    "city": "Dubai",
-    "url": "https://linkedin.example.com/in/omar-sample",
-    "followers": 1830,
-    "connections": 500,
+    "name": "Example Person 2",
+    "headline": "Example Job Title at Example Company Ltd",
+    "country": "Example Country",
+    "city": "Example City",
+    "url": "https://www.example.com/in/example-person-2",
+    "followers": 100,
+    "connections": 100,
     "workHistory": [
       {
-        "company": "Sample Cloud FZ-LLC",
+        "company": "Example Company Ltd",
         "companyLinkedInUrl": null,
         "title": null,
         "startDate": null,
@@ -39,19 +39,19 @@
       }
     ],
     "recentPosts": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z"
+    "fetchedAt": "2026-01-01T00:00:00.000Z"
   },
   {
-    "name": "Priya Placeholder",
-    "headline": "Growth Marketing Lead at Placeholder Labs",
-    "country": "IN",
-    "city": "Bengaluru",
-    "url": "https://linkedin.example.com/in/priya-placeholder",
-    "followers": 2975,
-    "connections": 500,
+    "name": "Example Person 3",
+    "headline": "Example Job Title at Example Company Ltd",
+    "country": "Example Country",
+    "city": "Example City",
+    "url": "https://www.example.com/in/example-person-3",
+    "followers": 100,
+    "connections": 100,
     "workHistory": [
       {
-        "company": "Placeholder Labs",
+        "company": "Example Company Ltd",
         "companyLinkedInUrl": null,
         "title": null,
         "startDate": null,
@@ -60,19 +60,19 @@
       }
     ],
     "recentPosts": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z"
+    "fetchedAt": "2026-01-01T00:00:00.000Z"
   },
   {
-    "name": "Alex Demo",
-    "headline": "Founder, Demo Robotics",
-    "country": "GB",
-    "city": "London",
-    "url": "https://linkedin.example.com/in/alex-demo",
-    "followers": 12640,
-    "connections": 500,
+    "name": "Example Person 4",
+    "headline": "Example Job Title at Example Company Ltd",
+    "country": "Example Country",
+    "city": "Example City",
+    "url": "https://www.example.com/in/example-person-4",
+    "followers": 100,
+    "connections": 100,
     "workHistory": [
       {
-        "company": "Demo Robotics",
+        "company": "Example Company Ltd",
         "companyLinkedInUrl": null,
         "title": null,
         "startDate": null,
@@ -81,19 +81,19 @@
       }
     ],
     "recentPosts": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z"
+    "fetchedAt": "2026-01-01T00:00:00.000Z"
   },
   {
-    "name": "Maria Muster",
-    "headline": "Talent Acquisition Partner",
-    "country": "DE",
-    "city": "Berlin",
-    "url": "https://linkedin.example.com/in/maria-muster",
-    "followers": 950,
-    "connections": 812,
+    "name": "Example Person 5",
+    "headline": "Example Job Title at Example Company Ltd",
+    "country": "Example Country",
+    "city": "Example City",
+    "url": "https://www.example.com/in/example-person-5",
+    "followers": 100,
+    "connections": 100,
     "workHistory": [
       {
-        "company": "Beispiel GmbH",
+        "company": "Example Company Ltd",
         "companyLinkedInUrl": null,
         "title": null,
         "startDate": null,
@@ -102,6 +102,6 @@
       }
     ],
     "recentPosts": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z"
+    "fetchedAt": "2026-01-01T00:00:00.000Z"
   }
 ]

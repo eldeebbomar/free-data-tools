@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/measure-ai-share-of-voice-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
 - Run this exact query on Apify: [Compare AI share of voice against competitors](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-share-of-voice-vs-competitors?fpr=v77kxu)
 - Another example on Apify: [Run a deep audit across all five AI surfaces](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-deep-multi-platform-audit?fpr=v77kxu)
@@ -131,7 +131,7 @@ The script keeps the minimum. A production audit usually stores these per answer
 - **Absence counted as presence.** Models often echo your brand name while saying they don't recognise it. Count mentions per sentence and drop absence sentences. Otherwise an invisible brand shows up as "mentioned".
 - **Borrowed sentiment.** If you score sentiment over the whole answer, praise for a competitor becomes praise for you. Score only the sentences that mention your brand.
 - **Alias collisions.** Aliases that contain each other (a brand name and its domain, say) double-count the same mention. Keep aliases disjoint, and match on word boundaries so short names don't hit inside other words.
-- **Reasoning models returning fragments.** Some models spend their token budget on hidden reasoning and return a short or empty `content`. OpenRouter accepts `"reasoning": {"enabled": false}` for models that allow it, but some endpoints require reasoning and will reject that. Check `finish_reason`, and treat an empty or cut-off answer as "no data", not as "not mentioned".
+- **Reasoning models returning fragments.** Some models spend their token budget on hidden reasoning and return a short or empty `content`. OpenRouter [accepts](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens) `"reasoning": {"enabled": false}` for models that allow it, but some endpoints require reasoning and will reject that. Check `finish_reason`, and treat an empty or cut-off answer as "no data", not as "not mentioned".
 - **Citations outside URLs.** Model-knowledge answers often write "Notion (notion.so)" without `https://`. A URL-only extractor misses these, so add a bare-domain pass with a short list of allowed TLDs.
 - **Web search changes both answers and cost.** Letting a model search the web gives you citations, but per-call cost varies widely between models. Measure a few calls on each model before you schedule hundreds.
 - **Auth errors must stop the run.** A 401 or 403 affects every call. If you soft-fail it, you get a "successful" run full of empty rows.
@@ -142,7 +142,7 @@ The free [LLM visibility query builder](https://datatooly.xyz/llm-visibility-mon
 
 ## At scale
 
-[LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) runs this as a scheduled audit. It covers OpenAI, Anthropic Claude, Google Gemini, Perplexity and xAI Grok surfaces, labels each row by how the answer was produced (native search, OpenRouter web search, or model knowledge only), and can generate a buyer-intent prompt set from your market category. It applies the absence and brand-only sentiment rules above and writes a scorecard, competitor share of voice, citation opportunities, prompt gaps and an agency-style report to the run's key-value store. It has an optional demo mode that makes no LLM calls, supports your own OpenRouter key, and is free to start, then pay-as-you-go. Samples that come back empty or truncated aren't charged.
+[LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) runs this as a scheduled audit. It covers OpenAI, Anthropic Claude, Google Gemini, Perplexity and xAI Grok surfaces, labels each row by how the answer was produced (native search, OpenRouter web search, or model knowledge only), and can generate a buyer-intent prompt set from your market category. It applies the absence and brand-only sentiment rules above and writes a scorecard, competitor share of voice, citation opportunities, prompt gaps and an agency-style report to the run's key-value store. It has an optional demo mode that makes no LLM calls, supports your own OpenRouter key, and bills real runs per event. Samples that come back empty or truncated aren't charged.
 
 *Disclosure: I built the query builder and the actor. The script above works on its own with any OpenRouter key.*
 

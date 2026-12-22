@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/cointelegraph-api-crypto-news-json/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Search & export Cointelegraph crypto news](https://datatooly.xyz/crypto-news-search/)
 - Run this exact query on Apify: [Get the latest crypto news from Cointelegraph](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-latest-crypto-news-feed?fpr=v77kxu)
 - Another example on Apify: [Scrape Bitcoin news articles with full text](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-bitcoin-news-full-text?fpr=v77kxu)
@@ -15,6 +15,8 @@ Cointelegraph doesn't publish a documented news API. Its website, though, loads 
 
 This guide shows both routes with code that ran against the live endpoints on 2026-09-29. It also covers the quirks that trip people up: the empty `bodyText`, the CORS lock, and a language code that doesn't mean what it looks like.
 
+Checked on 22 December 2026: the GraphQL endpoint returned the latest articles without a key, and the RSS feed answered HTTP 200.
+
 ## Two free sources, and when to use each
 
 | Source | URL | Gives you | Limits |
@@ -22,7 +24,7 @@ This guide shows both routes with code that ran against the live endpoints on 20
 | RSS feeds | `https://cointelegraph.com/rss`, `/rss/tag/bitcoin`, `/rss/category/analysis` | The latest items as XML | 30 items per feed in testing; no search; no paging back in time |
 | GraphQL | `https://conpletus.cointelegraph.com/v1/` (POST) | Latest articles, keyword search, single articles with body HTML, view counts, 14 working language editions | Undocumented and internal, so it can change without notice |
 
-RSS is the stable, sanctioned option for "what's new right now". GraphQL is what you need for keyword search, history, view counts or full text.
+[RSS](https://cointelegraph.com/rss) is the stable, sanctioned option for "what's new right now". GraphQL is what you need for keyword search, history, view counts or full text.
 
 ## The GraphQL shape
 
@@ -202,7 +204,7 @@ The free [Cointelegraph query builder](https://datatooly.xyz/crypto-news-search/
 
 ## At scale
 
-A one-off script is fine for a single search. For a scheduled crypto-news feed, you also need retries, deduplication across runs, language editions, and exports that feed a sentiment model or dashboard. The [Cointelegraph News Scraper actor](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu) on Apify handles the retries, per-run deduplication, language editions and exports on top of the same GraphQL backend. Deduplicating across scheduled runs is still up to you: key on the article `id`. It takes a keyword or pulls the latest articles, collects 5 to 100,000 per run, includes view counts and full article text (for up to 10,000 articles per run), and exports JSON or CSV. It's free to start, then pay-as-you-go.
+A one-off script is fine for a single search. For a scheduled crypto-news feed, you also need retries, deduplication across runs, language editions, and exports that feed a sentiment model or dashboard. The [Cointelegraph News Scraper actor](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu) on Apify handles the retries, per-run deduplication, language editions and exports on top of the same GraphQL backend. Deduplicating across scheduled runs is still up to you: key on the article `id`. It takes a keyword or pulls the latest articles, collects 5 to 100,000 per run, includes view counts and full article text (for up to 10,000 articles per run), and exports JSON or CSV. It's pay-per-event. Apify's free plan includes $5 of usage a month, no credit card required.
 
 *Disclosure: I build the datatooly builder and the Apify actor. The endpoints and code above work without either.*
 
@@ -239,5 +241,5 @@ Live token and pool charts: [Defined](https://www.defined.fi/tokens?ref=CUKLU) (
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)

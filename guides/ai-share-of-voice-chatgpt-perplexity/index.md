@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
 - Run this exact query on Apify: [Compare AI share of voice against competitors](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-share-of-voice-vs-competitors?fpr=v77kxu)
 - Another example on Apify: [Track brand citations in Perplexity answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-perplexity-citation-tracking?fpr=v77kxu)
@@ -148,7 +148,7 @@ The free [LLM visibility query builder](https://datatooly.xyz/llm-visibility-mon
 
 ## At scale
 
-[LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) computes these numbers per AI surface: mention rate, top-3 rate, average position, sentiment, owned-site citation rate and competitor share of voice, using the same questions and denominator for every brand. It asks the API models behind ChatGPT, Claude, Gemini, Perplexity and Grok, labels whether each answer used live web search, and compares each run with your previous one. API answers can differ from what a logged-in user sees in the apps. It's free to start, then pay-as-you-go.
+[LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) computes these numbers per AI surface: mention rate, top-3 rate, average position, sentiment, owned-site citation rate and competitor share of voice, using the same questions and denominator for every brand. It asks the API models behind ChatGPT, Claude, Gemini, Perplexity and Grok, labels whether each answer used live web search, and compares each run with your previous one. API answers can differ from what a logged-in user sees in the apps. It's pay-per-event. Apify's free plan includes $5 of usage a month, no credit card required.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. The formulas and script above work on any hand-collected log.*
 

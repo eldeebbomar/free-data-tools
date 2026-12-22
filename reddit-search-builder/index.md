@@ -5,10 +5,10 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Social & Community](https://datatooly.xyz/category/social-community/)
 - URL: https://datatooly.xyz/reddit-search-builder/
-- Backing Apify actor: [reddit-scraper-pro](https://apify.com/constructive_calm/reddit-scraper-pro?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [reddit-scraper-pro](https://apify.com/constructive_calm/reddit-scraper-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Search all of Reddit for a keyword](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-sitewide-keyword-search?fpr=v77kxu)
 - Another example on Apify: [Search for a keyword inside one subreddit](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-search-within-subreddit?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/)
 
 Compose a precise Reddit query as a simple list of targets — a keyword, r/subreddit, r/subreddit keyword, u/user or any Reddit link, one per entry — with sort and time range, and see an example of the structured posts the actor returns: title, subreddit, score, comment count, author, URL. Free to set up; export at scale with the actor.
@@ -17,9 +17,9 @@ Compose a precise Reddit query as a simple list of targets — a keyword, r/subr
 
 - Reddit keyword search finds posts and comments containing a term; advanced operators (subreddit:, author:, title:, selftext:, flair:, plus AND/OR/NOT and quoted phrases) narrow it precisely.
 - Reddit's .json endpoints send no CORS header for third-party sites (verified with a direct browser probe), so no honest in-browser live fetch is possible.
-- Reddit's built-in search caps recall at roughly 250 results per query and indexes comments weakly, so it misses posts that genuinely exist.
-- Pushshift, the long-standing free Reddit archive, was restricted to Reddit-verified subreddit moderators for moderation use only after the 2023 API changes.
-- Reddit's official Data API free tier allows ~100 requests/minute for OAuth apps (10/min unauthenticated) and prohibits commercial use; commercial access requires a paid enterprise contract.
+- Reddit's own search is built for browsing, not for complete exports: it ranks by relevance and can return loose matches, so check the results before you treat them as every mention.
+- Pushshift, the long-standing Reddit archive, is now limited to Reddit-approved moderators, for moderation use only.
+- Reddit's Data API allows 100 queries per minute per OAuth client ID and blocks traffic without OAuth. Commercial use needs a separate agreement with Reddit.
 - This free tool builds the run input and previews the exact schema; it does not fake a live fetch. The Reddit Scraper actor then exports the full result set to CSV/JSON at $0.0025 per post, billed from the first item.
 
 ## How it works
@@ -46,15 +46,15 @@ The Reddit Scraper actor handles pagination, comment threads for post links, a p
 
 ## Example output
 
-A fixed sample of the fields the reddit-scraper-pro actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the reddit-scraper-pro actor. Your results will differ.
 
 | title | subreddit | score | numComments |
 | --- | --- | --- | --- |
-| What's everyone using for offshore/remote recruiting in 2026? | recruiting | 412 | 187 |
-| We tried 6 'Notion alternatives' so you don't have to — honest writeup | productivity | 2840 | 503 |
-| Is anyone actually getting ROI from buying-intent data tools? | sales | 318 | 142 |
-| Best way to monitor a keyword across multiple subreddits? | DataHoarder | 596 | 98 |
-| Reddit API pricing killed my side project — what are people doing now? | webdev | 1733 | 421 |
+| X Is Down for Everyone | technology | 3147 | 455 |
+| New bipartisan bill would ban AI making health insurance denials | technology | 3078 | 75 |
+| Congress passes bill banning prediction market bets on war, death, and terrorism | technology | 3298 | 166 |
+| Tesla spent 2026 quietly quitting the car business | technology | 1868 | 466 |
+| Microsoft will ask you to voluntarily sync your passwords and browsing history to Copilot for Windows 11 from January, if you use Edge | technology | 328 | 182 |
 
 ## Ready-to-run actor input
 
@@ -73,12 +73,10 @@ A fixed sample of the fields the reddit-scraper-pro actor returns — example da
 
 ## Key facts
 
-- Reddit's .json endpoints are blocked by CORS in browsers (no Access-Control-Allow-Origin for third-party origins), so a web page on another domain cannot read them directly. (Source: Verified directly with a browser CORS probe while building the Reddit Scraper actor (2026); documented in the author's build notes.)
-- old.reddit.com still serves public subreddit feeds, search results, user pages and comment threads without login or cookies, but in 2026 it began login-walling ordinary browser user agents, so reliable collection now has to run server-side. (Source: Observed while maintaining the Reddit Scraper actor (September 2026); recorded in the author's reference notes.)
-- Reddit's built-in search returns at most about 250 results per query with no deeper pagination, and weakly indexes comments, causing it to miss posts that exist. (Source: Widely documented Reddit search/listing cap (web research); consistent with Reddit Help's stated relevance-ranked search behavior.)
-- Pushshift, cited in over 1,700 scholarly articles, was restricted after Reddit's 2023 API changes to Reddit-verified subreddit moderators for moderation use only. (Source: Reddit Help Pushshift Access Request page and Independent Tech Research letter (web research).)
-- Reddit's official Data API free tier permits ~100 requests/minute for OAuth apps and 10/minute unauthenticated, prohibits commercial use, and requires a paid contract for commercial/high-volume access. (Source: Reddit Data API terms and 2023-2025 pricing reporting (web research); exact commercial rates are negotiated, not publicly listed.)
-- The Reddit Scraper actor charges $0.0025 per post fetched ($0.0008/comment, $0.003/search result, $0.004/user-history item, $0.0025/monitor delta), billed from the first item, and takes one targets list that auto-detects keywords, subreddits, subreddit searches, users and post links. (Source: Live Apify API pricing and input schema for constructive_calm/reddit-scraper-pro (author's own actor), build 0.3.3, checked 2026-09-29.)
+- Pushshift access is limited to Reddit-approved moderators, for moderation use only. (Source: [Reddit Help: Pushshift access request](https://support.reddithelp.com/hc/en-us/articles/16470271632404-Pushshift-Access-Request))
+- Reddit's Data API allows 100 queries per minute per OAuth client ID, averaged over 10 minutes. Traffic without OAuth is blocked. (Source: [Reddit Data API Wiki](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki))
+- Commercial use of Reddit's Data API needs a separate agreement with Reddit. (Source: [Reddit Data API Terms](https://redditinc.com/policies/data-api-terms))
+- The Reddit Scraper actor charges $0.0025 per post fetched ($0.0008/comment, $0.003/search result, $0.004/user-history item, $0.0025/monitor delta), billed from the first item, and takes one targets list that auto-detects keywords, subreddits, subreddit searches, users and post links. (Source: [Reddit Scraper on Apify](https://apify.com/constructive_calm/reddit-scraper-pro?fpr=v77kxu))
 
 ## FAQ
 
@@ -88,11 +86,11 @@ Use reddit.com/search/?q=YOUR_KEYWORD, or the search bar. For precision add oper
 
 ### Why does Reddit search miss posts I know exist?
 
-Reddit's search prioritizes relevance and recency over completeness, indexes comments weakly, hides mature content behind a default Safe Search filter, and caps results at roughly 250 per query with no deeper pagination. Old or low-engagement posts often never surface. For exhaustive recall you must paginate the source directly and collect comments separately, which a dedicated scraper does.
+Reddit's search is built for browsing, not for complete recall. It ranks results by relevance unless you change the sort, and it can return loose matches for rare or misspelled words. For better coverage, run several narrower searches, sort by new, and collect the comments of the posts you find separately, which a dedicated scraper can do for you.
 
 ### Can I scrape Reddit without using the official API?
 
-Yes. old.reddit.com serves public subreddit feeds, search results, user pages and comment threads with no login. The Reddit Scraper actor reads those public pages server-side with rotating proxies (no OAuth app, no API key), then exports clean CSV/JSON. The free builder here only constructs the run input and previews the schema.
+Yes, for public pages. The Reddit Scraper actor reads public subreddit feeds, search results, user pages and comment threads server-side, with no Reddit account, OAuth app or API key, then exports clean CSV/JSON. The free builder here only constructs the run input and previews the schema.
 
 ### Why can't this free tool show me live Reddit results in the browser?
 
@@ -100,7 +98,7 @@ Honesty matters: Reddit's .json endpoints send no Access-Control-Allow-Origin he
 
 ### What replaced Pushshift for Reddit data?
 
-After Reddit's 2023 API policy changes, Pushshift access was restricted to Reddit-verified subreddit moderators for moderation use only, ending its role as a free public archive used by 1,700+ scholarly papers. The practical replacements are Reddit's paid official Data API or a scraper that reads Reddit's public pages directly, like the Reddit Scraper actor.
+Nothing replaced it as a free public archive. Pushshift itself still exists, but access is limited to Reddit-approved moderators, for moderation use only. The practical options now are Reddit's official Data API, which needs OAuth and a separate agreement for commercial use, or a scraper that reads Reddit's public pages, like the Reddit Scraper actor.
 
 ### How do I export Reddit posts to CSV?
 
@@ -112,7 +110,7 @@ Scraping publicly visible pages is generally permissible, but Reddit's User Agre
 
 ### How much does the Reddit API cost now?
 
-Reddit's Data API keeps a free tier (~100 requests/minute per OAuth client, 10/min unauthenticated) for non-commercial use, but commercial access requires a paid contract; reported enterprise rates start around $0.24 per 1,000 requests with thousands-per-month minimums. For predictable per-result cost with no OAuth setup, the Reddit Scraper actor charges $0.0025 per post fetched, billed from the first item.
+Reddit's Data API allows 100 queries per minute per OAuth client ID, averaged over 10 minutes, and blocks traffic without OAuth. Commercial use needs a separate agreement, and Reddit does not list a price for it in its Data API terms. The Reddit Scraper actor needs no OAuth setup and charges $0.0025 per post fetched, billed from the first item.
 
 ### Can I monitor a keyword on Reddit for new mentions?
 

@@ -1,0 +1,640 @@
+# Data Tooly — Jobs & Visas
+
+> 5 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/category/jobs-visas/
+
+# Visa sponsorship & salary data tools
+
+> U.S. employers that sponsor foreign workers must file wage details with the Department of Labor, and those filings are published as public disclosure files. The two tools here are query builders on top of that data: one finds employers that sponsor visas for a role and location, the other turns filed wages into salary benchmarks such as median and percentiles. Each assembles a ready-to-run configuration and previews a fixed example of the output. Keep in mind this is visa-sponsored wage data, a strong signal but a subset of all U.S. jobs.
+
+- URL: https://datatooly.xyz/category/jobs-visas/
+- Tools: 2 (0 live, 2 query builders)
+- Updated: 2026-12-22
+
+## Tools
+
+- [Find H-1B & green-card visa sponsors + salary data](https://datatooly.xyz/visa-sponsor-finder/) (query builder): Free H-1B visa sponsor lookup query builder. Set a role + city, preview the output shape, then run it live on real DOL LCA & PERM sponsor data.
+- [What does a role pay? H-1B/PERM salary benchmarks](https://datatooly.xyz/salary-benchmark-lookup/) (query builder): Benchmark what a role pays using public DOL H-1B/PERM wage disclosure data — percentiles by city, state, or employer, or individual records. Free to start.
+
+## Guides
+
+- [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/): A practical guide to querying H-1B salary data by employer and role, using the authoritative DOL OFLC LCA disclosure files with runnable Python.
+- [PERM Disclosure Data FY2026 in Python: Green Card Sponsors](https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/): Find green card sponsors by employer, city and job in the DOL's free PERM disclosure Excel files with Python: where the FY2026 files moved, key columns, traps.
+
+## Other categories
+
+- [Hiring & Sales Signals](https://datatooly.xyz/category/hiring-sales-signals/)
+- [Patents & IP](https://datatooly.xyz/category/patents-ip/)
+- [Social & Community](https://datatooly.xyz/category/social-community/)
+- [Dev & Community](https://datatooly.xyz/category/dev-community/)
+- [App Intelligence](https://datatooly.xyz/category/app-intelligence/)
+- [Health & Pharma](https://datatooly.xyz/category/health-pharma/)
+- [E-commerce Intelligence](https://datatooly.xyz/category/ecommerce-intelligence/)
+- [News & Crypto](https://datatooly.xyz/category/news-crypto/)
+- [Real Estate](https://datatooly.xyz/category/real-estate/)
+- [Ads Intelligence](https://datatooly.xyz/category/ads-intelligence/)
+- [Sports Analytics](https://datatooly.xyz/category/sports-analytics/)
+- [Automotive](https://datatooly.xyz/category/automotive/)
+- [Lead Generation](https://datatooly.xyz/category/lead-generation/)
+- [AI & SEO](https://datatooly.xyz/category/ai-seo/)
+- [Crypto & DeFi](https://datatooly.xyz/category/crypto-defi/)
+- [SaaS & SEO](https://datatooly.xyz/category/saas-seo/)
+- [Finance & Filings](https://datatooly.xyz/category/finance-filings/)
+
+---
+
+Source: https://datatooly.xyz/visa-sponsor-finder/
+
+# Find H-1B & green-card visa sponsors + salary data
+
+> An H-1B visa sponsor lookup finds U.S. employers that have filed visa sponsorship paperwork for a given role and location. This free tool builds a ready-to-run query (role, city, max results) and previews the exact output shape. You then run it live on the backing Apify actor, which reads official U.S. Department of Labor LCA and PERM disclosure data. Runs are pay-as-you-go.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Jobs & Visas](https://datatooly.xyz/category/jobs-visas/)
+- URL: https://datatooly.xyz/visa-sponsor-finder/
+- Backing Apify actor: [visa-sponsor-tracker](https://apify.com/constructive_calm/visa-sponsor-tracker?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Find H-1B software engineer sponsors in California](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/h1b-software-engineer-sponsors-california?fpr=v77kxu)
+- Another example on Apify: [Find PERM green card sponsors for software engineers](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/perm-green-card-sponsors-software-engineer?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [PERM Disclosure Data FY2026 in Python: Green Card Sponsors](https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/)
+
+Enter a role and city and preview the H-1B and green-card sponsors the actor ranks from U.S. Department of Labor disclosure data: filings, approval rate and median salary per employer.
+
+## Key takeaways
+
+- This page is a query builder: you set a role, city, and result cap, see a sample of the output fields, then run the query live on the Apify actor — it does not fetch live sponsor results inside your browser.
+- Data comes from official U.S. Department of Labor (OFLC) LCA and PERM disclosure files, the same public records third-party H-1B sites index.
+- Results identify employers that filed H-1B, H-1B1, E-3, or PERM green-card paperwork, with job titles, offered wages, work locations, and filing outcomes.
+- An LCA filing is a prerequisite step, not proof an H-1B was approved — read filing counts and approval outcomes accordingly.
+- The backing actor has no free trial. It charges $0.002 per employer row, $0.005 per filing and $0.015 per 10,000 DOL filings read, plus a start fee of $0.04 at the default 4 GB memory.
+- Coverage is U.S. visa programs only; fiscal years from FY2008 onward are selectable, and DOL publishes new disclosure data quarterly.
+
+## How to use it
+
+1. **Choose the sponsor-finder mode** — Keep the mode set to sponsor-finder. This is the option that lists employers who have filed visa sponsorship paperwork for a particular role, rather than profiling a single company or returning raw filings.
+2. **Enter the role and city** — Type the job role you want to target (for example, 'software engineer' or 'data analyst') and the city where you want sponsors. Leaving city blank broadens the search nationwide; adding it narrows results to that local labor market.
+3. **Set a result cap** — Set maxItems to limit how many results the run returns (the example uses 50). A smaller cap keeps the run cheap and fast while you test; raise it once you know the query returns what you need.
+4. **Preview the output shape** — Review the sample output on this page to confirm the fields you will get — employer name, job title, offered and prevailing wage, work location, visa type, and filing outcome. This is a fixed example, not live data.
+5. **Run the query live on the actor** — Send the generated config to the backing Apify actor to fetch real results from the DOL disclosure files. It is pay-as-you-go with no free trial, so start with a small result cap.
+
+## Example output
+
+Real output captured on December 12, 2026 from the visa-sponsor-tracker actor. Your results will differ.
+
+| employer | role | filings | approvalRate | medianSalary |
+| --- | --- | --- | --- | --- |
+| STRIPE, LLC | Software Engineer | 22 | 100 | 190400 |
+| STRIPE, LLC | Machine Learning Engineer | 4 | 100 | 180000 |
+| STRIPE, LLC | Product Manager | 3 | 100 | 178600 |
+| STRIPE, LLC | Data Scientist | 2 | 100 | 208950 |
+| STRIPE, LLC | Financial Data Analyst | 2 | 100 | 114550 |
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "sponsor-finder",
+  "maxItems": 50
+}
+```
+
+## Key facts
+
+- The backing actor reads official U.S. Department of Labor (OFLC) LCA and PERM public disclosure files, covering H-1B, H-1B1, E-3, and PERM green-card records. (Source: [Visa Sponsor Tracker on Apify](https://apify.com/constructive_calm/visa-sponsor-tracker?fpr=v77kxu))
+- The Department of Labor publishes this disclosure data quarterly, and each file is cumulative for the fiscal year. (Source: [U.S. Department of Labor: OFLC performance data](https://www.dol.gov/agencies/eta/foreign-labor/performance))
+- An LCA is certified by the DOL but does not approve an H-1B; the employer must still file Form I-129 with USCIS for the actual sponsorship. (Source: [USCIS: H-1B specialty occupations](https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations))
+- The backing actor charges $0.005 per filing, $0.002 per employer row, $0.003 per salary percentile row and $0.015 per 10,000 DOL filings read, plus a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB). There is no free trial. (Source: [Visa Sponsor Tracker on Apify](https://apify.com/constructive_calm/visa-sponsor-tracker?fpr=v77kxu))
+- The UK government publishes its own register of licensed worker sponsors. This U.S.-only actor does not cover it. (Source: [GOV.UK: Register of licensed sponsors: workers](https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers))
+
+## FAQ
+
+### What is an H-1B visa sponsor lookup?
+
+An H-1B visa sponsor lookup searches public records to find U.S. employers that have filed visa sponsorship paperwork for a given job role and location. The underlying data is the Department of Labor's Labor Condition Application (LCA) and PERM disclosure files, which every sponsoring employer must file. A lookup returns the employer name, job title, offered wage, work location, and filing outcome so you can see who actually sponsors for your role.
+
+### How does this query builder work?
+
+You pick a mode (sponsor-finder), type a role and city, and set a maximum number of results. The page assembles a ready-to-run input config and shows a fixed example of the output shape — the fields each result will contain. It does not return live sponsor data in your browser. To get real results, you run the generated query on the backing Apify actor, which reads the DOL disclosure files at run time.
+
+### Where does the sponsor data come from?
+
+From the U.S. Department of Labor's Office of Foreign Labor Certification (OFLC) public disclosure files at dol.gov/agencies/eta/foreign-labor/performance. These cover Labor Condition Applications for H-1B, H-1B1, and E-3 visas, plus PERM green-card records. This is the same public dataset that third-party H-1B sites index; the actor reads it directly so you control filters and output.
+
+### Does an LCA filing mean the H-1B was approved?
+
+No. An LCA is a prerequisite an employer files with the Department of Labor before petitioning USCIS — it does not guarantee an H-1B was approved. The DOL reviews LCAs mainly for completeness within about seven working days. Actual H-1B approval happens later when USCIS adjudicates Form I-129. Treat LCA filing counts as evidence an employer sponsors, not proof of a granted visa.
+
+### Is this tool free?
+
+The query builder on this page is free to use — building a query and previewing the output shape costs nothing. The backing Apify actor that runs the query live has no free trial. It charges $0.005 per filing, $0.002 per employer row, $0.003 per salary percentile row and $0.015 per 10,000 DOL filings read, plus a start fee of $0.04 at the default 4 GB memory. Apify's free plan includes $5 of usage a month.
+
+### Does it cover UK visa sponsors?
+
+No. The backing actor covers U.S. visa programs only — H-1B, H-1B1, E-3, and PERM green-card sponsorship from Department of Labor data. It does not read the UK Home Office Register of Licensed Sponsors. If you need UK sponsor data, the official GOV.UK 'Register of licensed sponsors: workers' CSV is the authoritative free source to check directly.
+
+### Can I look up the salary or prevailing wage for a role?
+
+Yes, indirectly. Each sponsor filing in the output includes the offered (annualized) wage and the prevailing wage the employer disclosed, plus city/state. The actor also offers a salary-lookup mode that returns a full wage distribution — the p10, p25, median, p75, and p90 percentiles — for a role and location based on real filings, so you can benchmark an offer against what sponsors have actually paid.
+
+### How current is the data?
+
+The Department of Labor publishes new disclosure data quarterly, and each file is cumulative for the fiscal year. The actor discovers the available files at run time, so freshness tracks the DOL release schedule rather than a fixed internal cadence. Selectable fiscal years run from FY2008 onward across the H-1B/LCA and PERM programs.
+
+### What can I do with the results?
+
+Job seekers use sponsor lookups to target companies with a real sponsorship history before applying, and to benchmark salary offers. Recruiters and immigration teams use them to research an employer's filing patterns, approval outcomes, and worksite locations. Because the output is structured (employer, role, wage, location, outcome), you can export it and filter or join it with your own job-search or CRM data.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [Company hiring signals](https://datatooly.xyz/company-hiring-signals/)
+- [H-1B salary lookup](https://datatooly.xyz/salary-benchmark-lookup/)
+- [Fantasy Premier League data](https://datatooly.xyz/fpl-intelligence-tool/)
+
+---
+
+Source: https://datatooly.xyz/salary-benchmark-lookup/
+
+# What does a role pay? H-1B/PERM salary benchmarks
+
+> SalaryBench IQ turns the US Department of Labor's public H-1B (LCA) and PERM wage disclosures into salary benchmarks. This free builder writes a ready-to-run query for a role, with optional employer, city, state, visa-type and year filters, and previews the output: P10 to P90 percentiles per role and location, or individual disclosed wage records. It is visa-sponsored base-wage data, a subset of US jobs, excluding bonus and equity.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Jobs & Visas](https://datatooly.xyz/category/jobs-visas/)
+- URL: https://datatooly.xyz/salary-benchmark-lookup/
+- Backing Apify actor: [salarybench-iq](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Benchmark US H-1B software engineer salaries](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-h1b-software-engineer-benchmark?fpr=v77kxu)
+- Another example on Apify: [Benchmark product manager salaries in New York City](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-product-manager-nyc?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/)
+
+Enter a role and location and preview the salary percentiles SalaryBench IQ computes from public H-1B and PERM wage filings, P10 to P90 per role and city.
+
+## Key takeaways
+
+- This is a SALARY-BENCHMARKING tool: it answers 'what does this role pay in this city/state/employer,' not 'which companies sponsor visas' (that is the companion visa-sponsor-finder tool).
+- Two modes: salary-benchmark for aggregate percentiles (P10, P25, median, P75, P90) and salary-samples for individual disclosed wage records.
+- Data comes from the public US DOL Office of Foreign Labor Certification (OFLC) H-1B/LCA + PERM disclosure files, where sponsoring employers must report the offered/required wage.
+- Honest scope: this is visa-sponsored wage data (a real-salary signal but a subset of all US jobs) and it is the base offered wage, excluding bonus and equity.
+- Role is the only field you type (mode is preset); employer, city, state, visaTypes (default H-1B), fiscalYears, minSalary/maxSalary, and maxItems are optional filters.
+- The page is a query BUILDER — it outputs a ready-to-run config plus a fixed example output shape; it does not run live searches in the browser.
+- The actor charges $0.004 per benchmark row and $0.003 per sample filing, plus a start fee of $0.04 at the default 4 GB memory. The first 10 result rows are free once per Apify account.
+
+## How to use it
+
+1. **Enter the role you want to benchmark** — Type the job title into the required role field, for example 'Software Engineer,' 'Data Scientist,' or 'Product Manager.' This is the one mandatory input and drives the whole query.
+2. **Add location and employer filters** — Optionally narrow by city, state, and employer. Location matters because the DOL prevailing wage is defined per occupation per area, so a city or state filter gives you a location-adjusted range instead of a blended national figure.
+3. **Choose visa types and fiscal years** — Set visaTypes (defaults to H-1B; add H-1B1, E-3, or PERM as needed) and pick fiscalYears to control how recent the data is. Optionally bound results with minSalary, maxSalary, and maxItems.
+4. **Pick benchmark or samples mode** — Choose salary-benchmark for aggregate percentiles (P10, P25, median, P75, P90) and a top-employer summary, or salary-samples to return the individual disclosed wage records with case number, SOC code, offered wage, and worksite.
+5. **Copy the config and run the actor on Apify** — The builder produces a ready-to-run configuration and a fixed example output shape. Open SalaryBench IQ on Apify, paste the config, and run it — free to start, then pay-as-you-go on your Apify platform credits.
+
+## Example output
+
+Real output captured on December 12, 2026 from the salarybench-iq actor. Your results will differ.
+
+| role | city | state | medianSalary | count |
+| --- | --- | --- | --- | --- |
+| software engineer | San Francisco | CA | 221187 | 596 |
+| software engineer | South San Francisco | CA | 190400 | 13 |
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "salary-benchmark",
+  "role": "software engineer",
+  "visaTypes": [
+    "H-1B"
+  ],
+  "maxItems": 50
+}
+```
+
+## Key facts
+
+- The DOL Office of Foreign Labor Certification (OFLC) publishes public disclosure files covering the PERM, LCA (H-1B/H-1B1/E-3), H-2A, H-2B, CW-1, and Prevailing Wage programs. (Source: [U.S. Department of Labor: OFLC performance data](https://www.dol.gov/agencies/eta/foreign-labor/performance))
+- H-1B employers must make the rate of pay, the actual-wage system, and the prevailing wage rate and its source available to the public. (Source: [20 CFR 655.760 (Cornell Legal Information Institute)](https://www.law.cornell.edu/cfr/text/20/655.760))
+- The salaries are the wages on official DOL filings, not total compensation: they do not include bonus, stock or benefits. (Source: [SalaryBench IQ on Apify](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu))
+- The Department of Labor publishes the disclosure files quarterly, and each file is cumulative for the fiscal year. (Source: [U.S. Department of Labor: OFLC performance data](https://www.dol.gov/agencies/eta/foreign-labor/performance))
+
+## FAQ
+
+### What is the difference between this tool and visa-sponsor-finder?
+
+They use the same public DOL disclosure data but answer different questions. visa-sponsor-finder helps you discover WHICH companies sponsor H-1B/PERM and how often they file — it is for job seekers and recruiters mapping sponsoring employers. This salary-benchmark tool answers HOW MUCH a given role pays: percentile salary ranges by role, city, state, or employer, and the individual disclosed wage records behind them. If you want sponsor discovery, start with visa-sponsor-finder; if you want pay data, use this one.
+
+### Where does the salary data come from?
+
+From the U.S. Department of Labor's Office of Foreign Labor Certification (OFLC) public disclosure files. When an employer sponsors a foreign worker, it must file a Labor Condition Application (LCA) for H-1B/H-1B1/E-3 roles or a PERM application for green-card roles, and report the offered/required wage. The DOL publishes these filings as public disclosure datasets, released quarterly.
+
+### Is this the actual salary the worker received?
+
+Not exactly. The disclosed figure is the offered or required wage on the filing — what the employer stated it would pay for the position — not a confirmed final paycheck. It is base salary and does not include bonus, stock, or other compensation. Employers must pay at least the higher of the prevailing wage or their actual wage for similar workers, so it is a strong, legally-grounded salary signal, but treat it as the base offered wage rather than total compensation.
+
+### Does this cover all US jobs or just visa roles?
+
+Just visa-sponsored roles. The dataset only contains positions where an employer filed an H-1B, H-1B1, E-3, or PERM application. That is a meaningful subset — heavily weighted toward tech, engineering, finance, healthcare, and academia — but it is not a census of all U.S. employment. Use it as a strong real-salary benchmark for sponsored roles, not as a universal national wage figure.
+
+### What is the difference between salary-benchmark mode and salary-samples mode?
+
+salary-benchmark mode aggregates the matching filings (certified/approved filings by default) into a percentile distribution — P10, P25, median, P75, P90 — plus the filing count, top employer, and visa-type breakdown for the role and location you specified. salary-samples mode skips the aggregation and returns the individual disclosed records: case number, visa type, decision, employer, job title, SOC code, offered wage, prevailing wage, and worksite. Pick benchmark for a quick range; pick samples when you want to inspect the underlying rows.
+
+### What inputs do I need to build a query?
+
+Role is the only field you must type — mode is preset to salary-samples (for example, 'Software Engineer' or 'Data Scientist'). Optional filters let you narrow further: employer, city, state, visaTypes (defaults to H-1B; you can add H-1B1, E-3, or PERM), fiscalYears, minSalary and maxSalary to bound the wage range, and maxItems to cap how many rows are returned. The more filters you add, the tighter and more comparable the benchmark.
+
+### Why should I filter by city or state?
+
+Because the same role pays very differently across metro areas, and the DOL data captures that. The prevailing wage is defined for a specific occupation in a specific area of intended employment, so a Software Engineer benchmark in San Francisco will not match one in Dallas or Atlanta. Filtering by city or state gives you a location-adjusted percentile range instead of a blended national figure that masks cost-of-living differences.
+
+### How current is the data?
+
+The DOL releases public disclosure files quarterly, and each release is cumulative for that fiscal year. You can target specific fiscal years with the fiscalYears input. Because a small share of cases can change on appeal or redetermination, the most recent quarter is the freshest but also the most subject to minor later revision.
+
+### Does this page return live salary results in my browser?
+
+No. This page is a query builder. It assembles a ready-to-run configuration from your inputs and shows a fixed example of the output shape so you know what to expect. To get actual results you run the SalaryBench IQ actor on Apify with that config. The actor is free to start and then pay-as-you-go on your Apify platform credits.
+
+### Can I compare salaries across employers?
+
+Yes. Leave employer blank and use salary-benchmark mode to see the percentile range plus the top filing employer for a role and location, or run salary-samples to list disclosed wages per employer side by side. You can also re-run the query with a specific employer filter to see that company's filed wages versus the broader market range for the same role and city.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [Company hiring signals](https://datatooly.xyz/company-hiring-signals/)
+- [H-1B visa sponsor finder](https://datatooly.xyz/visa-sponsor-finder/)
+- [Fantasy Premier League data](https://datatooly.xyz/fpl-intelligence-tool/)
+
+---
+
+Source: https://datatooly.xyz/guides/h1b-salary-database-by-employer/
+
+# How to Build an H-1B Salary Database by Employer (with Python)
+
+> A practical guide to querying H-1B salary data by employer and role, using the authoritative DOL OFLC LCA disclosure files with runnable Python.
+
+- URL: https://datatooly.xyz/guides/h1b-salary-database-by-employer/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-06-30
+- Updated: 2026-12-22
+- Free tool: [What does a role pay? H-1B/PERM salary benchmarks](https://datatooly.xyz/salary-benchmark-lookup/)
+- Run this exact query on Apify: [Export raw H-1B salary filings for one company](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-raw-h1b-filings-by-company?fpr=v77kxu)
+- Another example on Apify: [Benchmark Google software engineer salaries](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-google-engineer-pay?fpr=v77kxu)
+- Tags: datascience, api, python, career
+
+There is no official H-1B salary API. Sites that list H-1B salaries by employer republish the US Department of Labor's LCA disclosure data, which is free to download as Excel files from the OFLC performance page. Keep rows where `CASE_STATUS` is `Certified`, convert `WAGE_RATE_OF_PAY_FROM` to an annual figure, then filter by `EMPLOYER_NAME`.
+
+Checked on 22 December 2026: the [OFLC performance page](https://www.dol.gov/agencies/eta/foreign-labor/performance) lists four LCA files for fiscal 2026, Q1 to Q4; the newest is `LCA_Disclosure_Data_FY2026_Q4.xlsx`.
+
+## Where the data actually comes from
+
+Every site you've seen with H-1B salaries — h1bdata.info, h1bgrader, and the rest — is re-publishing the same upstream source: the **LCA (Labor Condition Application) disclosure data** released by the U.S. Department of Labor's Office of Foreign Labor Certification (OFLC).
+
+Here's how it works. Before an employer can file an H-1B petition, it must submit a Labor Condition Application to the DOL attesting to the wage it will pay. By law, OFLC publishes these applications as **public disclosure data**. The files cover the H-1B, H-1B1, and E-3 programs and are released **quarterly** on the OFLC performance-data page:
+
+> https://www.dol.gov/agencies/eta/foreign-labor/performance
+
+A few things worth being precise about, because most blog posts get them fuzzy:
+
+- **It's bulk download, not a live API.** OFLC posts Excel (`.xlsx`) files — one per quarter since FY2020, and one per year for older years going back to 2008. There is no real-time query endpoint. You download the file and parse it yourself.
+- **Check which months a quarterly file covers.** OFLC's page says its data sets are cumulative for the fiscal year, but the LCA files don't always follow that. The FY2026 Q4 file downloaded on 12 December 2026 holds 119,207 cases, all decided from July to September 2026, so it is one quarter and not the full year. The FY2026 Q3 file downloaded on 29 September 2026 was cumulative: 437,496 cases decided from October 2025 to June 2026. Look at the range of `DECISION_DATE`, and drop repeated `CASE_NUMBER` values when you join files.
+- **Each row is one application, not one approval.** The `CASE_STATUS` column tells you whether it was Certified, Denied, Withdrawn, etc. If you want "real" offers, filter to `Certified`.
+- **The wage is a disclosed offered wage, not actual paid salary.** It's the wage the employer attested to on the application. That's still the single best public benchmark for "what does Company X pay for Role Y," but it's not the same as a verified paystub.
+
+Each file has 75+ columns. The ones you almost always care about:
+
+| Column | Meaning |
+|---|---|
+| `CASE_STATUS` | Certified / Denied / Withdrawn |
+| `EMPLOYER_NAME` | The sponsoring employer |
+| `JOB_TITLE` | Employer-supplied job title |
+| `SOC_TITLE` | Standardized occupation (e.g. "Software Developers") |
+| `WAGE_RATE_OF_PAY_FROM` / `..._TO` | Offered wage range |
+| `WAGE_UNIT_OF_PAY` | Year / Hour / Month |
+| `WORKSITE_CITY` / `WORKSITE_STATE` | Where the role sits |
+| `RECEIVED_DATE` | When it was filed |
+
+Column names have drifted slightly over the years (older files used names like `LCA_CASE_EMPLOYER_NAME`), so always check the record layout PDF that ships alongside each year's file.
+
+## Querying it in Python
+
+Here's a complete, runnable example. Download a quarterly LCA disclosure `.xlsx` from the OFLC page first (they're large — tens to over a hundred MB, hundreds of thousands of rows), then point this at it. It filters to certified cases, normalizes everything to an annual wage, and lets you query by employer and SOC role.
+
+```python
+import pandas as pd
+
+# Path to a quarterly LCA disclosure file downloaded from
+# https://www.dol.gov/agencies/eta/foreign-labor/performance
+FILE = "LCA_Disclosure_Data_FY2026_Q1.xlsx"
+
+# Only read the columns we need — the full file has 75+ and is slow to load whole.
+COLS = [
+    "CASE_NUMBER", "DECISION_DATE",  # used to join files further down
+    "CASE_STATUS", "EMPLOYER_NAME", "JOB_TITLE", "SOC_TITLE",
+    "WAGE_RATE_OF_PAY_FROM", "WAGE_UNIT_OF_PAY",
+    "WORKSITE_CITY", "WORKSITE_STATE",
+]
+
+df = pd.read_excel(FILE, usecols=COLS, engine="openpyxl")
+
+# 1. Keep only certified applications.
+df = df[df["CASE_STATUS"].str.upper() == "CERTIFIED"].copy()
+
+# 2. Normalize every wage to an annual figure. DOL's WAGE_UNIT_OF_PAY values are
+# Year / Month / Bi-Weekly / Week / Hour, but the exact label and casing drift
+# across years — so match case-insensitively and cover the common variants
+# (otherwise an unmatched unit silently becomes NaN and the row is dropped).
+PERIODS = {"YEAR": 1, "MONTH": 12, "BI-WEEKLY": 26,
+           "WEEK": 52, "WEEKLY": 52, "HOUR": 2080}  # 2080 = 40h * 52w
+
+df["wage"] = pd.to_numeric(df["WAGE_RATE_OF_PAY_FROM"], errors="coerce")
+unit = df["WAGE_UNIT_OF_PAY"].astype(str).str.strip().str.upper()
+df["annual_wage"] = df["wage"] * unit.map(PERIODS)
+df = df.dropna(subset=["annual_wage"])
+
+def query(employer=None, role=None, state=None):
+    out = df
+    if employer:
+        out = out[out["EMPLOYER_NAME"].str.contains(employer, case=False, na=False)]
+    if role:
+        out = out[out["SOC_TITLE"].str.contains(role, case=False, na=False)]
+    if state:
+        out = out[out["WORKSITE_STATE"].str.upper() == state.upper()]
+    return out
+
+# Example: software roles at Stripe in California
+res = query(employer="Stripe", role="Software", state="CA")
+
+print(f"{len(res)} matching certified applications")
+print(res["annual_wage"].describe()[["count", "mean", "min", "max"]].round(0))
+print("Median:", round(res["annual_wage"].median()))
+```
+
+A few practical notes:
+
+- `pandas.read_excel` with `usecols` is dramatically faster than loading all 75 columns. For repeated queries, convert the file to Parquet once (`df.to_parquet(...)`) and read that instead — it's an order of magnitude quicker.
+- Always normalize `WAGE_UNIT_OF_PAY`. A surprising share of records are filed hourly, and if you don't convert them you'll get a "median salary" of $85 that quietly ruins your analysis.
+- The example uses `WAGE_RATE_OF_PAY_FROM` (the floor, and the conservative benchmark). The file also carries `WAGE_RATE_OF_PAY_TO` for the ceiling of the posted range — add it to `COLS` if you want both ends.
+- Employer names are not deduplicated. "Amazon.com Services LLC", "Amazon Web Services", and "Amazon Development Center" are separate strings. Substring matching (as above) is the pragmatic fix; for serious work you'll want a normalization pass.
+
+## Scaling it: many quarters, many years
+
+One quarter is a snapshot. To build a real **H-1B salary database by employer** you'll want to concatenate several years of files so you can see trends and have enough rows per employer/role to compute a stable median:
+
+```python
+import glob
+
+frames = []
+for f in glob.glob("LCA_Disclosure_Data_FY20*.xlsx"):
+    # usecols errors if any name is missing, and column names drift across years —
+    # so read the header row first and request only the columns that exist in this file.
+    avail = pd.read_excel(f, nrows=0, engine="openpyxl").columns
+    frames.append(pd.read_excel(f, usecols=[c for c in COLS if c in avail], engine="openpyxl"))
+full = pd.concat(frames, ignore_index=True)
+
+# A case can appear in more than one file (cumulative files, or a later status
+# change such as a withdrawal). Keep only its most recent decision.
+full["DECISION_DATE"] = pd.to_datetime(full["DECISION_DATE"], errors="coerce")
+full = (full.dropna(subset=["CASE_NUMBER"])
+            .sort_values("DECISION_DATE", na_position="first")
+            .drop_duplicates("CASE_NUMBER", keep="last"))
+```
+
+Run this step before filtering to `Certified`, so that a case later withdrawn isn't counted as certified. For a full fiscal year, load every quarterly file OFLC lists for it: the newest file alone may hold only one quarter.
+
+That's also where the work starts to add up: downloading every quarterly file, handling the column-name drift between years, deduplicating employers, and keeping it refreshed each quarter when OFLC posts new data. None of it is hard — it's just plumbing — but it's the part that turns "I found a CSV" into "I have a queryable benchmark."
+
+## A shortcut if you'd rather skip the plumbing
+
+If you just want to sketch the query you'd run — employer + role + state — before committing to the full ETL, I put together a small free **query-builder** that lets you compose the lookup and preview the shape of the result: [datatooly.xyz/salary-benchmark-lookup](https://datatooly.xyz/salary-benchmark-lookup/). It builds the query for you; it does not run the dataset live in your browser (these files are far too large for that).
+
+And if you want the parsed, normalized, deduplicated data delivered as structured JSON without maintaining the pipeline yourself, I built an Apify actor for exactly this — **[SalaryBench IQ](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu)** — which queries the DOL LCA disclosure data by employer/role/state and returns clean records. It's free to start, then pay-as-you-go.
+
+*Disclosure: I built both of those tools, so treat that section as me telling you about my own work — the DOL-source facts and the code above stand entirely on their own.*
+
+## The honest takeaway
+
+There is no official H-1B salary JSON API. But the data behind every H-1B salary site is one well-documented, free, public source: the DOL OFLC LCA disclosure files. Download a quarter, filter to `Certified`, normalize the wage unit, and you have a defensible salary benchmark by employer and role in about 30 lines of Python. Everything past that — multi-year history, employer normalization, quarterly refresh — is just engineering you can do yourself or offload.
+
+## Related guides
+
+- [PERM Disclosure Data FY2026 in Python: Green Card Sponsors](https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+- [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+
+---
+
+Source: https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/
+
+# PERM Disclosure Data FY2026 in Python: Green Card Sponsors
+
+> Find green card sponsors by employer, city and job in the DOL's free PERM disclosure Excel files with Python: where the FY2026 files moved, key columns, traps.
+
+- URL: https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-09-29
+- Updated: 2026-12-22
+- Free tool: [Find H-1B & green-card visa sponsors + salary data](https://datatooly.xyz/visa-sponsor-finder/)
+- Run this exact query on Apify: [Find PERM green card sponsors for software engineers](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/perm-green-card-sponsors-software-engineer?fpr=v77kxu)
+- Another example on Apify: [Find PERM green card sponsors for data engineers](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/perm-green-card-sponsors-data-engineer?fpr=v77kxu)
+- Tags: python, datascience, career, immigration
+
+To find green card (PERM) sponsors by city, download the Department of Labor's free PERM disclosure file and filter it in pandas. Keep `CASE_STATUS` values starting with "Certified", match `PRIMARY_WORKSITE_CITY` and `PRIMARY_WORKSITE_STATE`, optionally narrow by `PWD_SOC_CODE`, then count cases per `EMP_BUSINESS_NAME`. The current file is about 156 MB of XLSX. There's no API key and no signup, and the whole analysis is about 40 lines of Python.
+
+Sponsor sites like h1bgrader and visasponsorhub build their lists from these same public files. This guide shows how to query the files yourself: where the file lives now (the link moved in FY2026), which columns matter in the new PERM form, and the data-quality traps that skew a naive count. Every figure below comes from running the code on 2026-09-29.
+
+## The source: OFLC disclosure files
+
+The DOL's Office of Foreign Labor Certification (OFLC) publishes case-level disclosure data for its programs on [one page](https://www.dol.gov/agencies/eta/foreign-labor/performance):
+
+```
+https://www.dol.gov/agencies/eta/foreign-labor/performance
+```
+
+Checked on 22 December 2026: the page now also lists `PERM_Disclosure_Data_FY2026_Q4.xlsx`. The figures in this guide come from the Q3 file.
+
+A few points you need to know before you start:
+
+- **It's a bulk file, not an API.** PERM has one `.xlsx` per fiscal year, and the current year's file is replaced each quarter with a cumulative year-to-date version. The H-1B LCA data is different: the page lists four quarterly files for fiscal 2026.
+- **The FY2026 files moved.** Older files are linked under `/sites/dolgov/files/ETA/oflc/pdfs/...`. The FY2026 disclosure files are linked from the same page under `https://www.dol.gov/media/`, for example `https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q3.xlsx`. A scraper that only matches the old path pattern will quietly miss the newest data.
+- **It's big.** `PERM_Disclosure_Data_FY2026_Q3.xlsx` is 156,267,808 bytes: one sheet, 137 columns, 112,550 cases. Its decision dates run from 2025-10-01 to 2026-06-30, which is fiscal 2026 through Q3.
+- **PERM is the first step, not the green card.** A certified PERM case is the DOL's labor certification. The employer still has to file with USCIS afterwards. A certification is solid evidence that an employer sponsors a role. It isn't proof that anyone received a green card.
+
+## The columns that matter
+
+The file has 137 columns. For sponsor discovery you need about ten:
+
+| Column | Meaning |
+|---|---|
+| `CASE_NUMBER` | Unique case ID |
+| `CASE_STATUS` | `Certified`, `Certified - Expired`, `Withdrawn`, `Denied` |
+| `DECISION_DATE` | When the DOL decided the case |
+| `EMP_BUSINESS_NAME` | Sponsoring employer |
+| `PWD_SOC_CODE` / `PWD_SOC_TITLE` | Standard occupation code and title (e.g. `15-1252.00`, Software Developers) |
+| `JOB_TITLE` | Employer's own job title |
+| `JOB_OPP_WAGE_FROM` / `JOB_OPP_WAGE_TO` | Offered wage range |
+| `JOB_OPP_WAGE_PER` | `Year`, `Hour`, `Month`, `Bi-Weekly`, `Week` |
+| `PRIMARY_WORKSITE_CITY` / `PRIMARY_WORKSITE_STATE` | Where the job is |
+
+These are the names used by the current PERM form. I confirmed them in the FY2025 Q4 and FY2026 Q3 files. Older files, and the H-1B LCA files, use different column names, so check the Record Layout PDF published next to each file before you reuse code across years.
+
+The file also contains names, phone numbers and emails of employer contacts and attorneys. You don't need any of that to rank employers, so the code below never loads those columns.
+
+## Runnable Python
+
+This needs `requests`, `pandas` and `openpyxl`:
+
+```python
+from pathlib import Path
+import pandas as pd
+import requests
+
+URL = "https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q3.xlsx"
+XLSX = Path("PERM_Disclosure_Data_FY2026_Q3.xlsx")
+CACHE = Path("perm_fy2026_q3.pkl")
+
+# Employer, job and worksite columns only. The file also contains names, phone
+# numbers and emails of contact people and attorneys; don't load what you don't need.
+COLS = [
+    "CASE_NUMBER", "CASE_STATUS", "DECISION_DATE",
+    "EMP_BUSINESS_NAME", "PWD_SOC_CODE", "PWD_SOC_TITLE", "JOB_TITLE",
+    "JOB_OPP_WAGE_FROM", "JOB_OPP_WAGE_PER",
+    "PRIMARY_WORKSITE_CITY", "PRIMARY_WORKSITE_STATE",
+]
+ANNUAL = {"Year": 1, "Month": 12, "Bi-Weekly": 26, "Week": 52, "Hour": 2080}
+
+def load():
+    if CACHE.exists():
+        return pd.read_pickle(CACHE)
+    if not XLSX.exists():
+        headers = {"User-Agent": "Mozilla/5.0 (compatible; perm-research/1.0)"}
+        with requests.get(URL, headers=headers, stream=True, timeout=120) as r:
+            r.raise_for_status()
+            with open(XLSX, "wb") as f:
+                for chunk in r.iter_content(1 << 20):
+                    f.write(chunk)
+    # Slow step (minutes): openpyxl parses the whole 100+ MB workbook once.
+    df = pd.read_excel(XLSX, usecols=COLS, dtype={"PWD_SOC_CODE": str}, engine="openpyxl")
+    df["CITY"] = df["PRIMARY_WORKSITE_CITY"].str.strip().str.upper()   # casing is inconsistent
+    df["EMPLOYER"] = df["EMP_BUSINESS_NAME"].str.strip().str.replace(r"\s+", " ", regex=True)  # trailing spaces split one employer into two
+    df["ANNUAL_WAGE"] = df["JOB_OPP_WAGE_FROM"] * df["JOB_OPP_WAGE_PER"].map(ANNUAL)
+    df.to_pickle(CACHE)                                                # later runs load in seconds
+    return df
+
+df = load()
+certified = df[df["CASE_STATUS"].isin(["Certified", "Certified - Expired"])]
+
+def green_card_sponsors(city, state, soc_prefix="", top=10):
+    sub = certified[(certified["CITY"] == city.upper())
+                    & (certified["PRIMARY_WORKSITE_STATE"] == state)
+                    & certified["PWD_SOC_CODE"].fillna("").str.startswith(soc_prefix)]
+    return (sub.groupby("EMPLOYER")
+               .agg(certified=("CASE_NUMBER", "count"),
+                    median_annual_wage=("ANNUAL_WAGE", "median"),
+                    top_occupation=("PWD_SOC_TITLE", lambda s: s.mode().iat[0] if s.notna().any() else None))
+               .sort_values("certified", ascending=False)
+               .head(top))
+
+if __name__ == "__main__":
+    print(f"{len(df):,} PERM cases; status breakdown:")
+    print(df["CASE_STATUS"].value_counts().to_string(), "\n")
+    # Computer & mathematical occupations (SOC 15-xxxx) in Austin, TX
+    print(green_card_sponsors("Austin", "TX", soc_prefix="15-").to_string())
+```
+
+Output from the FY2026 Q3 file:
+
+```
+112,550 PERM cases; status breakdown:
+Certified              87741
+Certified - Expired    16287
+Withdrawn               4643
+Denied                  3879
+
+                                certified  median_annual_wage       top_occupation
+EMPLOYER
+Oracle America, Inc.                  165           139464.00  Software Developers
+Charles Schwab & Company, Inc.         62           155104.50  Software Developers
+PayPal, Inc.                           23           148902.83  Software Developers
+Deloitte Consulting LLP                21           109000.00  Software Developers
+Advanced Micro Devices, Inc.           20           137200.50  Software Developers
+...
+```
+
+The first run took a few minutes on my machine, almost all of it `read_excel`. Once the pickle cache exists, the rerun finishes in about a second. Change the city, state and SOC prefix to ask a new question: `"29-"` for healthcare practitioners, `"13-2011"` for accountants, or `""` for all occupations.
+
+## Traps that skew the counts
+
+### Employer names are dirty
+
+`Charles Schwab & Company, Inc.` shows up twice in the raw data, once with a trailing space, which splits its count into 47 and 15. Stripping and collapsing whitespace brings the number of distinct employer strings in this file down from 31,753 to 30,228. Legal-entity variants such as "Inc." versus "Inc" or subsidiaries remain separate. For serious work, add your own alias map.
+
+### City casing and blanks
+
+Worksite cities come in mixed case (`New York`, `EL SEGUNDO`). Uppercase them before matching. 4,388 cases in this file have no `PRIMARY_WORKSITE_CITY` at all, so a city filter will never match them.
+
+### Wages come in five units
+
+About 7.8% of cases state an hourly wage. If you take a median of `JOB_OPP_WAGE_FROM` without annualizing (hour × 2080, week × 52 and so on), those rows drag it down badly.
+
+### Excel damages some codes
+
+In the raw workbook, one `PWD_SOC_CODE` cell is stored as a date (`9033-11-01`) and 54 are blank. Without `dtype={"PWD_SOC_CODE": str}`, pandas returns a mixed-type column, and saving it to Parquet fails with `ArrowTypeError`. Read codes as strings and `fillna("")` before calling `.str.startswith`.
+
+### Status is not a yes/no
+
+`Certified - Expired` means the certification was granted but has since expired. It still shows the employer sponsored the role, which is why the script counts it. `Withdrawn` and `Denied` don't show that.
+
+### Downloads can be refused
+
+The file downloaded fine for me with a plain client. Some environments report 403 from dol.gov for bare HTTP clients, so if you hit one, send a normal browser-style `User-Agent`. Cache the file locally. Re-downloading 156 MB every time you run the script is slow for you and wasteful for the DOL.
+
+## Do it without code
+
+If you want to plan the query before downloading anything, the free [visa sponsor finder](https://datatooly.xyz/visa-sponsor-finder/) is a **query builder**. You pick a mode, role and city, and it builds a ready-to-run input for the actor below. It also shows a fixed example of the output shape. It doesn't fetch live DOL data in your browser, because these files are far too large for that.
+
+## At scale
+
+One file and one city is a notebook job. Repeating it across fiscal years and programs (PERM plus H-1B LCA), handling column changes between form versions, and noticing new quarterly files is a small pipeline. The [Visa Sponsor Tracker actor](https://apify.com/constructive_calm/visa-sponsor-tracker?fpr=v77kxu) on Apify reads the same OFLC disclosure files. It has `sponsor-finder`, `company-check`, `salary-lookup` and `bulk-export` modes, converts wages to annual figures, and caches the files between runs. Each filing row records the `sourceFile` it came from. Whichever tool you use, check that field to confirm which fiscal year and quarter a result reflects. The actor is pay-per-event with no free trial. Apify's free plan includes $5 of usage a month, no credit card required.
+
+*Disclosure: I build the datatooly builder and the Apify actor. The DOL source facts and the code above work without either.*
+
+## FAQ
+
+### Where do I download PERM disclosure data?
+
+From the OFLC Performance Data page at `dol.gov/agencies/eta/foreign-labor/performance`. The current file is `https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q3.xlsx`. Earlier years are linked from the same page.
+
+### Is there a PERM API?
+
+No. The DOL publishes bulk `.xlsx` files, not a query API. You download the file and filter it locally, or use a tool that does that for you.
+
+### How often is PERM data updated?
+
+The OFLC posts disclosure data by fiscal quarter, and the current year's file is cumulative. The FY2026 Q3 file covers decisions from 2025-10-01 through 2026-06-30.
+
+### Does a certified PERM case mean the worker got a green card?
+
+No. PERM labor certification is the DOL step. The employer then petitions USCIS, and the green card comes later. Treat certified cases as evidence of sponsorship, not as approvals of green cards.
+
+### How is this different from H-1B LCA data?
+
+LCA files cover temporary H-1B, H-1B1 and E-3 filings. PERM covers permanent (green card) labor certifications. Both come from the same OFLC page, but they use different column names. For the H-1B side, see the [H-1B salary database guide](https://datatooly.xyz/guides/h1b-salary-database-by-employer/).
+
+### Why do I see the same company twice?
+
+Employer names are free text in the source. Trailing spaces, punctuation and subsidiary names split one company into several strings. Normalize whitespace at the very least, and keep an alias map for the employers you care about.
+
+## Related guides
+
+- [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+- [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/tell-if-token-pool-is-getting-sandwiched/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Scan DEX pairs for MEV & sandwich risk](https://datatooly.xyz/mev-pair-scanner-tool/)
 - Run this exact query on Apify: [Pre-trade MEV safety check on a known pool](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu)
 - Another example on Apify: [Check Solana memecoin pools for sandwich attacks](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-solana-memecoin-sandwich-check?fpr=v77kxu)
@@ -91,7 +91,7 @@ Liquidity figures aren't always comparable across sites, because they count pool
 
 ## Run it for your own tokens
 
-The free [MEV pair scanner query builder](https://datatooly.xyz/mev-pair-scanner-tool/) turns a token or pool address and a chain into a ready-to-run input, and shows the output shape. It doesn't call Codex from your browser. The [actor](https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu) runs the scan: up to 20 pools per run, at 1-hour bars by default (5-minute to 1-day bars are also available), with an optional one-line AI verdict. It's free to start, then pay-as-you-go per pool scanned. If you'd rather write the code yourself, [the Python version of this check](https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/) calls Codex directly.
+The free [MEV pair scanner query builder](https://datatooly.xyz/mev-pair-scanner-tool/) turns a token or pool address and a chain into a ready-to-run input, and shows the output shape. It doesn't call Codex from your browser. The [actor](https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu) runs the scan: up to 20 pools per run, at 1-hour bars by default (5-minute to 1-day bars are also available), with an optional one-line AI verdict. It's pay-per-event, charged per run and per pool with MEV data. Apify's free plan includes $5 of usage a month, no credit card required. If you'd rather write the code yourself, [the Python version of this check](https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/) calls Codex directly.
 
 *Disclosure: I built the query builder and the actor. The link marked "referral link" is a referral: if you sign up through it and trade, I get a share of the trading fees.*
 

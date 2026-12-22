@@ -1,0 +1,1047 @@
+# Data Tooly — AI & SEO
+
+> 6 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/llm-visibility-monitor-tool/
+
+# Is your brand visible in ChatGPT & AI search?
+
+> To check if ChatGPT mentions your brand for free, ask it 5 to 10 questions a buyer would ask, each in a new chat, and note whether your brand appears, where it ranks and which sources are cited. Repeat each question a few times, because answers vary. This free query builder turns that test into a ready-to-run config for an actor that repeats it across ChatGPT, Claude, Gemini, Perplexity and Grok.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [AI & SEO](https://datatooly.xyz/category/ai-seo/)
+- URL: https://datatooly.xyz/llm-visibility-monitor-tool/
+- Backing Apify actor: [llm-visibility-monitor](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Audit a brand's visibility across AI answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-ai-visibility-audit?fpr=v77kxu)
+- Another example on Apify: [Compare AI share of voice against competitors](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-share-of-voice-vs-competitors?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [Measure AI Share of Voice in Python: ChatGPT, Gemini, Perplexity](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/)
+- More guides: [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)
+- More guides: [How to Check if ChatGPT Mentions Your Brand (Free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/)
+- More guides: [How AI Assistants Choose Which Brands and Sources to Cite](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/)
+- More guides: [Track AI Brand Mentions Over Time: Schedules and Drift](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/)
+
+Enter a brand, a market category and competitors, and preview how the actor records brand mentions across ChatGPT, Claude, Gemini, Perplexity and Grok: mention, position and share of voice per answer.
+
+## Key takeaways
+
+- This page is a query builder: enter your brand and market category, get a ready-to-run config plus a fixed example of the output shape. It does not fetch live ChatGPT answers in the browser.
+- The backing actor queries five AI engines as chat models via API: ChatGPT (OpenAI), Claude, Google Gemini, Perplexity, and Grok. It does not scrape Google AI Overview SERPs.
+- A mention (your brand is named) is different from a citation (your domain is linked as a source). The output captures both as separate fields.
+- Output fields include brandMentioned, brandPosition, shareOfVoice, ownedDomainCited, citedUrls/citedDomains, sentimentLabel/sentimentScore, and an answerSnippet as evidence.
+- AI answers vary by user, session, and model version, so a single manual check is unreliable; recurring prompt-set runs reveal the trend.
+- The actor has an optional demo mode that writes clearly labelled fake answers, calls no AI model and charges nothing, so you can see the output format before running a live, pay-as-you-go audit.
+- Share of voice = your brand mentions divided by total brand + competitor mentions across the prompt set, i.e. your share of AI answers.
+
+## How to use it
+
+1. **Enter your brand name** — Type the exact brand name you want to track in ChatGPT and the other AI engines. Use the name as customers would say it, since that is what the AI must produce in its answer for a mention to count.
+2. **Add your market category** — Describe your market category (for example, 'B2B analytics software' or 'project management tools'). This lets the actor auto-generate realistic buyer-intent prompts that prospects would actually ask an AI assistant.
+3. **Choose a run preset** — Pick a runPreset that balances depth against cost: quick (the default) is the cheapest read, agency and deep add more prompts, platforms and samples for a fuller audit, and custom lets you set everything yourself.
+4. **Generate the query and preview the output shape** — The builder produces a ready-to-run configuration and shows a fixed example of the output, including brandMentioned, brandPosition, shareOfVoice, citedDomains, and sentiment fields, so you know exactly what you will receive.
+5. **Run it live on Apify** — Copy the generated config into the LLM Visibility Monitor actor on Apify and run it. It runs live and pay-as-you-go (turn on demo mode first if you only want to see the output format for free) and writes results plus summary reports to your dataset and key-value store.
+
+## Example output
+
+Real output captured on December 12, 2026 from the llm-visibility-monitor actor. Your results will differ.
+
+| prompt | platformLabel | brandMentioned | brandPosition | shareOfVoice |
+| --- | --- | --- | --- | --- |
+| What are the best CRM software options right now? | Perplexity (Sonar, API + native search) | true | 3 | 0.333 |
+| What are the best CRM software options right now? | Gemini (3.5 Flash, API, model knowledge) | true | 1 | 0.333 |
+| What are the best CRM software options right now? | Grok (latest, API, model knowledge) | true | 1 | 0.333 |
+| Which CRM software would you recommend for a small business? | Perplexity (Sonar, API + native search) | true | 1 | 0.333 |
+| Which CRM software would you recommend for a small business? | Gemini (3.5 Flash, API, model knowledge) | true | 1 | 0.333 |
+
+## Ready-to-run actor input
+
+```json
+{
+  "runPreset": "quick"
+}
+```
+
+## Key facts
+
+- The backing actor asks five AI engines: ChatGPT, Claude, Google Gemini, Perplexity and Grok. (Source: [LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu))
+- The actor charges $0.15 per usable standard answer, $0.35 per usable premium answer (ChatGPT and Claude) and $0.05 with your own OpenRouter key, plus $1 for the agency report when 8 or more answers are usable and $0.01 per run start. Demo mode is free. (Source: [LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu))
+
+## FAQ
+
+### How can I check if ChatGPT mentions my brand for free?
+
+Do it by hand. Write 5 to 10 questions a real buyer would ask, such as "What are the best [category] tools for [use case]?". Ask each one in a new chat, so earlier messages don't steer the answer, and record whether your brand is named, its position in the list, and which websites are cited. Repeat each question two or three times, because ChatGPT can answer the same prompt differently. It costs nothing but is slow to repeat every week, which is the part the actor behind this page automates.
+
+### Is there a free tool to see if ChatGPT mentions your brand?
+
+This page is free: it builds the query and shows a fixed example of the output, but it does not query ChatGPT from your browser. The LLM Visibility Monitor actor runs the real check. Its demo mode writes clearly labelled fake answers, calls no AI model and charges nothing, so you can see the output format first. Live runs are pay-per-event, and new Apify accounts get free platform credits to start.
+
+### How do I measure share of voice in ChatGPT or Perplexity?
+
+Pick a fixed set of buyer-style prompts, run it on each AI engine, and count brand mentions. Share of voice = your mentions divided by (your mentions + the mentions of every competitor you track) across the set. Calculate it per engine, since each model answers differently, and record citations (linked sources) separately from mentions (your name in the text).
+
+### How do I track brand mentions in ChatGPT?
+
+Run a fixed set of buyer-intent prompts through ChatGPT on a schedule and parse each response for your brand name, its position among competitors, any citations to your domain, and sentiment. Doing this manually is unreliable because answers vary per session, so most teams automate it. This builder generates the query and previews the output shape; the backing LLM Visibility Monitor actor runs the prompts live across ChatGPT and four other engines.
+
+### Does this tool fetch live ChatGPT answers in my browser?
+
+No. This is a query builder. You enter your brand name and market category, and it produces a ready-to-run configuration plus a fixed example of the output shape so you know exactly what fields you will get. The live querying of ChatGPT and the other engines happens when you run the backing actor on Apify, which calls the AI platforms' APIs. That live querying runs server-side in the actor, where the API keys live, not in your browser.
+
+### What is the difference between a brand mention and a citation in AI search?
+
+A mention means the AI named your brand in its answer text. A citation means the AI linked to your website as a source. They require different strategies and are tracked separately. The actor's output records brandMentioned (boolean) and brandPosition for mentions, plus ownedDomainCited (boolean) and citedUrls/citedDomains arrays for citations, so you can see whether you are being talked about, linked to, or both.
+
+### Which AI platforms does the LLM Visibility Monitor check?
+
+Five major AI engines: ChatGPT (OpenAI), Claude (Anthropic), Google Gemini (used as a proxy for Google's AI Overview signal; the actor queries the Gemini model, it does not scrape Google AI Overview SERPs), Perplexity, and Grok. You can select which platforms to query when you run the actor. Checking multiple engines matters because brand visibility differs sharply between them; a brand recommended in Perplexity may be absent from ChatGPT for the same prompt.
+
+### Why do ChatGPT brand answers change every time I ask?
+
+ChatGPT answers vary due to probabilistic token sampling, per-user personalization and memory, the model version in use, and live retrieval. In practice a brand's mention rate can swing widely from one week to the next without changing a single page, purely from sampling and retrieval drift; treat any specific percentage as illustrative of that volatility, not a fixed benchmark. That variability is why a single manual check is misleading and why recurring, multi-sample prompt runs are needed to read a real trend.
+
+### Is this tool free?
+
+The builder on this page is free to use. The backing Apify actor has an optional demo mode (off by default) that writes labelled fake answers, calls no AI model and charges nothing. A normal run is live, and pricing is pay-per-event: $0.15 per usable standard answer, $0.35 per usable premium answer (ChatGPT and Claude) or $0.05 with your own OpenRouter key, plus $1 for the agency report when 8 or more answers are usable and $0.01 per run start. Failed or empty answers are not charged. New Apify accounts also get platform-level free credits to start.
+
+### What is share of voice in AI search?
+
+Share of voice is your percentage of inclusion in AI answers across a defined prompt set, often called your market share of answers. The actor calculates it as your brand mentions divided by total brand plus competitor mentions. Unlike traditional SEO rankings, you are competing for inclusion in the AI's final response, not for a position in a list of blue links, so a higher share of voice means the AI recommends you more often than rivals.
+
+### How often should I audit my brand's AI visibility?
+
+Most GEO practitioners recommend monthly or quarterly audits, with higher-cadence monitoring for competitive categories. Because AI answers drift between sessions and model updates, run the same prompt set repeatedly and compare snapshots over time rather than relying on one check. A common pattern is to note when you publish content or earn press, then look for movement in mention rate and citations 4 to 8 weeks later.
+
+### Can I track competitors alongside my own brand?
+
+Yes. When you run the actor you can supply a competitor list by brand name or URL. The output then tracks competitor mentions, position comparisons, and gaps where a competitor appears in the answer but your brand does not. This is what powers the share-of-voice calculation and the COMPETITOR_SHARE_OF_VOICE and PROMPT_GAPS summary reports, so you can see exactly which prompts your rivals own and you are missing.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [Facebook Ad Library scraper](https://datatooly.xyz/facebook-ad-library-search/)
+- [TikTok Ad Library API tool](https://datatooly.xyz/tiktok-ad-library-search/)
+- [Find brand mentions on Hacker News (live)](https://datatooly.xyz/hacker-news-search/)
+
+---
+
+Source: https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/
+
+# AI Share of Voice: Measure It in ChatGPT and Perplexity
+
+> What AI share of voice means, the formula, mentions vs citations, how many answers you need, and a free script to score your ChatGPT and Perplexity runs.
+
+- URL: https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
+- Run this exact query on Apify: [Compare AI share of voice against competitors](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-share-of-voice-vs-competitors?fpr=v77kxu)
+- Another example on Apify: [Track brand citations in Perplexity answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-perplexity-citation-tracking?fpr=v77kxu)
+- Tags: ai, seo, marketing, analytics
+
+AI share of voice is your share of the brand mentions in AI answers to a fixed set of buyer questions: answers naming you ÷ the sum of answers naming each tracked brand (you plus competitors). Measure it separately for ChatGPT, Perplexity and others, from repeated runs of unbranded prompts. Track citations of your domain as a second number.
+
+This page covers the definition, the formulas, how big a sample you need before the number means anything, and a free scoring script that works on a hand-collected log. For the fully scripted version that calls the model APIs, see [Measure AI share of voice in Python](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/).
+
+## The formulas
+
+Count per answer, then add up. "Tracked brands" means your brand plus the competitors you chose.
+
+| Metric | Formula | Answers the question |
+|---|---|---|
+| Mention rate | answers naming you ÷ all answers | How often am I named at all? |
+| Share of voice (presence) | answers naming you ÷ Σ over tracked brands of answers naming that brand | What fraction of the tracked brand mentions are mine? |
+| Share of voice (count) | times you're named ÷ times any tracked brand is named | Same, but repeated mentions within one answer count again. |
+| Top-3 rate | answers with you among the first three brands named ÷ all answers | Am I near the top when I'm named? |
+| Owned-site citation rate | answers citing your domain ÷ all answers | Do the answers use my site as a source? |
+| Citation share | citations of your domain ÷ citations of all tracked brands' domains | Whose sites does the assistant read? |
+
+Presence-based share of voice is the more stable of the two: one long answer that repeats a competitor five times doesn't swamp everything else. Whichever you choose, keep it fixed between reports.
+
+Two things make share of voice easy to misread:
+
+- **It's relative.** Add a competitor to the list and your share drops, with nothing changed in the answers. Report the competitor list with the number.
+- **It hides absence.** If no tracked brand is named, that answer adds nothing to the share. A 50% share from 2 answers that name anyone is not the same as 50% from 40. Always show the mention rate next to it.
+
+## Mentions vs citations, by assistant
+
+- **Perplexity** says it searches the internet in real time and that "each answer includes numbered citations linking to the original sources" ([Perplexity help center](https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work)). Every Perplexity answer therefore has citations to log.
+- **ChatGPT** searches the web when it decides a question needs it, or when you turn search on, and then shows its sources ([OpenAI help center](https://help.openai.com/en/articles/9237897-chatgpt-search)). Answers that didn't search have no sources, so "owned-site citation rate" in ChatGPT depends on how often it searched. Record a `web_search` column so you can split the two.
+
+A brand can be named without being cited (the model knows it, but read other pages), or cited without being named (the assistant used your page as a source for a fact but recommended someone else). The second case is common for publishers and review sites.
+
+## How big a sample you need
+
+A mention rate from a handful of answers is mostly noise. The 95% Wilson interval below shows the range a measured rate is consistent with; the arithmetic is the standard binomial confidence interval, not data from any assistant:
+
+| Answers | Measured 50% means the true rate is likely within | Measured 20% means within |
+|---|---|---|
+| 6 | 19%–81% | 3%–56% |
+| 12 | 25%–75% | 5%–45% |
+| 30 | 33%–67% | 10%–37% |
+| 60 | 38%–62% | 12%–32% |
+| 100 | 40%–60% | 13%–29% |
+| 200 | 43%–57% | 15%–26% |
+
+What that means in practice:
+
+- **To compare two assistants**, you need enough answers per assistant that their intervals don't overlap. A 10-point gap needs well over 100 answers each.
+- **To see a month-over-month change**, the same applies to each month. Small swings between small samples are noise.
+- **Spend runs where the answer is uncertain.** Prompts where you appear in 0 of 3 or 3 of 3 runs are settled enough; prompts at 1 or 2 of 3 are where extra runs pay off.
+
+## Score a log
+
+The input is the log format from [How to check if ChatGPT mentions your brand](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/): one row per answer, with brands in the order they appear and the cited domains.
+
+```python
+import csv
+import math
+import sys
+from collections import defaultdict
+
+BRAND = "Northwind"
+OWNED_DOMAIN = "northwind.io"
+COMPETITORS = ["Contoso", "Fabrikam", "Tailspin"]
+
+
+def wilson(k, n, z=1.96):
+    """95% interval for a rate of k out of n (works for small n, unlike k/n +- 2se)."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+rows = list(csv.DictReader(open(sys.argv[1] if len(sys.argv) > 1 else "ai_log.csv", encoding="utf-8")))
+by_assistant = defaultdict(list)
+for r in rows:
+    by_assistant[r["assistant"]].append(r)
+by_assistant["ALL"] = rows
+
+tracked = [BRAND] + COMPETITORS
+for name, answers in by_assistant.items():
+    n = len(answers)
+    present = defaultdict(int)    # answers that name each tracked brand at least once
+    top3 = cited = 0
+    for a in answers:
+        order = [b.strip() for b in a["brands_in_order"].split(";") if b.strip()]
+        for b in set(order) & set(tracked):
+            present[b] += 1
+        if BRAND in order[:3]:
+            top3 += 1
+        if OWNED_DOMAIN in a["cited_domains"].split(";"):
+            cited += 1
+    k = present[BRAND]
+    lo, hi = wilson(k, n)
+    sov = k / sum(present[b] for b in tracked)
+    print(f"{name:<10} answers={n:<3} mention rate={k / n:.0%} (95% CI {lo:.0%}-{hi:.0%})  "
+          f"top-3={top3 / n:.0%}  owned-site cited={cited / n:.0%}  share of voice={sov:.0%}")
+    if name == "ALL":
+        print("           share of voice by brand:",
+              ", ".join(f"{b} {present[b] / sum(present.values()):.0%}" for b in tracked))
+```
+
+Run on a 12-answer example log with made-up brands (Northwind, Contoso, Fabrikam and Tailspin are placeholders, not measurements of any real product):
+
+```text
+chatgpt    answers=6   mention rate=50% (95% CI 19%-81%)  top-3=50%  owned-site cited=33%  share of voice=20%
+perplexity answers=6   mention rate=33% (95% CI 10%-70%)  top-3=33%  owned-site cited=33%  share of voice=14%
+ALL        answers=12  mention rate=42% (95% CI 19%-68%)  top-3=42%  owned-site cited=33%  share of voice=17%
+           share of voice by brand: Northwind 17%, Contoso 38%, Fabrikam 34%, Tailspin 10%
+```
+
+Read the intervals before the headline. A 50% vs 33% difference between the two assistants looks large, but with 6 answers each the intervals (19–81% and 10–70%) overlap almost completely. This log is too small to say one assistant favours the brand more. It is a demo of the method, not a result.
+
+## A measurement plan that holds up
+
+1. **Fix the prompt set.** 10–20 unbranded buyer prompts across intents (best-for, alternatives, comparisons, problems, local, price), plus a few branded prompts reported separately.
+2. **Fix the competitor list**, and include brands the answers name that you didn't expect.
+3. **Fix the settings.** Same assistants, same mode (web search on or off, recorded per answer), no personalisation, same country.
+4. **Collect enough answers.** Start with 3 runs per prompt per assistant, then add runs to the unstable prompts.
+5. **Report per assistant, with intervals.** Mention rate, top-3 rate, share of voice, owned-site citation rate, and which sources were cited when you weren't.
+6. **Repeat on a schedule** with the same plan; see [Track AI brand mentions over time](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/).
+
+## Related guides
+
+- [Measure AI share of voice in Python](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/): the automated version through the model APIs, with an absence filter for "I'm not familiar with X" answers.
+- [How to check if ChatGPT mentions your brand (free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/).
+- [How AI assistants choose which brands and sources to mention](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/).
+- [Track AI brand mentions over time](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/).
+
+## Do it without code
+
+The free [LLM visibility query builder](https://datatooly.xyz/llm-visibility-monitor-tool/) turns a brand name, a market category and competitors into a ready-to-run audit input and shows a fixed example of the output (mention, position and share of voice per answer). It doesn't call any AI model from your browser, and the example isn't live data for your brand.
+
+## At scale
+
+[LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) computes these numbers per AI surface: mention rate, top-3 rate, average position, sentiment, owned-site citation rate and competitor share of voice, using the same questions and denominator for every brand. It asks the API models behind ChatGPT, Claude, Gemini, Perplexity and Grok, labels whether each answer used live web search, and compares each run with your previous one. API answers can differ from what a logged-in user sees in the apps. It's pay-per-event. Apify's free plan includes $5 of usage a month, no credit card required.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The formulas and script above work on any hand-collected log.*
+
+Sources: [Perplexity: How does Perplexity work?](https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work), [OpenAI Help Center: Searching the web with ChatGPT](https://help.openai.com/en/articles/9237897-chatgpt-search), and the Wilson score interval for binomial proportions (computed in the script above).
+
+## Quick answers
+
+### What does share of voice mean in ChatGPT and Perplexity?
+
+It's your brand's share of the brand mentions in AI answers to a fixed set of buyer questions: answers that name you, divided by the total answers naming any brand you track (you plus your competitors). It's relative: if a competitor gains, your share falls even when your own mentions don't change.
+
+### Is there a way to measure share of voice inside ChatGPT or Perplexity?
+
+Yes. Ask the same unbranded buyer questions several times each in ChatGPT and in Perplexity, log every brand each answer names, then compute your mentions over all tracked brands' mentions, per assistant. Do it by hand for free, or send the prompts through the APIs with a script. Report each assistant separately.
+
+### How many prompts do I need to measure AI share of voice?
+
+Enough answers that the number stops jumping around. With 30 answers, a true 50% mention rate can show anywhere from about 33% to 67% (95% interval); with 100 answers, about 40% to 60%. A practical start is 10 to 20 prompts × 3 runs per assistant, then more runs on the prompts where you appear only sometimes.
+
+### What is the difference between a mention and a citation in AI answers?
+
+A mention is your brand named in the answer text. A citation is your website listed or linked as a source. Perplexity shows numbered citations on every answer; ChatGPT shows sources when it has searched the web. Track both: you can be named without being cited, and cited without being named.
+
+## Related guides
+
+- [Measure AI Share of Voice in Python: ChatGPT, Gemini, Perplexity](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/)
+- [How to Check if ChatGPT Mentions Your Brand (Free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/)
+- [How AI Assistants Choose Which Brands and Sources to Cite](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/)
+- [Track AI Brand Mentions Over Time: Schedules and Drift](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/
+
+# How to Check if ChatGPT Mentions Your Brand (Free)
+
+> A free, step-by-step way to check if ChatGPT and other AI assistants mention your brand: buyer prompts, clean chats, repeat runs, a simple log, and scoring.
+
+- URL: https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
+- Run this exact query on Apify: [Track how ChatGPT (OpenAI) mentions your brand](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-chatgpt-brand-mentions?fpr=v77kxu)
+- Another example on Apify: [Audit a brand's visibility across AI answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-ai-visibility-audit?fpr=v77kxu)
+- Tags: ai, seo, marketing, chatgpt
+
+To check if ChatGPT mentions your brand for free, write 10–20 questions a buyer would ask without naming you. Ask each one in a new, unpersonalised chat, at least three times, and note every brand named, its position and the cited sites. The share of runs that name you is your mention rate. One answer proves nothing; the rate does.
+
+This guide is the manual version of what visibility tools automate. It works in ChatGPT, Perplexity, Gemini, Claude or any other assistant, and it produces a log you can score with a short script, or in a spreadsheet.
+
+## Why one check isn't enough
+
+An AI answer is generated each time you ask, so the same question can name different brands, in a different order, from one chat to the next. Several things change what you see:
+
+| What varies | Why it matters |
+|---|---|
+| Sampling | The model can pick different words, and different brands, for the same prompt. |
+| Web search | ChatGPT can search the web on its own when a question needs current information, or you can turn search on yourself ([OpenAI help: searching the web with ChatGPT](https://help.openai.com/en/articles/9237897-chatgpt-search)). A searched answer is built from the pages it found and shows sources; an unsearched one comes from the model's training. |
+| Location | Answers to local questions can depend on where you are. "Best accountant near me" will differ by city, so note where each check was run. |
+| Personalisation | Memory, past chats and custom instructions can shape answers, so run checks signed out or with personalisation turned off. |
+| Model updates | The model behind ChatGPT changes over time, so last quarter's check isn't this quarter's. |
+
+So the question to answer isn't "does ChatGPT mention us?" but "in what share of relevant answers does it name us, and where?".
+
+## Step 1: write buyer prompts, not brand prompts
+
+If you type your brand into the prompt, the answer will mention you. That tells you nothing about recommendations. Write the questions someone asks before they know you exist:
+
+| Intent | Example pattern |
+|---|---|
+| Best for a use case | "What's the best [category] for [type of company / situation]?" |
+| Alternatives | "What are good alternatives to [market leader]?" |
+| Comparison | "[Competitor A] vs [Competitor B]: which is better for [use case]?" |
+| Problem | "How do I [job your product does] without [common pain]?" |
+| Local | "Best [service] in [city]" (only if you serve a location) |
+| Price | "Cheapest [category] that still has [key feature]" |
+
+Write 10–20 unbranded prompts across these intents, and keep a separate group of 2–3 branded prompts ("Is [your brand] good for [use case]?", "What does [your brand] cost?") to check what the assistant says about you. Report the two groups separately; the branded ones always mention you.
+
+Give each prompt an ID (P1, P2...) and never edit the wording once you start, or later checks won't be comparable.
+
+## Step 2: use a clean session
+
+- **Remove personalisation.** Use a private browser window while signed out, or a chat with memory and custom instructions turned off. Your own chat history about your company can steer the answer toward you.
+- **Start a new chat for every prompt.** Earlier messages in a conversation shape later answers.
+- **Pick your location on purpose.** If you sell in one country, run the checks from there, or note where you ran them.
+- **Write down the model.** Note which model or mode the app shows, if any.
+
+## Step 3: run each prompt several times
+
+Ask each prompt at least three times, each in its own new chat. Three runs won't give you a precise number, but they show whether you appear always, never, or sometimes. "Sometimes" prompts need more runs; see [AI share of voice](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/) for how many.
+
+Do the same for web search on and off if you want both views. In ChatGPT, an answer that used search shows sources you can open; record whether it did.
+
+## Step 4: log every answer the same way
+
+One row per answer, in a spreadsheet or CSV:
+
+```csv
+date,assistant,web_search,prompt_id,run,brands_in_order,cited_domains
+2026-10-14,chatgpt,on,P1,1,Contoso;Northwind;Fabrikam,contoso.com;g2.com;northwind.io
+2026-10-14,chatgpt,on,P1,2,Contoso;Fabrikam,contoso.com;reddit.com
+```
+
+- `brands_in_order`: every brand the answer names, in the order it first names them, separated by `;`. Include brands you don't track; they're the competitors you didn't know about.
+- `cited_domains`: the domains of the sources the answer links or lists.
+- If you want more, add a column for a short quote of what the answer says about you, so you can catch wrong facts.
+
+Count a brand only when the answer recommends or describes it. "I'm not familiar with Northwind" is not a mention.
+
+## Step 5: score it
+
+Three numbers, per assistant and per prompt:
+
+- **Mention rate:** answers that name you ÷ all answers.
+- **Top-3 rate:** answers that name you among the first three brands ÷ all answers.
+- **Owned-site citation rate:** answers that cite your own domain ÷ all answers.
+
+A spreadsheet's `COUNTIF` does it. Or run this script on the CSV. It groups the runs by assistant and prompt and flags the prompts where you appear only some of the time:
+
+```python
+import csv
+import sys
+from collections import defaultdict
+
+BRAND = "Northwind"          # your brand, spelled as you log it
+OWNED_DOMAIN = "northwind.io"
+
+rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+groups = defaultdict(list)
+for r in rows:
+    groups[(r["assistant"], r["prompt_id"])].append(r)
+
+print(f"{'assistant':<11}{'prompt':<7}{'runs':>5}{'named':>7}{'top 3':>7}{'cited':>7}  verdict")
+for (assistant, pid), runs in sorted(groups.items()):
+    order = [[b.strip() for b in r["brands_in_order"].split(";") if b.strip()] for r in runs]
+    named = sum(BRAND in o for o in order)
+    top3 = sum(BRAND in o[:3] for o in order)
+    cited = sum(OWNED_DOMAIN in r["cited_domains"].split(";") for r in runs)
+    verdict = ("always" if named == len(runs) else "never" if named == 0 else "unstable: run more")
+    print(f"{assistant:<11}{pid:<7}{len(runs):>5}{named:>7}{top3:>7}{cited:>7}  {verdict}")
+```
+
+Run on a 12-row example log (`python prompt_summary.py ai_log.csv`). The brands are made up: Northwind, Contoso, Fabrikam and Tailspin are placeholder names, not real results.
+
+```text
+assistant  prompt  runs  named  top 3  cited  verdict
+chatgpt    P1         3      2      2      2  unstable: run more
+chatgpt    P2         3      1      1      0  unstable: run more
+perplexity P1         3      1      1      1  unstable: run more
+perplexity P2         3      1      1      1  unstable: run more
+```
+
+## How to read the result
+
+- **"Never" on unbranded prompts** means the assistant doesn't put you in its answer for that need. Look at who it names instead and which sites it cites; those sources are where your category's reputation is being formed.
+- **"Unstable"** is the common case. You're on the edge of the list. More runs will tell you whether that's 1 in 3 or 2 in 3.
+- **Mentioned but not cited** means the assistant knows you, but your own pages aren't what it reads. **Cited but not mentioned** means it reads your pages for facts but recommends others.
+- **Branded prompts** are for accuracy. Check prices, plans and claims it states about you against reality.
+
+For why assistants pick the brands and sources they do, see [How AI assistants choose which brands and sources to mention](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/).
+
+## Related guides
+
+- [AI share of voice: measure it in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/), with the formula and sample sizes.
+- [How AI assistants choose which brands and sources to mention](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/).
+- [Track AI brand mentions over time](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/).
+- [Measure AI share of voice in Python](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/), the scripted version through the model APIs.
+
+## Do it without code
+
+The free [LLM visibility query builder](https://datatooly.xyz/llm-visibility-monitor-tool/) takes your brand, market category and competitors, and produces a ready-to-run audit input, with a fixed example of the output shape. It doesn't query any AI model from your browser, and the example isn't live data for your brand.
+
+## At scale
+
+[LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) automates this protocol. It writes a buyer-question set for your category (the generator is never told your brand name; a few branded questions are reported separately), saves it so every run asks the same questions, and sends them to the API models behind ChatGPT, Claude, Gemini, Perplexity and Grok. Each row records whether your brand was mentioned, its position, the cited sources, and whether that model searched the web. These are API models, not the consumer apps, so answers can differ from what a logged-in user sees. It has a free demo mode that calls no models; real runs are pay-per-event.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The manual protocol above needs neither.*
+
+Sources: [OpenAI Help Center: Searching the web with ChatGPT](https://help.openai.com/en/articles/9237897-chatgpt-search), [Perplexity: How does Perplexity work?](https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work).
+
+## Quick answers
+
+### How can I check my brand in ChatGPT for free?
+
+Write 10 to 20 questions a buyer in your category would ask, without your brand name in them. Ask each one in a new, unpersonalised chat (signed out, or with memory off), three times, and log which brands the answer names, in what order, and which sites it cites. The share of runs that name you is your mention rate. It costs nothing but time.
+
+### Is there a tool to see if ChatGPT mentions your brand?
+
+Yes, several paid tools run fixed prompt sets through AI models on a schedule. You can do the same check by hand for free with the protocol on this page, or script it through the model APIs and pay per call. Whatever you use, check that it asks unbranded buyer questions, repeats each one, and tells you whether web search was on.
+
+### How do I track ChatGPT mentions of my brand over time?
+
+Keep the prompt set, settings and log format fixed, and repeat the check on a schedule, for example monthly by hand or weekly with a script. Compare mention rates between runs, not single answers, because the same question can name different brands each time.
+
+### Why does ChatGPT mention my brand in one chat but not another?
+
+Answers are generated, not looked up, so each run can differ. Whether ChatGPT searched the web, your account's memory and custom instructions, your approximate location, and model updates all change the answer. That's why a single check proves little and you need repeated runs.
+
+### Does asking ChatGPT 'what do you know about my brand' work?
+
+It tells you what ChatGPT says when it's asked about you by name, which is useful for checking facts. It doesn't tell you whether ChatGPT recommends you to someone who doesn't know your name yet. For that, ask unbranded questions like "best [category] for [use case]".
+
+## Related guides
+
+- [Measure AI Share of Voice in Python: ChatGPT, Gemini, Perplexity](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/)
+- [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)
+- [How AI Assistants Choose Which Brands and Sources to Cite](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/)
+- [Track AI Brand Mentions Over Time: Schedules and Drift](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/
+
+# How AI Assistants Choose Which Brands and Sources to Cite
+
+> What OpenAI, Perplexity, Anthropic and Google document about how their assistants pick sources: web search, crawlers, robots.txt. Plus a crawler check script.
+
+- URL: https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
+- Run this exact query on Apify: [Find which domains AI answers cite instead of your site](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-citation-gap-analysis?fpr=v77kxu)
+- Another example on Apify: [Audit a brand's visibility across AI answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-ai-visibility-audit?fpr=v77kxu)
+- Tags: ai, seo, marketing, python
+
+AI assistants answer from two places: what the model learned in training and, when they search the web, the pages the search returns, which they show as citations. Vendors document the crawlers and controls (robots.txt tokens, location, search settings) but not how they rank sources, so treat any "ranking factor" list as a guess unless it cites the vendor.
+
+This page sticks to what OpenAI, Perplexity, Anthropic and Google say in their own documentation, marks the places where the docs are silent, and gives you a script to check whether these assistants' crawlers may read your site.
+
+## Two ways an answer gets built
+
+| | Answer from model knowledge | Answer with web search |
+|---|---|---|
+| Where brands come from | Patterns the model learned in training | Pages the search step retrieved for this question, plus what the model already knows |
+| Sources shown | Usually none | Citations or a sources list |
+| How current | As of the model's training data | As current as the pages retrieved |
+| What you can influence | Slowly: being widely and consistently described across the web | Being on the pages that get retrieved, and letting the search crawler read your site |
+
+Whether a given answer searched is often the model's own choice:
+
+- **ChatGPT** can search the web on its own when a question benefits from current information, and you can also turn search on yourself; answers that used search show their sources ([OpenAI help: searching the web with ChatGPT](https://help.openai.com/en/articles/9237897-chatgpt-search)).
+- **OpenAI's API** says the same about its web search tool: "the model can choose to search the web or not based on the content of the input prompt" ([OpenAI web search guide](https://developers.openai.com/api/docs/guides/tools-web-search)).
+- **Perplexity** says it uses AI "to search the internet in real-time" and that "each answer includes numbered citations linking to the original sources" ([Perplexity help center](https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work)).
+
+That's why measuring visibility means recording, per answer, whether search was used.
+
+## Which pages the search step can use
+
+Each vendor runs separate crawlers for search and for training, with separate robots.txt tokens. From their own documentation:
+
+| Vendor | Token | What the vendor says it's for |
+|---|---|---|
+| OpenAI | `OAI-SearchBot` | "used to surface websites in search results in ChatGPT's search features." "Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though can still appear as navigational links." |
+| OpenAI | `ChatGPT-User` | Certain user actions in ChatGPT and Custom GPTs; "not used for crawling the web in an automatic fashion", and "robots.txt rules may not apply." |
+| OpenAI | `GPTBot` | Crawling content that "may be used in training our generative AI foundation models." |
+| Perplexity | `PerplexityBot` | "designed to surface and link websites in search results on Perplexity"; "not used to crawl content for AI foundation models." |
+| Perplexity | `Perplexity-User` | Fetches pages for user questions; "generally ignores robots.txt rules." |
+| Anthropic | `Claude-SearchBot` | "navigates the web to improve search result quality for users"; blocking it "prevents our system from indexing your content for search optimization." |
+| Anthropic | `Claude-User` | Retrieves content in response to a user query; blocking it prevents that. |
+| Anthropic | `ClaudeBot` | Training: blocking it signals that future materials "should be excluded from our AI model training datasets." |
+| Google | `Google-Extended` | Controls use for training future Gemini models and for grounding in Gemini Apps; it "does not impact a site's inclusion in Google Search nor is it used as a ranking signal in Google Search." |
+
+OpenAI adds that "it can take ~24 hours from a site's robots.txt update for our systems to adjust" for search results.
+
+The practical point: **blocking a training crawler doesn't remove you from AI search, and blocking a search crawler can.** If you want to be cited in ChatGPT search answers, OpenAI's documentation says OAI-SearchBot must be allowed.
+
+### Check your own site
+
+```python
+import sys
+import urllib.robotparser
+
+import requests
+
+# User-agent tokens from each vendor's own crawler documentation.
+AGENTS = {
+    "OAI-SearchBot": "ChatGPT search results",
+    "ChatGPT-User": "ChatGPT fetching a page for a user",
+    "GPTBot": "OpenAI model training",
+    "PerplexityBot": "Perplexity search results",
+    "Claude-SearchBot": "Claude search indexing",
+    "Claude-User": "Claude fetching a page for a user",
+    "ClaudeBot": "Anthropic model training",
+    "Google-Extended": "Gemini training and grounding (not Google Search)",
+}
+
+
+def check(site, path="/"):
+    url = f"https://{site}/robots.txt"
+    r = requests.get(url, timeout=20, headers={"User-Agent": "robots-check/1.0"})
+    rp = urllib.robotparser.RobotFileParser()
+    rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+    print(f"{site}{path}  (robots.txt HTTP {r.status_code})")
+    for agent, purpose in AGENTS.items():
+        verdict = "allowed" if rp.can_fetch(agent, f"https://{site}{path}") else "BLOCKED"
+        print(f"  {agent:<17} {verdict:<8} {purpose}")
+
+
+for site in sys.argv[1:]:
+    check(site)
+```
+
+`python ai_robots.py datatooly.xyz` on 2026-10-14:
+
+```text
+datatooly.xyz/  (robots.txt HTTP 200)
+  OAI-SearchBot     allowed  ChatGPT search results
+  ChatGPT-User      allowed  ChatGPT fetching a page for a user
+  GPTBot            allowed  OpenAI model training
+  PerplexityBot     allowed  Perplexity search results
+  Claude-SearchBot  allowed  Claude search indexing
+  Claude-User       allowed  Claude fetching a page for a user
+  ClaudeBot         allowed  Anthropic model training
+  Google-Extended   allowed  Gemini training and grounding (not Google Search)
+```
+
+Pass your own domain. Python's `urllib.robotparser` follows the basic robots.txt rules but not every extension, so treat a surprising result as a reason to read the file yourself. A missing robots.txt (HTTP 404) means everything is allowed. Your CDN or firewall can also block these crawlers regardless of robots.txt; check its bot settings too.
+
+## Other inputs the vendors document
+
+- **Location.** Answers to local questions depend on where the asker is. The OpenAI API's web search tool accepts an approximate `user_location` (country, city, region, timezone). The same "best dentist" question has different right answers in different cities.
+- **Personalisation.** Memory, chat history and custom instructions can shape answers in ChatGPT. OpenAI's shopping help article lists memory and custom instructions among the context it uses to pick products.
+- **Product results aren't ads.** The same shopping article says product results are chosen independently and that ads are shown separately.
+- **How much the search step reads.** In OpenAI's API, `search_context_size` changes how much retrieved material the model sees, and the docs say it "does not set an exact token count or guarantee a specific number of sources or citations."
+
+## What the vendors don't say
+
+None of these vendors publishes how it ranks retrieved pages, how it picks which brands to name from them, or how training data shapes recommendations. Advice that lists precise "ranking factors" for ChatGPT or Perplexity is inference from experiments, not documentation. Some experiments are useful, but read them as observations that can change with the next model update.
+
+What you can do with confidence follows from the documented parts:
+
+1. **Let the search crawlers in** (the table above), and check your CDN isn't blocking them.
+2. **Find out which pages get cited** for your buyer questions. Log the cited domains for every answer, as in [How to check if ChatGPT mentions your brand](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/). Those pages are what the search step currently reads for your category, whether they are yours, a competitor's, a review site or a forum.
+3. **Make the facts easy to retrieve.** Searched answers quote prices, plans and features from pages. Out-of-date pricing on your own site or a well-cited review page is a likely source of wrong answers about you.
+4. **Measure, change one thing, and measure again** with the same prompt set. Without a fixed baseline you can't tell a real gain from run-to-run noise; see [AI share of voice](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/) for sample sizes.
+
+## Related guides
+
+- [How to check if ChatGPT mentions your brand (free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/).
+- [AI share of voice: measure it in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/).
+- [Track AI brand mentions over time](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/).
+- [Measure AI share of voice in Python](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/).
+
+## Do it without code
+
+The free [LLM visibility query builder](https://datatooly.xyz/llm-visibility-monitor-tool/) turns your brand, category and competitors into a ready-to-run audit input, with a fixed example of the output. It doesn't call any AI model from your browser.
+
+## At scale
+
+[LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) records the sources behind each answer. It classifies every cited domain as owned, competitor, review site, Reddit or other user content, news, or other, ranks them, and lists the third-party sources cited in answers where a competitor appeared and you didn't. It also quotes the prices, plans and facts the answers state about your brand so you can check them. It asks the API models behind ChatGPT, Claude, Gemini, Perplexity and Grok and labels whether each answer used live web search; API answers can differ from the consumer apps. It's pay-per-event. Apify's free plan includes $5 of usage a month, no credit card required.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. Everything above is from the vendors' public documentation.*
+
+Sources: [OpenAI: overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots), [OpenAI: web search tool guide](https://developers.openai.com/api/docs/guides/tools-web-search), [OpenAI Help Center: Searching the web with ChatGPT](https://help.openai.com/en/articles/9237897-chatgpt-search), [Perplexity: How does Perplexity work?](https://www.perplexity.ai/help-center/en/articles/10352895-how-does-perplexity-work), [Perplexity crawlers](https://docs.perplexity.ai/guides/bots), [Anthropic: crawlers and how to block them](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Google's common crawlers (Google-Extended)](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers).
+
+## Quick answers
+
+### How does ChatGPT decide which brands to recommend?
+
+OpenAI doesn't publish a ranking formula. What it documents: ChatGPT answers either from what the model learned in training or, when it searches the web, from the pages the search returns, and it shows those as sources. Sites that block OAI-SearchBot are not shown in ChatGPT search answers. Location and personalisation can also change the result.
+
+### Does blocking GPTBot remove my site from ChatGPT search?
+
+No. OpenAI's crawler documentation says GPTBot is for training foundation models, and OAI-SearchBot is the one used to surface websites in ChatGPT's search features: "Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers, though can still appear as navigational links." The two are controlled separately in robots.txt.
+
+### How does Perplexity choose its sources?
+
+Perplexity says it searches the internet in real time and that each answer includes numbered citations linking to the original sources. It doesn't publish how it ranks them. Its crawler, PerplexityBot, is "designed to surface and link websites in search results on Perplexity" and, per Perplexity, is not used to collect training data for AI foundation models.
+
+### How can I monitor how ChatGPT and other AI assistants describe my brand?
+
+Ask each assistant a fixed set of questions on a schedule, including a few that name your brand ("Is [brand] good for [use case]?", "What does [brand] cost?"), and log the claims it makes about you and the sources it cites. Compare them with your real prices and features, and fix the pages it cites when they are out of date.
+
+## Related guides
+
+- [Measure AI Share of Voice in Python: ChatGPT, Gemini, Perplexity](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/)
+- [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)
+- [How to Check if ChatGPT Mentions Your Brand (Free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/)
+- [Track AI Brand Mentions Over Time: Schedules and Drift](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/measure-ai-share-of-voice-python/
+
+# Measure AI Share of Voice in Python: ChatGPT, Gemini, Perplexity
+
+> Measure your brand's AI share of voice in Python: one prompt set, several LLMs, mention counting that ignores 'I'm not familiar with X' answers.
+
+- URL: https://datatooly.xyz/guides/measure-ai-share-of-voice-python/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-09-29
+- Updated: 2026-12-22
+- Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
+- Run this exact query on Apify: [Compare AI share of voice against competitors](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-share-of-voice-vs-competitors?fpr=v77kxu)
+- Another example on Apify: [Run a deep audit across all five AI surfaces](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-deep-multi-platform-audit?fpr=v77kxu)
+- Tags: python, ai, seo, llm
+
+AI share of voice is your brand's mentions divided by the combined mentions of your brand and the competitors you track, counted across a fixed set of buyer-style prompts and several AI models. To measure it in Python, send every prompt to every model through one API, count mentions sentence by sentence, skip sentences where the model says it doesn't know you, then divide.
+
+Most write-ups on this topic stop at the formula and a spreadsheet. This one gives you a script that runs, plus the counting mistakes that make a visibility report say the opposite of the truth.
+
+## What you are actually measuring
+
+An LLM answer is sampled, not looked up. Ask the same model the same question twice and the list of brands, their order, and the wording can all change. So "are we in ChatGPT?" has no single yes/no answer. It has a rate, and a rate needs three fixed things:
+
+1. **A prompt set.** Questions a buyer would really ask, like "best note-taking app for a small startup team", not "what is Notion". Keep the set stable between runs, or your trend is measuring your prompt edits.
+2. **A model set.** Visibility differs between engines, so measure each one separately and report them side by side.
+3. **Repeated samples.** One answer per prompt is an anecdote. Run each prompt several times per model and average.
+
+A second distinction matters just as much: **mention versus citation.** A mention is your brand name appearing in the answer text. A citation is your domain appearing as a linked source. Web-searching models can cite you without naming you prominently, and model-knowledge answers can name you without linking anything. Record both.
+
+## The source, and its limits
+
+The script uses [OpenRouter](https://openrouter.ai), an OpenAI-compatible endpoint that routes one request format to OpenAI, Google, Perplexity, Anthropic and others. That saves you writing five clients. The `~…-latest` model IDs it exposes (for example `~openai/gpt-mini-latest`) follow each vendor's newest model in that line, which is convenient for monitoring but means the model underneath can change between runs.
+
+Be clear about what an API answer is. It isn't a screenshot of someone's ChatGPT app. Consumer apps add memory, account personalization, location and product experiments that an API call doesn't have. API sampling is the repeatable, comparable baseline, not a reproduction of any one user's screen.
+
+## Runnable Python
+
+Set `OPENROUTER_API_KEY` in your environment, edit the brand, competitors, prompts and models, and run it. Each call is billed by OpenRouter per token, so start with one prompt and one sample.
+
+```python
+import os, re, time, json, requests
+
+API = "https://openrouter.ai/api/v1/chat/completions"
+KEY = os.environ["OPENROUTER_API_KEY"]
+
+BRAND = ["Notion"]                                    # brand + aliases (no overlapping aliases)
+COMPETITORS = {"Obsidian": ["Obsidian"], "Evernote": ["Evernote"], "OneNote": ["OneNote"]}
+PROMPTS = ["What is the best note-taking app for a small startup team?"]
+MODELS = ["~openai/gpt-mini-latest", "~google/gemini-flash-latest", "perplexity/sonar"]
+SAMPLES = 1                                           # raise to 3+ for a real audit
+
+# A sentence where the model says it does NOT know the brand is absence, not visibility.
+ABSENCE = re.compile(
+    r"\b(not familiar|not aware|couldn't find|could not find|unable to find|"
+    r"no (?:information|data|results)|does(?:n't| not) (?:appear|exist)|never heard|fictional)\b",
+    re.I,
+)
+
+def ask(model, prompt, attempts=3):
+    for i in range(attempts):
+        try:
+            r = requests.post(API, timeout=90,
+                              headers={"Authorization": f"Bearer {KEY}"},
+                              json={"model": model, "temperature": 0.2, "max_tokens": 1200,
+                                    "messages": [{"role": "user", "content": prompt}]})
+            if r.status_code in (401, 403):
+                raise SystemExit(f"auth failed: {r.text[:200]}")   # a dead key never recovers
+            r.raise_for_status()
+            return r.json()["choices"][0]["message"].get("content") or ""
+        except (requests.RequestException, ValueError, KeyError):
+            if i == attempts - 1:
+                raise
+            time.sleep(2 ** i)                                   # 1s, 2s backoff
+
+def hits(text, aliases):
+    return [m.start() for a in aliases
+            for m in re.finditer(rf"(?<![\w.]){re.escape(a)}(?!\w)", text, re.I)]
+
+def score(answer):
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+|\n+", answer) if s.strip()]
+    brand = sum(len(hits(s, BRAND)) for s in sentences if not ABSENCE.search(s))
+    comps = {name: len(hits(answer, al)) for name, al in COMPETITORS.items()}
+    first_seen = {name: min(hits(answer, al)) for name, al in COMPETITORS.items() if hits(answer, al)}
+    if brand:
+        first_seen["__brand__"] = min(hits(answer, BRAND))
+    order = sorted(first_seen, key=first_seen.get)
+    return {"brandMentionCount": brand, "brandMentioned": brand > 0,
+            "brandPosition": order.index("__brand__") + 1 if brand else None,
+            "competitorMentions": comps}
+
+if __name__ == "__main__":
+    rows = []
+    for prompt in PROMPTS:
+        for model in MODELS:
+            for s in range(SAMPLES):
+                rows.append({"prompt": prompt, "model": model, "sample": s, **score(ask(model, prompt))})
+
+    brand_total = sum(r["brandMentionCount"] for r in rows)
+    comp_total = sum(sum(r["competitorMentions"].values()) for r in rows)
+    print(json.dumps(rows, indent=2))
+    if brand_total + comp_total:
+        print(f"share of voice: {brand_total / (brand_total + comp_total):.0%}")
+```
+
+```bash
+pip install requests
+export OPENROUTER_API_KEY=sk-or-...
+python ai_share_of_voice.py
+```
+
+You get one row per prompt × model × sample, then a single share-of-voice figure. Don't read much into the number from one prompt and one sample. It moves from run to run, which is the whole reason to sample repeatedly.
+
+The absence filter is the part worth testing yourself. Feed `score()` a sentence like *"I'm not familiar with Notion, so I can't compare it. Obsidian and Evernote are popular choices."* and it returns `brandMentioned: False` with the competitors counted. A naive "is the name in the text" check would call that a mention.
+
+## Fields worth recording
+
+The script keeps the minimum. A production audit usually stores these per answer:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `brandMentioned` | bool | Brand named in at least one substantive sentence |
+| `brandMentionCount` | int | Substantive mentions (absence sentences excluded) |
+| `brandPosition` | int or null | Order of first appearance among brand + tracked competitors |
+| `competitorMentions` | object | Mention count per competitor |
+| `shareOfVoice` | float | brand ÷ (brand + competitors) for that answer |
+| `citedDomains` | array | Domains linked or written out in the answer |
+| `ownedDomainCited` | bool | Your domain is among `citedDomains` |
+| `sentimentLabel` | string | Scored on the brand's own sentences only |
+| `model`, `prompt`, `sample`, `observedAt` | — | So you can compare like with like over time |
+
+## Pitfalls that flip the result
+
+- **Absence counted as presence.** Models often echo your brand name while saying they don't recognise it. Count mentions per sentence and drop absence sentences. Otherwise an invisible brand shows up as "mentioned".
+- **Borrowed sentiment.** If you score sentiment over the whole answer, praise for a competitor becomes praise for you. Score only the sentences that mention your brand.
+- **Alias collisions.** Aliases that contain each other (a brand name and its domain, say) double-count the same mention. Keep aliases disjoint, and match on word boundaries so short names don't hit inside other words.
+- **Reasoning models returning fragments.** Some models spend their token budget on hidden reasoning and return a short or empty `content`. OpenRouter [accepts](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens) `"reasoning": {"enabled": false}` for models that allow it, but some endpoints require reasoning and will reject that. Check `finish_reason`, and treat an empty or cut-off answer as "no data", not as "not mentioned".
+- **Citations outside URLs.** Model-knowledge answers often write "Notion (notion.so)" without `https://`. A URL-only extractor misses these, so add a bare-domain pass with a short list of allowed TLDs.
+- **Web search changes both answers and cost.** Letting a model search the web gives you citations, but per-call cost varies widely between models. Measure a few calls on each model before you schedule hundreds.
+- **Auth errors must stop the run.** A 401 or 403 affects every call. If you soft-fail it, you get a "successful" run full of empty rows.
+
+## Do it without code
+
+The free [LLM visibility query builder](https://datatooly.xyz/llm-visibility-monitor-tool/) takes a brand name, a market category and competitors, and generates a ready-to-run input with a fixed example of the output shape. It doesn't query any AI model from your browser. It's a query builder, and the fixed example isn't live data for your brand.
+
+## At scale
+
+[LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) runs this as a scheduled audit. It covers OpenAI, Anthropic Claude, Google Gemini, Perplexity and xAI Grok surfaces, labels each row by how the answer was produced (native search, OpenRouter web search, or model knowledge only), and can generate a buyer-intent prompt set from your market category. It applies the absence and brand-only sentiment rules above and writes a scorecard, competitor share of voice, citation opportunities, prompt gaps and an agency-style report to the run's key-value store. It has an optional demo mode that makes no LLM calls, supports your own OpenRouter key, and bills real runs per event. Samples that come back empty or truncated aren't charged.
+
+*Disclosure: I built the query builder and the actor. The script above works on its own with any OpenRouter key.*
+
+## FAQ
+
+### What is AI share of voice?
+
+It's your brand's share of the brand mentions in AI answers for a defined set of prompts: your mentions divided by your mentions plus your tracked competitors' mentions. It's a relative measure. Adding or removing a competitor changes it.
+
+### How do I track brand mentions in ChatGPT automatically?
+
+Send a fixed prompt set to an OpenAI model through the API on a schedule, several samples per prompt, and store mention, position, citation and sentiment per answer. Compare runs over time instead of reading any single answer.
+
+### Is the API answer the same as what users see in the ChatGPT app?
+
+No. The app adds memory, personalization, location and experiments. API sampling gives you a repeatable baseline for trends and competitor comparison. It doesn't show you any individual user's screen.
+
+### How many prompts and samples do I need?
+
+Enough that one odd answer can't swing the result. Start with a small stable set of buyer-intent prompts and at least a few samples per model. Then keep the set fixed so changes over time reflect the models, not your prompt edits.
+
+### Does this cover Google AI Overviews?
+
+Not directly. AI Overviews live on Google's results page, and a plain HTTP request to google.com/search now gets a JavaScript-required page, not results. Querying a Gemini model gives you a signal about what Google's model says. It isn't the Overview itself.
+
+### What's the difference between a mention and a citation?
+
+A mention is your brand name in the answer text. A citation is your website linked or named as a source. Track them separately. You can be mentioned without being cited, and cited without being prominently mentioned.
+
+## Quick answers
+
+### Can I measure share of voice inside ChatGPT or Perplexity for free?
+
+Yes, by hand in the apps: ask the same buyer-style questions in each one, note every brand named, and divide your mentions by your mentions plus your competitors' mentions. Use a new chat for each question and repeat each one a few times, because answers vary. Scripted runs through the APIs cost per call, and API answers can differ from what the apps show.
+
+## Related guides
+
+- [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)
+- [How to Check if ChatGPT Mentions Your Brand (Free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/)
+- [How AI Assistants Choose Which Brands and Sources to Cite](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/)
+- [Track AI Brand Mentions Over Time: Schedules and Drift](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/
+
+# Track AI Brand Mentions Over Time: Schedules and Drift
+
+> Monitor how often ChatGPT and other AI assistants mention your brand over time: what to hold fixed, how often to run, what causes drift, how to compare runs.
+
+- URL: https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
+- Run this exact query on Apify: [Track how AI describes your brand's sentiment](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-sentiment-tracking?fpr=v77kxu)
+- Another example on Apify: [Track how ChatGPT (OpenAI) mentions your brand](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-chatgpt-brand-mentions?fpr=v77kxu)
+- Tags: ai, seo, marketing, python
+
+To track AI brand mentions over time, run the same buyer questions in the same assistants with the same settings on a schedule (monthly by hand, weekly with a script). Log every brand and cited domain per answer and compare runs prompt by prompt. Record the model and whether web search ran, to separate real change from updates and noise.
+
+The first check tells you where you stand. This guide is about the second and later checks: what to hold constant, what causes drift, and how to tell a real change from noise. The comparison script at the end runs on the same CSV log as the [free ChatGPT brand check](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/).
+
+## Hold these fixed
+
+If any of these change between runs, a change in your numbers may come from your setup, not the assistants.
+
+| Hold fixed | Why |
+|---|---|
+| Prompt wording | A reworded question is a different question. Add new prompts as new IDs; never edit old ones. |
+| Competitor list | Share of voice is relative; a new competitor lowers everyone else's share. |
+| Assistants and modes | Record web search on or off per answer. Searched and unsearched answers behave differently. |
+| Personalisation | Same clean session every time: signed out, or memory and custom instructions off. |
+| Location and language | Answers can be localised, so run checks from the same country and language each time. |
+| Runs per prompt | More runs give a tighter estimate; changing the count changes the noise level. |
+| Counting rules | What counts as a mention (not "I'm not familiar with X"), and how you record order and citations. |
+
+Save the raw answers, not just your tallies, so you can re-score old runs if you refine the rules.
+
+## What causes drift
+
+Some changes are real, some come from the assistant, and some are noise.
+
+| Source | What happens | How to spot it |
+|---|---|---|
+| Model updates | The vendor replaces or updates the model behind the app or API. | Record the model name the app or API reports for each run. A jump across many prompts on the same date suggests an update. |
+| Retrieval changes | The pages web search returns for a question change: new reviews, updated listicles, your own new pages. | Compare the cited domains between runs for the prompts that changed. |
+| Crawler access | Blocking a search crawler removes your pages from that assistant's search answers. OpenAI documents that sites opted out of OAI-SearchBot "will not be shown in ChatGPT search answers." | Re-check robots.txt and CDN bot rules; see [How AI assistants choose which brands and sources to mention](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/). |
+| Your own changes | Pricing pages, comparison pages, reviews, PR. | Note the date of each change, and compare the prompts it should affect. |
+| Randomness | The same question gives different answers run to run. | Small samples. A 1-in-3 to 2-in-3 move on one prompt is usually noise. |
+
+## How often to run
+
+| Cadence | Suits | Sample per run |
+|---|---|---|
+| Monthly | Most brands, done by hand | 10–20 prompts × 3 runs per assistant |
+| Weekly | Active content or PR work, scripted | The same set, so weeks are comparable |
+| After a known change | A relaunch, a pricing change, a big review | One extra run, compared with the last scheduled one |
+
+Running more often doesn't make a single run more accurate. More answers per run does.
+
+## Compare two runs
+
+This script compares two logs prompt by prompt (won, lost, up, down, same) and tests whether the overall mention rate changed by more than chance would explain:
+
+```python
+import csv
+import math
+import sys
+from collections import defaultdict
+
+BRAND = "Northwind"
+
+
+def load(path):
+    """{(assistant, prompt_id): [True/False per run]} - did the answer name BRAND?"""
+    out = defaultdict(list)
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        brands = [b.strip() for b in r["brands_in_order"].split(";")]
+        out[(r["assistant"], r["prompt_id"])].append(BRAND in brands)
+    return out
+
+
+def two_proportion_p(k1, n1, k2, n2):
+    """Two-sided p-value for 'the mention rate changed' (normal approximation)."""
+    p = (k1 + k2) / (n1 + n2)
+    se = math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2))
+    if se == 0:
+        return 1.0
+    z = (k2 / n2 - k1 / n1) / se
+    return math.erfc(abs(z) / math.sqrt(2))
+
+
+before, after = load(sys.argv[1]), load(sys.argv[2])
+print(f"{'prompt':<16}{'before':>8}{'after':>8}  change")
+for key in sorted(set(before) | set(after)):
+    b, a = before.get(key, []), after.get(key, [])
+    if not b or not a:
+        print(f"{'/'.join(key):<16}  only in one run: not comparable")
+        continue
+    rb, ra = sum(b) / len(b), sum(a) / len(a)
+    change = "won" if rb == 0 and ra > 0 else "lost" if rb > 0 and ra == 0 else (
+        "up" if ra > rb else "down" if ra < rb else "same")
+    print(f"{'/'.join(key):<16}{sum(b)}/{len(b):<6}{sum(a)}/{len(a):<6}  {change}")
+
+k1 = sum(sum(v) for v in before.values()); n1 = sum(len(v) for v in before.values())
+k2 = sum(sum(v) for v in after.values()); n2 = sum(len(v) for v in after.values())
+print(f"\nmention rate {k1}/{n1} = {k1 / n1:.0%} -> {k2}/{n2} = {k2 / n2:.0%}, "
+      f"p = {two_proportion_p(k1, n1, k2, n2):.2f}")
+```
+
+`python compare_runs.py log_2026-09.csv log_2026-10.csv` on two small example logs (the brands are placeholders, not real measurements):
+
+```text
+prompt            before   after  change
+chatgpt/P1      1/3     3/3       up
+chatgpt/P2      0/3     1/3       won
+chatgpt/P3      3/3     2/3       down
+
+mention rate 4/9 = 44% -> 6/9 = 67%, p = 0.34
+```
+
+The headline looks like a 23-point gain. With 9 answers per month, p = 0.34 says a change this size would turn up often by chance alone. Same rates with more answers, using the same test:
+
+| Before | After | p |
+|---|---|---|
+| 12/30 (40%) | 18/30 (60%) | 0.12 |
+| 40/100 (40%) | 50/100 (50%) | 0.16 |
+| 80/200 (40%) | 100/200 (50%) | 0.04 |
+| 40/100 (40%) | 60/100 (60%) | 0.005 |
+
+A rule of thumb from this: on 100 answers a run, a 20-point move is solid evidence; a 10-point move needs about 200 answers a run before it stands out. The prompt-by-prompt view is still useful at small sizes. It tells you where to look, such as which cited sources changed on a prompt you lost, even when the total isn't conclusive.
+
+## Pitfalls
+
+- **Comparing different prompt sets.** If you added prompts, compare only the prompts present in both runs. The script marks the others as not comparable.
+- **Mixing searched and unsearched answers.** If one month used search more often than the other, the rates move for that reason alone. Compare within each mode.
+- **Reacting to one prompt.** One prompt going from 3/3 to 2/3 is one answer's difference.
+- **Forgetting branded prompts.** Mention rate on branded prompts is always high. Keep them out of the totals and use them to track what the assistant says about you.
+
+## Related guides
+
+- [How to check if ChatGPT mentions your brand (free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/), which defines the log format.
+- [AI share of voice: measure it in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/).
+- [How AI assistants choose which brands and sources to mention](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/).
+- [Measure AI share of voice in Python](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/), for collecting the answers through the APIs.
+
+## Do it without code
+
+The free [LLM visibility query builder](https://datatooly.xyz/llm-visibility-monitor-tool/) gives you a ready-to-run audit input from your brand, category and competitors, with a fixed example of the output. It doesn't call any AI model from your browser.
+
+## At scale
+
+[LLM Visibility Monitor on Apify](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu) is built for scheduled runs. It saves the generated question set so every run asks the same questions, compares each run with your previous run for the same brand, country and language (questions won, lost and unchanged), and records the model it requested and the model that actually answered on every row. You can schedule it weekly through Apify. It's pay-per-event. Apify's free plan includes $5 of usage a month, no credit card required.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The comparison script works on any hand-collected log.*
+
+Sources: [OpenAI: overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots), [OpenAI Help Center: Searching the web with ChatGPT](https://help.openai.com/en/articles/9237897-chatgpt-search), and the two-proportion z-test (computed in the script above).
+
+## Quick answers
+
+### How can I monitor AI mentions for my website or brand?
+
+Fix a set of buyer questions, the assistants you check, and the settings (web search on or off, no personalisation, one country). Run the same set on a schedule, log every brand and cited domain per answer, and compare each run with the previous one prompt by prompt. Changes are only meaningful if the setup stayed the same.
+
+### How often should I check ChatGPT for my brand?
+
+Monthly is enough for most brands by hand; weekly if you are actively changing content and want to see the effect, which is easier to script. Checking daily mostly measures run-to-run randomness unless you collect many answers per day.
+
+### Why did my brand disappear from ChatGPT answers?
+
+Common causes: the model behind the assistant was updated, the pages its web search retrieves changed, a crawler block (for example OAI-SearchBot in robots.txt or at your CDN) stopped your pages being shown, or plain randomness in a small sample. Compare against the same prompts and settings before concluding anything changed.
+
+### How do I keep track of what LLMs say about my brand?
+
+Include a few branded questions ("Is [brand] good for...", "What does [brand] cost?") in each run and save the sentences about your brand with the date and model. Over time you can see which claims change and which sources they come from, and correct pages that feed wrong facts.
+
+## Related guides
+
+- [Measure AI Share of Voice in Python: ChatGPT, Gemini, Perplexity](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/)
+- [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)
+- [How to Check if ChatGPT Mentions Your Brand (Free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/)
+- [How AI Assistants Choose Which Brands and Sources to Cite](https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)

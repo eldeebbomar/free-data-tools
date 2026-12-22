@@ -1,19 +1,19 @@
-# TikTok Ad Library API: Who Gets Access + a Working Request
+# TikTok Ad Library API: Who Gets Access and What Still Works
 
-> How to query the TikTok Ad Library: what the EU DSA library covers, who qualifies for the official Commercial Content API, and a working public request.
+> TikTok's EU Ad Library has needed a human CAPTCHA since December 2026. What it covers, who gets the official API, and what you can still export.
 
 - URL: https://datatooly.xyz/guides/tiktok-ad-library-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-10-14
-- Free tool: [Search the TikTok Ad Library (EU/DSA)](https://datatooly.xyz/tiktok-ad-library-search/)
-- Run this exact query on Apify: [Search EU TikTok ads by keyword, with targeting](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-eu-keyword-search-targeting?fpr=v77kxu)
-- Another example on Apify: [Pull a TikTok advertiser's EU ads by business ID](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-eu-by-biz-id?fpr=v77kxu)
+- Updated: 2026-12-22
+- Free tool: [Search TikTok Top Ads (Creative Center)](https://datatooly.xyz/tiktok-ad-library-search/)
+- Run this exact query on Apify: [Find top TikTok ads in Germany, France and Spain](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-europe-germany-france-spain?fpr=v77kxu)
+- Another example on Apify: [Find top travel and hotel TikTok ads in the US and UK](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-travel-hotel-creatives?fpr=v77kxu)
 - Tags: api, marketing, webdev, tiktok
 
-If you have ever tried to find a clean, documented TikTok ad library API, you have probably hit a wall of marketing pages, half-answers, and tools that promise "global TikTok ads" without telling you what is actually inside. This guide cuts through that. I will explain exactly what TikTok exposes, what it does *not*, where the data comes from, and how to query it programmatically without guessing.
+As of December 2026, TikTok's public EU Ad Library (library.tiktok.com) answers scripted searches with a human CAPTCHA instead of ads: HTTP 200, an empty body and a `bdturing-verify` header. The official API is open only to approved, non-commercial researchers.
 
-The short version: there is a real, public TikTok ad transparency database, but its scope is narrower than most people assume, and there are two very different access paths with very different rules.
+So if you are building something commercial, there is currently no working TikTok ad library API for you. This guide explains what the library covers, who can get official access, how the public endpoint behaves now, and which TikTok ad source you can still export: Creative Center Top Ads.
 
 ## What the TikTok Ad Library actually is
 
@@ -25,11 +25,11 @@ That regulatory origin shapes everything about it, including the single most imp
 
 In practice the supported set is the 27 EU member states, the three additional EEA countries (Iceland, Liechtenstein, Norway), the UK, Switzerland, and Türkiye — 33 regions in total. If you query an unsupported country, you get an HTTP 400, not an empty result. I have seen plenty of teams burn a sprint building "US TikTok ad monitoring" on top of this data before discovering the US simply is not there. Don't be that team.
 
-(Separately, TikTok also runs the **Creative Center**, a global "top ads" showcase at `ads.tiktok.com/business/creativecenter`. That is a curated highlight reel, often login-gated, and is a different surface from the DSA library. Keep the two straight — people conflate them constantly.)
+(Separately, TikTok also runs the **Creative Center**, a global "top ads" showcase at `ads.tiktok.com/business/creativecenter`. That is a leaderboard of top-performing ads, not an archive, and it is a different surface from the DSA library. Keep the two straight — people conflate them constantly. It is covered below, because it is the one that still works.)
 
 ## The two access paths
 
-There are two ways to programmatically reach Commercial Content Library data, and confusing them is the root of most "the TikTok ad library API doesn't work" complaints.
+There have been two ways to reach Commercial Content Library data from code. Only the first is still an option, and most people do not qualify for it.
 
 ### 1. The official Commercial Content API (gated)
 
@@ -37,88 +37,82 @@ TikTok publishes an official **Commercial Content API** under [developers.tiktok
 
 So if you are an academic, this is your path. If you are building anything commercial, you are not eligible — and that is by design, not an oversight.
 
-### 2. The public library's JSON endpoints
+### 2. The public library's JSON endpoints (CAPTCHA since December 2026)
 
-The public-facing library at `library.tiktok.com` is a normal web app that talks to a JSON backend. Because the library itself is public to everyone regardless of location, those read endpoints are reachable without OAuth. This is the path that powers most third-party tooling for the DSA library.
+The public library at `library.tiktok.com` is a web app that talks to a JSON backend. Until late 2026 those read endpoints answered without OAuth, and most third-party tools for the DSA library were built on them.
 
-I want to be precise and honest here: this is the *public* library data, the same archive any person can browse in their own browser. It is not a private feed, and it is rate-limited at scale. Below is the real request shape, which I verified directly against the live endpoints rather than copying from docs.
+That has stopped working. Since December 2026, logged-out search and ad-detail requests get a human-verification CAPTCHA. The website shows a puzzle in a normal browser too, so a person can solve it and search by hand, but a script cannot. This looks like deliberate gating rather than an outage, and I don't recommend trying to get around it.
 
-## A working request
+## How to recognise the CAPTCHA response
 
-The flow is: discover supported regions, then POST a search scoped to one region and a time window. Time bounds are **mandatory** and expressed in **Unix seconds**. Here is a runnable Node example (Node 18+ has `fetch` built in):
+The response is easy to misread, because the status code is 200. This is the search request that used to work. I re-ran it on 22 December 2026 and it returned zero bytes:
 
 ```js
-const BASE = "https://library.tiktok.com";
+const end = Math.floor(Date.now() / 1000);
+const start = end - 14 * 24 * 60 * 60;
 
-// 1) Supported regions (cache this ~24h)
-async function getRegions() {
-  const res = await fetch(`${BASE}/api/v1/support-regions`);
-  const json = await res.json();
-  return json.region_list; // [{ region: "DE", name: "Germany" }, ...]
-}
-
-// 2) Keyword search, scoped to ONE region + a time window
-async function searchAds({ query, region = "DE", days = 30 }) {
-  const end = Math.floor(Date.now() / 1000);
-  const start = end - days * 24 * 60 * 60;
-  const url =
-    `${BASE}/api/v1/search` +
-    `?region=${region}&type=1&start_time=${start}&end_time=${end}`;
-
-  const res = await fetch(url, {
+const res = await fetch(
+  `https://library.tiktok.com/api/v1/search?region=FR&type=1&start_time=${start}&end_time=${end}`,
+  {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      query,
+      query: "skincare",
       query_type: "3",          // STRING. 1=All, 2=AdvName, 3=Keyword
       order: "last_shown_date,desc",
       offset: 0,
-      limit: 12,                // server caps page size at 12 regardless
+      limit: 12,
     }),
-  });
+  },
+);
 
-  // Rate-limit quirk: a soft limit returns HTTP 200 with a PLAIN-TEXT
-  // body ("limit exceed"), so res.ok is true but JSON.parse throws.
-  const text = await res.text();
-  if (/limit\s*exceed|too\s*many/i.test(text)) {
-    throw new Error("rate-limited (soft 429) — back off and retry");
-  }
-  const json = JSON.parse(text);
-  return json; // { code: 0, data: [...ads...], total, has_more, search_id }
+const text = await res.text();
+const captcha = res.headers.has("bdturing-verify") || res.headers.has("x-vc-bdturing-parameters");
+
+if (captcha || text === "") {
+  // Not "no ads found": TikTok wants a human. Stop here; retrying will not help.
+  throw new Error("TikTok Ad Library asked for a CAPTCHA");
 }
-
-(async () => {
-  const data = await searchAds({ query: "skincare", region: "FR", days: 14 });
-  console.log(`total=${data.total}, first page=${data.data.length}`);
-})();
+console.log(JSON.parse(text).total);
 ```
 
-A few things that will save you hours, all learned the hard way:
+If you maintain a scraper for this library, check two things:
 
-- **`query_type` is a string** (`"1"`/`"2"`/`"3"`), not an integer — and several other response fields are typed as strings too, so don't assume numbers.
-- **Page size is server-capped at 12**, no matter what `limit` you send. Paginate with `offset` plus the `search_id` cursor from the previous response.
-- **`region=ALL` is rejected.** One ISO region code per call.
-- The response is flat: `data` *is* the array of ads, and `total` / `has_more` / `search_id` sit at the top level.
-- A soft rate limit returns **HTTP 200 with a plain-text body**, not JSON. Sniff the body before `JSON.parse` and treat that as a retryable 429 with exponential backoff.
-- Video creative URLs are signed and expire (roughly 24h), so store a `fetched_at` timestamp next to any media URL you keep.
+- **Do not count an empty body as zero results.** A pipeline that does will report that a competitor has stopped advertising when it has simply been blocked.
+- **Do not retry it like a rate limit.** The older soft limit returned HTTP 200 with a plain-text body such as "limit exceed", and backing off helped. The CAPTCHA does not clear that way.
 
-## What you get per ad
+## What still works: Creative Center Top Ads
 
-This is where the DSA library is genuinely interesting. Because the law mandates targeting transparency, each ad detail record exposes far more than a creative thumbnail. Across the search and per-ad detail endpoints you can assemble roughly **32 fields per ad**: the creative URLs, advertiser identity and registered business location, the sponsor/payer, first- and last-shown dates, and — the valuable part — **audience targeting and reach broken down by region, age bracket, and gender**.
+TikTok's **Creative Center** publishes a Top Ads leaderboard that is still readable without a login. It answers a different question. The Ad Library tells you what one advertiser is running and who it was aimed at; Creative Center tells you which ads perform best in a market.
+
+| | EU Ad Library | Creative Center Top Ads |
+|---|---|---|
+| Scripted access today | No, human CAPTCHA | Yes |
+| Coverage | 33 EU/DSA regions | 81 countries, US included |
+| Search by keyword or advertiser | Yes, by hand on the website | No |
+| Ranking | By date | CTR, likes, 2-second hook rate, For You, impressions |
+| Age, gender and reach targeting | Yes | No |
+| Depth | Full archive | Top 20 per combination of filters |
+
+You can narrow the leaderboard by country, by the last 7, 30 or 180 days, and by industry, campaign objective and ad language. Narrow industry filters are often empty over 7 or 30 days, so start with 180.
+
+## What the EU library publishes per ad
+
+It is worth knowing what the DSA library holds, because you can still read it by hand and approved researchers can request it. The law mandates targeting transparency, so each ad detail record goes far beyond a creative thumbnail. It covers the creative URLs, advertiser identity and registered business location, the sponsor/payer, first- and last-shown dates, and — the valuable part — **audience targeting and reach broken down by region, age bracket, and gender**.
 
 That demographic breakdown is richer than the comparable Meta Ad Library, which only exposes reach and spend data for political and social-issue ads (outside the EU, where the DSA forces broader disclosure). On TikTok's DSA library, the targeting tree is available for commercial ads broadly. If you are doing competitive ad intelligence or studying how a brand splits spend across age and gender in different EU markets, that tree is the whole point.
 
-## A faster way to explore before you build
+## Exporting Creative Center ads
 
-Hand-building region codes, Unix timestamps, and `query_type` values gets tedious when you are just trying to see whether a brand or keyword has any coverage. I maintain a small free query-builder, [TikTok Ad Library Search](https://datatooly.xyz/tiktok-ad-library-search/), that lets you assemble a valid query — keywords plus one of the 33 supported regions — and preview the request you would send. To be clear about what it is: it is a **query builder and previewer**, not a live in-browser scraper, so it helps you get the parameters right before you run anything.
+I maintain a small free query builder, [TikTok Top Ads search](https://datatooly.xyz/tiktok-ad-library-search/), that assembles a Creative Center query (countries, time window and ranking) and shows real example rows. It is a **query builder and previewer**, not a live in-browser scraper.
 
-When you are ready to actually pull ads at volume — paginating past the 12-per-page cap, enriching each ad with its full targeting tree, and handling the soft-rate-limit and signed-URL quirks above — that is what my Apify actor, [TikTok Ad Library Pro](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu), automates. It takes keywords, advertiser names, or business IDs, returns the ~32-field records described above across all 33 DSA regions, and is **free to start, then pay-as-you-go** (the first chargeable events on each run are free, so you can validate it against your own use case before committing).
+To pull the ads, you can run that query on my Apify actor, [TikTok Ad Library Pro](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu). It returns the ad title, brand when TikTok shows one, CTR, likes and video, plus landing pages with detail turned on, across 81 countries. It is **free to start, then pay-as-you-go** (the first chargeable events on each run are free). Its EU Ad Library mode is still listed, but it stops at TikTok's CAPTCHA and returns no ads, so use the Creative Center mode.
 
-*Disclosure: I built both the free query-builder and the Apify actor linked above.*
+*Disclosure: I built both the free query builder and the Apify actor linked above.*
 
 ## The honest bottom line
 
-The **TikTok ad library API** is real and, for the DSA region, surprisingly rich — but it is an EU-transparency tool, not a global ad-spying firehose. Internalize three things and you will avoid every common trap: the data is **EU/EEA + UK/CH/TR only (no US)**, the **official API is gated to non-commercial researchers**, and the public library's endpoints are usable but **rate-limited and full of small typing quirks** (string enums, 12-per-page caps, plain-text rate-limit bodies, mandatory Unix-second time bounds). Build with those constraints in mind and the targeting data you get back is some of the most detailed ad transparency available anywhere.
+The **TikTok ad library API** is an EU transparency tool, not a global ad-spying firehose, and since December 2026 it is closed to scripts. Three things to take away: the data is **EU/EEA + UK/CH/TR only (no US)**, the **official API is gated to non-commercial researchers**, and the public endpoint now returns a **CAPTCHA disguised as an empty 200**. If you need targeting data, search the library by hand or apply for research access. If you need to know which creatives perform, use Creative Center Top Ads.
 
 ## Related guides
 
@@ -126,4 +120,4 @@ The **TikTok ad library API** is real and, for the DSA region, surprisingly rich
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

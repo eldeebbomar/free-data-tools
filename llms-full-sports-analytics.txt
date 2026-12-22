@@ -1,0 +1,1477 @@
+# Data Tooly — Sports Analytics
+
+> 9 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/category/sports-analytics/
+
+# Football & sports analytics data tools
+
+> Two football data sources live here. Fantasy Premier League publishes public JSON endpoints for players, fixtures and managers' squads, but sends no CORS header, so browsers cannot call them directly. The FPL tool is a query builder: it assembles a ready-to-run configuration, and the export runs on the backing Apify actor. Understat published expected-goals analytics (xG, xA, npxG and more) for six European leagues from 2014/15, but understat.com has been offline since 3 November 2026, so that data cannot be exported at the moment. Its page here is a reference for the fields and leagues until the source returns.
+
+- URL: https://datatooly.xyz/category/sports-analytics/
+- Tools: 2 (0 live, 1 query builder, 1 paused: source offline)
+- Updated: 2026-12-22
+
+## Tools
+
+- [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/) (query builder): The main public FPL API endpoints in one list (bootstrap-static, fixtures, picks, live gameweek), plus a free builder for manager and gameweek queries.
+- [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (source offline since 3 November 2026): Understat has been offline since 3 November 2026, so its xG data cannot be exported right now. Reference for the fields, leagues and seasons it covered.
+
+## Guides
+
+- [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/): Every public Fantasy Premier League API endpoint, checked live in 2026/27: bootstrap-static, fixtures, live, entry, picks, leagues, with key fields and errors.
+- [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/): Read FPL fixture difficulty from the free API: team_h_difficulty, team_a_difficulty, how they map to team strength, and a Python table of the next 5 gameweeks.
+- [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/): Read FPL's own price-change predictions from the free bootstrap-static API in Python: price_change_percent, projections, likelihood, and the ±100 rule.
+- [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/): Compute any FPL team's gameweek score from event/{gw}/live and picks: multipliers, captaincy, chips, hits and auto-subs. Python checked against 300 teams.
+- [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/): Where to find your Fantasy Premier League manager (team) ID, then pull every gameweek, chip, transfer and past season for it from the free FPL API in Python.
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/): Understat has been offline since November 2026. What its xG data covered, the old inline-JSON method for exporting it, and why no export script works today.
+
+## Other categories
+
+- [Hiring & Sales Signals](https://datatooly.xyz/category/hiring-sales-signals/)
+- [Patents & IP](https://datatooly.xyz/category/patents-ip/)
+- [Social & Community](https://datatooly.xyz/category/social-community/)
+- [Dev & Community](https://datatooly.xyz/category/dev-community/)
+- [App Intelligence](https://datatooly.xyz/category/app-intelligence/)
+- [Health & Pharma](https://datatooly.xyz/category/health-pharma/)
+- [E-commerce Intelligence](https://datatooly.xyz/category/ecommerce-intelligence/)
+- [News & Crypto](https://datatooly.xyz/category/news-crypto/)
+- [Real Estate](https://datatooly.xyz/category/real-estate/)
+- [Ads Intelligence](https://datatooly.xyz/category/ads-intelligence/)
+- [Automotive](https://datatooly.xyz/category/automotive/)
+- [Lead Generation](https://datatooly.xyz/category/lead-generation/)
+- [AI & SEO](https://datatooly.xyz/category/ai-seo/)
+- [Crypto & DeFi](https://datatooly.xyz/category/crypto-defi/)
+- [SaaS & SEO](https://datatooly.xyz/category/saas-seo/)
+- [Finance & Filings](https://datatooly.xyz/category/finance-filings/)
+- [Jobs & Visas](https://datatooly.xyz/category/jobs-visas/)
+
+---
+
+Source: https://datatooly.xyz/fpl-intelligence-tool/
+
+# Fantasy Premier League data & picks
+
+> The Fantasy Premier League API is the set of public JSON endpoints under fantasy.premierleague.com/api/ (bootstrap-static for players, entry/{id}/event/{gw}/picks/ for a manager's squad). It has no CORS header, so browsers can't call it directly. This builder maps your inputs (mode, gameweek, top-N) to a ready-to-run query and previews the output shape; run it live on the actor.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Sports Analytics](https://datatooly.xyz/category/sports-analytics/)
+- URL: https://datatooly.xyz/fpl-intelligence-tool/
+- Backing Apify actor: [fpl-intelligence](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Get FPL gameweek captain, transfer and differential picks](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-gameweek-captain-transfer-picks?fpr=v77kxu)
+- Another example on Apify: [Predict tonight's FPL price risers and fallers](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-price-change-risers-fallers-tonight?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/)
+- More guides: [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
+- More guides: [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
+- More guides: [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
+- More guides: [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
+
+Pick a mode and gameweek and preview the ranked captain, transfer and differential picks the actor computes from the official Fantasy Premier League API.
+
+## Key takeaways
+
+- The Fantasy Premier League API is a free, unofficial set of public JSON endpoints under fantasy.premierleague.com/api/ with no official documentation.
+- The FPL API sends no Access-Control-Allow-Origin header, so direct browser fetch() calls are blocked by CORS and need a server or proxy.
+- This page is a query builder: it maps your inputs to a ready-to-run config and shows a fixed example output shape, not live results.
+- Common endpoints: bootstrap-static/ for all players and teams, and entry/{manager_id}/event/{event_id}/picks/ for a manager's gameweek squad.
+- The backing Apify actor (constructive_calm/fpl-intelligence) runs the call server-side across modes like gameweek_picks and manager_dashboard.
+- The actor is pay-per-event with no free events: a weekly picks run costs $0.06 at the default 1 GB memory. Apify's free plan includes $5 of usage a month.
+- FPL's data is free for non-commercial use; check Premier League terms before any monetised project.
+
+## How to use it
+
+1. **Choose a mode** — Pick what you want from the Fantasy Premier League API. The default mode is gameweek_picks (top captain, transfer, and differential candidates); manager_dashboard builds a specific manager's season view, combining picks, history, and transfers data keyed off entry/{manager_id}/.
+2. **Set the gameweek and parameters** — Enter the gameweek number (event_id), for example 1, and set picksTopN (how many ranked rows to return, e.g. 20). For manager modes, also supply your manager ID found before '/history' in your FPL URL.
+3. **Build and preview the query** — The builder assembles a ready-to-run config and shows a fixed example of the output shape, such as a captain_pick row with player, fixture, pickScore, and reasonTags. This is a preview, not live data, because the FPL API blocks browser CORS.
+4. **Copy the config** — Copy the generated JSON input. It is the exact input the backing actor expects, so there is no guesswork translating endpoints or query parameters yourself.
+5. **Run it live on the actor** — Paste the config into the constructive_calm/fpl-intelligence actor on Apify and run it. The actor calls the FPL API server-side (avoiding CORS) and returns real rows. A weekly picks run costs $0.06.
+
+## Example output
+
+Real output captured on December 22, 2026 from the fpl-intelligence actor. Your results will differ.
+
+| player | type | rank | pickScore | reasonTags |
+| --- | --- | --- | --- | --- |
+| B.Fernandes | captain_pick | 1 | 76 | good_form, set_piece_taker, home_advantage, xgi_leader, high_ep_next, current_dreamteam |
+| Haaland | captain_pick | 2 | 74 | good_form, set_piece_taker, xgi_leader, high_ep_next, current_dreamteam |
+| Barnes | captain_pick | 3 | 69.3 | good_form, set_piece_taker, home_advantage, high_ep_next, current_dreamteam |
+| Calvert-Lewin | captain_pick | 4 | 63.4 | good_form, set_piece_taker, xgi_leader, high_ep_next |
+| Groß | captain_pick | 5 | 58.9 | set_piece_taker, easy_fixture, current_dreamteam |
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "gameweek_picks",
+  "picksTopN": 20
+}
+```
+
+## Key facts
+
+- The Fantasy Premier League API base URL is https://fantasy.premierleague.com/api/, with the bootstrap-static/ endpoint returning all players, teams, and gameweek summaries. (Source: [FPL API: bootstrap-static](https://fantasy.premierleague.com/api/bootstrap-static/))
+- The FPL API returns no Access-Control-Allow-Origin header, so a page on another website cannot read it from the browser. (Source: [FPL API: bootstrap-static](https://fantasy.premierleague.com/api/bootstrap-static/))
+- A manager's gameweek squad comes from entry/{manager_id}/event/{event_id}/picks/, returning active_chip, automatic_subs, entry_history, and a picks array. (Source: [FPL API: example picks response](https://fantasy.premierleague.com/api/entry/1000000/event/1/picks/))
+- The FPL API is public but not officially documented. (Source: [FPL Intelligence on Apify](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu))
+- A weekly picks run on the backing actor costs $0.06 at the default 1 GB memory: a $0.01 start fee plus $0.05 for the picks. There are no free events. (Source: [FPL Intelligence on Apify](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu))
+
+## FAQ
+
+### What are the main FPL API endpoints?
+
+All sit under https://fantasy.premierleague.com/api/: bootstrap-static/ (players, teams, gameweeks), fixtures/ (add ?event={gw} for one gameweek), element-summary/{player_id}/ (a player's fixtures and history), event/{gw}/live/ (live player stats), entry/{manager_id}/ (manager profile), entry/{manager_id}/history/, entry/{manager_id}/event/{gw}/picks/ (a squad), entry/{manager_id}/transfers/, leagues-classic/{league_id}/standings/, event-status/ and dream-team/{gw}/. Each returned HTTP 200 on 2026-10-14. They are undocumented and send no CORS header, so call them server-side.
+
+### Is there an official Fantasy Premier League API?
+
+There are public JSON endpoints under https://fantasy.premierleague.com/api/, but no official documentation or supported, published list of them. The community treats it as an unofficial API: you can paste bootstrap-static/ into a browser address bar and get JSON back. Because it is undocumented, endpoints and response fields can change without notice, so build defensively and validate responses.
+
+### Is the Fantasy Premier League API free to use?
+
+The FPL endpoints themselves are free and require no API key for public data, but community guidance is that they are intended for non-commercial use only. If your project earns money, review the Premier League's terms first. The backing Apify actor used here is separate and charges per event.
+
+### Why can't I call the FPL API directly from my browser?
+
+The Fantasy Premier League API does not return an Access-Control-Allow-Origin header, so browsers block cross-origin fetch() calls under the CORS policy. Server-to-server requests and mobile clients are not restricted by CORS, so the fix is to call FPL from a backend or proxy. That browser limitation is exactly why this page is a query builder, not a live fetcher.
+
+### How do I get a manager's picks for a gameweek?
+
+Use the endpoint https://fantasy.premierleague.com/api/entry/{manager_id}/event/{event_id}/picks/, where manager_id is the team ID and event_id is the gameweek number. It returns active_chip, automatic_subs, entry_history, and the picks array (each with element ID, captain/vice flags, and position). The backing actor's manager_dashboard mode goes further than this one endpoint: it combines picks with the manager's history, transfers, and live-points data to build a season view.
+
+### How do I find my FPL manager ID?
+
+Sign in at fantasy.premierleague.com, open 'Pick Team', then 'View Gameweek history'. Your manager ID is the number in the URL right before '/history'. You can also hit the authenticated /api/me/ endpoint and read the 'entry' field. That ID is what you plug into entry/{manager_id}/ endpoints to fetch picks, history, and transfers.
+
+### What does the bootstrap-static endpoint return?
+
+https://fantasy.premierleague.com/api/bootstrap-static/ is the summary endpoint: it returns every Premier League player (with points, price, status, ownership, and match stats), all teams, the list of gameweeks/events with summary stats like average and highest score, and the game's general settings. It's the usual starting point for any FPL data project before you query manager-specific endpoints.
+
+### What is the difference between this builder and the Apify actor?
+
+This page builds and previews a query: you choose a mode, gameweek, and top-N, and it shows a ready-to-run config plus a fixed example of the output shape. It does not return live data in your browser, because the FPL API blocks CORS. The backing Apify actor, constructive_calm/fpl-intelligence, actually runs the request server-side and returns real rows.
+
+### How much does the backing FPL actor cost?
+
+The Apify actor is pay-per-event. A weekly picks run costs $0.06 at the default 1 GB memory: a $0.01 start fee plus $0.05 for the gameweek picks. Other modes have their own prices. The actor has no free events, but Apify's free plan includes $5 of usage a month. Confirm current pricing on the actor's Apify Store page before running.
+
+### Can I get historical FPL seasons from the API?
+
+The live FPL API mostly exposes the current season; deep historical data is not a single documented endpoint. The backing actor includes a historical_seasons mode covering past seasons (per its README, 2016-17 through the current season) for model training, pulled from a community GitHub archive rather than the live API and charged per season-gameweek pair. For the live API alone, you would archive bootstrap-static and picks data yourself each gameweek.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [Understat xG stats](https://datatooly.xyz/understat-football-stats/)
+- [Hacker News search](https://datatooly.xyz/hacker-news-search/)
+- [App Store top charts](https://datatooly.xyz/app-store-top-charts/)
+
+---
+
+Source: https://datatooly.xyz/understat-football-stats/
+
+# Understat xG football analytics
+
+> **understat.com has been offline since 3 November 2026.** Every page on it returns a "We will come back soon" placeholder, so none of the data described here can be exported at the moment, by our actor or by any other scraper. This page will be updated when the source returns.
+
+> Understat published expected-goals data (xG, xA, npxG, xGChain and xGBuildup) for players, teams, matches and shots in six European leagues, from the 2014/15 season on. The site has been offline since 3 November 2026, so there is currently no way to export it. This page is a reference for what the data contained.
+
+- Type: Source offline since 3 November 2026 (reference page; nothing can be exported at the moment)
+- Category: [Sports Analytics](https://datatooly.xyz/category/sports-analytics/)
+- URL: https://datatooly.xyz/understat-football-stats/
+- Updated: 2026-12-22
+- Full guide: [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
+
+What the Understat xG data covered: xG, xA, npxG and goals per player, team, match or shot, for six European leagues. The source is offline, so nothing can be exported at the moment.
+
+## Key takeaways
+
+- understat.com is offline. It has shown a "We will come back soon" page since 3 November 2026, and still did on 22 December 2026.
+- No tool can export new Understat data while the site is down. The Apify actor behind this page is marked as under maintenance.
+- Before it went offline, Understat covered six leagues: EPL, La Liga, Bundesliga, Serie A, Ligue 1 and the Russian Premier League (RFPL), from the 2014/15 season.
+- Player rows held xG, xA, npxG (non-penalty xG), xGChain and xGBuildup, plus minutes, goals and assists.
+- Expected-goals models differ between providers, so do not mix old Understat numbers with another source in one analysis.
+
+## About the data
+
+### What the dataset contained
+
+Understat published one row per player per season, plus team tables, match lists, shot-level records, situation splits and player careers. Player rows carried xG, xA, npxG, xGChain and xGBuildup next to minutes, goals, assists, shots and key passes.
+
+### Leagues and seasons
+
+It covered the Premier League, La Liga, Bundesliga, Serie A, Ligue 1 and the Russian Premier League from 2014/15. Seasons were identified by their start year, so "2025" meant 2025/26.
+
+### Current status
+
+understat.com has served a placeholder page since 3 November 2026. The query builder and the links to run the actor have been removed from this page until the source returns.
+
+## Key facts
+
+- understat.com showed only a "We will come back soon" page when we checked on 22 December 2026. The page was last changed on 3 November 2026. (Source: [understat.com](https://understat.com/))
+- The backing Apify actor is marked as under maintenance while the source is offline. (Source: [Understat actor on Apify](https://apify.com/constructive_calm/understat-football-analytics?fpr=v77kxu))
+
+## FAQ
+
+### Is Understat down?
+
+Yes. understat.com has shown a "We will come back soon" page since 3 November 2026, and it was still there when we checked on 22 December 2026. The page gives no return date. We removed the links to run the export tool from this page until the site is back.
+
+### What is Understat xG data?
+
+It is expected-goals data for football. Expected goals (xG) gives every shot a scoring probability from 0 to 1. Understat published it for players, teams, matches and single shots, along with xA (expected assists), npxG (non-penalty xG), xGChain and xGBuildup.
+
+### Which leagues and seasons did Understat cover?
+
+Six competitions: the English Premier League (EPL), Spanish La Liga, German Bundesliga, Italian Serie A, French Ligue 1 and the Russian Premier League (RFPL), from the 2014/15 season onward. Seasons are named by their start year, so "2025" means 2025/26.
+
+### Can I still export Understat data?
+
+Not from the live site. While understat.com shows its placeholder page there are no statistics to read, so any tool that depends on the site has nothing to return. If you saved an export earlier, that file still works. The Apify actor behind this page is marked as under maintenance.
+
+### What fields did a league_players row have?
+
+One row per player and season, with xG, xA, npxG, xGChain and xGBuildup, plus minutes played, goals, assists, shots, key passes, appearances, position and cards.
+
+### What are xGChain and xGBuildup?
+
+Both credit a player for the possessions they took part in. xGChain adds up the xG of every possession the player was involved in. xGBuildup does the same but leaves out the shot and the key pass, so it shows who helps build the move rather than who finishes it.
+
+### What shot-level data did Understat have?
+
+For each shot: x/y pitch coordinates, the xG value, the situation (such as open play, set piece or penalty), the body part, the result and the score at that moment. This is the data behind Understat's shot maps.
+
+### Can I replace Understat numbers with another xG source?
+
+You can switch source, but do not mix the two in one analysis. Each provider uses its own model, so the same shot can get a different xG value. Pick one source and rebuild the whole series from it.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [Fantasy Premier League API query builder](https://datatooly.xyz/fpl-intelligence-tool/)
+- [Hacker News search](https://datatooly.xyz/hacker-news-search/)
+- [App Store top charts](https://datatooly.xyz/app-store-top-charts/)
+
+---
+
+Source: https://datatooly.xyz/guides/fpl-api-endpoints-reference/
+
+# FPL API Endpoints: Complete Reference for 2026/27
+
+> Every public Fantasy Premier League API endpoint, checked live in 2026/27: bootstrap-static, fixtures, live, entry, picks, leagues, with key fields and errors.
+
+- URL: https://datatooly.xyz/guides/fpl-api-endpoints-reference/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
+- Run this exact query on Apify: [Download per-gameweek FPL player data for a season](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-historical-per-gameweek-archive?fpr=v77kxu)
+- Another example on Apify: [Build an FPL manager season dashboard](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-manager-season-dashboard?fpr=v77kxu)
+- Tags: api, python, football, datascience
+
+The Fantasy Premier League API is a free, keyless JSON API at `https://fantasy.premierleague.com/api/`. Its main endpoints are `bootstrap-static/` (all players, teams and gameweeks), `fixtures/`, `element-summary/{player_id}/`, `event/{gw}/live/`, `entry/{manager_id}/` with `/history/`, `/event/{gw}/picks/` and `/transfers/`, and `leagues-classic/{league_id}/standings/`. It has no official documentation and no CORS header.
+
+The Premier League doesn't document this API, so this reference comes from live responses. I called every endpoint below on 2026-10-14, during the 2026/27 season, between gameweek 6 (finished) and gameweek 7 (deadline 2026-10-17 10:00 UTC). Each returned HTTP 200 unless marked otherwise.
+
+Checked on 22 December 2026: [`bootstrap-static/`](https://fantasy.premierleague.com/api/bootstrap-static/), `fixtures/`, `event-status/`, `element-summary/101/`, `event/7/live/`, `entry/1/`, `entry/1/history/` and `leagues-classic/314/standings/` still returned HTTP 200 without a key, and none sent an `Access-Control-Allow-Origin` header.
+
+## The endpoints at a glance
+
+| Endpoint | Returns | Status on 2026-10-14 |
+|---|---|---|
+| `bootstrap-static/` | Every player, team and gameweek, plus game rules | 200, 1.7 MB |
+| `fixtures/` | All 380 fixtures of the season | 200 |
+| `fixtures/?event={gw}` | One gameweek's fixtures | 200 (10 for GW6) |
+| `fixtures/?future=1` | Only fixtures not yet played | 200 (320) |
+| `element-summary/{player_id}/` | One player's remaining fixtures, this season's matches, past seasons | 200; unknown ID: 404 |
+| `event/{gw}/live/` | Every player's stats and points for a gameweek | 200; a future gameweek returns `{"elements":[]}` |
+| `event-status/` | Whether bonus points are added and leagues updated | 200 |
+| `dream-team/{gw}/` | The best XI of a gameweek | 200 |
+| `entry/{manager_id}/` | A manager's profile, rank and leagues | 200; unknown ID: 404 |
+| `entry/{manager_id}/history/` | Points and rank per gameweek, past seasons, chips used | 200 |
+| `entry/{manager_id}/event/{gw}/picks/` | The 15 players picked in a gameweek, captain, chip, auto-subs | 200; a future gameweek: 404 |
+| `entry/{manager_id}/transfers/` | Every transfer this season | 200 |
+| `leagues-classic/{league_id}/standings/` | A classic league table, 50 per page | 200 |
+| `team/set-piece-notes/` | Set-piece notes per team | 200 |
+| `regions/` | Countries and regions for manager profiles | 200 (255) |
+| `stats/most-valuable-teams/` | The 10 highest team values | 200 |
+| `my-team/{manager_id}/` | Your own team before the deadline | 403 without login |
+| `entry/{manager_id}/transfers-latest/` | Your latest transfers | 403 without login |
+
+The paths end with a slash. Two paths that older tutorials mention, `set-piece-notes/` and `bootstrap-dynamic/`, returned 404 HTML pages. The base URL itself (`/api/`) also returns 404.
+
+## Check them yourself
+
+```python
+import time
+
+import requests
+
+API = "https://fantasy.premierleague.com/api/"
+s = requests.Session()
+s.headers["User-Agent"] = "fpl-endpoint-check/1.0 (personal script)"
+
+
+def get(path):
+    r = s.get(API + path, timeout=30)
+    return r.status_code, (r.json() if r.headers.get("content-type", "").startswith("application/json") else None)
+
+
+_, boot = get("bootstrap-static/")
+gw = next(e["id"] for e in boot["events"] if e["is_current"])          # latest started gameweek
+player = max(boot["elements"], key=lambda p: p["total_points"])["id"]  # any player id works
+_, overall = get("leagues-classic/314/standings/")                    # 314 = the Overall league
+manager = overall["standings"]["results"][0]["entry"]                  # any manager id works
+
+paths = [
+    "bootstrap-static/",
+    "fixtures/",
+    f"fixtures/?event={gw}",
+    f"element-summary/{player}/",
+    f"event/{gw}/live/",
+    "event-status/",
+    f"dream-team/{gw}/",
+    f"entry/{manager}/",
+    f"entry/{manager}/history/",
+    f"entry/{manager}/event/{gw}/picks/",
+    f"entry/{manager}/transfers/",
+    "leagues-classic/314/standings/?page_standings=2",
+    "team/set-piece-notes/",
+    "regions/",
+    "stats/most-valuable-teams/",
+    "my-team/1/",
+]
+for p in paths:
+    status, body = get(p)
+    shape = list(body)[:4] if isinstance(body, dict) else f"list of {len(body)}" if isinstance(body, list) else "-"
+    print(f"{status}  {p:<45} {shape}")
+    time.sleep(0.5)
+```
+
+Output on 2026-10-14:
+
+```text
+200  bootstrap-static/                             ['chips', 'events', 'game_settings', 'game_config']
+200  fixtures/                                     list of 380
+200  fixtures/?event=6                             list of 10
+200  element-summary/115/                          ['fixtures', 'history', 'history_past']
+200  event/6/live/                                 ['elements']
+200  event-status/                                 ['status', 'leagues']
+200  dream-team/6/                                 ['top_player', 'team']
+200  entry/895045/                                 ['id', 'joined_time', 'started_event', 'favourite_team']
+200  entry/895045/history/                         ['current', 'past', 'chips']
+200  entry/895045/event/6/picks/                   ['active_chip', 'automatic_subs', 'entry_history', 'picks']
+200  entry/895045/transfers/                       list of 36
+200  leagues-classic/314/standings/?page_standings=2 ['league', 'standings', 'last_updated_data', 'new_entries']
+200  team/set-piece-notes/                         ['last_updated', 'teams']
+200  regions/                                      list of 255
+200  stats/most-valuable-teams/                    list of 10
+403  my-team/1/                                    ['detail']
+```
+
+## Key fields, endpoint by endpoint
+
+### `bootstrap-static/`
+
+Top-level keys: `events`, `game_settings`, `game_config`, `phases`, `teams`, `total_players`, `element_stats`, `element_types`, `elements`, `chips`. On 2026-10-14 it held 667 players, 20 teams, 38 gameweeks and `total_players: 11085989`.
+
+| Array | Key fields |
+|---|---|
+| `elements` (players, 109 fields each) | `id`, `web_name`, `team`, `element_type` (1 GKP, 2 DEF, 3 MID, 4 FWD), `now_cost` (tenths of £m), `total_points`, `event_points`, `form`, `selected_by_percent`, `status`, `chance_of_playing_next_round`, `news`, `minutes`, `goals_scored`, `assists`, `expected_goals`, `expected_assists`, `defensive_contribution`, `ep_next`, `transfers_in_event`, `price_change_percent` |
+| `teams` | `id`, `name`, `short_name`, `strength_overall_home`, `strength_overall_away`, `played`, `win`, `draw`, `loss`, `points`, `position` |
+| `events` (gameweeks) | `id`, `name`, `deadline_time`, `is_previous`, `is_current`, `is_next`, `finished`, `data_checked`, `average_entry_score`, `highest_score`, `most_captained`, `top_element` |
+| `element_types` | `squad_select` (2/5/5/3), `squad_min_play`, `squad_max_play` |
+| `game_settings` | `squad_squadsize` (15), `squad_team_limit` (3 per club), `squad_total_spend` (1000 = £100.0m), `transfers_cap`, `max_extra_free_transfers` |
+
+Several numbers arrive as strings: `form`, `selected_by_percent`, `expected_goals`, `price_change_percent`. Cast them before comparing. The response carried `cache-control: max-age=300`, so it changes at most every five minutes.
+
+### `fixtures/`
+
+Each fixture: `id`, `event` (gameweek), `kickoff_time`, `team_h`, `team_a`, `team_h_score`, `team_a_score`, `team_h_difficulty`, `team_a_difficulty`, `started`, `finished`, `minutes`, `stats`. For a finished match, `stats` lists `goals_scored`, `assists`, `own_goals`, `penalties_saved`, `penalties_missed`, `yellow_cards`, `red_cards`, `saves`, `bonus`, `bps` and `defensive_contribution`, each split into `h` and `a` with `{value, element}` pairs. Difficulty is covered in [FPL fixture difficulty from the API](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/).
+
+### `element-summary/{player_id}/`
+
+`fixtures` (remaining matches, with `difficulty` and `is_home` from that player's side), `history` (one row per match this season: `round`, `opponent_team`, `minutes`, `total_points`, `bps`, `expected_goals`, `value`, `selected`, `transfers_balance`, and more) and `history_past` (one row per earlier season: `season_name`, `start_cost`, `end_cost`, `total_points`, `minutes`).
+
+### `event/{gw}/live/`
+
+`elements` is a list of every player with `id`, `stats` (the same counters as above plus `total_points`, `in_dreamteam` and `played`) and `explain`, which breaks the points down per fixture: `{"identifier": "goals_scored", "points": 10, "value": 2}`. Pair it with a manager's picks to compute their score; see [FPL live gameweek points from the API](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/).
+
+### `entry/{manager_id}/` and its sub-paths
+
+| Endpoint | Key fields |
+|---|---|
+| `entry/{id}/` | `id`, `name` (team name), `started_event`, `summary_overall_points`, `summary_overall_rank`, `summary_event_points`, `current_event`, `last_deadline_value`, `last_deadline_bank`, `leagues` (`classic`, `h2h`, `cup`) |
+| `entry/{id}/history/` | `current` (per gameweek: `points`, `total_points`, `overall_rank`, `bank`, `value`, `event_transfers`, `event_transfers_cost`, `points_on_bench`), `past` (`season_name`, `total_points`, `rank`), `chips` (`name`, `event`, `time`) |
+| `entry/{id}/event/{gw}/picks/` | `picks` (15 rows: `element`, `position`, `multiplier`, `is_captain`, `is_vice_captain`), `active_chip`, `automatic_subs`, `entry_history` |
+| `entry/{id}/transfers/` | `element_in`, `element_in_cost`, `element_out`, `element_out_cost`, `event`, `time` |
+
+How to find a manager ID, and a full history script: [Find your FPL manager ID and pull your team history](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/).
+
+### `leagues-classic/{league_id}/standings/`
+
+`league` (`id`, `name`, ...), `standings` (`page`, `has_next`, `results`: `entry`, `entry_name`, `player_name`, `rank`, `last_rank`, `total`, `event_total`), `new_entries` and `last_updated_data`. Fifty rows per page; add `?page_standings=2` and keep going while `has_next` is `true`. League `314` is the Overall league.
+
+### Small endpoints
+
+- `event-status/` returned `{"status": [{"bonus_added": true, "date": "2026-10-10", "event": 6, "points": "r"}, ...], "leagues": "Updated"}`. Check `bonus_added` and `leagues` before you treat a gameweek's numbers as final.
+- `dream-team/{gw}/` returns `top_player` (`id`, `points`) and `team` (11 rows of `element`, `points`, `position`).
+
+## Errors
+
+| Situation | Status | Body |
+|---|---|---|
+| Unknown manager | 404 | `{"detail":"No Entry matches the given query."}` |
+| Unknown player | 404 | `{"detail":"No Element matches the given query."}` |
+| Picks for a gameweek that hasn't started | 404 | `{"detail":"Not found."}` |
+| Your own team without login | 403 | `{"detail":"Authentication credentials were not provided."}` |
+| `me/` without login | 200 | `{"player":null,"watched":[]}` |
+
+## Rules of the road
+
+- **No browser calls.** The responses I checked (`bootstrap-static/`, `fixtures/`, `entry/{id}/`) carried no `Access-Control-Allow-Origin` header, so a web page can't `fetch()` them. Use a server, a script or a scheduled job.
+- **No published rate limit.** FPL documents none. Cache `bootstrap-static/` (it's 1.7 MB and only changes every five minutes), pause between requests, and back off on errors. My scripts send a descriptive `User-Agent`; the API also answered without one.
+- **The API only shows now.** It doesn't keep yesterday's prices, ownership or price-change progress. Save snapshots if you need history; for past seasons, the community [vaastav/Fantasy-Premier-League](https://github.com/vaastav/Fantasy-Premier-League) archive on GitHub is the usual source.
+- **Prices are in tenths.** `now_cost: 61` is £6.1m, and `squad_total_spend: 1000` is £100.0m.
+
+## Related guides for this API
+
+- [Find your FPL manager ID and pull your team history](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/).
+- [FPL live gameweek points from the API](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/).
+- [FPL fixture difficulty from the API](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/).
+- [FPL API price change data in Python](https://datatooly.xyz/guides/fpl-api-price-change-data-python/), for the official price-change fields.
+
+## Do it without code
+
+The free [FPL query builder](https://datatooly.xyz/fpl-intelligence-tool/) lets you pick a mode (gameweek picks, mini-league intel, manager dashboard, price-change predictor and others), a gameweek and manager IDs, and gives you a ready-to-run input with a fixed example of the output. It's a query builder, not a live tool: because of the missing CORS header, it can't call the FPL API from your browser.
+
+## At scale
+
+The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify calls these endpoints server-side and turns them into ready answers: captain, transfer and differential picks, a wildcard optimizer, mini-league intel, a manager dashboard, live gameweek tracking, a price-change predictor, and past seasons from the vaastav archive. It exports JSON, CSV or Excel and runs on a schedule. It's pay-per-event with no free events. Apify's free monthly credit can cover trial runs.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. Every endpoint above works without either.*
+
+Sources: live responses from `fantasy.premierleague.com/api/` on 2026-10-14. FPL publishes no API documentation.
+
+## Quick answers
+
+### Is there an official Fantasy Premier League API?
+
+There is a public, unauthenticated JSON API at `https://fantasy.premierleague.com/api/` that the FPL website itself uses, but the Premier League publishes no documentation for it. Everything known about it comes from reading its live responses. The base URL with no path returns 404, so start from `bootstrap-static/`.
+
+### Is the FPL API free?
+
+Yes. The public endpoints need no key, no account and no payment. Only endpoints about your own logged-in team, such as `my-team/{id}/`, need authentication; without it they return 403 with `Authentication credentials were not provided.`
+
+### Can I call the FPL API from JavaScript in the browser?
+
+Not directly. The responses carry no `Access-Control-Allow-Origin` header, so the browser blocks a cross-origin `fetch()`. Call the API from a server, a script, a serverless function or a scheduled job, and serve the result to your page.
+
+### How do I build a fantasy platform using FPL data?
+
+Load `bootstrap-static/` once (players, teams, gameweeks) and cache it, read `fixtures/` for the schedule and difficulty, `event/{gw}/live/` for points, and `entry/{id}/...` for managers' teams. Call everything server-side because there is no CORS header, store snapshots yourself (the API only shows the current state), and respect the 300-second cache on `bootstrap-static/`.
+
+### What is league 314 in the FPL API?
+
+League 314 is the Overall league, the global ranking of every FPL manager. `leagues-classic/314/standings/` returned it on 2026-10-14 with 50 managers per page; add `?page_standings=2` for the next page.
+
+## Related guides
+
+- [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/)
+- [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
+- [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
+- [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+
+---
+
+Source: https://datatooly.xyz/guides/fpl-fixture-difficulty-api/
+
+# FPL Fixture Difficulty (FDR) from the API in Python
+
+> Read FPL fixture difficulty from the free API: team_h_difficulty, team_a_difficulty, how they map to team strength, and a Python table of the next 5 gameweeks.
+
+- URL: https://datatooly.xyz/guides/fpl-fixture-difficulty-api/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
+- Run this exact query on Apify: [Get FPL captain and transfer picks with a 3-gameweek fixture lookahead](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-gameweek-captain-transfer-picks?fpr=v77kxu)
+- Tags: python, api, football, datascience
+
+FPL fixture difficulty ratings are in `https://fantasy.premierleague.com/api/fixtures/`: every fixture carries `team_h_difficulty` and `team_a_difficulty` on a 1–5 scale, where higher is harder. Use `fixtures/?future=1` for upcoming matches only, and map team IDs to names with `bootstrap-static/` → `teams`. No key is needed, but there's no CORS header, so call it from a script.
+
+Checked on 22 December 2026: [`fixtures/`](https://fantasy.premierleague.com/api/fixtures/) still carried both fields, and all 380 fixtures still matched the opponent-strength relationship described below.
+
+Below: the fields, what the rating appears to be based on, and a Python script that prints every team's next five fixtures with difficulty, run on 2026-10-14 (2026/27 season, before gameweek 7).
+
+## Where the ratings are
+
+| Endpoint | Field | Point of view |
+|---|---|---|
+| `fixtures/` (add `?future=1` or `?event={gw}`) | `team_h_difficulty`, `team_a_difficulty` | Home side and away side |
+| `element-summary/{player_id}/` → `fixtures` | `difficulty`, `is_home` | The player's team |
+| `bootstrap-static/` → `teams` | `strength_overall_home`, `strength_overall_away` | The ratings the difficulties match (see below) |
+
+A fixture row looks like this (gameweek 7, from the live API):
+
+```json
+{"id": 64, "event": 7, "kickoff_time": "2026-10-17T11:30:00Z", "team_h": 9, "team_a": 6,
+ "team_h_difficulty": 4, "team_a_difficulty": 3, "finished": false, "started": false}
+```
+
+## Next five gameweeks, easiest first
+
+```python
+import requests
+
+API = "https://fantasy.premierleague.com/api/"
+s = requests.Session()
+s.headers["User-Agent"] = "fpl-fdr/1.0 (personal script)"
+
+boot = s.get(API + "bootstrap-static/", timeout=30).json()
+teams = {t["id"]: t["short_name"] for t in boot["teams"]}
+next_gw = next(e["id"] for e in boot["events"] if e["is_next"])
+horizon = range(next_gw, next_gw + 5)                        # the next five gameweeks
+
+fixtures = s.get(API + "fixtures/?future=1", timeout=30).json()
+
+# One row per team: list of (gw, opponent, H/A, difficulty), from that team's point of view.
+runs = {tid: [] for tid in teams}
+for f in fixtures:
+    if f["event"] not in horizon:                            # event is None for unscheduled games
+        continue
+    runs[f["team_h"]].append((f["event"], teams[f["team_a"]], "H", f["team_h_difficulty"]))
+    runs[f["team_a"]].append((f["event"], teams[f["team_h"]], "A", f["team_a_difficulty"]))
+
+table = []
+for tid, games in runs.items():
+    games.sort()
+    total = sum(g[3] for g in games)
+    # Blank gameweeks lower the sum, so rank on the average and show the game count.
+    table.append((total / len(games) if games else 99, len(games), teams[tid],
+                  "  ".join(f"{opp}({ha}){d}" for _, opp, ha, d in games)))
+
+print(f"Fixture difficulty, GW{horizon.start}-GW{horizon.stop - 1} (easiest first)")
+for avg, n, team, run in sorted(table):
+    print(f"{team:<4} avg {avg:.1f} over {n}: {run}")
+
+unscheduled = sum(1 for f in fixtures if f["event"] is None)
+print(f"\nunscheduled future fixtures (event is null): {unscheduled}")
+```
+
+Output on 2026-10-14:
+
+```text
+Fixture difficulty, GW7-GW11 (easiest first)
+COV  avg 2.6 over 5: TOT(A)3  FUL(H)2  SUN(H)3  EVE(A)3  CRY(H)2
+MCI  avg 2.6 over 5: IPS(H)2  AVL(A)3  BHA(H)3  NFO(A)3  FUL(H)2
+TOT  avg 2.6 over 5: COV(H)2  CHE(A)4  CRY(H)2  LEE(A)3  IPS(H)2
+ARS  avg 3.0 over 5: NFO(A)3  EVE(H)3  LIV(A)4  HUL(H)2  NEW(A)3
+BOU  avg 3.0 over 5: SUN(H)3  MUN(A)4  LEE(H)3  IPS(A)2  NFO(H)3
+CHE  avg 3.0 over 5: EVE(A)3  TOT(H)2  MUN(H)4  SUN(A)3  LEE(H)3
+FUL  avg 3.0 over 5: HUL(H)2  COV(A)2  AVL(A)3  NEW(H)3  MCI(A)5
+SUN  avg 3.0 over 5: BOU(A)3  LEE(H)3  COV(A)2  CHE(H)4  AVL(A)3
+AVL  avg 3.2 over 5: NEW(A)3  MCI(H)4  FUL(H)2  MUN(A)4  SUN(H)3
+BHA  avg 3.2 over 5: CRY(H)2  LIV(A)4  MCI(A)5  BRE(H)3  HUL(A)2
+BRE  avg 3.2 over 5: LIV(H)4  HUL(A)2  NFO(H)3  BHA(A)4  EVE(H)3
+CRY  avg 3.2 over 5: BHA(A)4  NEW(H)3  TOT(A)3  LIV(H)4  COV(A)2
+HUL  avg 3.2 over 5: FUL(A)3  BRE(H)3  IPS(H)2  ARS(A)5  BHA(H)3
+IPS  avg 3.2 over 5: MCI(A)5  NFO(H)3  HUL(A)2  BOU(H)3  TOT(A)3
+LEE  avg 3.2 over 5: MUN(H)4  SUN(A)3  BOU(A)3  TOT(H)2  CHE(A)4
+NEW  avg 3.2 over 5: AVL(H)3  CRY(A)3  EVE(H)3  FUL(A)3  ARS(H)4
+NFO  avg 3.2 over 5: ARS(H)4  IPS(A)2  BRE(A)3  MCI(H)4  BOU(A)3
+EVE  avg 3.4 over 5: CHE(H)4  ARS(A)5  NEW(A)3  COV(H)2  BRE(A)3
+LIV  avg 3.4 over 5: BRE(A)3  BHA(H)3  ARS(H)4  CRY(A)3  MUN(H)4
+MUN  avg 3.4 over 5: LEE(A)3  BOU(H)3  CHE(A)4  AVL(H)3  LIV(A)4
+
+unscheduled future fixtures (event is null): 0
+```
+
+As a cross-check, `element-summary/101/` (a Chelsea player) listed EVE (A) 3, TOT (H) 2, MUN (H) 4, SUN (A) 3 and LEE (H) 3 for gameweeks 7 to 11, the same as the CHE row.
+
+## What the rating is based on
+
+FPL doesn't document the formula. The data shows a simple relationship, at least in 2026/27:
+
+```python
+from collections import Counter
+
+import requests
+
+API = "https://fantasy.premierleague.com/api/"
+h = {"User-Agent": "fpl-fdr/1.0 (personal script)"}
+teams = {t["id"]: t for t in requests.get(API + "bootstrap-static/", headers=h, timeout=30).json()["teams"]}
+fixtures = requests.get(API + "fixtures/", headers=h, timeout=30).json()
+
+print("difficulty values:", sorted(Counter(
+    d for f in fixtures for d in (f["team_h_difficulty"], f["team_a_difficulty"])).items()))
+print("home side's difficulty == away team's strength_overall_home:",
+      sum(f["team_h_difficulty"] == teams[f["team_a"]]["strength_overall_home"] for f in fixtures), "of", len(fixtures))
+print("away side's difficulty == home team's strength_overall_away:",
+      sum(f["team_a_difficulty"] == teams[f["team_h"]]["strength_overall_away"] for f in fixtures), "of", len(fixtures))
+ars = next(t for t in teams.values() if t["short_name"] == "ARS")
+print("ARS:", {k: ars[k] for k in ("strength", "strength_overall_home", "strength_overall_away",
+                                   "strength_attack_home", "strength_defence_away")})
+```
+
+```text
+difficulty values: [(2, 171), (3, 380), (4, 171), (5, 38)]
+home side's difficulty == away team's strength_overall_home: 380 of 380
+away side's difficulty == home team's strength_overall_away: 380 of 380
+ARS: {'strength': None, 'strength_overall_home': 4, 'strength_overall_away': 5, 'strength_attack_home': 0, 'strength_defence_away': 0}
+```
+
+What that means:
+
+- **Each team has two ratings, and they describe the team as an opponent.** Arsenal's `strength_overall_home` is 4 and `strength_overall_away` is 5. Hosting Arsenal is rated 4; visiting Arsenal is rated 5. The field names read as if they described Arsenal's own home and away strength, but the fixtures say otherwise.
+- **The rating doesn't change with form within a fixture list.** It's a lookup per opponent and venue, so two teams playing the same opponent at the same venue get the same number. FPL may update the ratings during a season, so re-read `fixtures/` rather than caching it for months.
+- **This season uses 2 to 5.** No fixture was rated 1 on 2026-10-14.
+- **Some team fields are empty.** `strength` was `null` and the `strength_attack_*` / `strength_defence_*` fields were 0 for every team, so build nothing on them this season.
+
+## Pitfalls
+
+- **Blank and double gameweeks.** A team with no match in a gameweek contributes nothing to the sum, which makes its run look easier. The script averages over games played and shows the count. A double gameweek adds a sixth fixture to the five-week window; that's two chances to score, not a harder run.
+- **`event: null`.** Postponed or unscheduled fixtures have no gameweek. The script skips them and counts them at the end.
+- **Difficulty isn't attack and defence.** A defender cares about the opponent's attack, a forward about its defence. FPL's single number blends both. For something sharper, combine fixtures with expected goals from `element-summary` history or another source.
+- **No CORS.** Server-side only.
+
+## Related guides for this API
+
+- [FPL API endpoints: complete reference](https://datatooly.xyz/guides/fpl-api-endpoints-reference/).
+- [FPL live gameweek points from the API](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/).
+- [Find your FPL manager ID and pull your team history](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/).
+- [FPL API price change data in Python](https://datatooly.xyz/guides/fpl-api-price-change-data-python/).
+
+## Do it without code
+
+The free [FPL query builder](https://datatooly.xyz/fpl-intelligence-tool/) builds a ready-to-run input for the gameweek-picks mode, which weighs upcoming fixtures, and shows a fixed example of the output shape. It doesn't fetch live FPL data in your browser.
+
+## At scale
+
+The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify uses these difficulty ratings in its `gameweek_picks` mode, with a configurable fixture look-ahead (`picksFixtureLookahead`), to rank captain, transfer-in, differential and sell candidates. It also runs a wildcard optimizer and mini-league and live-gameweek modes, and exports JSON, CSV or Excel. It's pay-per-event with no free events. Apify's free monthly credit can cover trial runs.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The scripts above need neither.*
+
+Sources: live responses from `fantasy.premierleague.com/api/` on 2026-10-14. FPL publishes no API documentation or difficulty formula.
+
+## Quick answers
+
+### Where is fixture difficulty in the FPL API?
+
+In `https://fantasy.premierleague.com/api/fixtures/`. Each fixture has `team_h_difficulty` (how hard the match is for the home team) and `team_a_difficulty` (for the away team), on FPL's 1 to 5 scale. `element-summary/{player_id}/` repeats it from one player's side as `difficulty`, alongside `is_home`.
+
+### How is FPL fixture difficulty calculated?
+
+FPL doesn't publish a formula. In the 2026/27 data, every fixture's difficulty equalled the opponent's `strength_overall_home` (when you play at home) or `strength_overall_away` (when you play away) from `bootstrap-static/` → `teams`: 380 of 380 fixtures for both sides on 2026-10-14. So it's a fixed rating per opponent and venue, not a model of form.
+
+### How do I get only upcoming FPL fixtures?
+
+Call `fixtures/?future=1`; on 2026-10-14 it returned the 320 fixtures not yet played. Use `fixtures/?event=7` for one gameweek. A fixture with `event: null` hasn't been given a gameweek yet.
+
+## Related guides
+
+- [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/)
+- [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
+- [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
+- [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+
+---
+
+Source: https://datatooly.xyz/guides/fpl-api-price-change-data-python/
+
+# FPL API Price Change Data in Python: The Official 2026/27 Fields
+
+> Read FPL's own price-change predictions from the free bootstrap-static API in Python: price_change_percent, projections, likelihood, and the ±100 rule.
+
+- URL: https://datatooly.xyz/guides/fpl-api-price-change-data-python/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-09-29
+- Updated: 2026-12-22
+- Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
+- Run this exact query on Apify: [Predict tonight's FPL price risers and fallers](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-price-change-risers-fallers-tonight?fpr=v77kxu)
+- Another example on Apify: [Track high-confidence FPL price rises only](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-high-confidence-price-rises?fpr=v77kxu)
+- Tags: python, api, football, datascience
+
+Since 2026/27, the free Fantasy Premier League API includes its own price-change predictions. Each player in `bootstrap-static` carries `price_change_percent` (progress toward a rise or fall) and `price_change_projections` (projected progress at the next three updates, with a -5 to +5 likelihood). No API key is needed. A projection past ±100 means FPL expects a price move at the next update.
+
+Most FPL price-change tutorials still teach the old approach: estimate a player's "net transfer rate" and compare it to thresholds the community reverse-engineered. You no longer have to guess. The numbers the official Price Change Predictor page shows come from the same JSON feed you can already fetch.
+
+## Where the data lives, and its limits
+
+Everything is in one request: [`https://fantasy.premierleague.com/api/bootstrap-static/`](https://fantasy.premierleague.com/api/bootstrap-static/). It returns every player (`elements`), all 20 teams, the 38 gameweeks (`events`), and game settings. When I fetched it on 29 September 2026 it held 667 players, and every one of them carried these five fields:
+
+- `price_change_percent`
+- `price_change_hourly_rate`
+- `price_change_projections`
+- `price_change_locked_until`
+- `price_change_calibrating`
+
+Checked on 22 December 2026: all 686 players in the response carried these five fields.
+
+Know the limits before you build on it:
+
+- **FPL does not document these fields.** The Premier League's announcement explains the tool in plain English: "Anything over 100 per cent will indicate that the player is expected to surpass the threshold for an increase or decrease." Changes happen at 00:00 UK time, the predictor page refreshes every 15 minutes, and a player can move by up to £0.3m in a gameweek. Everything else about the field shapes comes from reading the live JSON.
+- **It is a guide, not a guarantee.** The Premier League says so directly: late selling can pull a player back under the threshold before midnight.
+- **Your browser can't call it directly.** The response has no `Access-Control-Allow-Origin` header, so client-side `fetch()` is blocked by CORS. Call it from a script, a server, or a scheduled job.
+- **It only shows today.** The API has no endpoint for yesterday's progress. If you want history (for example, to check how accurate the projections are), you have to save it yourself every day.
+
+## Runnable Python: tonight's projected risers and fallers
+
+This script needs `requests` and `pandas`. It lists every player projected at or past ±100 at the next update, and it appends a dated snapshot of all players to a CSV ledger.
+
+```python
+import os
+from datetime import datetime, timezone
+
+import pandas as pd
+import requests
+
+URL = "https://fantasy.premierleague.com/api/bootstrap-static/"
+
+boot = requests.get(URL, headers={"User-Agent": "fpl-price-log/1.0"}, timeout=30).json()
+teams = {t["id"]: t["short_name"] for t in boot["teams"]}
+positions = {p["id"]: p["singular_name_short"] for p in boot["element_types"]}
+
+
+def projection(el, offset):
+    """projected_percent for a given offset (0 = next update), as a float."""
+    for p in el.get("price_change_projections") or []:
+        if p["offset"] == offset:
+            return float(p["projected_percent"]), p["likelihood"]
+    return None, None
+
+
+rows = []
+for el in boot["elements"]:
+    next_pct, next_lik = projection(el, 0)
+    rows.append({
+        "id": el["id"],
+        "player": el["web_name"],
+        "team": teams[el["team"]],
+        "pos": positions[el["element_type"]],
+        "price": el["now_cost"] / 10,                         # now_cost is in tenths of £m
+        "owned_pct": float(el["selected_by_percent"]),        # a string in the JSON
+        "progress_pct": float(el["price_change_percent"]),    # also a string
+        "next_update_pct": next_pct,
+        "likelihood": next_lik,                               # integer, -5 .. +5
+        "locked_until": el["price_change_locked_until"],
+        "calibrating": el["price_change_calibrating"],
+        "net_transfers_gw": el["transfers_in_event"] - el["transfers_out_event"],
+    })
+
+df = pd.DataFrame(rows)
+risers = df[df.next_update_pct >= 100].sort_values("next_update_pct", ascending=False)
+fallers = df[df.next_update_pct <= -100].sort_values("next_update_pct")
+
+cols = ["player", "team", "pos", "price", "progress_pct", "next_update_pct", "likelihood"]
+print("Projected to RISE at the next update:\n", risers[cols].to_string(index=False))
+print("\nProjected to FALL at the next update:\n", fallers[cols].to_string(index=False))
+
+# The API only ever shows *today*. Append a dated snapshot so you can score
+# yesterday's projections against today's prices later.
+df.insert(0, "snapshot_utc", datetime.now(timezone.utc).isoformat(timespec="seconds"))
+ledger = "fpl_price_ledger.csv"
+df.to_csv(ledger, mode="a", index=False, header=not os.path.exists(ledger))
+```
+
+I ran this against the live API on 29 September 2026. It returned one projected faller and no risers, and it wrote 667 rows to the ledger. On a quiet day, empty tables are normal.
+
+Schedule the script to run once a day, after the midnight update. Within a week the ledger lets you answer the question that matters: when FPL projected ≥100, did the price actually move? You can check this by comparing `now_cost` between consecutive snapshots.
+
+## Field reference
+
+| Field | Type in JSON | What it holds |
+|---|---|---|
+| `price_change_percent` | string, e.g. `"98.0"` | Current progress toward a change. Positive values point toward a rise, negative toward a fall. |
+| `price_change_projections` | array of 3 objects | `{offset, projected_percent, likelihood}` for offsets 0, 1 and 2. From the live values, these appear to be the next three nightly updates. `projected_percent` is a string. |
+| `likelihood` (inside projections) | integer, -5 to +5 | A banded confidence. In my snapshot, ±5 matched projections past ±100 and ±4 matched values just short of the line. |
+| `price_change_hourly_rate` | number | How fast the counter is moving. The units aren't documented. I wouldn't build on it. |
+| `price_change_locked_until` | ISO timestamp or `null` | Set for only a handful of players (8 of 667 in my snapshot). The name suggests that player's price can't change before that time. |
+| `price_change_calibrating` | boolean | `true` while FPL is still calibrating a player. Don't trust projections while it's true. |
+| `now_cost` | integer | Price in tenths of £m (`61` = £6.1m). |
+| `cost_change_event` / `cost_change_start` | integer | How much the price has changed this gameweek and since the season started, in tenths. Use these to confirm that a projected change actually happened. |
+
+## Pitfalls that will bite you
+
+1. **Some numbers arrive as strings.** `price_change_percent`, `projected_percent`, `selected_by_percent`, `form` and `expected_goals` are all JSON strings. If you compare `"98.0" >= 100` in JavaScript, you get string coercion instead of a numeric comparison. Cast every one of them.
+2. **"UK midnight" isn't a fixed UTC time.** It is 23:00 UTC during British Summer Time and 00:00 UTC in winter. If you schedule in UTC, pick a time that is safely after both, such as 01:30 UTC.
+3. **Reaching 100 doesn't guarantee a change.** A projection of 100.3 two nights out (`offset: 2`) can still fall back if managers stop buying. Treat `offset: 0` as the actionable number.
+4. **Early in the season the feed isn't ready.** The Premier League says the predicted-progress figure appears only after a calibration period of at least one gameweek. Check `price_change_calibrating` before you act on any projection.
+5. **Responses are cached.** The endpoint returned `cache-control: max-age=300` when I tested it, so polling faster than every five minutes gives you the same data.
+6. **Snapshots can't be backfilled.** If your job misses a day, that day is gone.
+
+## The old way still has a use
+
+Before this feed existed, predictors divided net transfers by ownership and compared the result to community-derived thresholds. That approach is still useful as a cross-check: `net_transfers_gw` is already in the script above. Keep in mind that the thresholds are approximations, not FPL's formula.
+
+## Do it without code
+
+If you want an FPL query without writing Python, the free [FPL query builder](https://datatooly.xyz/fpl-intelligence-tool/) lets you pick a mode (gameweek picks, mini-league intel, manager dashboard, price-change predictor) and a gameweek. It then generates a ready-to-run input and shows a fixed example of the output shape. It is a query builder: it does not fetch live FPL data in your browser, because of the CORS restriction described above.
+
+## At scale
+
+The [FPL Intelligence actor on Apify](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) runs these calls server-side on a schedule, with no CORS problems and no cron job to maintain. It covers captain and transfer picks, a wildcard optimizer, mini-league differentials, manager dashboards, live gameweek tracking, and historical seasons from the community vaastav archive. One thing to know: its `price_change_predictor` mode uses the net-transfer heuristic, not the official fields in this guide, so treat it as a second opinion next to FPL's own projection. Pricing is pay-per-event with no free events: every event is charged from the first one. Apify's free monthly credit can cover trial runs.
+
+*Disclosure: I built the query builder and the actor. The Python above works on its own without either of them.*
+
+## FAQ
+
+### Does the FPL API have official price change predictions?
+
+Yes, since the 2026/27 season. Each player in `bootstrap-static` has `price_change_percent` and a three-entry `price_change_projections` array. FPL doesn't document the fields, but they back the official Price Change Predictor, and the Premier League's explanation says values over 100% signal an expected change.
+
+### What does 100% mean in FPL price changes?
+
+The Premier League says anything over 100% indicates the player is expected to cross the rise or fall threshold at the next update, which happens at 00:00 UK time. Negative values work the same way for falls. It is not a guarantee: late transfers can pull the number back.
+
+### Do I need an API key or login?
+
+No. `bootstrap-static` is public and unauthenticated. You do need to call it from a script or server rather than browser JavaScript, because the response has no CORS header.
+
+### Can I get historical FPL price change progress?
+
+Not from the API. It reports only the current state. Save a snapshot on a schedule, as the script's ledger does. For past seasons' prices, weekly per-player data (including `value`) exists in the community [vaastav/Fantasy-Premier-League](https://github.com/vaastav/Fantasy-Premier-League) archive on GitHub.
+
+### Why are all the price change fields zero or calibrating?
+
+Early in a season FPL needs a calibration period of at least one gameweek before it shows predicted progress. Check `price_change_calibrating` and wait for it to turn false before trusting projections.
+
+## Quick answers
+
+### What are the main FPL API endpoints?
+
+All sit under `https://fantasy.premierleague.com/api/`: `bootstrap-static/` (players, teams, gameweeks), `fixtures/` (add `?event={gw}` for one gameweek), `element-summary/{player_id}/` (a player's fixtures and history), `event/{gw}/live/` (live player stats), `entry/{manager_id}/` (manager profile), `entry/{manager_id}/history/`, `entry/{manager_id}/event/{gw}/picks/` (a squad), `entry/{manager_id}/transfers/`, `leagues-classic/{league_id}/standings/`, `event-status/` and `dream-team/{gw}/`. Each returned HTTP 200 on 2026-10-14. They are undocumented and send no CORS header, so call them server-side.
+
+## Related guides
+
+- [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
+- [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
+- [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
+- [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+
+---
+
+Source: https://datatooly.xyz/guides/fpl-live-gameweek-points-api/
+
+# FPL Live Gameweek Points from the API: Picks Math
+
+> Compute any FPL team's gameweek score from event/{gw}/live and picks: multipliers, captaincy, chips, hits and auto-subs. Python checked against 300 teams.
+
+- URL: https://datatooly.xyz/guides/fpl-live-gameweek-points-api/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
+- Run this exact query on Apify: [Get a live FPL gameweek points snapshot](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-live-gameweek-points-snapshot?fpr=v77kxu)
+- Another example on Apify: [Poll live FPL points throughout a gameweek](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-live-tracker-poll-during-gameweek?fpr=v77kxu)
+- Tags: python, api, football, datascience
+
+A Fantasy Premier League team's gameweek score is each picked player's `total_points` from `https://fantasy.premierleague.com/api/event/{gw}/live/`, multiplied by the pick's `multiplier` from `entry/{manager_id}/event/{gw}/picks/`, summed, minus `event_transfers_cost`. Multipliers are 0 for the bench, 1 for starters, 2 for the captain and 3 for a triple captain. Auto-subs and vice-captaincy change them.
+
+The Python below rebuilds the score from those two endpoints, including automatic substitutions and the captain falling back to the vice-captain. I checked it against FPL's own numbers for 300 team-gameweeks on 2026-10-14 (gameweeks 4 to 6 of 2026/27, 100 managers from four depths of the Overall league): all 300 matched, including 91 automatic substitutions.
+
+## The two endpoints
+
+**`event/{gw}/live/`** returns `elements`, one row per player:
+
+| Field | Meaning |
+|---|---|
+| `id` | Player ID (matches `bootstrap-static/` → `elements[].id`) |
+| `stats.total_points` | Points this gameweek so far |
+| `stats.minutes`, `goals_scored`, `assists`, `clean_sheets`, `bonus`, `bps`, `saves`, `defensive_contribution`, `expected_goals`... | The counters behind the points |
+| `explain` | Points broken down per fixture, e.g. `{"identifier": "goals_scored", "points": 10, "value": 2}` |
+
+**`entry/{manager_id}/event/{gw}/picks/`** returns:
+
+| Field | Meaning |
+|---|---|
+| `picks` | 15 rows: `element`, `position` (1–11 starters, 12–15 bench in priority order), `multiplier`, `is_captain`, `is_vice_captain`, `element_type` |
+| `active_chip` | `null`, `bboost`, `3xc`, `freehit` or `wildcard` |
+| `automatic_subs` | `[{element_in, element_out, event}]` once FPL has processed them |
+| `entry_history` | `points` (before the hit), `event_transfers_cost`, `total_points`, `points_on_bench`, `rank`, `overall_rank`, `bank`, `value` |
+
+For a gameweek that hasn't started, `event/{gw}/live/` returns `{"elements":[]}` and the picks endpoint returns 404 `{"detail":"Not found."}`.
+
+## The simple version: after a gameweek
+
+Once a gameweek is over, FPL has already applied auto-subs and captaincy to the picks, so the sum is direct:
+
+```text
+score = sum(live[p.element].total_points * p.multiplier for p in picks) - event_transfers_cost
+```
+
+For manager 895045 in gameweek 6 that gives 77, and `entry_history.points` is 77. `points_on_bench` (6) is the sum for the four `multiplier: 0` players.
+
+## The full version: projecting the rules yourself
+
+During a gameweek you want the score as it stands, with the substitutions that will happen. This script works from the lineup set at the deadline. For a finished gameweek it first swaps FPL's processed auto-subs back out, which is what makes it testable against FPL's numbers.
+
+```python
+import sys
+import time
+
+import requests
+
+API = "https://fantasy.premierleague.com/api/"
+s = requests.Session()
+s.headers["User-Agent"] = "fpl-live-points/1.0 (personal script)"
+
+
+def get(path, attempts=4):
+    for i in range(attempts):
+        r = s.get(API + path, timeout=30)
+        if r.status_code == 200:
+            return r.json()
+        if r.status_code == 404:
+            raise LookupError(f"{path}: {r.json().get('detail')}")
+        time.sleep(2 ** i)  # 429 / 5xx: back off 1, 2, 4 s
+    r.raise_for_status()
+
+
+boot = get("bootstrap-static/")
+PLAYER = {p["id"]: p for p in boot["elements"]}
+MIN_PLAY = {t["id"]: t["squad_min_play"] for t in boot["element_types"]}  # 1 GKP, 3 DEF, 2 MID, 1 FWD
+MAX_PLAY = {t["id"]: t["squad_max_play"] for t in boot["element_types"]}
+
+
+def deadline_lineup(picks, auto_subs):
+    """After a gameweek, FPL's picks already have the auto-subs swapped in.
+    Swap them back to get the 15 players in the order the manager set."""
+    by_el = {p["element"]: dict(p) for p in picks}
+    for sub in auto_subs:
+        a, b = by_el[sub["element_in"]], by_el[sub["element_out"]]
+        a["position"], b["position"] = b["position"], a["position"]
+    return sorted(by_el.values(), key=lambda p: p["position"])
+
+
+def gameweek_points(manager_id, gw):
+    live = {e["id"]: e["stats"] for e in get(f"event/{gw}/live/")["elements"]}
+    fixtures = get(f"fixtures/?event={gw}")
+    picks = get(f"entry/{manager_id}/event/{gw}/picks/")
+    chip = picks["active_chip"]
+
+    # A player "didn't play" only once all of their team's matches this gameweek are over.
+    done = {}
+    for f in fixtures:
+        for team in (f["team_h"], f["team_a"]):
+            done[team] = done.get(team, True) and f["finished_provisional"]
+    mins = lambda el: live.get(el, {}).get("minutes", 0)
+    gw_over = all(f["finished_provisional"] for f in fixtures)  # also covers teams with no match (blank)
+    out_for_good = lambda el: mins(el) == 0 and done.get(PLAYER[el]["team"], gw_over)
+    pos = lambda el: PLAYER[el]["element_type"]
+
+    order = deadline_lineup(picks["picks"], picks["automatic_subs"])
+    xi = [p["element"] for p in order[:11]]
+    bench = [p["element"] for p in order[11:]]
+
+    subs = []
+    if chip != "bboost":
+        for out in list(xi):
+            if not out_for_good(out):
+                continue
+            for cand in bench:  # bench order = substitution priority
+                if mins(cand) == 0 or (pos(out) == 1) != (pos(cand) == 1):
+                    continue
+                trial = [cand if e == out else e for e in xi]
+                counts = {t: sum(pos(e) == t for e in trial) for t in MIN_PLAY}
+                if all(MIN_PLAY[t] <= counts[t] <= MAX_PLAY[t] for t in MIN_PLAY):
+                    xi = trial
+                    bench.remove(cand)
+                    subs.append((cand, out))
+                    break
+
+    mult = {el: 1 for el in xi + (bench if chip == "bboost" else [])}
+    cap = next(p["element"] for p in order if p["is_captain"])
+    vice = next(p["element"] for p in order if p["is_vice_captain"])
+    armband = cap if not out_for_good(cap) else vice if not out_for_good(vice) else None
+    if armband in mult:
+        mult[armband] = 3 if chip == "3xc" else 2
+
+    gross = sum(live.get(el, {}).get("total_points", 0) * m for el, m in mult.items())
+    hit = picks["entry_history"]["event_transfers_cost"]
+    return {"chip": chip, "subs": subs, "mult": mult, "live": live, "gross": gross,
+            "hit": hit, "net": gross - hit, "fpl_points": picks["entry_history"]["points"]}
+
+
+if __name__ == "__main__":
+    manager_id, gw = int(sys.argv[1]), int(sys.argv[2])
+    r = gameweek_points(manager_id, gw)
+    for el, m in r["mult"].items():
+        tag = {2: " (C)", 3: " (TC)"}.get(m, "")
+        print(f"  {PLAYER[el]['web_name']:<14} {r['live'][el]['total_points']:>3} x{m}{tag}")
+    for cand, out in r["subs"]:
+        print(f"  auto-sub: {PLAYER[cand]['web_name']} in for {PLAYER[out]['web_name']}")
+    print(f"chip={r['chip']}  gross={r['gross']}  hit=-{r['hit']}  net={r['net']}  "
+          f"(FPL's own gameweek points: {r['fpl_points']})")
+```
+
+`python fpl_live_points.py 895045 6` (the Overall league leader on 2026-10-14):
+
+```text
+  Raya             3 x1
+  Gabriel          2 x1
+  De Cuyper       15 x1
+  Hall             0 x1
+  O'Shea          11 x1
+  Rogers           9 x1
+  Palmer           8 x2 (C)
+  Schade           1 x1
+  João Pedro      12 x1
+  Haaland          6 x1
+  Wissa            2 x1
+  auto-sub: O'Shea in for Szoboszlai
+chip=None  gross=77  hit=-0  net=77  (FPL's own gameweek points: 77)
+```
+
+Szoboszlai started but played 0 minutes, so the first eligible bench player, O'Shea (11 points), came in. Two more cases from the same run:
+
+```text
+$ python fpl_live_points.py 895045 3 | tail -1
+chip=3xc  gross=90  hit=-0  net=90  (FPL's own gameweek points: 90)
+$ python fpl_live_points.py 2098553 6 | tail -1
+chip=None  gross=100  hit=-4  net=96  (FPL's own gameweek points: 100)
+```
+
+The second shows that `entry_history.points` is the score before the hit: that manager's `total_points` went from 409 to 505, which is 100 − 4 added.
+
+## The rules the script applies
+
+| Rule | In the code |
+|---|---|
+| A starter who plays 0 minutes, once their team's matches are over, is replaced by the first bench player who played | `out_for_good`, bench loop in position order |
+| Goalkeepers only swap with goalkeepers | `(pos(out) == 1) != (pos(cand) == 1)` |
+| The XI must stay a legal formation: at least 1 GK, 3 DEF, 2 MID, 1 FWD | `squad_min_play` / `squad_max_play` from `bootstrap-static/` → `element_types` |
+| If the captain doesn't play, the vice-captain's points are doubled; if neither plays, nobody's are | `armband` |
+| Triple Captain triples instead of doubles | `3 if chip == "3xc"` |
+| Bench Boost counts all 15 players and makes no substitutions | `chip != "bboost"` |
+| Transfer hits are taken off the total | `event_transfers_cost` |
+
+The Premier League describes the vice-captain rule in its [postponements explainer](https://www.premierleague.com/news/1609337). The formation limits come from the API's own `element_types`.
+
+**One known difference.** When two starters are both replaced, the script can pair them with the bench players differently than FPL records in `automatic_subs`. The same players end up in the XI, so the score is the same. That happened once in the 300 checks. In one Bench Boost gameweek FPL also recorded an entry in `automatic_subs` (the script records none); with all 15 players counting, the score was the same either way. The other 298 matched FPL's substitutions exactly.
+
+## Using it during a live gameweek
+
+All 300 checks were on finished gameweeks. On 2026-10-14 no gameweek was in progress (gameweek 7's deadline is 2026-10-17 10:00 UTC), so the live behaviour below is how the code is designed to work, not something I tested:
+
+- A starter whose match hasn't kicked off isn't substituted yet, because `out_for_good` waits for `finished_provisional` on all of that team's fixtures.
+- A bench player whose match hasn't started can't come on yet (`mins(cand) == 0`), so the projection can change as matches finish.
+- `total_points` changes during matches. Bonus points are added later: check `event-status/` for `"bonus_added": true` on each day before treating a score as final.
+- `event/{gw}/live/` has no published cache rule. Polling it every minute or two is plenty; matches don't change faster than that.
+
+## Pitfalls
+
+- **Points before the hit.** Compare like with like: `entry_history.points` against `gross`, `net` against FPL's displayed net score.
+- **Free Hit and Wildcard don't change the maths.** They change the squad, and the picks endpoint already returns the squad used that gameweek.
+- **Double gameweeks.** A player with two fixtures has one `total_points` covering both. `explain` lists them per fixture.
+- **No CORS.** The API can't be called from browser JavaScript; run this as a script or on a server.
+
+## Related guides for this API
+
+- [FPL API endpoints: complete reference](https://datatooly.xyz/guides/fpl-api-endpoints-reference/).
+- [Find your FPL manager ID and pull your team history](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/).
+- [FPL fixture difficulty from the API](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/).
+- [FPL API price change data in Python](https://datatooly.xyz/guides/fpl-api-price-change-data-python/).
+
+## Do it without code
+
+The free [FPL query builder](https://datatooly.xyz/fpl-intelligence-tool/) builds a ready-to-run input for gameweek picks, mini-league intel, manager dashboards and more, and shows a fixed example of the output shape. It doesn't fetch live points in your browser; the API blocks that.
+
+## At scale
+
+The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify has a `live_tracker` mode that takes a gameweek plus manager or league IDs and returns live points per manager and live standings per league, as a single snapshot or refreshed on an interval. Other modes cover captain and transfer picks, a wildcard optimizer, mini-league intel and manager dashboards. It exports JSON, CSV or Excel. It's pay-per-event with no free events. Apify's free monthly credit can cover trial runs.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The script above needs neither.*
+
+Sources: live responses from `fantasy.premierleague.com/api/` on 2026-10-14 (FPL publishes no API documentation), and the Premier League's article [How postponements affect FPL managers](https://www.premierleague.com/news/1609337).
+
+## Quick answers
+
+### How do I get live FPL points from the API?
+
+Fetch `https://fantasy.premierleague.com/api/event/{gw}/live/` for every player's `stats.total_points` that gameweek, then `entry/{manager_id}/event/{gw}/picks/` for the manager's 15 picks. Multiply each player's points by the pick's `multiplier` (0 bench, 1 starter, 2 captain, 3 triple captain), add them up, and subtract `entry_history.event_transfers_cost`.
+
+### What does multiplier mean in the FPL picks endpoint?
+
+It's how many times the player's points count: 0 on the bench, 1 in the starting XI, 2 for the captain and 3 for a triple captain. With Bench Boost active, bench players get 1. After a gameweek, multipliers already reflect auto-subs and a vice-captain taking over.
+
+### Does FPL entry_history points include the transfer hit?
+
+No. `entry_history.points` is the gameweek score before the hit, and `event_transfers_cost` is the deduction. For one manager in GW6 of 2026/27, `points` was 100, the cost was 4, and `total_points` rose from 409 to 505.
+
+### What does event/{gw}/live return for a gameweek that hasn't started?
+
+`{"elements":[]}`, an empty list, with HTTP 200. The picks endpoint for that gameweek returned 404 with `{"detail":"Not found."}` (tested on gameweek 7, three days before its deadline).
+
+## Related guides
+
+- [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/)
+- [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
+- [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
+- [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+
+---
+
+Source: https://datatooly.xyz/guides/fpl-manager-id-team-history-api/
+
+# Find Your FPL Manager ID and Pull Your Team History
+
+> Where to find your Fantasy Premier League manager (team) ID, then pull every gameweek, chip, transfer and past season for it from the free FPL API in Python.
+
+- URL: https://datatooly.xyz/guides/fpl-manager-id-team-history-api/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
+- Run this exact query on Apify: [Build an FPL manager season dashboard](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-manager-season-dashboard?fpr=v77kxu)
+- Another example on Apify: [Compare your FPL team to your mini-league rivals](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-mini-league-you-vs-the-field?fpr=v77kxu)
+- Tags: python, api, football, datascience
+
+Your FPL manager ID is the number after `/entry/` in the address bar when you open the Points tab on the Fantasy Premier League website, for example `/entry/1234567/event/6`. With it, `https://fantasy.premierleague.com/api/entry/{id}/history/` returns your points, rank, bank and team value for every gameweek, the chips you've used and your past seasons. No login or key is needed.
+
+This guide shows where the ID is, how to find someone else's, and a Python script that pulls a whole season's history, run against the live API on 2026-10-14 (2026/27 season, after gameweek 6).
+
+Checked on 22 December 2026: [`entry/1/history/`](https://fantasy.premierleague.com/api/entry/1/history/) and the Overall league standings still returned HTTP 200 without a login.
+
+## Where to find the ID
+
+| Where | What to look for |
+|---|---|
+| Points tab, on the website | The URL reads `.../entry/{manager_id}/event/{gw}` |
+| A league table, through the API | Each standings row's `entry` field (see below) |
+| The My Team page | Not here: its URL has no ID |
+
+Don't mix it up with a **league ID**, which appears in `/leagues/{league_id}/standings/c` URLs and goes into `leagues-classic/{league_id}/standings/`.
+
+### Someone else's ID
+
+There is no "search by name" endpoint. Find them in a league you share instead:
+
+```python
+import requests
+
+r = requests.get("https://fantasy.premierleague.com/api/leagues-classic/314/standings/",
+                 headers={"User-Agent": "fpl-history/1.0"}, timeout=30).json()
+for row in r["standings"]["results"][:3]:
+    print(row["rank"], row["entry"], row["total"])
+```
+
+```text
+1 895045 545
+2 4182037 532
+3 6313482 531
+```
+
+That was the top of the Overall league on 2026-10-14: rank, manager ID, total points. Each row has `entry` (the manager ID), `entry_name` (team name), `player_name`, `rank` and `total`. Swap `314` (the Overall league) for your mini-league's ID and page through with `?page_standings=2`, `3` and so on while `has_next` is `true`.
+
+## Pull a season's history
+
+```python
+import csv
+import sys
+import time
+
+import requests
+
+API = "https://fantasy.premierleague.com/api/"
+s = requests.Session()
+s.headers["User-Agent"] = "fpl-history/1.0 (personal script)"
+
+
+def get(path, attempts=4):
+    for i in range(attempts):
+        r = s.get(API + path, timeout=30)
+        if r.status_code == 200:
+            return r.json()
+        if r.status_code == 404:
+            raise SystemExit(f"{path}: {r.json().get('detail')}")  # wrong ID: retrying won't help
+        time.sleep(2 ** i)
+    r.raise_for_status()
+
+
+manager_id = int(sys.argv[1])
+entry = get(f"entry/{manager_id}/")
+hist = get(f"entry/{manager_id}/history/")
+transfers = get(f"entry/{manager_id}/transfers/")
+names = {p["id"]: p["web_name"] for p in get("bootstrap-static/")["elements"]}
+
+print(f"Manager {manager_id}: started GW{entry['started_event']}, "
+      f"{entry['summary_overall_points']} pts, overall rank {entry['summary_overall_rank']:,}")
+print(f"Classic leagues: {len(entry['leagues']['classic'])}")
+
+print("\nGW  pts  hit  bench  overall rank   value  bank")
+for gw in hist["current"]:
+    print(f"{gw['event']:>2} {gw['points']:>4} {-gw['event_transfers_cost']:>4} "
+          f"{gw['points_on_bench']:>6} {gw['overall_rank']:>13,} "
+          f"{gw['value'] / 10:>6.1f} {gw['bank'] / 10:>5.1f}")
+
+print("\nChips:", ", ".join(f"{c['name']} (GW{c['event']})" for c in hist["chips"]) or "none")
+print("Past seasons:", ", ".join(f"{p['season_name']}: {p['total_points']} pts, rank {p['rank']:,}"
+                                 for p in hist["past"][-3:]) or "none")
+
+last = transfers[0] if transfers else None  # newest first
+if last:
+    print(f"\n{len(transfers)} transfers; latest GW{last['event']}: "
+          f"{names[last['element_out']]} (£{last['element_out_cost'] / 10}m) -> "
+          f"{names[last['element_in']]} (£{last['element_in_cost'] / 10}m)")
+
+with open(f"fpl_{manager_id}_history.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=hist["current"][0].keys())
+    w.writeheader()
+    w.writerows(hist["current"])
+print(f"wrote fpl_{manager_id}_history.csv")
+```
+
+`python fpl_history.py 1` on 2026-10-14 (manager ID 1, chosen only because it's easy to remember):
+
+```text
+Manager 1: started GW1, 394 pts, overall rank 1,922,103
+Classic leagues: 24
+
+GW  pts  hit  bench  overall rank   value  bank
+ 1   41    0      4     6,875,541  100.0   0.0
+ 2  121    0      0       912,695  100.1   0.0
+ 3   36    0      7     2,523,055  100.7   0.0
+ 4   82    0      7     1,917,475  101.2   0.0
+ 5   55    0     11     1,514,974  101.5   0.0
+ 6   59    0      6     1,922,109  101.6   0.1
+
+Chips: bboost (GW2), wildcard (GW3), freehit (GW5)
+Past seasons: 2023/24: 2708 pts, rank 19, 2024/25: 2502 pts, rank 120,612, 2025/26: 2419 pts, rank 4,119
+
+43 transfers; latest GW6: Wissa (£6.1m) -> Gonzalo (£6.0m)
+wrote fpl_1_history.csv
+```
+
+A wrong ID stops the script with the API's message: `entry/999999999/: No Entry matches the given query.`
+
+## What each field means
+
+### `entry/{id}/history/` → `current` (one row per gameweek)
+
+| Field | Meaning |
+|---|---|
+| `event` | Gameweek number |
+| `points` | Points scored that gameweek, **before** the transfer hit |
+| `event_transfers`, `event_transfers_cost` | Transfers made and points deducted for them |
+| `total_points` | Season total after the hit: for one manager, 409 + 100 − 4 = 505 |
+| `overall_rank`, `rank` | Overall rank after the gameweek, and rank for that gameweek alone |
+| `percentile_rank` | Gameweek percentile band |
+| `value`, `bank` | Team value and money in the bank, in tenths of £m |
+| `points_on_bench` | Points left on the bench |
+
+`past` lists earlier seasons (`season_name`, `total_points`, `rank`), and `chips` lists each chip played (`name`: `bboost`, `3xc`, `wildcard`, `freehit`; `event`; `time`).
+
+### `entry/{id}/`
+
+`summary_overall_points`, `summary_overall_rank`, `summary_event_points`, `current_event`, `started_event`, `last_deadline_value`, `last_deadline_bank`, `name` (the team name), `player_first_name`, `player_last_name`, and `leagues` with `classic`, `h2h` and `cup` arrays. Each classic league carries `id`, `name`, `entry_rank` and `entry_last_rank`, which is how you list a manager's mini-leagues.
+
+### `entry/{id}/transfers/`
+
+One row per transfer: `element_in`, `element_in_cost`, `element_out`, `element_out_cost`, `event` and `time`, newest first. Player IDs map to names through `bootstrap-static/` → `elements`.
+
+## Pitfalls
+
+- **`points` doesn't include the hit.** Subtract `event_transfers_cost` for the net score, or use the difference in `total_points`.
+- **The two rank fields can disagree slightly.** `entry/1/` said overall rank 1,922,103 while the last `history` row said 1,922,109. They appear to be updated at different moments; use one source consistently.
+- **The ID belongs to this season's team.** FPL creates your team fresh each season. Manager ID 1 above joined on 2026-07-23 but still lists ten past seasons under `past`, because FPL links them for you. Old IDs in your scripts may point at last season's team.
+- **Prices are in tenths.** `value: 1016` is £101.6m.
+- **Server-side only.** The API sends no CORS header, so this doesn't work from browser JavaScript.
+- **Names are personal data.** Manager names are visible to anyone on FPL, but if you publish a table, consider showing team names or IDs only.
+
+## Related guides for this API
+
+- [FPL API endpoints: complete reference](https://datatooly.xyz/guides/fpl-api-endpoints-reference/).
+- [FPL live gameweek points from the API](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/), which uses the picks endpoint for one gameweek.
+- [FPL fixture difficulty from the API](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/).
+- [FPL API price change data in Python](https://datatooly.xyz/guides/fpl-api-price-change-data-python/).
+
+## Do it without code
+
+The free [FPL query builder](https://datatooly.xyz/fpl-intelligence-tool/) has a manager-dashboard mode: enter one or more manager IDs and a gameweek and it gives you a ready-to-run input, with a fixed example of the output shape. It doesn't fetch live FPL data in your browser, because the API blocks cross-origin requests.
+
+## At scale
+
+The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify has a `manager_dashboard` mode that takes manager IDs and returns the season trajectory, chip usage, best and worst captains and per-transfer gains and losses. It also has `mini_league_intel` for whole leagues and `live_tracker` for live gameweeks. It exports JSON, CSV or Excel and runs on a schedule. It's pay-per-event with no free events. Apify's free monthly credit can cover trial runs.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The script above needs neither.*
+
+Sources: live responses from `fantasy.premierleague.com/api/` on 2026-10-14 (FPL publishes no API documentation); the Points-page URL pattern is the one FPL's own site uses.
+
+## Quick answers
+
+### How do I find my FPL manager ID?
+
+Log in at `fantasy.premierleague.com` and open the Points tab. The address bar shows `/entry/1234567/event/6`: the number after `/entry/` is your manager ID (also called team ID or entry ID). The My Team page doesn't show it.
+
+### What is a manager ID in FPL?
+
+It's the number FPL gives your team, used in every manager endpoint of the API: `entry/{id}/`, `entry/{id}/history/`, `entry/{id}/event/{gw}/picks/` and `entry/{id}/transfers/`. It's different from a league ID, which appears in `/leagues/{id}/standings/` URLs.
+
+### Can I find someone's FPL ID by their name?
+
+The API has no search by name. Find the manager in a league they play in: `leagues-classic/{league_id}/standings/` lists each row's `entry` (the manager ID), `entry_name` and `player_name`, 50 per page.
+
+### Does my FPL team ID change every season?
+
+FPL creates your team fresh each season, and the history endpoint links your earlier seasons to it. In the 2026/27 data, manager ID 1 had a `joined_time` of 2026-07-23 yet listed 10 past seasons under `history.past`. Look up your ID again at the start of each season rather than reusing last year's.
+
+## Related guides
+
+- [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/)
+- [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
+- [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
+- [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+
+---
+
+Source: https://datatooly.xyz/guides/understat-xg-data-export/
+
+# Understat xG Data: Offline Since November 2026
+
+> Understat has been offline since November 2026. What its xG data covered, the old inline-JSON method for exporting it, and why no export script works today.
+
+- URL: https://datatooly.xyz/guides/understat-xg-data-export/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-06-30
+- Updated: 2026-12-22
+- Status and field reference: [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/)
+- Tags: python, datascience, api, football
+
+> **understat.com has been offline since 3 November 2026.** Every page on it returns a "We will come back soon" placeholder, so none of the data described here can be exported at the moment, by our actor or by any other scraper. This page will be updated when the source returns.
+
+You can't export Understat xG data today: understat.com is offline. When checked on 22 December 2026, every page tried returned a "We will come back soon" notice last modified on 3 November 2026. Understat never had an official public API. The inline-JSON method below is historical and does not work now.
+
+## Status of Understat, 22 December 2026
+
+| Check | Result |
+|---|---|
+| Home page, `/league/EPL`, `/league/EPL/2023`, one player page, one match page | HTTP 200, all with the same "We will come back soon" page |
+| `Last-Modified` header on that page | 3 November 2026 |
+| `teamsData`, `playersData` or `datesData` in the HTML | Not present |
+| Archived copy of `/league/EPL` from [5 December 2025](https://web.archive.org/web/20251205202937/https://understat.com/league/EPL) | All three variables present |
+| Archived copy from [17 January 2026](https://web.archive.org/web/20260117171510/https://understat.com/league/EPL) | None of the three present |
+
+So two separate things are broken. The site is offline, and the inline-JSON method had already stopped matching the pages by January 2026, months before the site went down. The R package ggfootball records the same change: its 0.3.0 [release notes](https://cran.r-project.org/web/packages/ggfootball/news/news.html) say it "Migrated Understat scraper from HTML parsing to AJAX API calls."
+
+Because a notice page comes back with HTTP 200, a script that only checks the status code will not notice the outage. Check for the data itself.
+
+This guide doesn't describe the newer AJAX route, because it can't be tested while the site is offline. I also don't know whether or when Understat will return.
+
+## What the data covered
+
+Understat ([understat.com](https://understat.com)) covered six leagues, the Premier League, La Liga, Bundesliga, Serie A, Ligue 1 and the Russian Premier League, from the 2014/15 season. It published expected goals (xG) and related numbers per team, player and shot:
+
+| Page | Variable in the old HTML | What it held |
+|---|---|---|
+| `/league/<LEAGUE>/<SEASON>` | `datesData` | Every fixture with team-level xG |
+| `/league/<LEAGUE>/<SEASON>` | `teamsData` | Season table with xG, xGA, npxG and PPDA |
+| `/league/<LEAGUE>/<SEASON>` | `playersData` | Per-player xG, xA, shots and key passes |
+| `/match/<MATCH_ID>` | `shotsData`, `rostersData` | Every shot with xG, coordinates, situation and result; line-ups |
+
+`/player/<PLAYER_ID>` pages held one player's match-by-match and shot data.
+
+## How the old inline-JSON method worked (historical)
+
+Until late 2025, each page shipped a near-empty table and a `<script>` block that filled it:
+
+```js
+var teamsData = JSON.parse('\x7B\x221\x22\x3A\x7B\x22id\x22\x3A\x221\x22...');
+```
+
+The data was a JSON string with its characters escaped as `\xNN` byte sequences. Scrapers read it in four steps:
+
+1. Find the `<script>` tag containing the variable.
+2. Slice out the string between `('` and `')`.
+3. Turn the `\x` escapes back into characters with `.encode("utf-8").decode("unicode_escape")`.
+4. Parse the result with `json.loads()`.
+
+`unicode_escape` decodes bytes as latin-1, so accented names came out garbled unless you re-encoded to latin-1 and decoded as UTF-8.
+
+## The old Python script, for reference only
+
+**This script does not work today.** Against the live site it stops with `playersData not found`, because the page no longer contains the variable. It is kept to document the format, and because the decoding step still applies to pages saved before the change: on 22 December 2026 I ran that step on the archived page from 5 December 2025 and it returned 458 Premier League player rows.
+
+```python
+import json
+import re
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; xg-export/1.0)"}
+
+def get_understat_var(url: str, var_name: str):
+    """Pull one JSON variable (e.g. 'playersData') out of an Understat page."""
+    resp = requests.get(url, headers=HEADERS, timeout=20)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    for script in soup.find_all("script"):
+        text = script.string or ""
+        if var_name in text:
+            # Grab the string passed to JSON.parse('...')
+            start = text.index("('") + 2
+            end = text.index("')", start)
+            raw = text[start:end]
+            # Turn \x7B etc. back into real characters, then parse.
+            # NOTE: unicode_escape decodes bytes as latin-1, which mangles
+            # accented names (Ødegaard, Sané). Re-encode latin-1 -> decode utf-8 to fix it.
+            decoded = raw.encode("utf-8").decode("unicode_escape").encode("latin-1").decode("utf-8")
+            return json.loads(decoded)
+    raise ValueError(f"{var_name} not found at {url}")
+
+def league_players(league: str, season: int) -> pd.DataFrame:
+    url = f"https://understat.com/league/{league}/{season}"
+    data = get_understat_var(url, "playersData")
+    return pd.DataFrame(data)
+
+if __name__ == "__main__":
+    df = league_players("EPL", 2023)
+    # Columns most people wanted for an xG export
+    cols = ["player_name", "team_title", "games", "time",
+            "goals", "xG", "assists", "xA", "shots", "key_passes",
+            "npg", "npxG"]
+    df = df[cols]
+    # Numeric fields arrive as strings — cast the xG ones
+    for c in ["xG", "xA", "npxG"]:
+        df[c] = pd.to_numeric(df[c])
+    df.sort_values("xG", ascending=False, inplace=True)
+    df.to_csv("epl_2023_xg.csv", index=False)
+    print(df.head(10).to_string(index=False))
+```
+
+Two details matter if you have saved pages to decode:
+
+- The numeric fields (`xG`, `xA`, `shots`) are **strings**. Cast them before you do math.
+- In Node, `JSON.parse` rejects `\x` escapes, so convert the `\xNN` sequences to bytes and decode those as UTF-8 first.
+
+## The tools on this site
+
+I built an [Understat query builder](https://datatooly.xyz/understat-football-stats/) and the [Understat Football Analytics actor](https://apify.com/constructive_calm/understat-football-analytics?fpr=v77kxu) on Apify. Both depend on understat.com. The actor is marked as under maintenance, and its runs fail while the source is offline, so don't use it until Understat is back.
+
+## Summary
+
+- Understat is offline, with a notice page dated 3 November 2026.
+- It never had an official public API.
+- The inline `JSON.parse` method in older tutorials, including earlier versions of this one, stopped matching the site's pages between December 2025 and January 2026.
+- If the site returns, check how the page loads its data before you reuse any older script.
+
+## Related guides
+
+- [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
+- [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
+- [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/)
+- [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
+- [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)

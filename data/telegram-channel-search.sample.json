@@ -1,118 +1,97 @@
 [
   {
     "recordType": "post",
-    "channelHandle": "examplemarketsdaily",
-    "postId": "examplemarketsdaily/48213",
-    "msgId": 48213,
-    "text": "Morning brief: oil steady, gold near weekly high, three things to watch today.",
-    "postedAt": "2026-09-29T07:00:00.000Z",
-    "viewCount": 21400,
-    "reactionsTotal": 312,
+    "channelHandle": "example_channel",
+    "postId": "example_channel/1",
+    "msgId": 1,
+    "text": "Example post text 1",
+    "postedAt": "2026-01-01T00:00:00.000Z",
+    "viewCount": 100,
+    "reactionsTotal": 10,
     "reactions": [
       {
         "emoji": "👍",
-        "count": 187
-      },
-      {
-        "emoji": "🔥",
-        "count": 125
+        "count": 10
       }
     ],
     "mediaUrls": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://t.me/examplemarketsdaily/48213"
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/example_channel/1"
   },
   {
     "recordType": "post",
-    "channelHandle": "examplemarketsdaily",
-    "postId": "examplemarketsdaily/48212",
-    "msgId": 48212,
-    "text": "Chart of the day: container freight rates vs. retail import volumes.",
-    "postedAt": "2026-09-29T06:00:00.000Z",
-    "viewCount": 18950,
-    "reactionsTotal": 244,
+    "channelHandle": "example_channel",
+    "postId": "example_channel/2",
+    "msgId": 2,
+    "text": "Example post text 2",
+    "postedAt": "2026-01-01T00:00:00.000Z",
+    "viewCount": 100,
+    "reactionsTotal": 10,
     "reactions": [
       {
         "emoji": "👍",
-        "count": 146
-      },
-      {
-        "emoji": "🔥",
-        "count": 98
+        "count": 10
       }
     ],
     "mediaUrls": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://t.me/examplemarketsdaily/48212"
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/example_channel/2"
   },
   {
     "recordType": "post",
-    "channelHandle": "sampletechnews",
-    "postId": "sampletechnews/9051",
-    "msgId": 9051,
-    "text": "New open-source release adds offline mode and a plugin API.",
-    "postedAt": "2026-09-29T05:00:00.000Z",
-    "viewCount": 7320,
-    "reactionsTotal": 158,
+    "channelHandle": "example_channel",
+    "postId": "example_channel/3",
+    "msgId": 3,
+    "text": "Example post text 3",
+    "postedAt": "2026-01-01T00:00:00.000Z",
+    "viewCount": 100,
+    "reactionsTotal": 10,
     "reactions": [
       {
         "emoji": "👍",
-        "count": 95
-      },
-      {
-        "emoji": "🔥",
-        "count": 63
+        "count": 10
       }
     ],
     "mediaUrls": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://t.me/sampletechnews/9051"
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/example_channel/3"
   },
   {
     "recordType": "post",
-    "channelHandle": "sampletechnews",
-    "postId": "sampletechnews/9050",
-    "msgId": 9050,
-    "text": "Weekly roundup: five developer tools worth a look.",
-    "postedAt": "2026-09-29T04:00:00.000Z",
-    "viewCount": 6875,
-    "reactionsTotal": 97,
+    "channelHandle": "example_channel",
+    "postId": "example_channel/4",
+    "msgId": 4,
+    "text": "Example post text 4",
+    "postedAt": "2026-01-01T00:00:00.000Z",
+    "viewCount": 100,
+    "reactionsTotal": 10,
     "reactions": [
       {
         "emoji": "👍",
-        "count": 58
-      },
-      {
-        "emoji": "🔥",
-        "count": 39
+        "count": 10
       }
     ],
     "mediaUrls": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://t.me/sampletechnews/9050",
-    "forwardedFromHandle": "exampledevtools"
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/example_channel/4"
   },
   {
     "recordType": "post",
-    "channelHandle": "placeholderdeals",
-    "postId": "placeholderdeals/2210",
-    "msgId": 2210,
-    "text": "Flash sale ends tonight: 30% off annual plans with code EXAMPLE30.",
-    "postedAt": "2026-09-29T03:00:00.000Z",
-    "viewCount": 3410,
-    "reactionsTotal": 41,
+    "channelHandle": "example_channel",
+    "postId": "example_channel/5",
+    "msgId": 5,
+    "text": "Example post text 5",
+    "postedAt": "2026-01-01T00:00:00.000Z",
+    "viewCount": 100,
+    "reactionsTotal": 10,
     "reactions": [
       {
         "emoji": "👍",
-        "count": 25
-      },
-      {
-        "emoji": "🔥",
-        "count": 16
+        "count": 10
       }
     ],
     "mediaUrls": [],
-    "fetchedAt": "2026-09-29T08:00:00.000Z",
-    "sourceUrl": "https://t.me/placeholderdeals/2210"
+    "fetchedAt": "2026-01-01T00:00:00.000Z",
+    "sourceUrl": "https://www.example.com/example_channel/5"
   }
 ]

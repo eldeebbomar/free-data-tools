@@ -1,14 +1,14 @@
 # Search Google Patents by company, inventor, or keyword — the structured way
 
-> Google Patents search lets you query 100+ patent offices (USPTO, EPO, WIPO, JPO, CNIPA) by keyword, assignee/company, inventor, CPC classification, or date. The free site is ideal for reading single patents but caps its CSV download at the first 1,000 results per query and offers no public API. For bulk, repeatable landscape work, use a structured query builder plus a server-side export pipeline.
+> Google Patents search lets you query 100+ patent offices (USPTO, EPO, WIPO, JPO, CNIPA) by keyword, assignee/company, inventor, CPC classification, or date. The free site is ideal for reading single patents but caps its CSV download at the first 1,000 results per query. For bulk, repeatable landscape work, use a structured query builder plus a server-side export pipeline.
 
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Patents & IP](https://datatooly.xyz/category/patents-ip/)
 - URL: https://datatooly.xyz/google-patents-search-builder/
-- Backing Apify actor: [google-patents-intelligence](https://apify.com/constructive_calm/google-patents-intelligence?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [google-patents-intelligence](https://apify.com/constructive_calm/google-patents-intelligence?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Search AI patents by keyword across US and EU offices](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-ai-patents-keyword-search-us-ep?fpr=v77kxu)
 - Another example on Apify: [Pull a company's granted US patent portfolio by assignee](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-company-portfolio-sweep-by-assignee?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [How to Export Google Patents to CSV (Honest Guide to Every Real Path)](https://datatooly.xyz/guides/export-google-patents-to-csv/)
 
 Compose a precise patent query — by keyword, assignee (company), or inventor — and see an example of the clean, structured records the actor returns: titles, assignees, filing/grant dates, citation counts, and legal status across USPTO, EPO, WIPO and 100+ offices.
@@ -17,11 +17,11 @@ Compose a precise patent query — by keyword, assignee (company), or inventor �
 
 - Google Patents indexes 120+ million patent publications from 100+ offices worldwide, including USPTO, EPO, WIPO, JPO and CNIPA, with machine-translated full text.
 - Google's built-in Download (CSV) button is documented to return only the top 1,000 results of any single query, and fewer may be returned.
-- Google Patents offers no official public REST search API. The only Google-supported bulk path is the Google Patents Public Datasets on BigQuery, which requires SQL and a Google Cloud project.
+- For bulk access, Google publishes the Google Patents Public Datasets on BigQuery, which need SQL and a Google Cloud project. We found no documented search API for patents.google.com itself.
 - Search by company uses the assignee: operator, search by inventor uses inventor:, and both can be stacked with keyword, CPC, country and before:/after: date filters.
 - Because Google Patents does not send a permissive CORS header, browsers block other sites from reading its results — so this free tool is an honest query builder + sample-data preview, not a live scraper.
 - Google Patents' native CSV omits abstracts, full claims, citations and legal status. Those omitted fields are exactly what IP analysts need, so enriched server-side extraction is usually required.
-- BigQuery patent access is free for the first 1 TB of query data per user per month, then $5 per terabyte, but you must write SQL to use it.
+- BigQuery on-demand queries are free for the first 1 TiB per month, then $6.25 per TiB, but you must write SQL to use the patent data.
 
 ## How it works
 
@@ -47,15 +47,15 @@ Google Patents Intelligence covers USPTO, EPO, WIPO, JPO, CNIPA, KIPO and more i
 
 ## Example output
 
-A fixed sample of the fields the google-patents-intelligence actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the google-patents-intelligence actor. Your results will differ.
 
 | title | assigneeCurrent | patentId | filingDate | grantDate |
 | --- | --- | --- | --- | --- |
-| Technologies for resource-efficient quantum error correction | The University Of Chicago | US12210935B2 | 2020-03-03 | 2025-01-28 |
-| Fault tolerant quantum error correction with linear codes | Microsoft Technology Licensing, Llc | US11700020B2 | 2019-10-24 | 2023-07-11 |
-| Quantum error correction | Google Llc | US12353959B2 | 2023-10-05 | 2025-07-08 |
-| Quantum error-correction in microwave integrated quantum circuits | Rigetti & Co, Llc | US11977113B1 | 2023-02-06 | 2024-05-07 |
-| Adaptive error correction in quantum computing | International Business Machines Corporation | US11475189B2 | 2021-04-20 | 2022-10-18 |
+| Intelligent automated assistant | Apple Inc | US12165635B2 | 2022-04-28 | 2024-12-10 |
+| Artificial intelligence based channel state information framework | Apple Inc | US12088380B2 | 2021-11-19 | 2024-09-10 |
+| Generating a customized machine-learning model to perform tasks using artificial intelligence | Apple Inc | EP3791338B1 | 2019-05-07 | 2023-12-27 |
+| Artificial intelligence controller that procedurally tailors itself to an application | Apple Inc | US20240135251A1 | 2023-12-20 |  |
+| Channel estimation using artificial intelligence | Apple Inc | US12452109B2 | 2021-06-07 | 2025-10-21 |
 
 ## Ready-to-run actor input
 
@@ -69,17 +69,17 @@ A fixed sample of the fields the google-patents-intelligence actor returns — e
 
 ## Key facts
 
-- Google Patents indexes over 120 million patent publications from more than 100 patent offices worldwide, including USPTO, EPO, WIPO, JPO and CNIPA. (Source: Google Patents official coverage page (patents.google.com about/coverage), fetched 2026-05-31.)
-- Google Patents' built-in Download (CSV) feature returns only the top 1,000 results of a query, and Google notes fewer than 1,000 may be returned. (Source: Google Help, Search results page documentation (support.google.com/faqs/answer/7049588).)
-- Google does not offer a direct public REST API for patents.google.com; the only Google-supported bulk access is the Google Patents Public Datasets on BigQuery, which requires SQL. (Source: Google Cloud Public Datasets blog and google/patents-public-data GitHub; confirmed absence of a live search API.)
-- BigQuery access to the public patent datasets is free for the first 1 TB of query data per user per month, then billed at $5 per terabyte. (Source: Google Cloud BigQuery pricing as cited in Google Patents Public Datasets documentation.)
-- Google Patents supports field operators including assignee:, inventor:, before:, after:, plus Boolean AND/OR/NOT and proximity operators (NEAR, ADJ, WITH, SAME). (Source: Google Patents advanced search documentation (support.google.com/faqs/answer/7049475) and GreyB operator guide.)
+- Google Patents includes over 120 million patent publications from more than 100 patent offices around the world. (Source: [Google Patents Help: coverage](https://support.google.com/faqs/answer/7049585))
+- Google Patents' built-in Download (CSV) feature returns only the top 1,000 results of a query, and Google notes fewer than 1,000 may be returned. (Source: [Google Patents Help: downloading results](https://support.google.com/faqs/answer/7049588))
+- Google publishes its patent data in bulk as the Google Patents Public Datasets on BigQuery, which you query with SQL. (Source: [google/patents-public-data on GitHub](https://github.com/google/patents-public-data))
+- BigQuery on-demand queries are free for the first 1 TiB per month, then cost $6.25 per TiB. (Source: [Google Cloud: BigQuery pricing](https://cloud.google.com/bigquery/pricing))
+- Google Patents supports AND, OR and a minus sign to exclude terms. Its proximity operators (NEAR, ADJ, WITH, SAME) affect how results are ranked, not which results match. (Source: [Google Patents Help: search syntax](https://support.google.com/faqs/answer/7049475))
 
 ## FAQ
 
 ### Does Google Patents have an API?
 
-No. Google Patents does not publish an official public REST API for live search. The only Google-supported bulk option is the Google Patents Public Datasets on BigQuery, which requires SQL and a Google Cloud project (free for the first 1 TB/month, then $5/TB). For programmatic search-and-export without SQL, people use a scraping actor or third-party API that returns structured JSON/CSV per query.
+We found no documented public API for searching patents.google.com. For bulk access, Google publishes the Google Patents Public Datasets on BigQuery, which need SQL and a Google Cloud project (free for the first 1 TiB of queries per month, then $6.25 per TiB). For search and export without SQL, people use a scraping actor or a third-party API that returns structured JSON or CSV per query.
 
 ### How do I export Google Patents results to CSV?
 

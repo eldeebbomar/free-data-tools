@@ -5,17 +5,24 @@
 - URL: https://datatooly.xyz/guides/export-google-patents-to-csv/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-05-31
-- Updated: 2026-05-31
+- Updated: 2026-12-22
 - Free tool: [Search Google Patents by company, inventor, or keyword — the structured way](https://datatooly.xyz/google-patents-search-builder/)
 - Run this exact query on Apify: [Bulk-export basic patent metadata](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-cheap-basic-bulk-metadata-export?fpr=v77kxu)
 - Another example on Apify: [Search AI patents by keyword across US and EU offices](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-ai-patents-keyword-search-us-ep?fpr=v77kxu)
 - Tags: python, api, datascience, tutorial
 
-If you've ever needed to pull a few thousand patents into a spreadsheet — every filing by a competitor, every patent citing your portfolio, the legal status of an entire technology cluster — you've probably searched **how to export Google Patents to CSV** and found a maze of half-answers. This guide cuts through it. I'll show you exactly what works, what's capped, and what's quietly impossible, with verified facts and a runnable example.
+Google Patents can export search results to CSV with its built-in Download (CSV) link, but only the top 1,000 results. For more, query the `patents-public-data.patents.publications` table in BigQuery, which needs SQL and a Google Cloud project; the first 1 TiB of query data each month is free. Google Patents has no public REST API.
 
 Let me start with the single most important thing, because it shapes every decision below:
 
 > **Google Patents has no public REST API.** There is no documented, supported HTTP endpoint you can hit to query patents programmatically. This is the root cause of nearly every frustration people run into.
+
+| Path | Row limit | What it needs | Cost |
+|---|---|---|---|
+| Download (CSV) link | Top 1,000 results | A browser | Free |
+| BigQuery `patents-public-data` | None | SQL and a Google Cloud project | First 1 TiB of query data a month free, then $6.25 per TiB (US on-demand rate, checked 22 December 2026) |
+| Server-side scraper | Depends on the tool | Your own backend or a hosted scraper | Hosting or per-result fees |
+| `fetch()` from another website | Doesn't work | — | Blocked by CORS |
 
 With that established, here are the three real paths, from simplest to most powerful.
 
@@ -46,7 +53,7 @@ This is a genuinely first-class resource. The main table, `patents-public-data.p
 Two things to know before you commit:
 
 1. **It requires SQL.** There's no point-and-click here. You write queries.
-2. **Pricing is generous but real.** On-demand BigQuery gives you the **first 1 TiB of query data processed free every month**; beyond that, queries are billed per TiB scanned (Google has historically documented the patents dataset access at $5/TB, and current general on-demand US pricing is $6.25/TiB — check the [official BigQuery pricing page](https://cloud.google.com/bigquery/pricing) for the rate that applies to you). The patents tables are large, so a careless `SELECT *` can chew through your free tier in a single query. Always select only the columns you need and filter early.
+2. **Pricing is generous but real.** On-demand BigQuery gives you the **first 1 TiB of query data processed free every month**; beyond that, queries are billed per TiB scanned (on-demand US pricing is $6.25/TiB — check the [official BigQuery pricing page](https://cloud.google.com/bigquery/pricing) for the rate that applies to you). The patents tables are large, so a careless `SELECT *` can chew through your free tier in a single query. Always select only the columns you need and filter early.
 
 Here's a real, runnable example. It pulls US patents matching an assignee, flattens the repeated fields (titles and assignees are nested arrays in this schema), and writes a clean CSV. You'll need a Google Cloud project and `pip install google-cloud-bigquery pandas db-dtypes`.
 
@@ -119,5 +126,5 @@ A closing note on doing this responsibly: scraping any site, Google Patents incl
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)

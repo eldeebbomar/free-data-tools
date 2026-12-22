@@ -5,10 +5,10 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Lead Generation](https://datatooly.xyz/category/lead-generation/)
 - URL: https://datatooly.xyz/linkedin-people-search/
-- Backing Apify actor: [linkedin-people-finder](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [linkedin-people-finder](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Find people on LinkedIn by job title and location](https://apify.com/constructive_calm/linkedin-people-finder/examples/find-candidates-by-job-title-and-location?fpr=v77kxu)
 - Another example on Apify: [Get only new people every run (weekly fresh leads)](https://apify.com/constructive_calm/linkedin-people-finder/examples/weekly-fresh-leads-no-duplicates?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [LinkedIn X-Ray Search for Recently Updated Profiles (Past Week)](https://datatooly.xyz/guides/linkedin-x-ray-search-recently-updated-profiles/)
 
 Enter job titles and locations and preview the LinkedIn people the actor finds (name, headline, current company and profile URL) with no LinkedIn login or cookies.
@@ -18,8 +18,8 @@ Enter job titles and locations and preview the LinkedIn people the actor finds (
 - This is a query builder: enter job titles and locations (or raw search queries), copy a ready-to-run input and preview a fixed example of the output. It does not fetch live LinkedIn data in your browser.
 - The backing actor (LinkedIn People Search by constructive_calm) finds public profiles through a public search index and opens them cookie-free. No LinkedIn account, login or session cookie is used.
 - Billing is per profile delivered: $0.002 per short profile and $0.004 per full profile, plus $0.01 per run. Search pages and deduplicated profiles are never billed.
-- Each title-and-location search tops out at roughly 300–400 results. Widen coverage with more titles, more cities, synonym expansion and freshness windows rather than deeper paging.
-- Freshness windows (past_week, past_month) keep only recently re-indexed profiles, a practical job-change signal, and dedupeMode auto returns only people you have not been given before.
+- A public search index shows only part of LinkedIn. Widen coverage with more titles, more cities and synonym expansion rather than expecting one search to return everyone.
+- Freshness windows (past_week, past_month) keep only recently re-indexed profiles, but the current search index dates few LinkedIn profiles, so they return far fewer people. dedupeMode auto returns only people you have not been given before.
 - Location is a text match, so every row carries locationConfidence (exact, mentioned or unknown) and you can filter out people who merely mention the city.
 
 ## How it works
@@ -46,15 +46,15 @@ Set freshness to past_week or past_month to keep only profiles re-indexed recent
 
 ## Example output
 
-A fixed sample of the fields the linkedin-people-finder actor returns — example data, not live results.
+Placeholder rows that show the field shape only; no real person's data is published here.
 
 | name | headline | currentCompany | locationConfidence | enriched |
 | --- | --- | --- | --- | --- |
-| Jane Example | Registered Nurse - ICU at Example Health Hospital | Example Health Hospital | exact | true |
-| Omar Sample | ICU Staff Nurse \| BLS & ACLS certified | Sample Medical Centre | exact | true |
-| Priya Placeholder | Staff Nurse at Placeholder Hospital \| Open to opportunities in Dubai | Placeholder Hospital | mentioned | false |
-| Alex Demo | Head of Talent at Demo Software Ltd | Demo Software Ltd | exact | false |
-| Sam Testcase | Talent Acquisition Manager \| Hiring engineers across the UK |  | exact | false |
+| Example Person 1 | Example Job Title at Example Company Ltd | Example Company Ltd | exact | true |
+| Example Person 2 | Example Job Title at Example Company Ltd | Example Company Ltd | exact | true |
+| Example Person 3 | Example Job Title at Example Company Ltd | Example Company Ltd | mentioned | true |
+| Example Person 4 | Example Job Title at Example Company Ltd | Example Company Ltd | unknown | false |
+| Example Person 5 | Example Job Title at Example Company Ltd | Example Company Ltd | exact | false |
 
 ## Ready-to-run actor input
 
@@ -74,11 +74,9 @@ A fixed sample of the fields the linkedin-people-finder actor returns — exampl
 
 ## Key facts
 
-- The actor charges $0.01 per run, $0.002 per short profile and $0.004 per full profile; search pages and deduplicated profiles are never billed, and there is no separate free-trial tier. (Source: Live Apify pay-per-event pricing for constructive_calm/linkedin-people-finder (actor-start, short-profile, full-profile), checked via the Apify API on 2026-09-29.)
-- Each search page yields roughly 10 public LinkedIn profiles, and a single query tops out at about 300–400 results. (Source: From the linkedin-people-finder README (What it does; Limitations).)
-- Full mode opens profiles successfully roughly 80% of the time; the rest are returned with enriched: false and billed at the Short price. (Source: From the linkedin-people-finder README (Limitations).)
-- currentTitle is filled on roughly 4% to 53% of rows depending on the profession, while headline is populated on effectively every row, so headline is the field to filter on. (Source: From the linkedin-people-finder README (Limitations), measured by the author across live searches.)
-- Location matching is text-based; every row carries locationConfidence of exact, mentioned or unknown instead of silently dropping people who only mention the city. (Source: From the linkedin-people-finder README and its dataset type definitions (LocationConfidence).)
+- The actor charges $0.01 per run, $0.002 per short profile and $0.004 per full profile; search pages and deduplicated profiles are never billed, and there is no separate free-trial tier. (Source: [LinkedIn People Finder on Apify](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu))
+- Full mode opens profiles successfully roughly 80% of the time; the rest are returned with enriched: false and billed at the Short price. (Source: [LinkedIn People Finder on Apify](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu))
+- Location matching is text-based; every row carries locationConfidence of exact, mentioned or unknown instead of silently dropping people who only mention the city. (Source: [LinkedIn People Finder on Apify](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu))
 
 ## FAQ
 
@@ -104,7 +102,7 @@ Every row has profileUrl, slug, name, headline, currentTitle, currentCompany, lo
 
 ### How many people can one search return?
 
-Roughly 300–400 per query. A public search index has a hard ceiling, so a single title-and-city search cannot page into the thousands the way a logged-in LinkedIn search can. To reach more people, add more job titles and locations, turn on expandSynonyms (title variants and nearby cities), or run different freshness windows, then let deduplication collapse the overlap.
+It depends on the job title and place, and we do not promise a number. A public search index holds only part of LinkedIn, so one title-and-city search returns far fewer people than a logged-in LinkedIn search. To reach more people, add more job titles and locations, turn on expandSynonyms (title variants and nearby cities), and let deduplication collapse the overlap.
 
 ### Can I find the employees of a specific company?
 

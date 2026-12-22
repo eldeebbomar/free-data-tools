@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/fpl-manager-id-team-history-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Build an FPL manager season dashboard](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-manager-season-dashboard?fpr=v77kxu)
 - Another example on Apify: [Compare your FPL team to your mini-league rivals](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-mini-league-you-vs-the-field?fpr=v77kxu)
@@ -14,6 +14,8 @@
 Your FPL manager ID is the number after `/entry/` in the address bar when you open the Points tab on the Fantasy Premier League website, for example `/entry/1234567/event/6`. With it, `https://fantasy.premierleague.com/api/entry/{id}/history/` returns your points, rank, bank and team value for every gameweek, the chips you've used and your past seasons. No login or key is needed.
 
 This guide shows where the ID is, how to find someone else's, and a Python script that pulls a whole season's history, run against the live API on 2026-10-14 (2026/27 season, after gameweek 6).
+
+Checked on 22 December 2026: [`entry/1/history/`](https://fantasy.premierleague.com/api/entry/1/history/) and the Overall league standings still returned HTTP 200 without a login.
 
 ## Where to find the ID
 
@@ -174,7 +176,7 @@ The free [FPL query builder](https://datatooly.xyz/fpl-intelligence-tool/) has a
 
 ## At scale
 
-The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify has a `manager_dashboard` mode that takes manager IDs and returns the season trajectory, chip usage, best and worst captains and per-transfer gains and losses. It also has `mini_league_intel` for whole leagues and `live_tracker` for live gameweeks. It exports JSON, CSV or Excel and runs on a schedule. It's free to start, then pay-as-you-go.
+The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify has a `manager_dashboard` mode that takes manager IDs and returns the season trajectory, chip usage, best and worst captains and per-transfer gains and losses. It also has `mini_league_intel` for whole leagues and `live_tracker` for live gameweeks. It exports JSON, CSV or Excel and runs on a schedule. It's pay-per-event with no free events. Apify's free monthly credit can cover trial runs.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. The script above needs neither.*
 
@@ -204,5 +206,5 @@ FPL creates your team fresh each season, and the history endpoint links your ear
 - [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
 - [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
 - [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
-- [Understat xG Data Export: Pull Expected Goals with Python + CSV](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)

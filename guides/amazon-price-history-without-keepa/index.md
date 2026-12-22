@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/amazon-price-history-without-keepa/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: amazon, python, sqlite, webscraping
 
@@ -186,7 +186,7 @@ From the README and our tests: storefronts outside the US often need residential
 
 ## During Black Friday and Prime events
 
-Amazon's big events are where a history pays off: Black Friday 2026 is Friday 27 November and Cyber Monday 30 November. In 2025 Amazon's US "Black Friday Week" deals started on 20 November and ran through Cyber Monday, 1 December ([About Amazon](https://www.aboutamazon.com/news/retail/when-is-black-friday-2025)); the 2026 dates are usually announced in the weeks before. Start daily readings now so you have about a month of baseline, then add a second, temporary schedule on the same task for the event week (for example every three hours) and delete it afterwards. Summarising to one price per day keeps that burst from skewing your medians. The [Prime Day price tracker](https://datatooly.xyz/guides/prime-day-price-tracker/) covers Prime Day and Prime Big Deal Days, and the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists every event's dates and baseline start.
+Amazon's big events are where a history pays off: Black Friday 2026 is Friday 27 November and Cyber Monday 30 November. In 2025 Amazon's US "Black Friday Week" deals started on 20 November and ran through Cyber Monday, 1 December ([About Amazon](https://www.aboutamazon.com/news/retail/when-is-black-friday-2025)); the 2026 dates are usually announced in the weeks before. Start daily readings now so you have about a month of baseline, then add a second, temporary schedule on the same task for the event week (for example every three hours) and delete it afterwards. Summarising to one price per day keeps that burst from skewing your medians. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) covers Prime Day and Prime Big Deal Days, and lists every event's dates and baseline start.
 
 Related: [the Amazon price scraper guide](https://datatooly.xyz/guides/amazon-price-scraper-asin/) (ASIN inputs across marketplaces), [price drop alerts in Slack](https://datatooly.xyz/guides/price-drop-alerts-email-slack/), and the [e-commerce price tracker query builder](https://datatooly.xyz/ecommerce-price-tracker/).
 
@@ -217,7 +217,6 @@ Once a day is enough for a history and a 30-day median. Record more often (every
 - [Retail Sales Calendar 2026-2027: When to Track Prices](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
 - [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)
 - [Boxing Day Sales Tracker UK 2026: Prices in GBP](https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/)
@@ -227,8 +226,6 @@ Once a day is enough for a history and a 30-day median. Record more often (every
 - [Grocery Price Tracker: Build a Basket Index in Python](https://datatooly.xyz/guides/grocery-price-tracker-scraper/)
 - [MAP Monitoring: Find Minimum Advertised Price Violations](https://datatooly.xyz/guides/map-price-monitoring/)
 - [Price Drop Alerts to Slack or Email with a Scraper](https://datatooly.xyz/guides/price-drop-alerts-email-slack/)
-- [Prime Day Price Tracker: ASINs, Big Deal Days, 2027](https://datatooly.xyz/guides/prime-day-price-tracker/)
-- [Ramadan Sale Price Tracker 2027: Noon & Amazon UAE](https://datatooly.xyz/guides/ramadan-eid-sales-price-tracking/)
 - [Scrape Product Prices with Python from JSON-LD](https://datatooly.xyz/guides/scrape-product-prices-json-ld-python/)
 - [Scrape Product Reviews from Walmart, Target and Amazon](https://datatooly.xyz/guides/scrape-product-reviews-walmart-target-amazon/)
 - [Scrape Product Variants: Sizes, Colors and Price per SKU](https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/)
@@ -236,6 +233,5 @@ Once a day is enough for a history and a 30-day median. Record more often (every
 - [Apify E-commerce Scraping Tool Alternative: Same Input](https://datatooly.xyz/guides/switch-from-apify-ecommerce-scraping-tool/)
 - [When Do Black Friday Prices Drop? The 2026 Timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/)
 - [Walmart and Target Price Scraper: Search and Product Pages](https://datatooly.xyz/guides/walmart-target-price-scraper/)
-- [White Friday & 11.11 Tracker: Noon and Amazon UAE Prices](https://datatooly.xyz/guides/white-friday-11-11-noon-amazon-uae-prices/)
 - [Shopify products.json Pagination: 250 Limit and the 25,000 Cap](https://datatooly.xyz/guides/shopify-products-json-pagination/)
 - [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)

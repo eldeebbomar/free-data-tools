@@ -5,17 +5,24 @@
 - URL: https://datatooly.xyz/guides/company-hiring-signals-job-board-apis/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-05-31
-- Updated: 2026-05-31
+- Updated: 2026-12-22
 - Free tool: [Company Hiring Signals — read buying intent from job postings](https://datatooly.xyz/company-hiring-signals/)
 - Run this exact query on Apify: [Scrape all open jobs across Greenhouse, Lever and Ashby](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-scrape-greenhouse-lever-ashby-open-jobs?fpr=v77kxu)
 - Another example on Apify: [Generate B2B hiring-intent signals from a prospect list](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-hiring-intent-signals-prospect-list?fpr=v77kxu)
 - Tags: webdev, javascript, api, sales
 
-A company's open roles are the most honest document it publishes. The careers page is marketing; the job board is the budget. If you learn to read **company hiring signals** straight from the open requisitions, you can infer where a business is investing months before it shows up in a press release.
-
-And the best part for developers: most of the data is sitting behind public, no-auth JSON APIs. The applicant tracking systems (ATS) that power those careers pages — Greenhouse, Lever, Ashby, SmartRecruiters — expose job boards as plain endpoints. You can fetch them, parse them, and classify the role mix yourself.
+To read company hiring signals, fetch a company's open roles from its public job board API and count them by type. Greenhouse serves them at `https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs` with no API key; Lever, Ashby and SmartRecruiters have similar public endpoints. Changes in the role mix from week to week tell you more than one day's totals.
 
 This article shows you how to do that, with a snippet that actually runs in a browser console.
+
+| ATS | Public endpoint (GET, no key) | Where the jobs are | Docs |
+|---|---|---|---|
+| Greenhouse | `https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs` | `jobs[]`: `title`, `location.name`, `updated_at`, `absolute_url` | [Job Board API](https://docs.greenhouse.io/job-board.html) |
+| Lever | `https://api.lever.co/v0/postings/{company}?mode=json` | Top-level array: `text`, `categories`, `createdAt`, `hostedUrl` | [Postings API](https://github.com/lever/postings-api) |
+| Ashby | `https://api.ashbyhq.com/posting-api/job-board/{name}` | `jobs[]`: `title`, `department`, `team`, `location`, `publishedAt`, `jobUrl` | [Job Postings API](https://developers.ashbyhq.com/docs/public-job-posting-api) |
+| SmartRecruiters | `https://api.smartrecruiters.com/v1/companies/{company}/postings` | `content[]`, with `offset`, `limit` and `totalFound` | [Posting API](https://developers.smartrecruiters.com/docs/posting-api) |
+
+Checked on 22 December 2026: all four endpoints answered HTTP 200 without a key and sent `Access-Control-Allow-Origin: *` (tested with the Stripe, Palantir, Ashby and SmartRecruiters boards; Stripe's listed 728 open roles).
 
 ## Why open roles encode strategy
 
@@ -157,9 +164,9 @@ Then there's **Workday**, which is the genuinely hard one. Workday tenants serve
 
 ## Doing this at scale
 
-Reading one board by hand is a five-minute task. Tracking **25,000+ companies**, normalizing four-plus ATS schemas (including the Workday pagination dance), running an AI classifier over messy titles, and diffing week-over-week to fire alerts when a category spikes — that's a data pipeline, not a console snippet.
+Reading one board by hand is a five-minute task. Tracking a long list of companies, normalizing four-plus ATS schemas (including the Workday pagination dance), running an AI classifier over messy titles, and diffing week-over-week to fire alerts when a category spikes — that's a data pipeline, not a console snippet.
 
-If you'd rather not build and maintain all of that, the [ATS Hiring-Intent Scraper on Apify](https://apify.com/constructive_calm/ats-hiring-intent-scraper?fpr=v77kxu) does the heavy lifting: it pulls across the major ATS platforms, classifies role mix into intent categories, and is built for running on a schedule so you catch the *changes* rather than just snapshots. Useful if hiring signals feed a sales or research workflow and you need them reliably, not as a one-off.
+If you'd rather not build and maintain all of that, the [ATS Hiring-Intent Scraper on Apify](https://apify.com/constructive_calm/ats-hiring-intent-scraper?fpr=v77kxu) does the heavy lifting: you give it company domains or ATS board names, and it reads those companies' boards on the major ATS platforms, classifies role mix into intent categories, and is built for running on a schedule so you catch the *changes* rather than just snapshots. Useful if hiring signals feed a sales or research workflow and you need them reliably, not as a one-off.
 
 But for learning the concept and prototyping on a handful of targets, the fetch-and-classify snippet above is all you need — and it's a genuinely fun afternoon of code.
 
@@ -172,5 +179,5 @@ One honest note: these endpoints are public because companies *want* their jobs 
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)

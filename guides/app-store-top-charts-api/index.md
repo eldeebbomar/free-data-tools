@@ -5,15 +5,25 @@
 - URL: https://datatooly.xyz/guides/app-store-top-charts-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-01
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [App Store Top Charts — live, any country, free](https://datatooly.xyz/app-store-top-charts/)
 - Run this exact query on Apify: [Track the US Top Free App Store chart](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-us-top-free-snapshot?fpr=v77kxu)
 - Another example on Apify: [Track all App Store charts across the EU G5 markets](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-europe-g5-all-charts?fpr=v77kxu)
 - Tags: api, javascript, mobile, webdev
 
-If you've ever wanted an **app store top charts API** that you can hit straight from a browser tab — no API key, no OAuth dance, no server proxy — there's good news. Apple still serves a legacy iTunes RSS feed that returns the App Store top charts as plain JSON, and (the part most people miss) it's CORS-open. That means a single `fetch()` from client-side JavaScript works. No backend required.
+Apple's iTunes RSS feed is a free App Store top charts API: `https://itunes.apple.com/{cc}/rss/{chart}/limit={N}/json` returns the top free, paid or grossing apps for one country as JSON. It needs no key, returns at most 100 apps per chart, and sends `Access-Control-Allow-Origin: *`, so `fetch()` works from a browser.
 
 This post walks through exactly how the endpoint is shaped, what the JSON looks like, the limits you'll hit, and where it stops being usable from the browser. Everything here is verified against the live feed, with a runnable example you can paste into your console right now.
+
+| Part | Value | Notes |
+|---|---|---|
+| `{cc}` | Two-letter country code: `us`, `gb`, `jp`, `de` | One country per request |
+| `{chart}` | `topfreeapplications`, `toppaidapplications`, `topgrossingapplications` | Overall charts only |
+| `limit={N}` | 1 to 100 | Higher values still return at most 100; there is no pagination |
+| `feed.entry[]` | The ranked apps | Array position is the rank |
+| Auth | None | No key, no registration |
+
+Checked on 22 December 2026: the [US top free feed](https://itunes.apple.com/us/rss/topfreeapplications/limit=100/json) answered HTTP 200 with `Access-Control-Allow-Origin: *`, and `limit=200` returned 100 entries. The UK top paid chart returned 98 for `limit=100`, so don't assume a full 100.
 
 ## The endpoint
 
@@ -143,5 +153,5 @@ Copy the `fetch()` snippet above and you'll have live App Store top charts in un
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+- [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/)

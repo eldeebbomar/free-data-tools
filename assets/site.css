@@ -364,6 +364,18 @@ h2.h3, .prose h2.h3 { font-size: 1.25rem; margin: var(--s6) 0 var(--s3); }
 .updated { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin: var(--s4) 0 0; letter-spacing: .02em; }
 .updated a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 .updated a:hover { color: var(--ink); }
+.aff-line { font-size: 13px; color: var(--muted); margin: var(--s2) 0 0; }
+.aff-line a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.aff-line a:hover { color: var(--ink); }
+.status-note { max-width: 62ch; margin: var(--s4) 0 0; padding-left: var(--s4); border-left: 3px solid var(--accent); font-size: 15px; color: var(--ink-2); }
+/* dated notice on pages whose data source is down (tool.offline) */
+.offline-notice { margin: var(--s6) 0 0; padding: var(--s4) var(--s5); background: var(--accent-wash); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-lg); }
+.offline-notice p { margin: 0; color: var(--ink); }
+.offline-notice a { text-decoration: underline; text-underline-offset: 3px; }
+.badge-offline { background: var(--paper-2); color: var(--ink-2); border: 1px dashed var(--muted); }
+.facts dd a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.facts dd a:hover { color: var(--ink); }
+.guide-opening { margin: var(--s6) 0 0; }
 .guide-link { margin: var(--s4) 0 0; font-size: 16px; }
 .guide-link a { font-weight: 600; color: var(--accent-ink); }
 .guide-link .arr { display: inline-block; transition: transform .15s ease; }

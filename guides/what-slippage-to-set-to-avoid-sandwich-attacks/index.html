@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0E1411">
 <link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=f6da3b46">
+<link rel="stylesheet" href="../../assets/site.css?v=606a7986">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://datatooly.xyz/#website","name":"Data Tooly","url":"https://datatooly.xyz/","description":"Free micro-tools for developers, analysts & researchers.","inLanguage":"en","publisher":{"@id":"https://datatooly.xyz/about/#person"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://datatooly.xyz/about/#person","name":"Omar Eldeeb","url":"https://datatooly.xyz/about/","jobTitle":"Data engineer & Apify Store actor developer","sameAs":["https://apify.com/constructive_calm","https://github.com/eldeebbomar","https://dev.to/odeeb"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/what-slippage-to-set-to-avoid-sandwich-attacks/#article","headline":"What Slippage Should I Set to Avoid Sandwich Attacks?","description":"Pick a slippage tolerance from pool depth and the pool's MEV risk: why loose settings invite sandwich bots, a rule-of-thumb table, and what to check first.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"datePublished":"2026-10-14","dateModified":"2026-10-14","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-what-slippage-to-set-to-avoid-sandwich-attacks.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/what-slippage-to-set-to-avoid-sandwich-attacks/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"defi, crypto, ethereum, solana","about":{"@type":"SoftwareApplication","name":"Scan DEX pairs for MEV & sandwich risk","url":"https://datatooly.xyz/mev-pair-scanner-tool/"}}</script>
@@ -27,7 +27,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://datatooly.xyz/guides/what-slippage-to-set-to-avoid-sandwich-attacks/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Tooly","item":"https://datatooly.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://datatooly.xyz/guides/"},{"@type":"ListItem","position":3,"name":"What Slippage Should I Set to Avoid Sandwich Attacks?","item":"https://datatooly.xyz/guides/what-slippage-to-set-to-avoid-sandwich-attacks/"}]}</script>
 </head><body data-tool-id="mev-pair-scanner-tool"><header class="masthead"><div class="wrap bar">
 <a class="brand" href="../../"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</a>
-<nav class="nav-links" aria-label="Main"><a href="../../">Tools</a><a href="../../guides/">Guides</a><a href="../../about/">About</a><a class="hide-sm" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All actors</a><a class="ghost hide-md" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">by Omar Eldeeb</a></nav>
+<nav class="nav-links" aria-label="Main"><a href="../../">Tools</a><a href="../../guides/">Guides</a><a href="../../about/">About</a><a class="hide-sm" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="sponsored nofollow noopener">All actors</a><a class="ghost hide-md" href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="sponsored nofollow noopener">by Omar Eldeeb</a></nav>
 </div></header>
 <main>
 <div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Data Tooly</a> / <a href="../../guides/">Guides</a> / <a href="../../category/crypto-defi/">Crypto &amp; DeFi</a></nav></div>
@@ -37,11 +37,15 @@
 <h1>What Slippage Should I Set to Avoid Sandwich Attacks?</h1>
 <p class="lede">Pick a slippage tolerance from pool depth and the pool's MEV risk: why loose settings invite sandwich bots, a rule-of-thumb table, and what to check first.</p>
 <p class="updated">Published <time datetime="2026-10-14">October 14, 2026</time> · Updated <time datetime="2026-10-14">October 14, 2026</time> · By <a href="../../about/">Omar Eldeeb</a></p>
+<p class="aff-line">Some links to Apify are <a href="../../about/#affiliate">affiliate links</a>.</p>
 </div></header>
 <div class="wrap-narrow">
+
+<div class="prose guide-body guide-opening">
+<p>Set the lowest slippage tolerance that still lets your swap fill under normal price movement. As a starting point, that&#39;s about 0.1–0.5% on deep major pairs and about 0.5–1% on mid-size tokens. Go higher only on thin, fast-moving pools, and there an MEV-protected route matters more than the exact number. Your tolerance is the most a sandwich bot can push your price: 5% on a $1,000 swap lets your fill land up to $50 below the quote. Check whether the pool is actually being sandwiched before you choose.</p>
+</div>
 <aside class="guide-cta" aria-label="Free tool"><span class="gcta-k">Free query builder</span><p class="gcta-t">Scan DEX pairs for MEV &amp; sandwich risk</p><p class="gcta-s">Build a ready-to-run query for DEX sandwich attack MEV data — preview the per-pair output shape (sandwich rate, MEV fee ratio, risk level), then run it live.</p><a class="btn btn-primary" href="../../mev-pair-scanner-tool/">Build the query — free <span class="arr">→</span></a></aside>
 <div class="prose guide-body">
-<p>Set the lowest slippage tolerance that still lets your swap fill under normal price movement. As a starting point, that&#39;s about 0.1–0.5% on deep major pairs and about 0.5–1% on mid-size tokens. Go higher only on thin, fast-moving pools, and there an MEV-protected route matters more than the exact number. Your tolerance is the most a sandwich bot can push your price: 5% on a $1,000 swap lets your fill land up to $50 below the quote. Check whether the pool is actually being sandwiched before you choose.</p>
 <p><em>This is an explainer about trade execution, not financial advice. It doesn&#39;t tell you what to buy or sell.</em></p>
 <h2 id="what-slippage-tolerance-actually-does">What slippage tolerance actually does</h2>
 <p>When you request a swap, the app quotes an output amount. That quote already includes your <strong>price impact</strong>, which is how far your own trade moves the pool&#39;s price. Slippage tolerance is the extra room you allow on top of the quote, to cover price moves between the moment you sign and the moment your transaction lands in a block. The app turns it into a minimum output:</p>
@@ -117,7 +121,7 @@
 </tbody></table></div>
 <p>Read across a row, not down a column. The same token can sit in a calm pool on one DEX and a heavily sandwiched pool on another, and the tolerance you pick should follow the pool you&#39;re actually routing through.</p>
 <h2 id="use-the-pool-s-mev-numbers-to-pick-a-setting">Use the pool&#39;s MEV numbers to pick a setting</h2>
-<p>The <a href="https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu" target="_blank" rel="noopener">MEV Risk Scanner</a> reads Codex&#39;s per-pool data for the last 24 hours. Four of its fields decide which column of the table you&#39;re in:</p>
+<p>The <a href="https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu" target="_blank" rel="sponsored nofollow noopener">MEV Risk Scanner</a> reads Codex&#39;s per-pool data for the last 24 hours. Four of its fields decide which column of the table you&#39;re in:</p>
 <ul>
 <li><code>sandwich_rate_24h</code> and <code>estimated_sandwich_attacks_24h</code>: the share of the pool&#39;s transactions that were sandwiched, and that rate multiplied by the day&#39;s transaction count. Anything above zero means bots are active in that pool right now.</li>
 <li><code>mev_risk_level</code>: the most common hourly label. Codex labels each hour <code>low</code> when builder tips are under 3% of fees, <code>medium</code> at 3–30%, and <code>high</code> above 30%. It measures how hard bots of every kind compete in the pool, not sandwiches alone.</li>
@@ -185,7 +189,7 @@
 <span class="gcta-k">Run it on Apify</span>
 <p class="rc-t" id="run-cta-t">Run this exact query on Apify</p>
 <p class="rc-s">Example: Pre-trade MEV safety check on a known pool. It opens a saved Apify task with the input already filled in; check or change it, then start the run.</p>
-<div class="cta-actions"><a class="btn btn-primary" href="https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu" target="_blank" rel="noopener" data-cta="example">Open the example on Apify <span class="arr">→</span></a><a class="btn btn-ghost" href="https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu" target="_blank" rel="noopener" data-cta="actor">Open the actor page</a></div>
+<div class="cta-actions"><a class="btn btn-primary" href="https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu" target="_blank" rel="sponsored nofollow noopener" data-cta="example">Open the example on Apify <span class="arr">→</span></a><a class="btn btn-ghost" href="https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu" target="_blank" rel="sponsored nofollow noopener" data-cta="actor">Open the actor page</a></div>
 
 <p class="rc-f">New Apify accounts start on the free plan: $5 of usage every month to spend in Apify Store, no credit card required. After that, it's pay-as-you-go.</p>
 </aside></div>
@@ -206,13 +210,13 @@
 <button type="button" class="slidein-x" aria-label="Close this suggestion"><span aria-hidden="true">×</span></button>
 <p class="slidein-t" id="slidein-t">Run this exact query on Apify</p>
 <p class="slidein-s">Example: Pre-trade MEV safety check on a known pool.</p>
-<a class="btn btn-primary slidein-go" href="https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu" target="_blank" rel="noopener">Open the example <span class="arr">→</span></a>
+<a class="btn btn-primary slidein-go" href="https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu" target="_blank" rel="sponsored nofollow noopener">Open the example <span class="arr">→</span></a>
 <p class="slidein-f">Free Apify plan: $5 of usage every month, no credit card required.</p>
 </aside></div>
 <footer class="foot"><div class="wrap"><div class="cols">
-<div><div class="brand" style="margin-bottom:12px"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</div><p style="color:var(--muted);font-size:14px;max-width:34ch">Free micro-tools for developers, analysts &amp; researchers. The browser tools are free, no login. Each is powered by an Apify actor — free to start, then pay-as-you-go.</p></div>
-<div><h2 class="foot-h">Popular tools</h2><a href="../../company-hiring-signals/">Company Hiring Signals</a><a href="../../hacker-news-search/">Search Hacker News by keyword</a><a href="../../app-store-top-charts/">App Store Top Charts</a><a href="../../sec-edgar-search/">Search SEC EDGAR filings, financia</a><a href="../../reddit-search-builder/">Search Reddit by keyword or subred</a><a href="../../shopify-store-products/">See any Shopify store's products</a><a href="../../#tools" class="foot-accent">Browse all 29 tools →</a></div>
-<div><h2 class="foot-h">More</h2><a href="../../guides/">Guides</a><a href="../../about/">About &amp; disclosures</a><a href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="noopener">All 29 actors on Apify →</a><a href="https://github.com/eldeebbomar" target="_blank" rel="noopener">GitHub</a></div>
+<div><div class="brand" style="margin-bottom:12px"><img class="mark" src="../../favicon.svg" alt="Data Tooly logo" width="28" height="28"> Data Tooly</div><p style="color:var(--muted);font-size:14px;max-width:34ch">Free micro-tools for developers, analysts &amp; researchers. The browser tools are free, no login. Each is powered by an Apify actor. Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.</p></div>
+<div><h2 class="foot-h">Popular tools</h2><a href="../../company-hiring-signals/">Company Hiring Signals</a><a href="../../hacker-news-search/">Search Hacker News by keyword</a><a href="../../app-store-top-charts/">App Store Top Charts</a><a href="../../sec-edgar-search/">Search SEC EDGAR filings, financials &amp; insider trades</a><a href="../../reddit-search-builder/">Search Reddit by keyword or subreddit</a><a href="../../shopify-store-products/">See any Shopify store's products</a><a href="../../#tools" class="foot-accent">Browse all 29 tools →</a></div>
+<div><h2 class="foot-h">More</h2><a href="../../guides/">Guides</a><a href="../../about/">About &amp; disclosures</a><a href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="sponsored nofollow noopener">All 29 actors on Apify →</a><a href="https://github.com/eldeebbomar" target="_blank" rel="noopener">GitHub</a></div>
 </div><div class="fine"><span>© Omar Eldeeb · Data Tooly</span><span class="mono">static site · no accounts · <a href="../../about/#privacy">Google Analytics</a></span></div></div></footer>
-<script src="../../assets/site.js?v=93e645d6" defer></script>
+<script src="../../assets/site.js?v=c1f6f420" defer></script>
 </body></html>

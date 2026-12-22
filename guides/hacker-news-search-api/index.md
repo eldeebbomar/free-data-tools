@@ -5,17 +5,27 @@
 - URL: https://datatooly.xyz/guides/hacker-news-search-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-01
-- Updated: 2026-10-17
+- Updated: 2026-12-22
 - Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
 - Run this exact query on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
 - Another example on Apify: [Search Hacker News stories within a date range](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-date-ranged-research-corpus?fpr=v77kxu)
 - Tags: api, javascript, webdev, datascience
 
-## The Hacker News search API you don't need a key for
-
-If you've ever wanted to programmatically search Hacker News — pull every "Show HN" above 100 points, mine the monthly "Who is hiring?" thread, or track mentions of your project — there's a **Hacker News search API** that is free, requires no key, and no OAuth dance. It lives at `https://hn.algolia.com/api/v1/` and it's powered by Algolia, the search company HN uses for its own on-site search.
+The Hacker News search API is Algolia's free endpoint at `https://hn.algolia.com/api/v1/`. It needs no API key. Use `/search` for relevance order or `/search_by_date` for newest first, and filter with `tags` and `numericFilters`. You can page through about 1,000 results per query, and the limit is 10,000 requests per hour per IP.
 
 This post walks through how it actually works, with code you can paste and run right now. Everything below is verified against the live endpoint, not copied from stale docs.
+
+| Parameter or path | What it does | Example |
+|---|---|---|
+| `/search` | Relevance order | `/search?query=rust` |
+| `/search_by_date` | Newest first | `/search_by_date?query=rust&tags=story` |
+| `query` | Full-text search | `query=rust` |
+| `tags` | Item type or author; comma = AND, parentheses = OR | `tags=(story,poll),author_pg` |
+| `numericFilters` | Filter on `points`, `num_comments`, `created_at_i` | `numericFilters=points>100,num_comments>20` |
+| `page`, `hitsPerPage` | Zero-indexed page, up to 1,000 hits per page | `page=0&hitsPerPage=100` |
+| `/items/{id}` | One item with its nested comments | `/items/42000000` |
+
+Checked on 22 December 2026: both search endpoints answered without a key, `hitsPerPage=1000` returned 1,000 hits, and paging past the first 1,000 returned none. The 10,000-per-hour limit is stated on the [HN Search API page](https://hn.algolia.com/api).
 
 ## Two endpoints: relevance vs. recency
 
@@ -131,7 +141,7 @@ This returns the post and a recursive `children` array of comments — perfect f
 
 ## Don't forget: the Firebase API has no search
 
-Hacker News also publishes an *official* Firebase API at `https://hacker-news.firebaseio.com/v0/`. It's great for live data — top stories, new stories, individual item lookups by id, user profiles — but it has **no search capability whatsoever**. You can't query it by keyword, points, or date.
+Hacker News also publishes an [official Firebase API](https://github.com/HackerNews/API) at `https://hacker-news.firebaseio.com/v0/`. It's great for live data — top stories, new stories, individual item lookups by id, user profiles — but it has **no search capability whatsoever**. You can't query it by keyword, points, or date.
 
 The practical move is to **combine the two**: use the Algolia search API to discover item ids matching your criteria, then optionally hit Firebase for the freshest real-time state of those items. Search where you need search; go to Firebase where you need authority and freshness.
 
@@ -143,7 +153,7 @@ If you just want to poke at queries and see real results before wiring anything 
 
 The raw API is perfect for targeted queries. But once you're doing serious extraction — full nested comment trees across thousands of items, a parsed "Who is hiring?" feed, user profiles, or export to CSV — the pagination cap and rate budget start to bite, and you end up rebuilding the same plumbing.
 
-That's what pushed me to package it as the **[Hacker News Scraper actor on Apify](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu)**. It has 9 modes (top / new / best / ask / show / jobs / search / user / hiring_threads), pulls full nested comment trees and user profiles, includes a dedicated "Who is hiring?" parser, supports date/score/domain filters, and exports JSON, CSV, or via API. It's **free to start, then pay-as-you-go** — the first 50 events of every run are free, so small jobs cost nothing.
+That's what pushed me to package it as the **[Hacker News Scraper actor on Apify](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu)**. It has 9 modes (top / new / best / ask / show / jobs / search / user / hiring_threads), pulls full nested comment trees and user profiles, includes a dedicated "Who is hiring?" parser, supports date/score/domain filters, and exports JSON, CSV, or via API. It's **free to start, then pay-as-you-go** — the first 10 chargeable events of every run are free, and the run-start fee always applies.
 
 *Disclosure: I built both the free tool and the actor.*
 

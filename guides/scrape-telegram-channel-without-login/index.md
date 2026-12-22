@@ -5,17 +5,26 @@
 - URL: https://datatooly.xyz/guides/scrape-telegram-channel-without-login/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/)
 - Run this exact query on Apify: [Pull a channel's Telegram post history](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-posts-history-archive?fpr=v77kxu)
 - Another example on Apify: [Snapshot public Telegram channels and their recent posts](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-channel-snapshot-news?fpr=v77kxu)
 - Tags: python, webscraping, api, osint
 
-If you want to **scrape a Telegram channel without login**, you do not need MTProto, you do not need a bot token, and you do not need to hand Telegram a phone number. Every public channel quietly exposes a server-rendered HTML preview that you can fetch with a plain HTTP request and parse with any HTML library. No account. No risk to an account you don't even have to create.
-
-This is the cleanest, lowest-friction way to pull recent posts from a public channel, and most people never discover it because the Telegram developer docs push you straight toward the full Bot API or the Telethon/MTProto client libraries. Those are powerful, but they're overkill — and a liability — when all you want is the public message feed.
+To scrape a public Telegram channel without login, fetch `https://t.me/s/<channel>`. It is a server-rendered HTML preview with the latest posts (roughly 16–20), including text, timestamp and view count, and it needs no API key, bot token or phone number. Add `?before=<message_id>` for older posts. Private channels and all groups are out of reach.
 
 Let me show you exactly how it works, give you a runnable script, and be honest about where this approach hits a wall.
+
+| What you need | Where it is in the HTML |
+|---|---|
+| One post | `.tgme_widget_message` |
+| Message ID | its `data-post` attribute, for example `durov/123` |
+| Text | `.tgme_widget_message_text` |
+| Timestamp (ISO 8601) | `datetime` on `.tgme_widget_message_date time` |
+| Views | `.tgme_widget_message_views`, for example `12.4K` |
+| Older posts | `?before=<message_id>` on the URL |
+
+Checked on 22 December 2026: [`t.me/s/telegram`](https://t.me/s/telegram) returned 20 posts to a plain HTTP request, and `?before=300` returned posts 279 to 299.
 
 ## The trick: t.me/s/&lt;channel&gt;
 
@@ -27,7 +36,7 @@ https://t.me/s/<channelname>
 
 The `/s/` is the important part — it serves the "preview" (the embeddable, indexable version). Hit `https://t.me/s/durov` in a browser with JavaScript turned off and you'll still see the posts. That's the tell: the HTML is **server-rendered**, so a basic HTTP client receives the fully-populated page. No headless browser required.
 
-Inside that HTML, each post lives in a predictable structure. The classes are the same ones the official Telegram post widget uses, and have been stable in practice:
+Inside that HTML, each post lives in a predictable structure. The classes are the same ones the official [Telegram post widget](https://core.telegram.org/widgets/post) uses, and have been stable in practice:
 
 - `.tgme_widget_message` — the container for a single post. It carries a `data-post` attribute like `durov/123`, where `123` is the message ID.
 - `.tgme_widget_message_text` — the post body (with inline HTML for links, bold, etc.).
@@ -135,7 +144,7 @@ Add a short `time.sleep()` between requests to be polite, and dedupe by message 
 
 This method is genuinely useful, but it has hard limits you should know up front:
 
-1. **Public channels only.** Private channels, and *all* groups, are invisible to `t.me/s/`. Groups in particular require Telethon/MTProto with API credentials *and* membership — there is no login-free path.
+1. **Public channels only.** Private channels, and *all* groups, are invisible to `t.me/s/`. Groups in particular require Telethon/MTProto with [API credentials](https://core.telegram.org/api/obtaining_api_id) *and* membership — there is no login-free path.
 2. **Recent messages, not full archives.** Paginating with `before=` walks backwards, but Telegram does not serve unbounded deep history through the preview reliably. You can get a healthy window of recent posts; you cannot count on dumping a channel's entire multi-year backlog this way.
 3. **Rendered fields only.** You get what the preview shows — text, dates, view counts, media URLs, link previews. You do not get the raw API objects (reactions breakdowns, forward chains, edit history) that MTProto exposes.
 4. **Rate limiting.** It's an HTTP endpoint like any other. Hammer it from one IP and you'll get throttled. Space out requests and rotate if you're going wide.

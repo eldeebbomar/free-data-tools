@@ -5,10 +5,10 @@
 - Type: Live tool (fetches real data in your browser)
 - Category: [Hiring & Sales Signals](https://datatooly.xyz/category/hiring-sales-signals/)
 - URL: https://datatooly.xyz/company-hiring-signals/
-- Backing Apify actor: [ats-hiring-intent-scraper](https://apify.com/constructive_calm/ats-hiring-intent-scraper?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [ats-hiring-intent-scraper](https://apify.com/constructive_calm/ats-hiring-intent-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape a Greenhouse job board by company slug (Stripe, Databricks)](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-scrape-greenhouse-board-by-slug?fpr=v77kxu)
 - Another example on Apify: [Generate B2B hiring-intent signals from a prospect list](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-hiring-intent-signals-prospect-list?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [Read Company Hiring Signals From Public Job Board APIs (with code)](https://datatooly.xyz/guides/company-hiring-signals-job-board-apis/)
 
 Type a company name. Get its live open roles straight from Greenhouse, plus an instant read on where it's investing — sales, engineering, data, or leadership. Free, no login, no API key.
@@ -19,7 +19,7 @@ Type a company name. Get its live open roles straight from Greenhouse, plus an i
 - Hiring outranks anonymous web-visit intent data because a job posting is public, verifiable, and tied to a real budget commitment, not an inferred page view.
 - The Greenhouse Job Board API (https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs) is public, read-only, and requires no authentication — it returns every open role as JSON.
 - Common signal-to-intent mappings: engineering hires = product build-out, sales/BD hires = revenue expansion, data/ML hires = AI initiative, finance/ops hires = fundraising or M&A.
-- This free tool reads live Greenhouse roles for one company and classifies the intent instantly; the paid actor sweeps 25,000+ companies across Greenhouse, Lever, Ashby, SmartRecruiters and Workday with weekly change alerts.
+- This free tool reads live Greenhouse roles for one company and classifies the intent instantly; the paid actor checks the list of companies you give it across Greenhouse, Lever, Ashby, SmartRecruiters and Workday, and its monitor mode returns only changes since the last run.
 - Hiring signals are strongest when combined with funding and technographic data — hiring tells you direction, a funding round tells you budget timing.
 - A company hiring a named tool (e.g. a 'Salesforce Administrator') discloses its tech stack, which doubles as a technographic signal for vendors and competitors.
 
@@ -35,7 +35,7 @@ Job titles are demand signals. A spike in Account Executive roles means a sales 
 
 ### 3. From one company to your whole market
 
-This page does one company, one snapshot. The ATS Hiring Intent actor sweeps 25,000+ companies across Greenhouse, Lever, Ashby, SmartRecruiters and Workday, tags each with an AI buying-intent label, and alerts you when a target starts hiring for what you sell.
+This page does one company, one snapshot. The ATS Hiring Intent actor checks every company you list, by domain, across Greenhouse, Lever, Ashby, SmartRecruiters and Workday, can tag each one with an AI buying-intent label, and in monitor mode reports new, changed and closed roles between runs.
 
 ## How to use it
 
@@ -59,12 +59,10 @@ This page does one company, one snapshot. The ATS Hiring Intent actor sweeps 25,
 
 ## Key facts
 
-- The Greenhouse Job Board API is a public, read-only REST API at https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs that requires no authentication and returns all open roles as JSON. (Source: Greenhouse official developer docs (developers.greenhouse.io/job-board.html), corroborated by ATS integration guides.)
-- Appending ?content=true to the Greenhouse jobs endpoint includes each job's full HTML description in the response. (Source: Greenhouse developer documentation and ATS integration guides observed in research.)
-- A Greenhouse board token usually matches the company name in lowercase and appears in the careers-page URL as boards.greenhouse.io/{board_token}. (Source: ATS integration guide documentation.)
-- Lever, Ashby, and SmartRecruiters each expose public job-board APIs, while Workday uses tenant-specific CXS endpoints with POST-based pagination that are harder to standardize. (Source: Public ATS API references gathered during research (ats-apis.com, scraping-workday.com).)
-- Hiring signals are considered among the most reliable B2B intent signals because, unlike anonymous web-visit intent data, a job posting is public, verifiable, and tied to a documented budget commitment. (Source: B2B sales-intelligence sources on intent-data reliability observed in research; framed as industry consensus, not a measured statistic.)
-- The paid ATS Hiring Intent actor sweeps 25,000+ companies across Greenhouse, Lever, Ashby, SmartRecruiters and Workday with an AI intent classifier and weekly change alerts. (Source: Actor description provided for this page (apify.com/constructive_calm/ats-hiring-intent-scraper).)
+- The Greenhouse Job Board API is a public, read-only REST API at https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs that requires no authentication and returns all open roles as JSON. (Source: [Greenhouse Job Board API documentation](https://docs.greenhouse.io/job-board.html))
+- Appending ?content=true to the Greenhouse jobs endpoint adds each job's full post description, department and office to the response. (Source: [Greenhouse Job Board API documentation](https://docs.greenhouse.io/job-board.html))
+- Lever's Postings API makes all job postings in the published state publicly viewable. (Source: [Lever Postings API documentation](https://github.com/lever/postings-api))
+- The paid ATS Hiring Intent actor reads the companies you list across Greenhouse, Lever, Ashby, SmartRecruiters and Workday, adds AI intent tags, and has a monitor mode that returns only changes since the previous run. (Source: [ATS Hiring Intent on Apify](https://apify.com/constructive_calm/ats-hiring-intent-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -82,7 +80,7 @@ Check the company's careers page, LinkedIn Jobs, Glassdoor, or the public APIs b
 
 ### What is the Greenhouse Job Board API?
 
-The Greenhouse Job Board API is a public, read-only REST API that powers companies' careers pages. The endpoint is https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs and it returns all open jobs as JSON — title, location, departments, last-updated date, and apply URL — with no authentication. Add ?content=true to include full HTML job descriptions. It is distinct from Greenhouse's Harvest API, which is key-gated and exposes private recruiting data.
+The Greenhouse Job Board API is a public, read-only REST API that powers companies' careers pages. The endpoint is https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs and it returns all open jobs as JSON — title, location, departments, last-updated date, and apply URL — with no authentication. Add ?content=true to include the full post description, department and office of each job. It is distinct from Greenhouse's Harvest API, which is key-gated and exposes private recruiting data.
 
 ### What does the department a company hires into reveal?
 
@@ -102,7 +100,7 @@ Lever exposes a public postings API (api.lever.co/v0/postings/{company}?mode=jso
 
 ### What's the difference between the free tool and the paid ATS Hiring Intent actor?
 
-The free tool checks one company at a time against the Greenhouse Job Board API and returns its open roles with an instant hiring-intent label — ideal for a quick lookup. The paid actor scales it: it sweeps 25,000+ companies across Greenhouse, Lever, Ashby, SmartRecruiters and Workday, runs an AI intent classifier on the role mix, and sends weekly change alerts when a company's hiring posture shifts — built for ongoing pipeline and competitive monitoring.
+The free tool checks one company at a time against the Greenhouse Job Board API and returns its open roles with an instant hiring-intent label — ideal for a quick lookup. The paid actor takes a list of company domains, reads their open roles on Greenhouse, Lever, Ashby, SmartRecruiters and Workday, and adds AI intent tags. Schedule its monitor mode, for example weekly, to get only the roles that opened, closed or changed since the last run.
 
 ### Why is hiring data better than traditional intent data?
 

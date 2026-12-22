@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get a company's revenue, net income and EPS history (XBRL)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-xbrl-revenue-eps-history?fpr=v77kxu)
 - Another example on Apify: [Export normalized income statements for a stock](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-normalized-income-statement?fpr=v77kxu)
@@ -190,7 +190,7 @@ For every company at once, the SEC publishes `https://www.sec.gov/Archives/edgar
 
 ## Do it without code
 
-The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) builds a financials query from tickers and shows the output shape. It's a query builder: browsers can't send the User-Agent the SEC requires, so the data is fetched server-side when you run the query.
+The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) builds a financials query from tickers and shows the output shape. It's a query builder: Chrome drops a custom User-Agent from page requests, so the data is fetched server-side when you run the query.
 
 ## At scale
 

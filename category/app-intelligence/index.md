@@ -4,7 +4,7 @@
 
 - URL: https://datatooly.xyz/category/app-intelligence/
 - Tools: 1 (1 live, 0 query builders)
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 
 ## Tools
 

@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/new-cairo-price-per-sqm-by-compound-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Egypt real-estate listings — search & export](https://datatooly.xyz/egypt-real-estate-search/)
 - Run this exact query on Apify: [Compare price per sqm for New Cairo apartments](https://apify.com/constructive_calm/egypt-real-estate-scraper/examples/egy-re-investor-price-per-sqm-newcairo?fpr=v77kxu)
 - Tags: python, webscraping, realestate, pandas
@@ -16,7 +16,7 @@ Search for "New Cairo price per square meter" and you'll find developer and brok
 
 ## The source: Property Finder Egypt's embedded JSON
 
-Property Finder Egypt is a Next.js site. Its search pages ship the full result set as JSON inside `<script id="__NEXT_DATA__">`, so one HTTP GET returns structured data. You don't need a headless browser. The listings are at `props.pageProps.searchResult.listings`, and the page metadata (`total_count`, `page`, `per_page`) is at `searchResult.meta`.
+Property Finder Egypt is a Next.js site. Its search pages ship the full result set as JSON inside `<script id="__NEXT_DATA__">`, which is how Next.js's Pages Router [serializes page data](https://nextjs.org/docs/messages/large-page-data), so one HTTP GET returns structured data. You don't need a headless browser. The listings are at `props.pageProps.searchResult.listings`, and the page metadata (`total_count`, `page`, `per_page`) is at `searchResult.meta`.
 
 Location lives in the URL. The New Cairo apartments-for-sale page is:
 
@@ -131,15 +131,15 @@ The script deliberately leaves out agent names and phone numbers, even though th
 
 ## Aqarmap and Dubizzle
 
-Egypt's other two big portals behave differently. Aqarmap's search pages carry a schema.org `ItemList` of `RealEstateListing` objects in JSON-LD, but each one has only the name, URL and price. Area and bedrooms require the detail page. Dubizzle Egypt is the heaviest of the three to extract. Covering all three portals with one normalized schema is the job the actor below does.
+Egypt's other two big portals behave differently. Aqarmap now answers automated requests with a notice that automated access and data collection violate its Terms of Use, so the actor below no longer requests it. Dubizzle Egypt often refuses requests from cloud servers. That leaves Property Finder as the dependable source.
 
 ## Do it without code
 
-The free [Egypt real estate query builder](https://datatooly.xyz/egypt-real-estate-search/) lets you pick platforms (Aqarmap, Property Finder, Dubizzle), sale or rent, a location such as New Cairo, Sheikh Zayed or the North Coast, and a listing cap. It then generates a ready-to-run input and shows a fixed example of the output shape. It is a query builder and doesn't fetch live listings in your browser.
+The free [Egypt real estate query builder](https://datatooly.xyz/egypt-real-estate-search/) lets you pick platforms, sale or rent, a location such as New Cairo, Sheikh Zayed or the North Coast, and a listing cap. It then generates a ready-to-run input and shows a fixed example of the output shape. It is a query builder and doesn't fetch live listings in your browser.
 
 ## At scale
 
-The [Egyptian Real Estate Scraper on Apify](https://apify.com/constructive_calm/egypt-real-estate-scraper?fpr=v77kxu) pulls Aqarmap, Property Finder and Dubizzle into one normalized dataset, with `priceEGP`, `areaSqm`, `pricePerSqm`, `compound`, `district`, GPS where the portal has it, and payment-plan fields. It supports up to 5,000 listings per platform, optional change detection between runs, and export to CSV, JSON or Excel. It's free to start, then pay-as-you-go per listing.
+The [Egyptian Real Estate Scraper on Apify](https://apify.com/constructive_calm/egypt-real-estate-scraper?fpr=v77kxu) covers Property Finder and Dubizzle in one normalized dataset. Aqarmap is retired, and Dubizzle blocks the actor on most days; when it does, the run says so and charges nothing for it. Rows come with `priceEGP`, `areaSqm`, `pricePerSqm`, `compound`, `district`, GPS where the portal has it, and payment-plan fields. It supports up to 5,000 listings per platform, optional change detection between runs, and export to CSV, JSON or Excel. It's pay-per-event, charged per run and per listing saved. Apify's free plan includes $5 of usage a month, no credit card required.
 
 *Disclosure: I built the query builder and the actor. The script above works on its own.*
 
@@ -171,4 +171,4 @@ Yes. The script writes `new_cairo_listings.csv` directly. The Apify actor also e
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

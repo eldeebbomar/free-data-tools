@@ -5,15 +5,22 @@
 - URL: https://datatooly.xyz/guides/saudi-arabia-property-data/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Saudi real-estate listings — search & export](https://datatooly.xyz/saudi-real-estate-search/)
-- Run this exact query on Apify: [Scrape all 4 Saudi property portals in one run](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-all-platforms-saudi-sweep?fpr=v77kxu)
-- Another example on Apify: [Scrape Riyadh apartments for sale on Bayut.sa](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-bayut-riyadh-apartments-sale?fpr=v77kxu)
+- Run this exact query on Apify: [Scrape Riyadh apartments for sale on Bayut.sa](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-bayut-riyadh-apartments-sale?fpr=v77kxu)
+- Another example on Apify: [Scrape Bayut, Wasalt and PropertyFinder.sa in one run (Aqar.fm part returns nothing)](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-all-platforms-saudi-sweep?fpr=v77kxu)
 - Tags: webscraping, datascience, api, realestate
 
-If you have ever tried to assemble a clean dataset of **Saudi Arabia property data**, you already know the pain: the same villa in Riyadh shows up on Bayut.sa, on PropertyFinder.sa, and on Aqar.fm — three different listing IDs, three slightly different prices, three different agents. Naively concatenate them and your "market" is 30–40% duplicates. This post walks through how the Saudi portals actually expose their data, and the one field that quietly solves the deduplication problem: the REGA advertisement license number.
+Saudi Arabia property listings are spread over four main portals: Bayut.sa, Wasalt.sa, Aqar.fm and PropertyFinder.sa. Read each portal's listing data, map it to one schema, then deduplicate on the REGA advertisement license number. Saudi rules require that number on property ads, so the same property carries it on every portal that shows it.
 
 I have spent a fair amount of time poking at these portals, so the goal here is to give you the honest, verified mechanics — not a fantasy where everything is a tidy public REST API.
+
+| Portal | Language | REGA license number on listings |
+|---|---|---|
+| Bayut.sa | English and Arabic | Usually shown |
+| PropertyFinder.sa | English first | Usually shown |
+| Wasalt.sa | — | Usually shown |
+| Aqar.fm (`sa.aqar.fm`) | Arabic only | Varies; keep a fuzzy-match fallback |
 
 ## The four portals that matter
 
@@ -30,13 +37,13 @@ Each one carries the same core fields per listing: **price, area (m²), location
 
 Here is the first thing worth internalizing: these are modern JavaScript front-ends, but **you usually do not need a headless browser to read a listing.**
 
-Several of these portals are built as Next.js-style applications. When a Next.js page renders on the server, the framework serializes the props used for rendering into an embedded JSON blob — the `__NEXT_DATA__` script tag — so React can hydrate on the client. Per Next.js's own maintainers, this tag is not removable, and "the data contained in there should be what is already presented to your user." Translation for our purposes: the listing data that paints the page is sitting right there in the initial HTML response as structured JSON.
+Several of these portals are built as Next.js-style applications. When a Next.js page renders on the server, the framework [serializes the props](https://nextjs.org/docs/messages/large-page-data) used for rendering into an embedded JSON blob — the `__NEXT_DATA__` script tag — so React can hydrate on the client. The Next.js docs note that props passed to a server-rendered page [can be viewed on the client as part of the initial HTML](https://nextjs.org/docs/pages/building-your-application/data-fetching/get-server-side-props). So when a listing page gets its data this way, that data is in the initial HTML response as structured JSON.
 
 That means a plain HTTP GET, plus a parse of the embedded JSON, often gets you a fully structured listing object — price, beds, baths, geo, agent — without spinning up Playwright. (Some portals use a differently named state object or an embedded data-island instead of `__NEXT_DATA__`, so always inspect the actual HTML before assuming a selector.)
 
 ## The REGA join key — the part most people miss
 
-Saudi Arabia regulates real-estate advertising through the **Real Estate General Authority (REGA)**. Under the brokerage regulations, you cannot legally advertise a property without a **real-estate advertisement license**, and the license number plus its expiry must be displayed on the advertisement. REGA even runs a public **Advertisement License Inquiry** service so anyone can check a license number's status — active, expired, or cancelled.
+Saudi Arabia regulates real-estate advertising through the **Real Estate General Authority (REGA)**. Under the brokerage regulations, you cannot legally advertise a property without a **real-estate advertisement license**, and the license number plus its expiry must be displayed on the advertisement. REGA even runs a public [Advertisement License Inquiry](https://rega.gov.sa/en/) service so anyone can check a license number's status — active, expired, or cancelled.
 
 The downstream consequence is the useful part. Because the *property* (via its brokerage contract) gets a REGA advertisement license, and that number must be shown on the ad, **the same property advertised on Bayut.sa and PropertyFinder.sa carries the same REGA license number on both.** That makes the REGA advertisement number an excellent **cross-portal join key** for deduplication — far more reliable than fuzzy-matching on price-and-address, which breaks the moment one agent rounds the price or writes "Al Malqa" instead of "Al-Malqa".
 
@@ -145,4 +152,4 @@ The takeaway, tool or no tool: in Saudi Arabia, the regulator handed you a free 
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

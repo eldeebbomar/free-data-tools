@@ -5,21 +5,30 @@
 - URL: https://datatooly.xyz/guides/scrape-youtube-shorts-data/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-07-06
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/)
 - Run this exact query on Apify: [Get data for a single YouTube Short URL](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-single-url?fpr=v77kxu)
 - Another example on Apify: [Scrape a YouTube channel's newest Shorts](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-channel-newest?fpr=v77kxu)
 - Tags: webscraping, youtube, api, datascience
 
-If you have ever tried to figure out **how to scrape YouTube Shorts data** — the view counts, like counts, publish dates, and channel stats for a batch of Shorts — you have probably discovered that it is more annoying than it looks. Shorts are technically just videos, but YouTube treats them as a distinct surface, and the tools most people reach for either cost quota you do not have or return numbers that are rounded and incomplete.
+To scrape YouTube Shorts data with exact view, like and comment counts, read the JSON that the YouTube website's own internal API returns for Shorts, channel and search pages. The official YouTube Data API v3 suits small jobs, but it has no Shorts filter and allows 100 `search.list` calls a day by default.
 
 This post walks through the real options: what the official API does and does not give you, how the "internal API" scraping approach actually works, and a runnable example you can drop into a script today.
+
+| | YouTube Data API v3 | Internal JSON API |
+|---|---|---|
+| Access | Google Cloud project and API key | No key |
+| Default quota | 100 `search.list` calls a day, plus 10,000 units for other methods | No published quota; needs proxies at volume |
+| Shorts filter | None; a Short is an ordinary video resource | Shorts feeds are separate |
+| Stability | Documented and supported | Undocumented; keys change without notice |
+
+Checked on 22 December 2026: Google's [quota page](https://developers.google.com/youtube/v3/determine_quota_cost) gives `search.list` its own limit, separate from the 10,000 units shared by other methods.
 
 ## Why scraping YouTube Shorts data is harder than it should be
 
 The obvious first stop is the **YouTube Data API v3**. It is a legitimate, well-documented REST API, and for many jobs it is the right tool. But three things make it awkward specifically for Shorts work:
 
-1. **Quota.** Every Google Cloud project gets a default allocation of **10,000 units per day**. That sounds like a lot until you learn the pricing: a `search.list` call costs **100 units**, so you get roughly **100 searches per day** before you hit `quotaExceeded`. A plain `videos.list` read is only 1 unit, but you can only call it once you already have the video IDs — and getting those IDs by keyword or hashtag is the expensive search step. ([Google's quota calculator](https://developers.google.com/youtube/v3/determine_quota_cost) lists the per-method costs.)
+1. **Quota.** By default a project gets **100 `search.list` calls per day**, in a quota bucket of their own, and each extra page of results is another call. Most other methods share **10,000 units per day**. A plain `videos.list` read costs 1 unit, but you can only call it once you already have the video IDs, and getting those IDs by keyword or hashtag is the search step with the 100-call limit. ([Google's quota calculator](https://developers.google.com/youtube/v3/determine_quota_cost) lists the per-method costs.)
 
 2. **No clean Shorts filter.** The Data API has no `type=short` parameter. A Short is returned as an ordinary video resource. You can heuristically guess (short duration, vertical aspect ratio, `#shorts` in the description) but there is no first-class "give me this channel's Shorts" endpoint.
 
@@ -37,7 +46,7 @@ The scraping approach, conceptually, is:
 - Walk the (deeply nested, frequently-renamed) JSON to pull out the fields you care about.
 - Rotate residential proxies so you are not making thousands of requests from one datacenter IP.
 
-The payoff over the official API: because you are reading the **same data the site itself renders**, you get **exact** counts (e.g. `viewCount: 4823117`) rather than the rounded values (`4.8M`) you often see, no API key, no OAuth, and no 10,000-unit ceiling.
+The payoff over the official API: because you are reading the **same data the site itself renders**, you get **exact** counts (e.g. `viewCount: 4823117`) rather than the rounded values (`4.8M`) you often see, no API key, no OAuth, and no daily API quota.
 
 The cost is engineering time. YouTube renames those JSON keys and changes the request envelope regularly, so a scraper you write today will quietly break in a few months. That is the maintenance treadmill you are signing up for if you build it yourself — and the reason a maintained tool is often worth it for this specific target.
 
@@ -75,7 +84,7 @@ for (const s of items) {
 }
 ```
 
-`startUrls` is the only required input. Everything else has sensible defaults (`maxResults` is 10, `maxComments` is 20). If you flip on `downloadVideos`, each result also gets a `videoDownloadUrl` pointing at a 360p MP4 saved to storage with a shareable link.
+`startUrls` is the only required input. Everything else has sensible defaults (`maxResults` is 10, `maxComments` is 20).
 
 ### What you get back per Short
 

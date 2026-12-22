@@ -1,90 +1,96 @@
 [
   {
-    "observedAt": "2026-09-29T08:00:00.000Z",
-    "brandName": "Acme Notes",
-    "prompt": "best note-taking apps for small teams",
-    "platform": "chatgpt-free",
-    "platformLabel": "ChatGPT Free (GPT Luna, API + web search)",
+    "observedAt": "2026-12-12T12:50:01.510Z",
+    "brandName": "HubSpot",
+    "prompt": "What are the best CRM software options right now?",
+    "platform": "perplexity",
+    "platformLabel": "Perplexity (Sonar, API + native search)",
     "brandMentioned": true,
-    "brandPosition": 2,
-    "shareOfVoice": 0.33,
+    "brandPosition": 3,
+    "shareOfVoice": 0.333,
     "competitorsMentioned": [
-      "Obsidian",
-      "Evernote"
+      "Salesforce",
+      "Pipedrive"
     ],
     "citedDomains": [
-      "acmenotes.example.com",
-      "www.example-reviews.com"
+      "trustradius.com"
     ],
     "sentimentLabel": "positive"
   },
   {
-    "observedAt": "2026-09-29T08:00:00.000Z",
-    "brandName": "Acme Notes",
-    "prompt": "best note-taking apps for small teams",
+    "observedAt": "2026-12-12T12:50:01.510Z",
+    "brandName": "HubSpot",
+    "prompt": "What are the best CRM software options right now?",
+    "platform": "gemini",
+    "platformLabel": "Gemini (3.5 Flash, API, model knowledge)",
+    "brandMentioned": true,
+    "brandPosition": 1,
+    "shareOfVoice": 0.333,
+    "competitorsMentioned": [
+      "Salesforce",
+      "Pipedrive"
+    ],
+    "citedDomains": [
+      "trustradius.com",
+      "hubspot.com"
+    ],
+    "sentimentLabel": "positive"
+  },
+  {
+    "observedAt": "2026-12-12T12:50:01.510Z",
+    "brandName": "HubSpot",
+    "prompt": "What are the best CRM software options right now?",
+    "platform": "grok",
+    "platformLabel": "Grok (latest, API, model knowledge)",
+    "brandMentioned": true,
+    "brandPosition": 1,
+    "shareOfVoice": 0.333,
+    "competitorsMentioned": [
+      "Salesforce",
+      "Pipedrive"
+    ],
+    "citedDomains": [
+      "trustradius.com",
+      "hubspot.com"
+    ],
+    "sentimentLabel": "positive"
+  },
+  {
+    "observedAt": "2026-12-12T12:50:01.510Z",
+    "brandName": "HubSpot",
+    "prompt": "Which CRM software would you recommend for a small business?",
     "platform": "perplexity",
     "platformLabel": "Perplexity (Sonar, API + native search)",
     "brandMentioned": true,
     "brandPosition": 1,
-    "shareOfVoice": 0.5,
+    "shareOfVoice": 0.333,
     "competitorsMentioned": [
-      "Obsidian"
+      "Salesforce",
+      "Pipedrive"
     ],
     "citedDomains": [
-      "acmenotes.example.com",
-      "www.example-reviews.com"
+      "trustradius.com",
+      "hubspot.com"
     ],
     "sentimentLabel": "positive"
   },
   {
-    "observedAt": "2026-09-29T08:00:00.000Z",
-    "brandName": "Acme Notes",
-    "prompt": "Acme Notes alternatives",
-    "platform": "claude",
-    "platformLabel": "Claude (Sonnet, API + web search)",
-    "brandMentioned": true,
-    "brandPosition": 1,
-    "shareOfVoice": 0.25,
-    "competitorsMentioned": [
-      "Obsidian",
-      "Evernote",
-      "Bear"
-    ],
-    "citedDomains": [
-      "acmenotes.example.com",
-      "www.example-reviews.com"
-    ],
-    "sentimentLabel": "neutral"
-  },
-  {
-    "observedAt": "2026-09-29T08:00:00.000Z",
-    "brandName": "Acme Notes",
-    "prompt": "which note app syncs offline",
+    "observedAt": "2026-12-12T12:50:01.510Z",
+    "brandName": "HubSpot",
+    "prompt": "Which CRM software would you recommend for a small business?",
     "platform": "gemini",
     "platformLabel": "Gemini (3.5 Flash, API, model knowledge)",
-    "brandMentioned": false,
-    "brandPosition": null,
-    "shareOfVoice": 0,
+    "brandMentioned": true,
+    "brandPosition": 1,
+    "shareOfVoice": 0.333,
     "competitorsMentioned": [
-      "Obsidian",
-      "Evernote"
+      "Salesforce",
+      "Pipedrive"
     ],
-    "citedDomains": [],
-    "sentimentLabel": "neutral"
-  },
-  {
-    "observedAt": "2026-09-29T08:00:00.000Z",
-    "brandName": "Acme Notes",
-    "prompt": "note-taking app with the best AI features",
-    "platform": "grok",
-    "platformLabel": "Grok (latest, API, model knowledge)",
-    "brandMentioned": false,
-    "brandPosition": null,
-    "shareOfVoice": 0,
-    "competitorsMentioned": [
-      "Evernote"
+    "citedDomains": [
+      "g2.com",
+      "hubspot.com"
     ],
-    "citedDomains": [],
-    "sentimentLabel": "neutral"
+    "sentimentLabel": "positive"
   }
 ]

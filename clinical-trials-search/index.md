@@ -5,10 +5,10 @@
 - Type: Live tool (fetches real data in your browser)
 - Category: [Health & Pharma](https://datatooly.xyz/category/health-pharma/)
 - URL: https://datatooly.xyz/clinical-trials-search/
-- Backing Apify actor: [clinical-trials-fda-scraper](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [clinical-trials-fda-scraper](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Find Phase 3 recruiting trials for one condition (non-small cell lung cancer)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
 - Another example on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [ClinicalTrials.gov API v2 in Python: query.cond, Phase, CSV](https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/)
 - More guides: [Get Completed Clinical Trial Results with the API](https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-results/)
 - More guides: [ClinicalTrials.gov API: Look Up a Study by NCT Number](https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/)
@@ -21,8 +21,8 @@ Type a medical condition or drug and search the official ClinicalTrials.gov regi
 
 - The tool is genuinely live: it calls the official ClinicalTrials.gov v2 REST API directly from your browser. No key, no signup, no proxy server in between (the API sends Access-Control-Allow-Origin: *, verified).
 - Search by condition (query.cond), free-text term (query.term), or filter by phase and overall status (RECRUITING, COMPLETED, TERMINATED, etc.). Results show NCT ID, title, status, phase, and lead sponsor.
-- The classic (legacy) ClinicalTrials.gov API was retired on June 25, 2024 — the v2 API built on OpenAPI 3.0 is the only supported version now.
-- ClinicalTrials.gov holds over 500,000 registered studies (NLM marked the 500K milestone on the registry's 25th anniversary, April 2025) — the largest public trial registry in the world, all keyed by NCT identifier.
+- The classic (legacy) ClinicalTrials.gov API was retired in June 2024. The current version is the v2 API, built on OpenAPI 3.0.
+- ClinicalTrials.gov listed 617,293 registered studies on 22 December 2026, each with its own NCT identifier.
 - This in-browser tool covers trial search only. For FDA drug approvals, 510(k)/PMA device clearances, FAERS adverse events, recalls, drug shortages, and sponsor pipeline rollups, the Clinical Trials & FDA Pipeline actor adds nine more modes plus CSV/JSON/Excel export.
 - The backing Apify actor is free to start, then pay-as-you-go: the first 10 chargeable events of every run are free, and a 100-trial search costs roughly $0.04 ($0.01 run start + 90 paid trials at $0.0003).
 
@@ -59,12 +59,12 @@ The Clinical Trials & FDA Pipeline actor merges trials with FDA drug approvals, 
 
 ## Key facts
 
-- The ClinicalTrials.gov v2 REST API returns Access-Control-Allow-Origin: * and HTTP 200 to a browser-origin request, so it can be queried directly client-side with no proxy. (Source: Verified live via curl with Origin: https://datatooly.xyz header on 2026-06-01; response header observed directly.)
-- ClinicalTrials.gov passed 500,000 registered studies around April 2025 (its 25th anniversary), making it the largest public clinical-trial registry in the world. (Source: NLM Director's blog, 'A 25-Year Journey to a Half-Million Registered Studies,' April 2, 2025.)
-- The classic ClinicalTrials.gov API was retired on June 25, 2024; v2, built on the OpenAPI 3.0 specification, is the only supported version. (Source: NLM Technical Bulletin (2024 Mar–Apr) and ClinicalTrials.gov API Migration Guide.)
-- The v2 API requires no API key and no authentication; community reports put the informal practical limit near 50 requests per minute per IP. (Source: Official: no-key access per ClinicalTrials.gov data-api docs. The ~50 req/min figure is community-reported, not an NLM-published hard limit.)
-- A live query for recruiting lung-cancer trials returned real records including NCT06238882 (Instituto Nacional de Cancerología de México) and NCT04973293 (Ruijin Hospital). (Source: Observed directly from https://clinicaltrials.gov/api/v2/studies on 2026-06-01.)
-- The backing Clinical Trials & FDA Pipeline actor is free to start, then pay-as-you-go: the first 10 chargeable events per run are free and a 100-trial search costs about $0.04 ($0.01 run start + 90 paid trials at $0.0003). (Source: Apify Store listing, constructive_calm/clinical-trials-fda-scraper, pay-per-event pricing section.)
+- The ClinicalTrials.gov v2 REST API returns Access-Control-Allow-Origin: * and HTTP 200 to a browser-origin request, so it can be queried directly client-side with no proxy. (Source: [ClinicalTrials.gov API v2](https://clinicaltrials.gov/api/v2/studies?pageSize=1))
+- ClinicalTrials.gov listed 617,293 registered studies on 22 December 2026. (Source: [ClinicalTrials.gov API: study count](https://clinicaltrials.gov/api/v2/stats/size))
+- The 500,000th study was posted on ClinicalTrials.gov in 2024. (Source: [NLM Director's blog, April 2025](https://nlmdirector.nlm.nih.gov/2025/04/02/clinicaltrials-gov-a-25-year-journey-to-a-half-million-registered-studies/))
+- The classic ClinicalTrials.gov API was retired in June 2024. Its replacement, version 2, uses the OpenAPI 3.0 specification. (Source: [NLM Technical Bulletin](https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html))
+- The v2 API answers requests without an API key or login. (Source: [ClinicalTrials.gov API v2](https://clinicaltrials.gov/api/v2/studies?pageSize=1))
+- The backing Clinical Trials & FDA Pipeline actor is free to start, then pay-as-you-go: the first 10 chargeable events per run are free and a 100-trial search costs about $0.04 ($0.01 run start + 90 paid trials at $0.0003). (Source: [Clinical Trials & FDA Pipeline on Apify](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -86,15 +86,15 @@ Put the disease in the query.cond parameter, like ?query.cond=lung%20cancer. For
 
 ### Is the old (classic) ClinicalTrials.gov API still available?
 
-No. NLM retired the classic ClinicalTrials.gov API on June 25, 2024, alongside the modernized website. The v2 REST API is now the only supported version. If you have legacy code hitting the old endpoints or XML responses, you must migrate — NLM publishes an official API Migration Guide at clinicaltrials.gov/data-api/about-api/api-migration mapping classic fields to v2 equivalents.
+No. NLM retired the classic ClinicalTrials.gov API in June 2024. The v2 REST API replaces it. If you have legacy code hitting the old endpoints or XML responses, you must migrate — NLM publishes an official API Migration Guide at clinicaltrials.gov/data-api/about-api/api-migration mapping classic fields to v2 equivalents.
 
 ### Does the ClinicalTrials.gov API have a rate limit?
 
-NLM does not publish a hard, official rate limit for the v2 API, and no API key is needed. Community reports put the practical ceiling around 50 requests per minute per IP; reasonable batch queries rarely trip it. For heavy, scheduled, or large-export workloads, run server-side with backoff and pagination via nextPageToken rather than hammering from a single browser tab.
+We found no published rate limit for the v2 API, and no API key is needed. For heavy, scheduled or large-export work, run server-side with backoff and page through results with nextPageToken rather than hammering the API from a single browser tab.
 
 ### How many clinical trials are on ClinicalTrials.gov?
 
-As of April 2025, ClinicalTrials.gov listed more than 500,000 registered studies — a milestone NLM marked on the registry's 25th anniversary. It is the largest public clinical-trial registry in the world. Every study carries a unique NCT identifier (National Clinical Trial number), which is the join key across registries, FDA datasets, and publications.
+ClinicalTrials.gov listed 617,293 registered studies on 22 December 2026, according to its own API (clinicaltrials.gov/api/v2/stats/size). The 500,000th study was posted in 2024. Every study carries a unique NCT identifier (National Clinical Trial number), which you can use to match trials across registries, FDA datasets and publications.
 
 ### Can I query the ClinicalTrials.gov API directly from the browser?
 

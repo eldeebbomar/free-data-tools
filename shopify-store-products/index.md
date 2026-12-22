@@ -1,14 +1,14 @@
 # See any Shopify store's products — live, free, no app
 
-> Every Shopify store exposes a public /products.json endpoint that returns its catalog — titles, vendors, types, variants, prices, and stock — as JSON, with no API key. This free tool fetches that endpoint live in your browser (CORS is open, ACAO:*) for the ~70-80% of stores that allow it. WAF-protected brands like Gymshark return 403 in-browser; the backing Apify actor reaches those server-side via sitemap fallback and residential proxy.
+> Shopify stores expose a public /products.json endpoint that returns the catalog (titles, vendors, types, variants, prices and stock) as JSON, with no API key. This free tool fetches that endpoint live in your browser for stores that leave it open. Some brands, such as Gymshark, refuse the request with a 403. For those, the backing Apify actor can try the store's sitemap and a residential proxy from the server side.
 
 - Type: Live tool (fetches real data in your browser)
 - Category: [E-commerce Intelligence](https://datatooly.xyz/category/ecommerce-intelligence/)
 - URL: https://datatooly.xyz/shopify-store-products/
-- Backing Apify actor: [shopify-store-intel](https://apify.com/constructive_calm/shopify-store-intel?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [shopify-store-intel](https://apify.com/constructive_calm/shopify-store-intel?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Export one Shopify store's product catalog (allbirds.com)](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-catalog-snapshot-single-store?fpr=v77kxu)
 - Another example on Apify: [Monitor competitor Shopify price changes](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-price-change-monitor?fpr=v77kxu)
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 - Full guide: [Shopify products.json Pagination: 250 Limit and the 25,000 Cap](https://datatooly.xyz/guides/shopify-products-json-pagination/)
 
 Enter a Shopify store domain and pull its live product catalog right in your browser — title, vendor, type, price, and stock status, straight from the store's public feed. Free, no login, no API key.
@@ -18,7 +18,7 @@ Enter a Shopify store domain and pull its live product catalog right in your bro
 - Append /products.json to any Shopify domain (e.g. allbirds.com/products.json) to get its public product catalog as JSON — no key, no login.
 - The tool fetches the endpoint live in YOUR browser because Shopify serves /products.json with an open CORS header (Access-Control-Allow-Origin: *) — verified, not a sample.
 - Each product carries id, title, handle, vendor, product_type, tags, images, options, and a variants array; price, available, sku, and compare_at_price live on each variant, not the product.
-- ~70-80% of Shopify stores expose /products.json; big brands behind a WAF (e.g. Gymshark) return 403 in-browser. The tool says so and suggests known-good demo stores.
+- Not every store answers: some brands, such as Gymshark, return 403. The tool says so and suggests known-good demo stores.
 - The endpoint returns up to 250 products per page; paginate with ?limit=250&page=2 to read larger catalogs.
 - For WAF-blocked stores and continuous monitoring, the Shopify Store Intelligence Apify actor (free to start, then pay-as-you-go) falls back to sitemap + residential proxy server-side and adds price-change, stock-signal, and new-launch detection.
 
@@ -55,25 +55,25 @@ The Shopify Store Intelligence actor scans many stores at once and adds variant-
 
 ## Key facts
 
-- allbirds.com/products.json returned a valid JSON object with a products array containing id, title, handle, body_html, vendor, product_type, tags, variants, images, and options on each product. (Source: Live fetch of https://www.allbirds.com/products.json?limit=3 performed during research on 2026-06-01.)
-- The storefront /products.json endpoint returns a maximum of 250 products per page and defaults to roughly 30 when no limit is set. (Source: Shopify Community pagination threads and developer guides reviewed June 2026; consistent across multiple sources.)
-- Price, available, sku, and compare_at_price are stored on each variant object, not at the product level — so a product's effective price comes from its variants array. (Source: Confirmed by live allbirds.com structure plus Shopify dev docs on Product and ProductVariant objects.)
-- Roughly 70-80% of Shopify stores expose /products.json openly; the remainder sit behind a WAF (e.g. Gymshark) and return 403 in-browser to non-authenticated requests. (Source: Operator estimate from the tool author (Omar Eldeeb / constructive_calm); WAF 403 behavior corroborated by Shopify Web Bot Auth and 403-troubleshooting articles, June 2026.)
-- Courts in the hiQ Labs v. LinkedIn line have held that scraping publicly available data does not, by itself, violate the U.S. Computer Fraud and Abuse Act. (Source: Widely cited 2022 hiQ v. LinkedIn precedent; legal-compliance summaries reviewed June 2026. Not legal advice.)
+- A live request to colourpop.com/products.json returned a products array in which each product carries id, title, handle, body_html, vendor, product_type, tags, variants, images and options. (Source: [colourpop.com products.json](https://www.colourpop.com/products.json?limit=300))
+- The storefront /products.json endpoint returns at most 250 products per page: a request for 300 returned 250. (Source: [colourpop.com products.json](https://www.colourpop.com/products.json?limit=300))
+- Without a limit parameter, /products.json returns 30 products. (Source: [helmboots.com products.json](https://helmboots.com/products.json))
+- Price, available, sku, and compare_at_price are stored on each variant object, not at the product level — so a product's effective price comes from its variants array. (Source: [colourpop.com products.json](https://www.colourpop.com/products.json?limit=300))
+- In hiQ Labs v. LinkedIn (April 2022), the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. It was not a final ruling that scraping is legal. (Source: [Ninth Circuit opinion, 18 April 2022](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/18/17-16783.pdf))
 
 ## FAQ
 
 ### What is the Shopify products.json endpoint?
 
-It is a public JSON feed every Shopify storefront exposes at /products.json (e.g. allbirds.com/products.json). It returns the store's products with id, title, handle, vendor, product_type, tags, images, options, and a variants array carrying price, available, sku, and compare_at_price. No API key or login is required because it serves the same public catalog shoppers already see. It is read-only and does not expose customer, order, or draft data.
+It is a public JSON feed that Shopify storefronts expose at /products.json, unless the store blocks it (e.g. allbirds.com/products.json). It returns the store's products with id, title, handle, vendor, product_type, tags, images, options, and a variants array carrying price, available, sku, and compare_at_price. No API key or login is required because it serves the same public catalog shoppers already see. It is read-only and does not expose customer, order, or draft data.
 
 ### How do I view a Shopify store's products for free?
 
-Enter the store's domain into this tool (or simply append /products.json to its URL in any browser). The tool fetches the endpoint live and renders real products — title, vendor, type, variant prices, and availability. This works for the roughly 70-80% of Shopify stores that leave the endpoint open. It is a genuinely live fetch, not a cached sample. Stores behind a web application firewall return 403; the tool detects that and suggests known-good demo stores.
+Enter the store's domain into this tool (or simply append /products.json to its URL in any browser). The tool fetches the endpoint live and renders real products — title, vendor, type, variant prices, and availability. This works for stores that leave the endpoint open. It is a genuinely live fetch, not a cached sample. Stores behind a web application firewall return 403; the tool detects that and suggests known-good demo stores.
 
 ### Why does products.json return a 403 or fail for some stores?
 
-Roughly 20-30% of Shopify stores sit behind a web application firewall (often Cloudflare-based bot protection). A browser request without bot-auth credentials looks like a scraper, so the WAF returns 403 Forbidden. Big brands such as Gymshark do this. The endpoint is not gone — it is gatekept. This tool reports the 403 honestly; the backing Apify actor reaches such stores server-side using a sitemap fallback and Apify residential proxy rotation.
+Some Shopify stores sit behind a web application firewall that refuses requests it takes for a scraper and returns 403 Forbidden. Gymshark did this when we checked on 22 December 2026. The endpoint is not gone, it is blocked. This tool reports the 403 honestly; for such stores the backing Apify actor can fall back to the sitemap and a residential proxy on the server side.
 
 ### How many products does products.json return at once?
 
@@ -85,7 +85,7 @@ At the product level: id, title, handle, body_html (description), published_at, 
 
 ### Is scraping a Shopify store's products.json legal?
 
-The data — product names, prices, descriptions — is public information shown to every visitor. In the hiQ Labs v. LinkedIn line of cases, U.S. courts generally found that scraping publicly available data does not, by itself, violate the Computer Fraud and Abuse Act — though this is evolving case law, not blanket permission. That said, Shopify's Terms of Service discourage automated access, and individual store owners can still object. Best practice: respect robots.txt, rate-limit, identify your user agent, and consult counsel for large-scale commercial use. This tool surfaces public catalog data only.
+The data — product names, prices, descriptions — is public information shown to every visitor. In hiQ Labs v. LinkedIn (April 2022) the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. That is not a final ruling that scraping is legal. Shopify's Terms of Service discourage automated access, and individual store owners can still object. Best practice: respect robots.txt, rate-limit, identify your user agent, and consult counsel for large-scale commercial use. This tool surfaces public catalog data only.
 
 ### How do I monitor a competitor's Shopify prices and new launches?
 

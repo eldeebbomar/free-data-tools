@@ -2,11 +2,11 @@
 
 > Free developer data tools are small, single-purpose web utilities that do one data task fast — with no login, no signup, and no install. This hub offers free in-browser query-builder and data tools for developers, analysts, and researchers. Each tool is backed by a production Apify data actor, so you can build a query free and run it at scale when you need full results.
 
-29 free, no-login data tools: 5 live tools that fetch real data in the browser and 24 query builders that assemble a ready-to-run query and show a fixed example of the output shape. Each hands off to a production Apify actor for bulk, scheduled or exported runs (free to start, then pay-as-you-go).
+29 free, no-login data tools: 5 live tools that fetch real data in the browser and 23 query builders that assemble a ready-to-run query and show a fixed example of the output shape. 1 more page is paused because the data source is offline. Each hands off to a production Apify actor for bulk, scheduled or exported runs. Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 
 - URL: https://datatooly.xyz/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 
 ## Tools by category
 
@@ -30,7 +30,7 @@ Hub: https://datatooly.xyz/category/social-community/
 - [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/) (query builder): Build a ready-to-run config to scrape Telegram channel posts, views, and reactions. Preview the output shape, then run it live on the Apify actor.
 - [Scrape Threads profiles, posts & hashtags](https://datatooly.xyz/threads-profile-search/) (query builder): Free Threads scraper query builder. Configure profile, posts & hashtag scrapes, preview the output shape, then run live on Apify. No login needed.
 - [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/) (query builder): Build a Threads keyword or hashtag search, then schedule monitoring for new matching posts. Cookie-free public-web config for the Apify actor. Free to start.
-- [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/) (query builder): Scrape YouTube Shorts by channel, keyword, hashtag, or URL. Get exact view, like, and comment counts, viral scores, and 360p downloads — no API key or quota.
+- [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/) (query builder): Scrape YouTube Shorts by channel, keyword, hashtag, or URL. Get view, like and comment counts, a viral score and engagement rate, with no API key or quota.
 
 ### Dev & Community
 
@@ -68,22 +68,22 @@ Hub: https://datatooly.xyz/category/news-crypto/
 
 Hub: https://datatooly.xyz/category/real-estate/
 
-- [Egypt real-estate listings — search & export](https://datatooly.xyz/egypt-real-estate-search/) (query builder): Build a query for Egypt property listings data from Aqarmap, Dubizzle &amp; Property Finder, preview the output shape, then run it on Apify to export CSV/JSON.
-- [Saudi real-estate listings — search & export](https://datatooly.xyz/saudi-real-estate-search/) (query builder): Build a query for Saudi Arabia property data across Bayut.sa, Wasalt, Aqar.fm and PropertyFinder.sa, preview the output shape, then run it live to export listings.
+- [Egypt real-estate listings — search & export](https://datatooly.xyz/egypt-real-estate-search/) (query builder): Build a query for Egypt property listings data from Property Finder Egypt, preview the output shape, then run it on Apify to export CSV or JSON.
+- [Saudi real-estate listings — search & export](https://datatooly.xyz/saudi-real-estate-search/) (query builder): Build a query for Saudi Arabia property data from Wasalt, PropertyFinder.sa and Bayut.sa, preview the output shape, then run it live to export listings.
 
 ### Ads Intelligence
 
 Hub: https://datatooly.xyz/category/ads-intelligence/
 
 - [Facebook Ad Library Scraper — search & export competitor ads](https://datatooly.xyz/facebook-ad-library-search/) (query builder): Build a ready-to-run Facebook Ad Library scraper query — keyword, country, active status — and preview the export shape, then run it live on Apify.
-- [Search the TikTok Ad Library (EU/DSA)](https://datatooly.xyz/tiktok-ad-library-search/) (query builder): Build a TikTok Ad Library query by keyword or advertiser, check if your market is in the 33 EU/DSA regions, preview the output, then run it live.
+- [Search TikTok Top Ads (Creative Center)](https://datatooly.xyz/tiktok-ad-library-search/) (query builder): TikTok's EU Ad Library has needed a human CAPTCHA since December 2026. See what still works and build a Creative Center Top Ads query for 81 countries.
 
 ### Sports Analytics
 
 Hub: https://datatooly.xyz/category/sports-analytics/
 
 - [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/) (query builder): The main public FPL API endpoints in one list (bootstrap-static, fixtures, picks, live gameweek), plus a free builder for manager and gameweek queries.
-- [Understat xG football analytics — export](https://datatooly.xyz/understat-football-stats/) (query builder): Build a ready-to-run query for Understat xG data — players, teams, shots across 6 leagues since 2014/15 — preview the output shape, then run it live.
+- [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (source offline since 3 November 2026): Understat has been offline since 3 November 2026, so its xG data cannot be exported right now. Reference for the fields, leagues and seasons it covered.
 
 ### Automotive
 
@@ -114,7 +114,7 @@ Hub: https://datatooly.xyz/category/crypto-defi/
 
 Hub: https://datatooly.xyz/category/saas-seo/
 
-- [Track SaaS pricing & plan changes](https://datatooly.xyz/saas-pricing-tracker-tool/) (query builder): Build a ready-to-run query to track competitor SaaS pricing and plan changes. Preview the structured output shape, then run it live on Apify. Free to start.
+- [Track SaaS pricing & plan changes](https://datatooly.xyz/saas-pricing-tracker-tool/) (query builder): Build a ready-to-run query to track competitor SaaS pricing and plan changes. Preview the structured output shape, then run it live on Apify.
 
 ### Finance & Filings
 
@@ -136,7 +136,6 @@ Hub: https://datatooly.xyz/category/jobs-visas/
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/): Scrape Amazon prices by ASIN on amazon.com, .co.uk and .de: the URL pattern, the fields you get, residential cost math and the 'cannot be dispatched' trap.
 - [App Store Top Charts API: Free JSON by Country, No Key](https://datatooly.xyz/guides/app-store-top-charts-api/): Get the App Store top free, paid and grossing charts as JSON for any country from the iTunes RSS feed. No key, works in the browser, with fetch() and curl code.
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/): Build back in stock alerts with a scraper: the stock fields to read, size and colour restocks from variants, null vs out of stock, check cadence, and cost.
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/): Track back-to-school prices on Target, Walmart, Amazon and UK retailers from July, and time purchases around state sales-tax holidays (2026 dates listed).
 - [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/): Compare Black Friday prices across stores with Google Shopping: every seller's offer for one product, condition and shipping, automated per keyword.
 - [Black Friday Price Tracker: Watch 2026 Prices Daily](https://datatooly.xyz/guides/black-friday-price-tracker/): Build a Black Friday 2026 price tracker for Amazon, Walmart and Target: a product watchlist, an October baseline, a schedule to Cyber Monday, and export.
 - [Boxing Day Sales Tracker UK 2026: Prices in GBP](https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/): Track UK Boxing Day and January sales in GBP: which retailers can be scraped, when to start, and how to compare an item's Black Friday and Boxing Day price.
@@ -152,7 +151,7 @@ Hub: https://datatooly.xyz/category/jobs-visas/
 - [Cointelegraph API: Get Crypto News as JSON Without a Key](https://datatooly.xyz/guides/cointelegraph-api-crypto-news-json/): Cointelegraph has no public news API, but its site runs on a keyless GraphQL endpoint and RSS feeds. Pull articles, search results and full text as JSON.
 - [Cyber Monday Price Tracker: Hourly Checks for Nov 30](https://datatooly.xyz/guides/cyber-monday-deal-tracker/): Track Cyber Monday 2026 prices hour by hour from Sunday evening, compare each item with its Black Friday price, and see what hourly checks cost per run.
 - [Price per sqm by Compound in New Cairo: Compute It with Python](https://datatooly.xyz/guides/new-cairo-price-per-sqm-by-compound-python/): Stop trusting broker blogs: compute New Cairo apartment price per square meter by compound from live Property Finder Egypt listings, split ready vs off-plan.
-- [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/): Why the official Meta Ad Library API only covers political ads, and how to build a Facebook ad library scraper for commercial competitor ads instead.
+- [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/): Meta's Ad Library API returns commercial ads only if they reached the EU. How the API works, and how to get other commercial ads from the public library.
 - [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/): Every public Fantasy Premier League API endpoint, checked live in 2026/27: bootstrap-static, fixtures, live, entry, picks, leagues, with key fields and errors.
 - [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/): Read FPL fixture difficulty from the free API: team_h_difficulty, team_a_difficulty, how they map to team strength, and a Python table of the next 5 gameweeks.
 - [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/): Read FPL's own price-change predictions from the free bootstrap-static API in Python: price_change_percent, projections, likelihood, and the ±100 rule.
@@ -174,8 +173,6 @@ Hub: https://datatooly.xyz/category/jobs-visas/
 - [How to Check a DEX Pool's Sandwich Attack Rate (Python + API)](https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/): Measure how often a Uniswap, Raydium or Aerodrome pool gets sandwiched: pull per-hour sandwichRate and MEV fee data from Codex getBars in Python.
 - [Track Peptide & GLP-1 Mentions on YouTube with Python (No API Key)](https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/): Count YouTube videos mentioning semaglutide, tirzepatide or BPC-157 without an API key: parse ytInitialData, map brand names to compounds, export to CSV.
 - [Price Drop Alerts to Slack or Email with a Scraper](https://datatooly.xyz/guides/price-drop-alerts-email-slack/): Get price drop alerts in Slack or email: a scheduled change-only scrape, Apify's Slack and Gmail integrations, and a tested webhook handler with a threshold.
-- [Prime Day Price Tracker: ASINs, Big Deal Days, 2027](https://datatooly.xyz/guides/prime-day-price-tracker/): Track Amazon prices around Prime Day and Prime Big Deal Days: past dates, how 2027 dates get announced, multi-country ASINs and what a scraper can see.
-- [Ramadan Sale Price Tracker 2027: Noon & Amazon UAE](https://datatooly.xyz/guides/ramadan-eid-sales-price-tracking/): Track Ramadan and Eid sale prices on noon and Amazon UAE / Saudi: approximate 2027 dates, why sales start weeks before Ramadan, a schedule and a script.
 - [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/): A precise, honest guide to scraping Reddit without the API: what still works in 2026, the login-wall and 403/CORS traps, and old.reddit.com.
 - [Scrape Monthly vs Annual SaaS Prices From Pricing-Page JSON-LD](https://datatooly.xyz/guides/scrape-saas-pricing-monthly-annual-json-ld/): Get both sides of a SaaS pricing page's monthly/annual toggle without a browser: read schema.org Offer JSON-LD in Python, then diff it on a schedule.
 - [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/): A practical guide to querying H-1B salary data by employer and role, using the authoritative DOL OFLC LCA disclosure files with runnable Python.
@@ -197,23 +194,20 @@ Hub: https://datatooly.xyz/category/jobs-visas/
 - [When Do Black Friday Prices Drop? The 2026 Timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/): When do Black Friday prices drop? 2025's timeline from mid-November events to Cyber Monday, the 2026 calendar, and a script to find each item's low day.
 - [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/): What Meta's threads_keyword_search permission unlocks, why unapproved apps only search your own posts, the 2,200 queries/24h cap, and a Python monitor.
 - [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/): A practical, honest guide to building a Threads scraper for Meta's threads.com — what loads cookie-free, what doesn't, and a runnable example.
-- [TikTok Ad Library API: Who Gets Access + a Working Request](https://datatooly.xyz/guides/tiktok-ad-library-api/): How to query the TikTok Ad Library: what the EU DSA library covers, who qualifies for the official Commercial Content API, and a working public request.
+- [TikTok Ad Library API: Who Gets Access and What Still Works](https://datatooly.xyz/guides/tiktok-ad-library-api/): TikTok's EU Ad Library has needed a human CAPTCHA since December 2026. What it covers, who gets the official API, and what you can still export.
 - [Track AI Brand Mentions Over Time: Schedules and Drift](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/): Monitor how often ChatGPT and other AI assistants mention your brand over time: what to hold fixed, how often to run, what causes drift, how to compare runs.
-- [Understat xG Data Export: Pull Expected Goals with Python + CSV](https://datatooly.xyz/guides/understat-xg-data-export/): A practical guide to Understat xG data export: how the data is embedded in the page, a Python scraper that decodes it, and league and player xG to CSV.
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/): Understat has been offline since November 2026. What its xG data covered, the old inline-JSON method for exporting it, and why no export script works today.
 - [PERM Disclosure Data FY2026 in Python: Green Card Sponsors](https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/): Find green card sponsors by employer, city and job in the DOL's free PERM disclosure Excel files with Python: where the FY2026 files moved, key columns, traps.
 - [Walmart and Target Price Scraper: Search and Product Pages](https://datatooly.xyz/guides/walmart-target-price-scraper/): Scrape Walmart and Target prices from search, category and product pages: real output, GTIN matching between the two, the was-price, stock, cost and caveats.
 - [What Slippage Should I Set to Avoid Sandwich Attacks?](https://datatooly.xyz/guides/what-slippage-to-set-to-avoid-sandwich-attacks/): Pick a slippage tolerance from pool depth and the pool's MEV risk: why loose settings invite sandwich bots, a rule-of-thumb table, and what to check first.
-- [White Friday & 11.11 Tracker: Noon and Amazon UAE Prices](https://datatooly.xyz/guides/white-friday-11-11-noon-amazon-uae-prices/): Track 11.11, White Friday and Yellow Friday prices on Noon and Amazon UAE and Saudi Arabia in AED and SAR: 2025 sale windows, what works, real output and costs.
 - [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/): Scrape YouTube Shorts data with exact view, like and comment counts: where the official Data API falls short, how the internal API works, and runnable code.
 
 ## Key facts
 
-- The hub offers 29 free tools, each backed by a production Apify data actor. Most are query builders (build a query + preview the data shape); a handful fetch live data directly in the browser. (Source: Site/page definition provided by the author (index page 'what' field).)
-- All tools are free, require no login or signup, and run in the browser. (Source: Site profile and author specification; honest description of the product.)
-- Client-side tools that fetch a third-party API are constrained by CORS: a browser blocks reading the response unless the server returns an Access-Control-Allow-Origin header, so adding that header to the request itself does not help. (Source: MDN Web Docs on Cross-Origin Resource Sharing (CORS errors); verified browser security behavior.)
-- The tools are built and maintained by Omar Eldeeb, who publishes data actors on the Apify Store under the handle constructive_calm. (Source: Author profile (apify.com/constructive_calm) and author-provided site profile.)
-- Reddit search supports field operators including subreddit:, author:, title:, plus Boolean AND/OR/NOT and quoted exact phrases such as title:"kitten gif" — the syntax the Reddit search builder assembles. (Source: Reddit Help 'Available search features' documentation.)
-- Google Patents is free and accessible in any browser with no login, using the patents.google.com/?q= URL pattern with parameters for inventor, assignee, dates, and CPC classification, which the Patents builder constructs. (Source: Google Patents (patents.google.com) and Google Patents Advanced Search; observed URL structure.)
+- Client-side tools that fetch a third-party API are constrained by CORS: a browser blocks reading the response unless the server returns an Access-Control-Allow-Origin header, so adding that header to the request itself does not help. (Source: [MDN Web Docs: missing Access-Control-Allow-Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSMissingAllowOrigin))
+- The tools are built and maintained by Omar Eldeeb, who publishes data actors on the Apify Store under the handle constructive_calm. (Source: [Apify Store profile](https://apify.com/constructive_calm?fpr=v77kxu))
+- Reddit search supports field operators including subreddit:, author:, title:, plus Boolean AND/OR/NOT and quoted exact phrases such as title:"kitten gif" — the syntax the Reddit search builder assembles. (Source: [Reddit Help: available search features](https://support.reddithelp.com/hc/en-us/articles/19696541895316-Available-search-features))
+- Google Patents search accepts field operators such as inventor:, assignee:, before:, after: and cpc:, which the Patents builder assembles for you. (Source: [Google Patents Help: search syntax](https://support.google.com/faqs/answer/7049475))
 
 ## FAQ
 

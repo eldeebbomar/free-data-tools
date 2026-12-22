@@ -1,14 +1,14 @@
 # Facebook Ad Library Scraper — search & export competitor ads
 
-> A Facebook Ad Library scraper is a tool that pulls public ad data — creatives, copy, CTAs, advertiser, and run dates — from Meta's Ad Library at scale. This page is a query builder: you set a keyword, country, and active-status filter to generate a ready-to-run config and preview the output shape, then run it live on the backing Apify actor (free to start, then pay-as-you-go).
+> A Facebook Ad Library scraper is a tool that pulls public ad data — creatives, copy, CTAs, advertiser, and run dates — from Meta's Ad Library at scale. This page is a query builder: you set a keyword, country, and active-status filter to generate a ready-to-run config and preview the output shape, then run it live on the backing Apify actor, which charges $0.49 per 1,000 ads.
 
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Ads Intelligence](https://datatooly.xyz/category/ads-intelligence/)
 - URL: https://datatooly.xyz/facebook-ad-library-search/
-- Backing Apify actor: [facebook-ad-library-pro](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [facebook-ad-library-pro](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape Facebook Ad Library ads by keyword](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-ads-by-keyword?fpr=v77kxu)
 - Another example on Apify: [Track a competitor's Facebook ads](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/track-competitor-facebook-ads?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/)
 
 Search Meta's public Ad Library by keyword, advertiser and country, then preview the ad records the actor exports: advertiser page, ad copy, platforms and start date.
@@ -18,43 +18,29 @@ Search Meta's public Ad Library by keyword, advertiser and country, then preview
 - This is a query builder: it assembles a ready-to-run config and shows a fixed example of the export shape — it does not fetch live ads in your browser.
 - Set three core inputs — keyword (or advertiser name), country (ISO code like US), and active status (active vs all) — plus an optional max-items cap.
 - The Facebook Ad Library itself is free and public at facebook.com/ads/library, with no login required, but it has no native bulk export or CSV.
-- The backing Apify actor (facebook-ad-library-pro) runs the search at scale and is free to start — the first 3 chargeable events of each run are free — then pay-as-you-go per ad scraped.
-- EU and UK ads carry extra transparency data (demographic reach and targeting); political and social-issue ads are archived for 7 years with spend and funding details.
-- The official Meta Ad Library API requires a developer app plus government-ID verification and is rate-limited — the actor avoids that friction.
-
-## How it works
-
-### 1. Enter a keyword or advertiser name
-
-Type the brand, product, or topic you want to research into the keyword field — for example a competitor's name or a niche term. This becomes the search term the backing actor runs against Meta's public Ad Library.
-
-### 2. Choose a country
-
-Set the country using an ISO code such as US, GB, or DE. Ad availability and content vary by region, and EU/UK selections surface extra transparency fields like demographic reach.
-
-### 3. Set the active status and item cap
-
-Pick 'active' to see only ads running now, or 'all' to include archived political and social-issue ads. Set max items (for example 50) to control how many ads the run returns and to keep the test small.
+- The backing Apify actor (facebook-ad-library-pro) runs the search at scale for $0.49 per 1,000 ads. It has no start fee and no free events; Apify's free plan includes $5 of usage a month.
+- Ads shown in Brazil, the EU or the UK carry extra information and stay in the library for one year after their last impression. Political and social-issue ads stay for 7 years with spend and funding details.
+- The actor reads the public Ad Library, so you need no Facebook login, developer app or API token.
 
 ## How to use it
 
 1. **Enter a keyword or advertiser name** — Type the brand, product, or topic you want to research into the keyword field — for example a competitor's name or a niche term. This becomes the search term the backing actor runs against Meta's public Ad Library.
 2. **Choose a country** — Set the country using an ISO code such as US, GB, or DE. Ad availability and content vary by region, and EU/UK selections surface extra transparency fields like demographic reach.
-3. **Set the active status and item cap** — Pick 'active' to see only ads running now, or 'all' to include archived political and social-issue ads. Set max items (for example 50) to control how many ads the run returns and to keep the test small.
+3. **Set the active status and item cap** — Pick 'active' to see only ads running now, or 'all' to include the inactive ads Meta still keeps. Set max items (for example 50) to control how many ads the run returns and to keep the test small.
 4. **Generate the query and preview the output shape** — The builder assembles your inputs into a ready-to-run config and shows a fixed example of the export — fields like creative, copy, CTA, advertiser, and run dates — so you know exactly what to expect.
-5. **Run it live on the Apify actor** — Send the config to the backing actor (facebook-ad-library-pro) to execute the real scrape. It is free to start, then pay-as-you-go per ad. Download the results as CSV, JSON, or Excel when the run finishes.
+5. **Run it live on the Apify actor** — Send the config to the backing actor (facebook-ad-library-pro) to execute the real scrape. It costs $0.49 per 1,000 ads. Download the results as CSV, JSON, or Excel when the run finishes.
 
 ## Example output
 
-A fixed sample of the fields the facebook-ad-library-pro actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the facebook-ad-library-pro actor. Your results will differ.
 
 | pageName | bodyText | publisherPlatform | startDate | isActive |
 | --- | --- | --- | --- | --- |
-| Stride Running Co. | Our lightest trail shoe yet. Built for long miles and rocky descents. | ["FACEBOOK","INSTAGRAM"] | 1756684800 | true |
-| Stride Running Co. | Free returns for 60 days. Find your fit with our online size guide. | ["INSTAGRAM"] | 1754006400 | true |
-| PaceLab Fitness | Train for your first half marathon with a 12-week plan built by coaches. | ["FACEBOOK"] | 1757462400 | true |
-| Northfield Outdoor Gear | End-of-season sale: up to 40% off running jackets. | ["FACEBOOK","INSTAGRAM","MESSENGER"] | 1751328000 | false |
-| Kinetic Sole | Recycled materials, same cushioning. Meet the new everyday runner. | ["FACEBOOK","INSTAGRAM","AUDIENCE_NETWORK"] | 1758067200 | true |
+| Nike | It’s go time. Nike Black Friday Days are here with up to 40% off selected styles. Find your next favourite. Ends on December 1st. | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, THREADS | 1794988800 | false |
+| Nike | Get the gear not afraid to put in the work. | FACEBOOK, INSTAGRAM | 1794988800 | true |
+| Depop | Free Depop Shipping just dropped. Go find something you love. | FACEBOOK, INSTAGRAM, MESSENGER | 1779433200 | true |
+| King County Metro Transit | Skip the parking stress. Ride Trailhead Direct to Mt. Si and Issaquah Alps this summer. | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, WHATSAPP, THREADS | 1782198000 | false |
+| Intersport Elverys | Shop our best offers online NOW and get FREE standard delivery on orders over €70! 🔥 | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, MESSENGER | 1728457200 | false |
 
 ## Ready-to-run actor input
 
@@ -68,12 +54,11 @@ A fixed sample of the fields the facebook-ad-library-pro actor returns — examp
 
 ## Key facts
 
-- The Facebook Ad Library is free and open to anyone, with no Facebook account required to search active ads. (Source: Meta Transparency Center and Ad Library documentation.)
-- Political and social-issue ads are retained in the Ad Library for 7 years and display spend, reach, and funding-entity information. (Source: Meta Transparency Center stated commitment for ads about social issues, elections, and politics.)
-- Meta's official Ad Library API requires a developer app plus government-ID verification and is rate-limited per access token. (Source: Meta for Developers Ad Library API documentation.)
-- EU and UK ads in the Ad Library carry extra transparency data, including demographic reach and targeting (location, age, gender) not shown for other regions. (Source: Meta Transparency Center and regional ad-transparency requirements.)
-- The backing Apify actor charges per ad scraped on a pay-as-you-go basis and is free to start, with the first 3 chargeable events of each run free. (Source: From the actor's README and input schema (constructive_calm/facebook-ad-library-pro).)
-- The backing actor offers a country dropdown of 50+ common ISO codes plus a Custom country code field for any other 2-letter ISO 3166-1 code, and reads the public Ad Library without requiring login credentials. (Source: From the actor's README and input schema (constructive_calm/facebook-ad-library-pro).)
+- Anyone can search all ads currently running across Meta's products in the Ad Library. (Source: [Meta Transparency Center: Ad Library tools](https://transparency.meta.com/researchtools/ad-library-tools))
+- Ads about social issues, elections or politics stay in the Ad Library for 7 years, with information on spend, reach and funding entities. (Source: [Meta Transparency Center: Ad Library tools](https://transparency.meta.com/researchtools/ad-library-tools))
+- Ads that had impressions in Brazil, the EU or the UK carry extra information and stay in the Ad Library for one year after their last impression. (Source: [Meta Transparency Center: Ad Library tools](https://transparency.meta.com/researchtools/ad-library-tools))
+- The backing Apify actor charges $0.49 per 1,000 ads, with no start fee and no free events. (Source: [Facebook Ad Library Pro on Apify](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu))
+- The backing actor offers a country dropdown of 50+ common ISO codes plus a Custom country code field for any other 2-letter ISO 3166-1 code, and reads the public Ad Library without requiring login credentials. (Source: [Facebook Ad Library Pro on Apify](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu))
 
 ## FAQ
 
@@ -95,11 +80,11 @@ Public fields typically include the ad creative (image, video, or carousel previ
 
 ### How much does the Facebook Ad Library scraper cost?
 
-The Ad Library website itself is free to browse. The backing Apify actor that runs your query is free to start, then pay-as-you-go: you are billed per ad scraped, with additional small per-event charges only if you request advertiser resolution or demographic details. The first 3 chargeable events of each run are free, so you can test a small query before scaling up. You only pay for what you actually pull.
+The Ad Library website itself is free to browse. The backing Apify actor charges $0.49 per 1,000 ads, with no start fee. Two optional extras cost more: $0.001 per advertiser looked up, and $0.00025 per ad when Facebook returns audience details. There are no free events in the actor, but Apify's free plan includes $5 of usage a month, which you can use to test a small query.
 
 ### Do I need the official Meta Ad Library API or an access token?
 
-Not for this tool. Meta's official Ad Library API requires registering a developer app, completing government-ID verification, and managing access tokens, and it is rate-limited per token. It is also primarily oriented toward political and social-issue ads. The backing actor reads the public Ad Library directly, so you skip the developer-app setup and ID verification entirely.
+Not for this tool. The backing actor reads the public Ad Library directly, so you do not need a Meta developer app, an access token or a Facebook login. If you prefer Meta's official Ad Library API, check its current access requirements and coverage on Meta's site first.
 
 ### Can I search all countries or only specific ones?
 
@@ -107,7 +92,7 @@ You set a country per query using an ISO country code (for example, US, GB, or D
 
 ### What is the difference between 'active' and 'all' ads?
 
-Active status controls which ads the search returns. 'Active' returns only ads currently running, which is best for seeing what a competitor is spending on right now. 'All' includes inactive ads where they are archived — primarily political and social-issue ads, which Meta retains for seven years. Most commercial (non-political) inactive ads are not archived, so 'all' mainly expands coverage for political and issue advertising.
+Active status controls which ads the search returns. 'Active' returns only ads currently running, which is best for seeing what a competitor is spending on right now. 'All' adds inactive ads that Meta still keeps: political and social-issue ads for 7 years, and ads shown in Brazil, the EU or the UK for one year after their last impression.
 
 ### How do I export competitor ads to CSV?
 
@@ -115,7 +100,7 @@ The Ad Library web interface has no native bulk export or CSV download. With thi
 
 ### Why can't I see ad spend or impressions for every ad?
 
-Meta only publishes spend, impressions, and reach for ads classified as political or social-issue advertising. For ordinary commercial ads, the Ad Library shows the creative, copy, advertiser, and run dates but not performance metrics. The scraper can only return what Meta makes public — it cannot reveal a competitor's private cost-per-click, conversion, or precise audience-targeting data, which Meta does not expose for non-political ads.
+Meta shows spend and funding details only for ads about social issues, elections or politics. For ordinary commercial ads, the Ad Library shows the creative, copy, advertiser and run dates, and ads shown in Brazil, the EU or the UK carry some extra information. The scraper can only return what Meta makes public: it cannot reveal a competitor's cost per click, conversions or private targeting settings.
 
 ## Related tools
 

@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-full-text-search-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Full-text search: find 10-Ks that mention "artificial intelligence"](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-ai-10k?fpr=v77kxu)
 - Another example on Apify: [Full-text search within specific companies' filings](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-within-companies?fpr=v77kxu)
@@ -181,7 +181,7 @@ The endpoint follows SEC.gov's fair-access rules: at most 10 requests per second
 
 ## Do it without code
 
-The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) assembles a full-text search configuration, with tickers, forms and dates, and shows the output shape. It's a query builder, not a live search: browsers can't send the User-Agent the SEC requires, so the query runs server-side.
+The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) assembles a full-text search configuration, with tickers, forms and dates, and shows the output shape. It's a query builder, not a live search: Chrome drops a custom User-Agent from page requests, so the query runs server-side.
 
 ## At scale
 

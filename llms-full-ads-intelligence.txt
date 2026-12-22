@@ -1,0 +1,555 @@
+# Data Tooly — Ads Intelligence
+
+> 5 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/category/ads-intelligence/
+
+# Ad library & ads intelligence tools
+
+> Public ad sources let you see what other advertisers are running, but they are built for browsing, not exporting. The two tools here are query builders for the Meta (Facebook) Ad Library and TikTok's Creative Center Top Ads, a leaderboard of top-performing ads in 81 countries. Each assembles a ready-to-run configuration and shows a fixed example of the ad record, such as creative, copy, advertiser and landing page. The live extraction runs on the matching Apify actor. TikTok's separate EU Ad Library has required a human CAPTCHA since December 2026, so it cannot be exported.
+
+- URL: https://datatooly.xyz/category/ads-intelligence/
+- Tools: 2 (0 live, 2 query builders)
+- Updated: 2026-12-22
+
+## Tools
+
+- [Facebook Ad Library Scraper — search & export competitor ads](https://datatooly.xyz/facebook-ad-library-search/) (query builder): Build a ready-to-run Facebook Ad Library scraper query — keyword, country, active status — and preview the export shape, then run it live on Apify.
+- [Search TikTok Top Ads (Creative Center)](https://datatooly.xyz/tiktok-ad-library-search/) (query builder): TikTok's EU Ad Library has needed a human CAPTCHA since December 2026. See what still works and build a Creative Center Top Ads query for 81 countries.
+
+## Guides
+
+- [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/): Meta's Ad Library API returns commercial ads only if they reached the EU. How the API works, and how to get other commercial ads from the public library.
+- [TikTok Ad Library API: Who Gets Access and What Still Works](https://datatooly.xyz/guides/tiktok-ad-library-api/): TikTok's EU Ad Library has needed a human CAPTCHA since December 2026. What it covers, who gets the official API, and what you can still export.
+
+## Other categories
+
+- [Hiring & Sales Signals](https://datatooly.xyz/category/hiring-sales-signals/)
+- [Patents & IP](https://datatooly.xyz/category/patents-ip/)
+- [Social & Community](https://datatooly.xyz/category/social-community/)
+- [Dev & Community](https://datatooly.xyz/category/dev-community/)
+- [App Intelligence](https://datatooly.xyz/category/app-intelligence/)
+- [Health & Pharma](https://datatooly.xyz/category/health-pharma/)
+- [E-commerce Intelligence](https://datatooly.xyz/category/ecommerce-intelligence/)
+- [News & Crypto](https://datatooly.xyz/category/news-crypto/)
+- [Real Estate](https://datatooly.xyz/category/real-estate/)
+- [Sports Analytics](https://datatooly.xyz/category/sports-analytics/)
+- [Automotive](https://datatooly.xyz/category/automotive/)
+- [Lead Generation](https://datatooly.xyz/category/lead-generation/)
+- [AI & SEO](https://datatooly.xyz/category/ai-seo/)
+- [Crypto & DeFi](https://datatooly.xyz/category/crypto-defi/)
+- [SaaS & SEO](https://datatooly.xyz/category/saas-seo/)
+- [Finance & Filings](https://datatooly.xyz/category/finance-filings/)
+- [Jobs & Visas](https://datatooly.xyz/category/jobs-visas/)
+
+---
+
+Source: https://datatooly.xyz/facebook-ad-library-search/
+
+# Facebook Ad Library Scraper — search & export competitor ads
+
+> A Facebook Ad Library scraper is a tool that pulls public ad data — creatives, copy, CTAs, advertiser, and run dates — from Meta's Ad Library at scale. This page is a query builder: you set a keyword, country, and active-status filter to generate a ready-to-run config and preview the output shape, then run it live on the backing Apify actor, which charges $0.49 per 1,000 ads.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Ads Intelligence](https://datatooly.xyz/category/ads-intelligence/)
+- URL: https://datatooly.xyz/facebook-ad-library-search/
+- Backing Apify actor: [facebook-ad-library-pro](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Scrape Facebook Ad Library ads by keyword](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-ads-by-keyword?fpr=v77kxu)
+- Another example on Apify: [Track a competitor's Facebook ads](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/track-competitor-facebook-ads?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/)
+
+Search Meta's public Ad Library by keyword, advertiser and country, then preview the ad records the actor exports: advertiser page, ad copy, platforms and start date.
+
+## Key takeaways
+
+- This is a query builder: it assembles a ready-to-run config and shows a fixed example of the export shape — it does not fetch live ads in your browser.
+- Set three core inputs — keyword (or advertiser name), country (ISO code like US), and active status (active vs all) — plus an optional max-items cap.
+- The Facebook Ad Library itself is free and public at facebook.com/ads/library, with no login required, but it has no native bulk export or CSV.
+- The backing Apify actor (facebook-ad-library-pro) runs the search at scale for $0.49 per 1,000 ads. It has no start fee and no free events; Apify's free plan includes $5 of usage a month.
+- Ads shown in Brazil, the EU or the UK carry extra information and stay in the library for one year after their last impression. Political and social-issue ads stay for 7 years with spend and funding details.
+- The actor reads the public Ad Library, so you need no Facebook login, developer app or API token.
+
+## How to use it
+
+1. **Enter a keyword or advertiser name** — Type the brand, product, or topic you want to research into the keyword field — for example a competitor's name or a niche term. This becomes the search term the backing actor runs against Meta's public Ad Library.
+2. **Choose a country** — Set the country using an ISO code such as US, GB, or DE. Ad availability and content vary by region, and EU/UK selections surface extra transparency fields like demographic reach.
+3. **Set the active status and item cap** — Pick 'active' to see only ads running now, or 'all' to include the inactive ads Meta still keeps. Set max items (for example 50) to control how many ads the run returns and to keep the test small.
+4. **Generate the query and preview the output shape** — The builder assembles your inputs into a ready-to-run config and shows a fixed example of the export — fields like creative, copy, CTA, advertiser, and run dates — so you know exactly what to expect.
+5. **Run it live on the Apify actor** — Send the config to the backing actor (facebook-ad-library-pro) to execute the real scrape. It costs $0.49 per 1,000 ads. Download the results as CSV, JSON, or Excel when the run finishes.
+
+## Example output
+
+Real output captured on December 22, 2026 from the facebook-ad-library-pro actor. Your results will differ.
+
+| pageName | bodyText | publisherPlatform | startDate | isActive |
+| --- | --- | --- | --- | --- |
+| Nike | It’s go time. Nike Black Friday Days are here with up to 40% off selected styles. Find your next favourite. Ends on December 1st. | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, THREADS | 1794988800 | false |
+| Nike | Get the gear not afraid to put in the work. | FACEBOOK, INSTAGRAM | 1794988800 | true |
+| Depop | Free Depop Shipping just dropped. Go find something you love. | FACEBOOK, INSTAGRAM, MESSENGER | 1779433200 | true |
+| King County Metro Transit | Skip the parking stress. Ride Trailhead Direct to Mt. Si and Issaquah Alps this summer. | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, WHATSAPP, THREADS | 1782198000 | false |
+| Intersport Elverys | Shop our best offers online NOW and get FREE standard delivery on orders over €70! 🔥 | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, MESSENGER | 1728457200 | false |
+
+## Ready-to-run actor input
+
+```json
+{
+  "country": "US",
+  "activeStatus": "active",
+  "count": 50
+}
+```
+
+## Key facts
+
+- Anyone can search all ads currently running across Meta's products in the Ad Library. (Source: [Meta Transparency Center: Ad Library tools](https://transparency.meta.com/researchtools/ad-library-tools))
+- Ads about social issues, elections or politics stay in the Ad Library for 7 years, with information on spend, reach and funding entities. (Source: [Meta Transparency Center: Ad Library tools](https://transparency.meta.com/researchtools/ad-library-tools))
+- Ads that had impressions in Brazil, the EU or the UK carry extra information and stay in the Ad Library for one year after their last impression. (Source: [Meta Transparency Center: Ad Library tools](https://transparency.meta.com/researchtools/ad-library-tools))
+- The backing Apify actor charges $0.49 per 1,000 ads, with no start fee and no free events. (Source: [Facebook Ad Library Pro on Apify](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu))
+- The backing actor offers a country dropdown of 50+ common ISO codes plus a Custom country code field for any other 2-letter ISO 3166-1 code, and reads the public Ad Library without requiring login credentials. (Source: [Facebook Ad Library Pro on Apify](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu))
+
+## FAQ
+
+### What is a Facebook Ad Library scraper?
+
+A Facebook Ad Library scraper is a tool that automatically collects public ad data from Meta's Ad Library — the searchable archive of ads running on Facebook, Instagram, Messenger, and related surfaces. It pulls fields like ad creative, body copy, headline, call-to-action, destination URL, advertiser name, and run dates so you can analyze competitor ads in bulk instead of clicking through the web UI one ad at a time.
+
+### Is scraping the Facebook Ad Library legal?
+
+The Ad Library is a public transparency tool that Meta launched specifically so anyone — no Facebook account required — can inspect active ads. Collecting the public, non-personal ad data it displays is generally lower-risk than scraping private or logged-in content. That said, you are responsible for complying with Meta's terms and your local laws. Avoid collecting personal data, and consult counsel for commercial or high-volume use cases.
+
+### Does this tool return live Facebook ads in my browser?
+
+No. This page is a query builder. It takes your keyword, country, and active-status inputs and assembles a ready-to-run configuration, then shows a fixed example of the output shape so you know what fields to expect. The Ad Library source is anti-bot and not open to direct browser requests, so the actual scrape runs on the backing Apify actor, which you launch with one click using the config you built here.
+
+### What data fields can I extract from the Facebook Ad Library?
+
+Public fields typically include the ad creative (image, video, or carousel previews), ad body text, headline, link description, call-to-action text, destination URL, advertiser page name, active status, and the date the ad started running. EU and UK ads add demographic reach and targeting data due to regional transparency laws. Political and social-issue ads also expose spend ranges and the funding entity behind them.
+
+### How much does the Facebook Ad Library scraper cost?
+
+The Ad Library website itself is free to browse. The backing Apify actor charges $0.49 per 1,000 ads, with no start fee. Two optional extras cost more: $0.001 per advertiser looked up, and $0.00025 per ad when Facebook returns audience details. There are no free events in the actor, but Apify's free plan includes $5 of usage a month, which you can use to test a small query.
+
+### Do I need the official Meta Ad Library API or an access token?
+
+Not for this tool. The backing actor reads the public Ad Library directly, so you do not need a Meta developer app, an access token or a Facebook login. If you prefer Meta's official Ad Library API, check its current access requirements and coverage on Meta's site first.
+
+### Can I search all countries or only specific ones?
+
+You set a country per query using an ISO country code (for example, US, GB, or DE). The backing actor's country dropdown covers 50+ common ISO codes, and a Custom country code field accepts any other 2-letter ISO 3166-1 code for markets outside the dropdown. Ad content and availability vary by region because Meta filters the Ad Library by country, and EU/UK regions surface additional transparency fields. To cover multiple markets, run one query per country or supply multiple Ad Library search URLs.
+
+### What is the difference between 'active' and 'all' ads?
+
+Active status controls which ads the search returns. 'Active' returns only ads currently running, which is best for seeing what a competitor is spending on right now. 'All' adds inactive ads that Meta still keeps: political and social-issue ads for 7 years, and ads shown in Brazil, the EU or the UK for one year after their last impression.
+
+### How do I export competitor ads to CSV?
+
+The Ad Library web interface has no native bulk export or CSV download. With this builder, you set your keyword, country, and active-status filter, generate the config, and run it on the backing Apify actor. The actor returns a flat, CSV-ready dataset of every matching ad, which you can download as CSV, JSON, or Excel from the run's dataset, or pull through Apify's API for automated reporting.
+
+### Why can't I see ad spend or impressions for every ad?
+
+Meta shows spend and funding details only for ads about social issues, elections or politics. For ordinary commercial ads, the Ad Library shows the creative, copy, advertiser and run dates, and ads shown in Brazil, the EU or the UK carry some extra information. The scraper can only return what Meta makes public: it cannot reveal a competitor's cost per click, conversions or private targeting settings.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [TikTok Ad Library API tool](https://datatooly.xyz/tiktok-ad-library-search/)
+- [LLM brand-visibility monitor](https://datatooly.xyz/llm-visibility-monitor-tool/)
+- [Fantasy Premier League data](https://datatooly.xyz/fpl-intelligence-tool/)
+
+---
+
+Source: https://datatooly.xyz/tiktok-ad-library-search/
+
+# Search TikTok Top Ads (Creative Center)
+
+> TikTok's official ad library API, the Commercial Content API, is open to the public and researchers, but you have to apply and it covers only ads shown in the EU. The EU Ad Library website (library.tiktok.com) has answered automated searches with a human CAPTCHA since December 2026. What you can still export is TikTok Creative Center Top Ads: the best-performing ads in 81 countries, US included. This page builds that query for the Apify actor.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Ads Intelligence](https://datatooly.xyz/category/ads-intelligence/)
+- URL: https://datatooly.xyz/tiktok-ad-library-search/
+- Backing Apify actor: [tiktok-ad-library-pro](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Find top TikTok ads in Germany, France and Spain](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-europe-germany-france-spain?fpr=v77kxu)
+- Another example on Apify: [Find top US TikTok lead-generation ads](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-lead-generation-campaigns?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [TikTok Ad Library API: Who Gets Access and What Still Works](https://datatooly.xyz/guides/tiktok-ad-library-api/)
+
+As of 22 December 2026: TikTok has put a human verification challenge in front of its EU Ad Library since December 2026, so the actor's EU Ad Library mode returns no ads. Creative Center, used on this page, is not affected.
+
+Pick countries, a time window and a ranking to build a TikTok Creative Center Top Ads query. TikTok's EU Ad Library is a separate source that now needs a human CAPTCHA, so it cannot be exported.
+
+## Key takeaways
+
+- Since December 2026, TikTok's EU Ad Library (library.tiktok.com) answers logged-out searches with a human CAPTCHA, so its ads and targeting data cannot be exported by script.
+- TikTok's official Commercial Content API is offered to the public and researchers, not only academics. You have to apply, TikTok says it replies within 2 working days, and it covers ads shown in the EU.
+- TikTok Creative Center Top Ads still works without a login: 81 countries, 3 time windows (7, 30 or 180 days) and 5 rankings, including CTR, likes and 2-second hook rate.
+- Creative Center is a leaderboard, not an archive: each combination of filters returns at most 20 ads, and you cannot search it for every ad from one advertiser.
+- Creative Center rows do not include age, gender or reach targeting. Only the EU Ad Library publishes that.
+- This page is a query builder: you pick countries, a time window and a ranking, preview real example rows, then run the query on the backing Apify actor (it does not fetch live ads in your browser).
+- The backing actor 'tiktok-ad-library-pro' by constructive_calm is free to start, then pay-as-you-go — the first 10 chargeable events per run are free.
+
+## How to use it
+
+1. **Pick countries** — Enter one or more ISO country codes. Creative Center covers 81 countries, including the US, UK, Germany, Japan, Brazil and Saudi Arabia, and each has its own leaderboard.
+2. **Choose a time window** — Pick the last 7, 30 or 180 days. If you later add an industry filter in the actor, use 180 days, because narrow filters are often empty over shorter windows.
+3. **Choose a ranking** — Rank by CTR, likes, 2-second hook rate, For You (trending) or impressions. Each ranking returns its own top 20.
+4. **Preview the output** — Look at the example rows: ad title, brand, country, CTR, likes and landing page. They are real rows from an earlier run, not results for your query.
+5. **Run the query on the actor** — Copy the input into the Apify actor and start it. It is free to start, then pay-as-you-go, with the first 10 chargeable events per run free, and exports JSON or CSV.
+
+## Example output
+
+Real output captured on December 22, 2026 from the tiktok-ad-library-pro actor. Your results will differ.
+
+| adTitle | brandName | queryCountry | ctr | likes | landingPage |
+| --- | --- | --- | --- | --- | --- |
+| $5 off tickets for Black Friday | GLOW Holiday Festival | US | 0.09 | 149 | https://www.glowholiday.com/tickets |
+| Head Shaving made easy with Skull Shaver! No nicks, no cuts. #fyp #headshave  #headshaver#easyshave #skullshaver #platinumpro |  | US | 0.06 | 581 | https://skullshaver.com/pages/men-s-shavers |
+| Meet Our Newest Sales Host Millsy! | Bob Mills Furniture | US | 0.19 | 100 | https://www.bobmillsfurniture.com/current-promotions |
+| Neptune — Go from sofa to bed with ease. One sofa, twice the comfort. |  | US | 0.19 | 327 | https://www.cozey.com/en-us/shop/seating/sofas |
+| Make your house look like the pros this year with the Christmas Light Pro pack. @Stephen - DIY knows how the pros do it because he has done many houses as a pro |  | US | 0.08 | 817 | https://www.christmaslightcontractorsusa.com/products/c9-100ft-12in-spacing-roof-pro-pack |
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "creative_center",
+  "ccCountries": [
+    "US"
+  ],
+  "ccPeriods": [
+    "30"
+  ],
+  "ccOrderBy": [
+    "ctr"
+  ],
+  "maxItems": 20
+}
+```
+
+## Key facts
+
+- TikTok's EU Ad Library covers 33 regions: the EU and EEA, the UK, Switzerland and Turkey. (Source: [TikTok Ad Library Pro on Apify](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu))
+- As of December 2026, a scripted search on TikTok's EU Ad Library returns HTTP 200 with an empty body and a bdturing-verify header: a human CAPTCHA, not zero results. (Source: [TikTok Ad Library Pro on Apify](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu))
+- TikTok offers its Commercial Content API to the public and researchers. You have to apply, TikTok says it replies within 2 working days, and the API covers ads shown in the EU. (Source: [TikTok for Developers: Commercial Content API](https://developers.tiktok.com/products/commercial-content-api))
+- TikTok Creative Center's Top Ads list returns at most 20 ads per filter combination, so wider coverage comes from combining countries, time windows and rankings. (Source: [TikTok Ad Library Pro on Apify](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu))
+- The backing actor is free to start, then pay-as-you-go, charging $0.0025 per Creative Center ad with no run-start fee ($2.50 per 1,000 ads), plus $0.0015 per ad for optional detail, with the first 10 chargeable events per run free. (Source: [TikTok Ad Library Pro on Apify](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu))
+
+## FAQ
+
+### Is there an official TikTok ad library API?
+
+Yes. TikTok runs a Commercial Content API for ads shown in the EU. TikTok says it is available to the public and researchers, and that you can apply from any country. You submit an application, and TikTok says it replies within 2 working days. Read its terms before you plan a commercial project on it.
+
+### Does the TikTok EU Ad Library still work?
+
+You can still open library.tiktok.com in a browser, but since December 2026 its search asks for a human CAPTCHA. Scripts that call the search endpoint get HTTP 200 with an empty body and a bdturing-verify header instead of ads. Our actor does not solve CAPTCHAs, so its EU mode stops at the first one, fails with that explanation and charges for no ads. We last checked this on 22 December 2026.
+
+### What can I export from TikTok instead?
+
+TikTok Creative Center Top Ads. It is a public leaderboard of top-performing ads in 81 countries, including the US. You can rank it by CTR, likes, 2-second hook rate, For You (trending) or impressions, over the last 7, 30 or 180 days, and filter by industry, campaign objective and ad language. It shows which creatives perform well, not who they were targeted at.
+
+### Which countries does this cover?
+
+Creative Center Top Ads covers 81 countries, including the US, UK, Germany, France, Spain, Italy, Brazil, Mexico, Japan, South Korea, Indonesia and much of the Middle East and North Africa. India is not available. The separate EU Ad Library covers 33 regions (the EU and EEA, the UK, Switzerland and Turkey), but it cannot be exported while the CAPTCHA is in place.
+
+### Can I search TikTok ads by keyword or advertiser name?
+
+Not at the moment. Keyword and advertiser search belong to the EU Ad Library, which is behind the CAPTCHA. Creative Center has no advertiser lookup in this tool: you narrow it by country, time window, ranking, industry, objective and language. If you need one brand's ads from the EU library, search for it by hand at library.tiktok.com.
+
+### What data fields do I get per ad?
+
+Each Creative Center row has the ad title, the brand name when TikTok shows one, CTR, likes, video and cover-image URLs, video length, industry and objective keys, and the country, time window and ranking it came from. With detail turned on, it adds the landing-page URL, shares, comments and any keywords TikTok lists. Video URLs are signed and expire after a few hours.
+
+### How many ads can I get?
+
+TikTok returns at most 20 ads for each combination of filters and has no deeper pages. To collect more, combine several countries, time windows and rankings; the actor removes duplicates. If you filter by industry, use the 180-day window, because narrow filters are often empty over 7 or 30 days.
+
+### Is it free?
+
+The query builder on this page is free. The Apify actor costs $2.50 per 1,000 Creative Center ads, plus $1.50 per 1,000 when detail is on, with no run-start fee. The first 10 chargeable events of every run are free, so you can check the output first.
+
+### Why does this tool build a query instead of returning live ads?
+
+A static web page cannot call TikTok's Creative Center directly, because the requests need signed headers that a browser page cannot send to another site. So this page builds a ready-to-run configuration and shows a fixed example of the output. You then run that query on the Apify actor, which signs the requests and exports the results.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [Facebook Ad Library scraper](https://datatooly.xyz/facebook-ad-library-search/)
+- [LLM brand-visibility monitor](https://datatooly.xyz/llm-visibility-monitor-tool/)
+- [Fantasy Premier League data](https://datatooly.xyz/fpl-intelligence-tool/)
+
+---
+
+Source: https://datatooly.xyz/guides/facebook-ad-library-scraper/
+
+# Facebook Ad Library Scraper: API Limits and the Real Approach
+
+> Meta's Ad Library API returns commercial ads only if they reached the EU. How the API works, and how to get other commercial ads from the public library.
+
+- URL: https://datatooly.xyz/guides/facebook-ad-library-scraper/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-06-13
+- Updated: 2026-12-22
+- Free tool: [Facebook Ad Library Scraper — search & export competitor ads](https://datatooly.xyz/facebook-ad-library-search/)
+- Run this exact query on Apify: [Scrape Facebook Ad Library ads by keyword](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-ads-by-keyword?fpr=v77kxu)
+- Another example on Apify: [Get all active ads from one Facebook Page](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-page-active-ads?fpr=v77kxu)
+- Tags: webdev, api, marketing, datascience
+
+There are two ways to get Facebook Ad Library data. Meta's official Ad Library API (`graph.facebook.com/v25.0/ads_archive`) needs a verified identity and an access token, and outside the EU it returns only ads about social issues, elections or politics. For commercial ads elsewhere, you have to read the public library at `facebook.com/ads/library`.
+
+This post walks through what's real: where the data lives, exactly what the official API will and won't give you, what the data shape looks like, and what it actually takes to extract commercial ads at scale.
+
+| | Public Ad Library website | Official Ad Library API |
+|---|---|---|
+| Where | `https://www.facebook.com/ads/library/` | `https://graph.facebook.com/v25.0/ads_archive` |
+| Access | Open, no login for commercial ads | Identity verification, a developer app and an access token |
+| Commercial ads | Yes, with "All ads" selected | Only ads that reached a location in the EU |
+| Political and issue ads | Yes | Yes (`ad_type=POLITICAL_AND_ISSUE_ADS`) |
+| Spend and impression ranges | Political and issue ads only | Political and issue ads only |
+
+Checked on 22 December 2026: Meta's [`ads_archive` reference](https://developers.facebook.com/docs/graph-api/reference/ads_archive/) says "Ads that did not reach any location in the EU will only return if they are about social issues, elections or politics."
+
+## Two different things: the Library vs. the API
+
+The **Meta/Facebook Ad Library** is a public, browser-accessible database of ads. You can open `https://www.facebook.com/ads/library/`, pick a country from the dropdown, choose **"All ads"** for general commercial advertising, type in an advertiser name or keyword, and results load immediately. No login, no account required for commercial ads. For each ad you can see the creative (image, video, or carousel), the primary text and headline, the call-to-action, the advertiser's Page name, which platforms it runs on (Facebook, Instagram, Messenger, Audience Network), its start date, and active/inactive status — including the multiple variations a brand is split-testing at once. It's a genuinely rich competitive-intelligence surface.
+
+The **Meta Ad Library API** is a separate, gated product — and this is where expectations break.
+
+## Outside the EU, the API returns only political and issue ads
+
+Here's the fact that isn't obvious until you've already spent an afternoon on it: what the official Ad Library API returns depends on where the ad was delivered. If an ad reached any location in the EU, the API returns it whatever its topic, commercial ads included. If it did not, the API returns it only when it is about **social issues, elections or politics**. A commercial ad shown only in the US is visible on the public website but not returned by the API.
+
+On top of the scope limit, getting access is a process:
+
+1. **Identity verification.** You confirm your identity and location at `facebook.com/ID`, uploading a government ID (passport, national ID, or driver's license) and confirming your country of residence. Approval typically takes one to three business days.
+2. **A Meta for Developers app.** Once verified, you create an app and add the "Ad Library API" product.
+3. **Tokens and permissions.** You issue an access token with the appropriate scopes (`ads_read`, and for the archive, `ads_archive`).
+
+Worth noting for anyone targeting Europe: as of October 6, 2025, Meta [no longer permits political, electoral, or social-issue ads in the EU](https://about.fb.com/news/2025/07/ending-political-electoral-and-social-issue-advertising-in-the-eu/) at all. That affects political ads only: for the EU, the API should have no new political ads after that date, while commercial ads that reached the EU are still covered.
+
+So if your verified token *does* clear all those hoops and you're researching, say, election spending, a call looks like this:
+
+```python
+import requests
+
+# Official Meta Ad Library API. A US query returns political and issue ads only.
+# For commercial ads, use an EU country in ad_reached_countries and ad_type "ALL".
+TOKEN = "YOUR_VERIFIED_ACCESS_TOKEN"
+
+params = {
+    "access_token": TOKEN,
+    "search_terms": "climate",
+    "ad_reached_countries": "['US']",
+    "ad_type": "POLITICAL_AND_ISSUE_ADS",  # the default is "ALL"
+    "ad_active_status": "ALL",
+    "fields": ",".join([
+        "id", "page_name", "ad_creative_bodies",
+        "ad_delivery_start_time", "publisher_platforms",
+        "impressions", "spend",
+    ]),
+    "limit": 50,
+}
+
+resp = requests.get(
+    "https://graph.facebook.com/v25.0/ads_archive",  # use the current Graph API version
+    params=params,
+    timeout=30,
+)
+resp.raise_for_status()
+for ad in resp.json().get("data", []):
+    print(ad["id"], ad.get("page_name"), ad.get("ad_delivery_start_time"))
+```
+
+That's the entire official path — and it's a fine path for political-transparency research. But if you're doing competitor analysis, e-commerce product research, or creative inspiration, most of those ads are not political, so for ads that never reached the EU the API returns nothing useful to you. If the brand also advertises in the EU, try the API first, with `ad_type` set to `ALL` and an EU country in `ad_reached_countries`.
+
+## The commercial use case = scraping the public Library
+
+When people search for a "facebook ad library scraper," they almost always mean the commercial case: *"show me every active ad this brand is running, with the creatives and copy."* For ads that did not reach the EU, the API doesn't serve that, so the route is extracting it from the public Library website. And the public Library is built to resist exactly that.
+
+What you run into, in roughly the order you'll hit it:
+
+- **It's a JavaScript application.** The ads aren't in the initial HTML. A plain `requests.get()` returns a shell. You either drive a real browser engine (Playwright/Puppeteer) that executes JS and lets the results render, or replay the page's own internal data requests from an HTTP client, which is what my actor does.
+- **Fingerprint and handshake checks.** Meta inspects the TLS handshake, the HTTP/2 settings frame, and the browser fingerprint *before* serving content. A default headless Chromium can get flagged on the very first navigation, and an HTTP client gets an anti-bot challenge page instead of results. A browser-grade TLS client such as `got-scraping` gets through once it solves that challenge and carries the resulting cookies.
+- **IP reputation and rate limiting.** Requests from datacenter IPs or repetitive patterns get throttled or blocked quickly. Rotate IPs, and keep residential proxies as a fallback for requests that get challenged.
+- **Shifting selectors.** Meta restructures the layout and renames element classes regularly, so brittle CSS selectors break without warning. Extraction logic has to be defensive.
+
+None of this is impossible — it's just real engineering with ongoing maintenance, not a weekend script. Build it yourself and you're signing up to babysit a headless-browser fleet or a challenge solver, a proxy budget, and a parser that breaks every time Meta ships a redesign.
+
+## What the extracted data actually looks like
+
+Whether you build it or buy it, here's a realistic shape for one commercial ad pulled from the public Library. Designing your downstream code against this shape early saves a lot of rework:
+
+```json
+{
+  "ad_archive_id": "1234567890123456",
+  "page_name": "Acme Outdoor Co.",
+  "page_id": "100064123456789",
+  "ad_creative": {
+    "title": "Built for the Trail",
+    "body": "Our lightest pack yet. Free shipping this week only.",
+    "cta_text": "Shop Now",
+    "link_url": "https://acmeoutdoor.example/packs",
+    "images": ["https://scontent.example/ad_img_01.jpg"],
+    "videos": []
+  },
+  "publisher_platforms": ["FACEBOOK", "INSTAGRAM"],
+  "ad_delivery_start_time": "2026-05-28",
+  "ad_delivery_stop_time": null,
+  "is_active": true,
+  "ad_snapshot_url": "https://www.facebook.com/ads/library/?id=1234567890123456",
+  "country": "US"
+}
+```
+
+Note what's present here — the creative assets, CTA, and destination URL — and what's absent: there are no `impressions` or `spend` ranges. Those metrics are only published for political/issue ads. For commercial ads, you get creative and delivery metadata, not spend. The exception is the EU: under the Digital Services Act the Library shows estimated reach with an age, gender and country breakdown for ads delivered there. My actor requests it as `demographicReach` when ad-detail scraping is on, though Meta returns it empty for many commercial ads, and it is reach, not spend. Knowing that boundary keeps you from promising a stakeholder numbers that don't exist.
+
+## A faster path: query builder + a hosted scraper
+
+If you'd rather not hand-roll the browser-and-proxy stack, two tools shorten the loop. I work on these, so treat this as a disclosure, not a neutral review.
+
+To get the request right before you write any code, the free **[Facebook Ad Library search builder](https://datatooly.xyz/facebook-ad-library-search/)** lets you assemble a search config — keyword, advertiser, country, filters — and preview the output shape you'll get back. It's a **query builder**: it constructs the configuration and shows you the structure, not a live in-browser scrape (Meta isn't CORS-open, so no browser-side tool can fetch results directly). It's a quick way to nail down your parameters and field expectations up front.
+
+When you're ready to actually pull data, **[Facebook Ad Library Pro](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu)** runs the extraction on the Apify platform — search by keyword, advertiser, or country, and get ad creatives, text, platforms, and dates, plus deeper ad-detail scraping, with Meta's anti-bot challenge, proxy rotation, and parser maintenance handled for you. It's pay-per-event with no free events of its own. Apify's free plan includes $5 of usage a month, which you can use to test it against a real competitor.
+
+## The takeaway
+
+For a **facebook ad library scraper**, draw the line clearly: the official Meta Ad Library API needs ID-verified access and covers all ads that reached the EU, but only political and issue ads everywhere else. Competitor research outside the EU lives in the public Library, which means JavaScript rendering or request replay, fingerprinting, proxies, and shifting selectors. Decide which side of that line your project sits on *before* you write code, design against the actual data shape (creatives yes, commercial spend no), and you'll skip the most common multi-day detour in this whole space.
+
+## Related guides
+
+- [TikTok Ad Library API: Who Gets Access and What Still Works](https://datatooly.xyz/guides/tiktok-ad-library-api/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+- [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)
+
+---
+
+Source: https://datatooly.xyz/guides/tiktok-ad-library-api/
+
+# TikTok Ad Library API: Who Gets Access and What Still Works
+
+> TikTok's EU Ad Library has needed a human CAPTCHA since December 2026. What it covers, who gets the official API, and what you can still export.
+
+- URL: https://datatooly.xyz/guides/tiktok-ad-library-api/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-06-13
+- Updated: 2026-12-22
+- Free tool: [Search TikTok Top Ads (Creative Center)](https://datatooly.xyz/tiktok-ad-library-search/)
+- Run this exact query on Apify: [Find top TikTok ads in Germany, France and Spain](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-europe-germany-france-spain?fpr=v77kxu)
+- Another example on Apify: [Find top travel and hotel TikTok ads in the US and UK](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-travel-hotel-creatives?fpr=v77kxu)
+- Tags: api, marketing, webdev, tiktok
+
+As of December 2026, TikTok's public EU Ad Library (library.tiktok.com) answers scripted searches with a human CAPTCHA instead of ads: HTTP 200, an empty body and a `bdturing-verify` header. The official API is open only to approved, non-commercial researchers.
+
+So if you are building something commercial, there is currently no working TikTok ad library API for you. This guide explains what the library covers, who can get official access, how the public endpoint behaves now, and which TikTok ad source you can still export: Creative Center Top Ads.
+
+## What the TikTok Ad Library actually is
+
+TikTok runs a **Commercial Content Library** at [library.tiktok.com](https://library.tiktok.com). It exists because of the EU's **Digital Services Act (DSA)**, which requires very large online platforms to keep a searchable, public archive of the advertising they serve. So this is not a marketing feature TikTok built for fun — it is a regulatory obligation.
+
+That regulatory origin shapes everything about it, including the single most important fact you need before you write a line of code:
+
+> **US ads are not in this library.** The Commercial Content Library covers ads shown to users in the EU/EEA, plus the UK, Switzerland, and Türkiye. It does not cover the United States, Brazil, India, Mexico, Canada, Japan, or Australia.
+
+In practice the supported set is the 27 EU member states, the three additional EEA countries (Iceland, Liechtenstein, Norway), the UK, Switzerland, and Türkiye — 33 regions in total. If you query an unsupported country, you get an HTTP 400, not an empty result. I have seen plenty of teams burn a sprint building "US TikTok ad monitoring" on top of this data before discovering the US simply is not there. Don't be that team.
+
+(Separately, TikTok also runs the **Creative Center**, a global "top ads" showcase at `ads.tiktok.com/business/creativecenter`. That is a leaderboard of top-performing ads, not an archive, and it is a different surface from the DSA library. Keep the two straight — people conflate them constantly. It is covered below, because it is the one that still works.)
+
+## The two access paths
+
+There have been two ways to reach Commercial Content Library data from code. Only the first is still an option, and most people do not qualify for it.
+
+### 1. The official Commercial Content API (gated)
+
+TikTok publishes an official **Commercial Content API** under [developers.tiktok.com](https://developers.tiktok.com/products/commercial-content-api). It is OAuth-based and free, but it is *gated*. Per TikTok's own documentation, eligibility is limited to qualifying academic institutions and non-profit researchers in the US, EEA, UK, and Switzerland (plus certain Brazilian researchers studying youth safety). **Commercial users, creators, and advertisers are explicitly ineligible.** Approved applications get a client key and are tightly rate-limited under a non-commercial-use commitment — TikTok's Research Tools documentation cites a ceiling on the order of 1,000 requests per day, and the Commercial Content endpoints additionally cap a single call at roughly 50 ads, so high-volume pulls mean a lot of paginated calls. TikTok says you typically hear back on a Commercial Content API application within about two working days.
+
+So if you are an academic, this is your path. If you are building anything commercial, you are not eligible — and that is by design, not an oversight.
+
+### 2. The public library's JSON endpoints (CAPTCHA since December 2026)
+
+The public library at `library.tiktok.com` is a web app that talks to a JSON backend. Until late 2026 those read endpoints answered without OAuth, and most third-party tools for the DSA library were built on them.
+
+That has stopped working. Since December 2026, logged-out search and ad-detail requests get a human-verification CAPTCHA. The website shows a puzzle in a normal browser too, so a person can solve it and search by hand, but a script cannot. This looks like deliberate gating rather than an outage, and I don't recommend trying to get around it.
+
+## How to recognise the CAPTCHA response
+
+The response is easy to misread, because the status code is 200. This is the search request that used to work. I re-ran it on 22 December 2026 and it returned zero bytes:
+
+```js
+const end = Math.floor(Date.now() / 1000);
+const start = end - 14 * 24 * 60 * 60;
+
+const res = await fetch(
+  `https://library.tiktok.com/api/v1/search?region=FR&type=1&start_time=${start}&end_time=${end}`,
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: "skincare",
+      query_type: "3",          // STRING. 1=All, 2=AdvName, 3=Keyword
+      order: "last_shown_date,desc",
+      offset: 0,
+      limit: 12,
+    }),
+  },
+);
+
+const text = await res.text();
+const captcha = res.headers.has("bdturing-verify") || res.headers.has("x-vc-bdturing-parameters");
+
+if (captcha || text === "") {
+  // Not "no ads found": TikTok wants a human. Stop here; retrying will not help.
+  throw new Error("TikTok Ad Library asked for a CAPTCHA");
+}
+console.log(JSON.parse(text).total);
+```
+
+If you maintain a scraper for this library, check two things:
+
+- **Do not count an empty body as zero results.** A pipeline that does will report that a competitor has stopped advertising when it has simply been blocked.
+- **Do not retry it like a rate limit.** The older soft limit returned HTTP 200 with a plain-text body such as "limit exceed", and backing off helped. The CAPTCHA does not clear that way.
+
+## What still works: Creative Center Top Ads
+
+TikTok's **Creative Center** publishes a Top Ads leaderboard that is still readable without a login. It answers a different question. The Ad Library tells you what one advertiser is running and who it was aimed at; Creative Center tells you which ads perform best in a market.
+
+| | EU Ad Library | Creative Center Top Ads |
+|---|---|---|
+| Scripted access today | No, human CAPTCHA | Yes |
+| Coverage | 33 EU/DSA regions | 81 countries, US included |
+| Search by keyword or advertiser | Yes, by hand on the website | No |
+| Ranking | By date | CTR, likes, 2-second hook rate, For You, impressions |
+| Age, gender and reach targeting | Yes | No |
+| Depth | Full archive | Top 20 per combination of filters |
+
+You can narrow the leaderboard by country, by the last 7, 30 or 180 days, and by industry, campaign objective and ad language. Narrow industry filters are often empty over 7 or 30 days, so start with 180.
+
+## What the EU library publishes per ad
+
+It is worth knowing what the DSA library holds, because you can still read it by hand and approved researchers can request it. The law mandates targeting transparency, so each ad detail record goes far beyond a creative thumbnail. It covers the creative URLs, advertiser identity and registered business location, the sponsor/payer, first- and last-shown dates, and — the valuable part — **audience targeting and reach broken down by region, age bracket, and gender**.
+
+That demographic breakdown is richer than the comparable Meta Ad Library, which only exposes reach and spend data for political and social-issue ads (outside the EU, where the DSA forces broader disclosure). On TikTok's DSA library, the targeting tree is available for commercial ads broadly. If you are doing competitive ad intelligence or studying how a brand splits spend across age and gender in different EU markets, that tree is the whole point.
+
+## Exporting Creative Center ads
+
+I maintain a small free query builder, [TikTok Top Ads search](https://datatooly.xyz/tiktok-ad-library-search/), that assembles a Creative Center query (countries, time window and ranking) and shows real example rows. It is a **query builder and previewer**, not a live in-browser scraper.
+
+To pull the ads, you can run that query on my Apify actor, [TikTok Ad Library Pro](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu). It returns the ad title, brand when TikTok shows one, CTR, likes and video, plus landing pages with detail turned on, across 81 countries. It is **free to start, then pay-as-you-go** (the first chargeable events on each run are free). Its EU Ad Library mode is still listed, but it stops at TikTok's CAPTCHA and returns no ads, so use the Creative Center mode.
+
+*Disclosure: I built both the free query builder and the Apify actor linked above.*
+
+## The honest bottom line
+
+The **TikTok ad library API** is an EU transparency tool, not a global ad-spying firehose, and since December 2026 it is closed to scripts. Three things to take away: the data is **EU/EEA + UK/CH/TR only (no US)**, the **official API is gated to non-commercial researchers**, and the public endpoint now returns a **CAPTCHA disguised as an empty 200**. If you need targeting data, search the library by hand or apply for research access. If you need to know which creatives perform, use Creative Center Top Ads.
+
+## Related guides
+
+- [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+- [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

@@ -5,15 +5,24 @@
 - URL: https://datatooly.xyz/guides/scrape-reddit-without-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-05-31
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Search Reddit by keyword or subreddit — and export it clean](https://datatooly.xyz/reddit-search-builder/)
 - Run this exact query on Apify: [Search all of Reddit for a keyword](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-sitewide-keyword-search?fpr=v77kxu)
 - Another example on Apify: [Scrape a subreddit's top posts of the week](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-scrape-subreddit-top-posts?fpr=v77kxu)
 - Tags: webscraping, python, api, datascience
 
-If you've landed here, you already know the backstory: in 2023 Reddit's API went from free-and-generous to metered-and-expensive, third-party apps shut down, and a lot of data pipelines broke overnight. So the practical question for developers and data folks is no longer "should I use the API?" but **how to scrape Reddit without the API** at all — cleanly, legally-aware, and without burning hours on requests that silently return `403`.
+You can scrape Reddit without the API by parsing the server-rendered HTML at `old.reddit.com`, but since 2026 it redirects browser and custom bot user agents to a login page. The `.json` URLs on `www.reddit.com` return HTTP 403. At small volume, Reddit's official Data API (roughly 100 requests a minute with OAuth) is the simplest compliant route.
 
 This article walks through what genuinely works in 2026, what *looks* like it works but doesn't, and the constraints you'll hit no matter which path you choose. The code paths you can verify yourself in a terminal; the rate limits, the ~250 search cap and the Pushshift/terms details are drawn from Reddit's docs and widely-reported community experience (links where it matters), and real-world enforcement is more erratic than any documented figure.
+
+| Route | Result | Limit |
+|---|---|---|
+| `www.reddit.com/r/{sub}/.json` | HTTP 403 from servers, CORS-blocked in browsers | Not usable |
+| `old.reddit.com/r/{sub}/` | `302` to `/login/?reason=lor2` for browser and custom bot user agents | HTTP `429` when you go too fast |
+| Reddit search | Works where the page loads | About 250 results per query (observed) |
+| Official Data API | Works with a registered app | Roughly 100 requests a minute with OAuth; commercial use needs a separate agreement |
+
+Checked on 22 December 2026: `/r/programming/.json` returned HTTP 403, and `old.reddit.com/r/programming/` returned a `302` to `/login/?reason=lor2`, with both a browser and a custom user agent.
 
 ## The thing everyone tries first (and why it fails)
 
@@ -103,7 +112,7 @@ Before you build anything ambitious, internalize these constraints. They're prop
 
 **Pushshift is gone for you (probably).** Pushshift used to be the answer for historical, full-text, deep Reddit search. Since 2023 it has been **restricted to verified subreddit moderators**. Unless you're a mod with approved access, treat Pushshift as unavailable.
 
-**The official Data API is metered and commercial-use-restricted.** For completeness: the official route allows roughly **100 requests/minute with OAuth** (about **10/minute unauthenticated**), and Reddit's terms **restrict commercial use** without a separate licensing/paid agreement. So even if you go "official," you're capped and legally boxed in for anything revenue-adjacent.
+**The official Data API is metered and commercial-use-restricted.** For completeness: the official route allows roughly **100 requests/minute with OAuth** (about **10/minute unauthenticated**), and [Reddit's Data API terms](https://redditinc.com/policies/data-api-terms) **restrict commercial use** without a separate licensing/paid agreement. So even if you go "official," you're capped and legally boxed in for anything revenue-adjacent.
 
 Put together: there is no magic endpoint that gives you unlimited, deep, full-text Reddit history for free. Anyone who tells you otherwise is selling something or about to get blocked.
 

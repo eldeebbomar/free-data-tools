@@ -5,10 +5,10 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Automotive](https://datatooly.xyz/category/automotive/)
 - URL: https://datatooly.xyz/gulf-used-car-search/
-- Backing Apify actor: [gulf-used-car-scraper](https://apify.com/constructive_calm/gulf-used-car-scraper?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [gulf-used-car-scraper](https://apify.com/constructive_calm/gulf-used-car-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape used cars across DubiCars and Dubizzle UAE](https://apify.com/constructive_calm/gulf-used-car-scraper/examples/uae-cars-whole-market-both-platforms?fpr=v77kxu)
 - Another example on Apify: [Track Toyota Land Cruiser prices in the UAE](https://apify.com/constructive_calm/gulf-used-car-scraper/examples/uae-cars-toyota-land-cruiser-watch?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [How to Extract Dubai Used Car Listings Data from Gulf Marketplaces](https://datatooly.xyz/guides/dubai-used-car-listings-data/)
 
 Choose DubiCars or Dubizzle, a make and a model, and preview the UAE used-car listings the actor exports: price, year, mileage and GCC spec.
@@ -17,24 +17,10 @@ Choose DubiCars or Dubizzle, a make and a model, and preview the UAE used-car li
 
 - This page is a query builder: you assemble a config (platforms, make, model, listing cap) and preview the output shape — it does not fetch live listings in your browser. You run the export live on the backing Apify actor.
 - Output rows are normalized across DubiCars and Dubizzle Motors with consistent fields: make, model, year, price, currency (AED), mileageKm, fuelType, transmission, sellerType, isGccSpec, listingUrl and scrapedAt.
-- DubiCars lists roughly 24,000 used cars in Dubai and Dubizzle Motors over 34,000 — enough volume for genuine price benchmarking, dealer monitoring and arbitrage analysis.
+- DubiCars returns rows on every run. Dubizzle Motors has richer specs but sits behind bot protection, so some runs return few or no Dubizzle rows; the run's status message says so.
 - Leave make and model empty to scan the whole market, or set them (e.g. Toyota / Land Cruiser) to pull a focused segment. Note: filtering by model requires a make to be set.
-- The backing actor is free to start using Apify's platform free credits, then pay-as-you-go — it charges per listing extracted on a pay-per-event basis, not a flat subscription.
+- The backing actor is pay-per-event, not a subscription: $0.01 per row plus a start fee of $0.04 at the default 4 GB memory. Apify's free plan includes $5 of usage a month.
 - Use maxListingsPerPlatform to cap volume and cost; raise it for full-market sweeps, keep it low (e.g. 10) for quick samples.
-
-## How it works
-
-### 1. Pick your platforms
-
-In the platforms field, select the marketplaces to cover — for example dubicars, dubizzle, or both. Covering both gives wider coverage and lets you compare the same model across a dealer portal and a consumer marketplace.
-
-### 2. Set make and model (or leave blank)
-
-Enter a make (e.g. Toyota) and model (e.g. Land Cruiser) to pull a focused segment, or leave both empty to scan the entire used-car market on the selected platforms. Filtering by model requires a make to be set.
-
-### 3. Cap the listing volume
-
-Set maxListingsPerPlatform to control how many rows — and therefore how much cost — each run produces. Use a small number like 10 for a quick sample; raise it for a full-market sweep.
 
 ## How to use it
 
@@ -46,15 +32,15 @@ Set maxListingsPerPlatform to control how many rows — and therefore how much c
 
 ## Example output
 
-A fixed sample of the fields the gulf-used-car-scraper actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the gulf-used-car-scraper actor. Your results will differ.
 
 | title | price | currency | year | mileageKm |
 | --- | --- | --- | --- | --- |
-| 2021 Toyota Land Cruiser | 239000 | AED | 2021 | 64000 |
-| 2020 Nissan Patrol | 168000 | AED | 2020 | 88000 |
-| 2023 Lexus LX 600 | 455000 | AED | 2023 | 21000 |
-| 2019 Toyota Camry | 58000 | AED | 2019 | 112000 |
-| 2022 Mitsubishi Pajero | 97000 | AED | 2022 | 41000 |
+| Toyota Land Cruiser GXR LC300 2022 Model Full Option | 177000 | AED | 2022 | 22195 |
+| Toyota Land Cruiser VXR Twin Turbo 3.5L Engine 2022 Model Full Option | 222000 | AED | 2022 | 22998 |
+| Toyota Hilux SR5 V4 2.7L Engine Facelift to Adventure 2025 Shape Exterior and Interior Both Full Option | 92000 | AED | 2020 | 21755 |
+| Toyota Prado VXR 2.7L 4WD | 125000 | AED | 2021 | 37173 |
+| Toyota Corolla XLI | 52000 | AED | 2023 | 81000 |
 
 ## Ready-to-run actor input
 
@@ -69,11 +55,7 @@ A fixed sample of the fields the gulf-used-car-scraper actor returns — example
 
 ## Key facts
 
-- DubiCars lists roughly 24,000 used cars for sale in Dubai, with Toyota the top brand at around 9,000 listings, followed by Mercedes-Benz, Nissan, Suzuki and Lexus. (Source: Live counts read from dubicars.com used-car pages; figures fluctuate daily as listings turn over.)
-- Dubizzle Motors shows over 34,000 used cars for sale in Dubai and roughly 43,000 across the UAE. (Source: Live listing counts on dubizzle.com motors pages; vary daily.)
-- UAE used car prices reportedly fell in 2025 versus the prior year, as cross-Emirate price comparison reduced dealers' pricing power. (Source: Directional observation from UAE automotive market commentary; not an official statistic.)
-- The UAE used car market has been forecast in the tens of billions of USD by 2030, with online marketplaces growing while offline showrooms still held the majority of sales as of 2025. (Source: Market sizing per published research-firm forecasts; projection, verify before citing commercially.)
-- The backing Apify actor is pay-as-you-go, charging on a per-event basis (for example per listing extracted, with separate charges for AI-recovered listings and detected changes). (Source: Pricing described in the actor's README and input schema; confirm current rates on apify.com before a large run.)
+- The backing actor charges $0.01 per row, a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB), $0.01 per detected change and $0.05 per Dubizzle row read by AI Vision. (Source: [Gulf Used Car Scraper on Apify](https://apify.com/constructive_calm/gulf-used-car-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -83,7 +65,7 @@ It is structured, machine-readable records of pre-owned cars advertised for sale
 
 ### Which platforms does this tool cover?
 
-The query builder targets the major Gulf used-car marketplaces — DubiCars (a UAE dealer-focused portal with roughly 24,000 used cars listed in Dubai) and Dubizzle Motors (a consumer marketplace with over 34,000 used cars in Dubai). You choose one or more platforms in the platforms field. Results are normalized into one consistent schema so a DubiCars row and a Dubizzle row look the same.
+The query builder targets two UAE used-car marketplaces: DubiCars and Dubizzle Motors. You choose one or both in the platforms field. Results are normalized into one consistent schema, so a DubiCars row and a Dubizzle row look the same.
 
 ### Does this page return live car listings in my browser?
 
@@ -91,7 +73,7 @@ No. This is a query builder. You assemble the configuration (platforms, make, mo
 
 ### Is it free to get Dubai used car data?
 
-The backing actor runs on Apify, which gives new accounts free platform credits to start, so you can test before committing spend. The actor itself bills pay-as-you-go on a pay-per-event basis — for example per car listing extracted — rather than a flat subscription, and you control spend with maxListingsPerPlatform. Always check the current pricing on the actor's Apify Store page before a large run.
+The backing actor runs on Apify, which gives new accounts free platform credits to start, so you can test before committing spend. The actor itself charges $0.01 per row, a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB), $0.01 per detected change and $0.05 per Dubizzle row read by AI Vision. You control spend with maxListingsPerPlatform. Always check the current pricing on the actor's Apify Store page before a large run.
 
 ### How do I filter by make and model?
 

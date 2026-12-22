@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/threads-keyword-search-without-app-review/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/)
 - Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
 - Another example on Apify: [Search Threads within a date range](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-date-window-search?fpr=v77kxu)
@@ -17,7 +17,7 @@ That is the whole trick. The rest of this guide covers what the official endpoin
 
 ## Why your keyword search only returns your own posts
 
-The official endpoint is `GET /keyword_search` on the Threads Graph API. Per Meta's documentation (checked on 29 September 2026):
+The official endpoint is `GET /keyword_search` on the Threads Graph API. Per [Meta's documentation](https://developers.facebook.com/documentation/threads/keyword-search) (checked on 29 September 2026, and again on 22 December 2026):
 
 - It needs two permissions: `threads_basic` and `threads_keyword_search`.
 - Until your app is approved for `threads_keyword_search`, "the search will be performed only on posts owned by the authenticated user." That is why a fresh app returns your own posts and nothing else.

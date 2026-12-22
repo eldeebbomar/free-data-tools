@@ -5,12 +5,14 @@
 - URL: https://datatooly.xyz/guides/fpl-fixture-difficulty-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Get FPL captain and transfer picks with a 3-gameweek fixture lookahead](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-gameweek-captain-transfer-picks?fpr=v77kxu)
 - Tags: python, api, football, datascience
 
 FPL fixture difficulty ratings are in `https://fantasy.premierleague.com/api/fixtures/`: every fixture carries `team_h_difficulty` and `team_a_difficulty` on a 1–5 scale, where higher is harder. Use `fixtures/?future=1` for upcoming matches only, and map team IDs to names with `bootstrap-static/` → `teams`. No key is needed, but there's no CORS header, so call it from a script.
+
+Checked on 22 December 2026: [`fixtures/`](https://fantasy.premierleague.com/api/fixtures/) still carried both fields, and all 380 fixtures still matched the opponent-strength relationship described below.
 
 Below: the fields, what the rating appears to be based on, and a Python script that prints every team's next five fixtures with difficulty, run on 2026-10-14 (2026/27 season, before gameweek 7).
 
@@ -158,7 +160,7 @@ The free [FPL query builder](https://datatooly.xyz/fpl-intelligence-tool/) build
 
 ## At scale
 
-The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify uses these difficulty ratings in its `gameweek_picks` mode, with a configurable fixture look-ahead (`picksFixtureLookahead`), to rank captain, transfer-in, differential and sell candidates. It also runs a wildcard optimizer and mini-league and live-gameweek modes, and exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify uses these difficulty ratings in its `gameweek_picks` mode, with a configurable fixture look-ahead (`picksFixtureLookahead`), to rank captain, transfer-in, differential and sell candidates. It also runs a wildcard optimizer and mini-league and live-gameweek modes, and exports JSON, CSV or Excel. It's pay-per-event with no free events. Apify's free monthly credit can cover trial runs.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. The scripts above need neither.*
 
@@ -184,5 +186,5 @@ Call `fixtures/?future=1`; on 2026-10-14 it returned the 320 fixtures not yet pl
 - [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
 - [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
 - [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
-- [Understat xG Data Export: Pull Expected Goals with Python + CSV](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)

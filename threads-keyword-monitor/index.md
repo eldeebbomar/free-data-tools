@@ -5,10 +5,10 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Social & Community](https://datatooly.xyz/category/social-community/)
 - URL: https://datatooly.xyz/threads-keyword-monitor/
-- Backing Apify actor: [threads-search-monitor](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [threads-search-monitor](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
 - Another example on Apify: [Monitor Threads keywords for new posts](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-monitor-keywords-schedule?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/)
 
 Enter keywords or hashtags and preview the matching public Threads posts the actor finds (author, text, likes, replies and the query that matched), or schedule it as a monitor.
@@ -23,20 +23,6 @@ Enter keywords or hashtags and preview the matching public Threads posts the act
 - This is a builder and fixed-sample preview, not live in-browser results — Threads pages are not CORS-open, so you copy the generated config into the Apify actor to run it.
 - The backing actor is free to start, then pay-as-you-go via Apify platform credits using a pay-per-event model; your first 10 chargeable events are free once per Apify account (a lifetime allowance, not per run, and it does not apply to repeat monitor runs).
 
-## How it works
-
-### 1. Choose a mode
-
-Pick search for a keyword or phrase, hashtag for a topic tag, or monitor to track new matching posts for a saved search on a schedule. Search and hashtag are for one-off pulls; monitor is for recurring brand, lead, or trend tracking.
-
-### 2. Enter your terms and limits
-
-Add keywords or phrases (search mode) or tags (hashtag mode), then set the per-query result cap and optional date range. You can include several terms in one run; results carry a matchedQuery field so you know which term surfaced each post.
-
-### 3. Toggle optional enrichments
-
-Optionally enable reply-tree extraction with a depth limit, author bio contact resolution (email and phone), and linktree resolution. Each is opt-in and, on the actor, billed as a separate event, so turn on only what your use case needs.
-
 ## How to use it
 
 1. **Choose a mode** — Pick search for a keyword or phrase, hashtag for a topic tag, or monitor to track new matching posts for a saved search on a schedule. Search and hashtag are for one-off pulls; monitor is for recurring brand, lead, or trend tracking.
@@ -47,15 +33,15 @@ Optionally enable reply-tree extraction with a depth limit, author bio contact r
 
 ## Example output
 
-A fixed sample of the fields the threads-search-monitor actor returns — example data, not live results.
+Placeholder rows that show the field shape only; no real person's data is published here.
 
 | username | text | likeCount | replyCount | matchedQuery |
 | --- | --- | --- | --- | --- |
-| jane.example | Tried three web scraping tools this week, the one with built-in retries saved me hours. | 214 | 31 | web scraping |
-| omar.sample | Is anyone using the Threads API for scheduled posts yet? Curious about rate limits. | 96 | 44 | threads api |
-| priya.placeholder | Hot take: most scraping projects fail on maintenance, not on the first version. | 388 | 57 | web scraping |
-| alex.demo | Shipped a small tool that exports my saved posts to CSV. Link in bio. | 41 | 9 | threads api |
-| maria.muster | What is your go-to stack for monitoring brand mentions? | 73 | 26 | web scraping |
+| example-handle-1 | Example post text 1 | 100 | 10 | example keyword |
+| example-handle-2 | Example post text 2 | 100 | 10 | example keyword |
+| example-handle-3 | Example post text 3 | 100 | 10 | example keyword |
+| example-handle-4 | Example post text 4 | 100 | 10 | example keyword |
+| example-handle-5 | Example post text 5 | 100 | 10 | example keyword |
 
 ## Ready-to-run actor input
 
@@ -69,11 +55,9 @@ A fixed sample of the fields the threads-search-monitor actor returns — exampl
 
 ## Key facts
 
-- Threads (Meta's X competitor at threads.com) surpassed 400 million monthly active users in Q3 2025, up from about 275 million at the end of 2024. (Source: Reported by TechCrunch and Meta, August 2025; cited across Threads statistics roundups.)
-- Threads reached roughly 150 million daily active users in 2025, rising from the 100 million DAU Meta announced in December 2024. (Source: Social Media Today / eMarketer Threads coverage, October 2025.)
-- Threads supports clickable, searchable topic tags (its version of hashtags), available to users worldwide, with one tag per post and support for multi-word phrases. (Source: Search Engine Land and TechCrunch coverage of Threads topic tags; verified June 2026.)
-- Meta's official Threads API keyword_search endpoint requires authentication and is rate-limited to about 2,200 queries per user in a rolling 24-hour period; the backing actor instead reads public Threads cookie-free. (Source: Meta for Developers Threads API documentation; actor README.)
-- The backing Apify actor is free to start, then pay-as-you-go via Apify platform credits, with the first 10 chargeable events free once per Apify account (a lifetime allowance, not per run). (Source: From the actor's Apify Store listing and pay-per-event configuration.)
+- Meta said on its Q3 2025 earnings call that Threads had recently passed 150 million daily active users. (Source: [Meta Q3 2025 earnings call transcript](https://s21.q4cdn.com/399680738/files/doc_financials/2025/q3/META-Q3-2025-Earnings-Call-Transcript.pdf))
+- Meta's official Threads keyword search API needs an access token and allows 2,200 queries per user in a rolling 24 hours. The backing actor reads public Threads pages instead. (Source: [Meta for Developers: Threads keyword search](https://developers.facebook.com/docs/threads/keyword-search))
+- The backing Apify actor is free to start, then pay-as-you-go via Apify platform credits, with the first 10 chargeable events free once per Apify account (a lifetime allowance, not per run). (Source: [Threads Search Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu))
 
 ## FAQ
 
@@ -111,7 +95,7 @@ Build a search or hashtag config here, then on Apify set the actor's mode to mon
 
 ### Is scraping Threads search results legal?
 
-Scraping publicly available web data is generally treated as lawful in the US — the Ninth Circuit's hiQ v. LinkedIn ruling held that scraping public web data does not violate the CFAA. However, Meta's Terms of Use restrict automated collection, and GDPR or similar laws apply when you process personal data of EU residents, which is especially relevant if you extract author contacts. Scrape only public data, keep request rates reasonable, and review the relevant terms before commercial use. This is not legal advice.
+In hiQ Labs v. LinkedIn (April 2022) the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. That is not a final ruling that scraping is legal. Meta's Terms of Use restrict automated collection, and GDPR or similar laws apply when you process personal data of EU residents, which is especially relevant if you extract author contacts. Scrape only public data, keep request rates reasonable, and review the relevant terms before commercial use. This is not legal advice.
 
 ### What are the coverage limits of cookie-free public search?
 

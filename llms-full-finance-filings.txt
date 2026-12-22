@@ -1,0 +1,1139 @@
+# Data Tooly — Finance & Filings
+
+> 6 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/sec-edgar-search/
+
+# Search SEC EDGAR filings, financials & insider trades
+
+> The SEC EDGAR API is the SEC's free, no-key REST interface (data.sec.gov) for U.S. company filings, XBRL financials, and insider trades. This builder maps a ticker plus a mode (filings, financials, insider trades) into a ready-to-run query and previews the output shape. The SEC requires a custom User-Agent header browsers can't set, so it builds the config you run live on the backing actor.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Finance & Filings](https://datatooly.xyz/category/finance-filings/)
+- URL: https://datatooly.xyz/sec-edgar-search/
+- Backing Apify actor: [sec-edgar-scraper](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
+- Another example on Apify: [Track insider buying (Form 4 purchases)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-insider-buying-form4?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/)
+- More guides: [SEC Company Facts API: companyfacts, concept & frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/)
+- More guides: [EDGAR Full-Text Search API: efts.sec.gov Parameters](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/)
+- More guides: [SEC EDGAR Rate Limit and User-Agent: Fair Access Rules](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/)
+- More guides: [SEC EDGAR API: Submissions JSON and Ticker to CIK](https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/)
+
+Enter tickers and a mode (filings, XBRL financials, full-text search or insider trades) and preview the SEC EDGAR records the actor returns.
+
+## Key takeaways
+
+- The SEC EDGAR API is free and needs no API key or login, but the SEC asks scripts to declare a User-Agent header naming your app and a contact email.
+- This page is a query builder: pick a ticker, mode (filings / financials / insider trades) and forms, preview the output shape, then run it live on the backing Apify actor.
+- Because the User-Agent header cannot be set from browser JavaScript, EDGAR is effectively blocked in-browser, so the builder produces a config instead of fetching live results here.
+- Official endpoints live on data.sec.gov: submissions, XBRL companyfacts, and companyconcept; the CIK must be zero-padded to 10 digits (Apple = CIK0000320193).
+- The SEC caps automated access at 10 requests per second per IP (since July 27, 2021); exceeding it triggers a temporary block.
+- The backing actor (constructive_calm/sec-edgar-scraper) is pay-as-you-go with the first 10 events of every run free, covering filings, XBRL facts, normalized statements, full-text search and Form 4 insider trades.
+
+## How to use it
+
+1. **Enter a ticker or company** — Type one or more stock tickers (for example AAPL, MSFT). The builder maps each ticker to the SEC CIK the EDGAR API expects, so you don't have to zero-pad a 10-digit CIK yourself.
+2. **Choose a mode** — Select what you want: filings (raw documents), financials (XBRL numbers like revenue and net income), or insider trades (Form 4). The mode determines which EDGAR endpoint and output shape the query targets.
+3. **Pick forms and a limit** — Set the form types you care about (10-K, 10-Q, 8-K, Form 4, 13F-HR, and more) and a maxItems cap to control how many records the run returns and what it costs.
+4. **Preview the output shape** — Review the fixed example output so you know the exact fields you'll receive — type discriminator, cik, ticker, companyName, form, accessionNumber, filingDate, and mode-specific data. This confirms the schema before you spend anything.
+5. **Run it live on the actor** — Copy the generated config into the backing Apify actor (constructive_calm/sec-edgar-scraper) and run it. The actor sets the required User-Agent header, respects the 10-requests-per-second limit, and returns live EDGAR data — free to start, then pay-as-you-go.
+
+## Example output
+
+Real output captured on December 22, 2026 from the sec-edgar-scraper actor. Your results will differ.
+
+| companyName | ticker | form | filingDate | accessionNumber |
+| --- | --- | --- | --- | --- |
+| Apple Inc. | AAPL | 10-K | 2026-11-03 | 0000320193-26-000026 |
+| Apple Inc. | AAPL | 8-K | 2026-11-02 | 0000320193-26-000024 |
+| Apple Inc. | AAPL | 10-Q | 2026-07-31 | 0000320193-26-000020 |
+| Apple Inc. | AAPL | 8-K | 2026-07-30 | 0000320193-26-000018 |
+| Apple Inc. | AAPL | 10-Q | 2026-05-01 | 0000320193-26-000013 |
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "filings",
+  "forms": [
+    "10-K"
+  ],
+  "maxItems": 25
+}
+```
+
+## Key facts
+
+- The data.sec.gov APIs do not require any authentication or API keys. (Source: [SEC: EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces))
+- The SEC asks automated tools to declare a user agent in their request headers. (Source: [SEC: Accessing EDGAR data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data))
+- The SEC limits automated EDGAR access to no more than 10 requests per second per IP address, a policy that took effect July 27, 2021; exceeding it can cause a temporary IP block. (Source: [SEC: rate control limits announcement](https://www.sec.gov/filergroup/announcements-old/new-rate-control-limits))
+- Official endpoints live on data.sec.gov, and the CIK must be zero-padded to 10 digits (e.g., Apple = CIK0000320193) for the submissions and XBRL companyfacts/companyconcept JSON endpoints. (Source: [SEC: EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces))
+- A Form 4 must be filed before the end of the second business day after the insider transaction. (Source: [17 CFR 240.16a-3 (Cornell Legal Information Institute)](https://www.law.cornell.edu/cfr/text/17/240.16a-3))
+- Companies generally have four business days to file a Form 8-K after a triggering event. (Source: [Investor.gov: Form 8-K](https://www.investor.gov/introduction-investing/investing-basics/glossary/form-8-k))
+- The backing actor charges $0.40 per 1,000 filings, plus $0.01 per GB of run memory at start. The first 10 events of every run are free. (Source: [SEC EDGAR Scraper on Apify](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu))
+
+## FAQ
+
+### What User-Agent format does the SEC fair access policy require?
+
+The SEC asks automated tools to declare a User-Agent that names you and gives a contact email. Its own example is "Sample Company Name AdminContact@<sample company domain>.com", so in practice: User-Agent: Acme Research admin@acme.com. The current maximum rate is 10 requests per second. On 2026-10-14 a request to data.sec.gov with curl's default User-Agent returned HTTP 403, and the same request with a declared User-Agent returned 200. Browsers can't set this header, which is why this page builds the query instead of fetching live.
+
+### Is the SEC EDGAR API free and does it need an API key?
+
+Yes. The SEC EDGAR API is free, public, and requires no API key, token, or login. The only requirement is a descriptive User-Agent header that names your application and a contact email (for example, "Sample Company AdminContact@example.com"). Requests without it return 403 Forbidden. The backing actor that runs your query is separate: it is free to start, then pay-as-you-go per event.
+
+### Why can't this tool fetch SEC EDGAR data live in my browser?
+
+EDGAR rejects requests that lack a proper User-Agent header, and browser JavaScript cannot set that header for cross-origin fetches. EDGAR also does not send CORS headers. So a direct in-browser call is blocked. This page works around that by building a ready-to-run query and previewing the output shape; you then run it live on the backing actor, which sets the required header server-side.
+
+### What's the difference between EDGAR filings, financials, and insider trades?
+
+Filings are the documents companies submit (10-K annual, 10-Q quarterly, 8-K current reports). Financials come from XBRL data the SEC tags inside those filings, giving structured numbers like revenue, net income, and assets. Insider trades are Form 4 filings, which corporate insiders must file within two business days of a stock transaction. This builder lets you target each via its mode setting.
+
+### How do I find a company's CIK from a ticker?
+
+The CIK (Central Index Key) is the SEC's internal identifier for each filer. You can look it up on the SEC's CIK Lookup page by company name or ticker. In the official APIs the CIK must be zero-padded to 10 digits, so Apple's 320193 becomes CIK0000320193. This builder accepts plain tickers and maps them for you, so you usually don't need to enter the CIK manually.
+
+### What are the official SEC EDGAR API endpoints?
+
+They live on data.sec.gov. Company submissions: data.sec.gov/submissions/CIK{10-digit}.json. Company facts (all XBRL data): data.sec.gov/api/xbrl/companyfacts/CIK{10-digit}.json. A single concept: data.sec.gov/api/xbrl/companyconcept/CIK{10-digit}/us-gaap/{Tag}.json. Full-text search runs on a separate host, efts.sec.gov. All return JSON and require the User-Agent header.
+
+### What is the SEC EDGAR API rate limit?
+
+The SEC caps automated access at no more than 10 requests per second per IP address, a policy in force since July 27, 2021. The limit applies across all EDGAR endpoints regardless of how many machines you use. Exceeding it can trigger a temporary IP block (commonly reported as roughly 10 minutes). The backing actor paces requests to stay within this fair-access limit.
+
+### What forms can I query — 10-K, 10-Q, 8-K, Form 4?
+
+Common form types include the 10-K (audited annual report), 10-Q (unaudited quarterly report for the first three quarters), 8-K (current report for major events, due within four business days), and Form 4 (insider transactions, due within two business days). The backing actor also supports 13F-HR institutional holdings, SC 13D/G activist stakes, DEF 14A, and Form D. Set the forms field in this builder.
+
+### Does this builder return live filing data on the page?
+
+No. It builds the query and shows a fixed example of the output shape so you know the field structure (type discriminators, cik, ticker, companyName, form, accessionNumber, filingDate, and mode-specific data). To get live results, run the generated config on the backing Apify actor, which fetches from EDGAR server-side with the required User-Agent and rate-limit handling.
+
+### How fresh is SEC EDGAR data?
+
+EDGAR reflects filings as companies submit them, so new documents appear shortly after acceptance — an 8-K can post within days of a triggering event. Public reference guides do not publish a fixed refresh interval for the XBRL financial endpoints, so treat freshness as event-driven (tied to filing acceptance) rather than a guaranteed schedule. Always confirm filing dates in the returned data.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [MEV pair scanner](https://datatooly.xyz/mev-pair-scanner-tool/)
+- [Crypto news scraper](https://datatooly.xyz/crypto-news-search/)
+- [ClinicalTrials.gov API search (live, no key)](https://datatooly.xyz/clinical-trials-search/)
+
+---
+
+Source: https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/
+
+# SEC Company Facts API: companyfacts, concept & frames
+
+> Pull XBRL financials from data.sec.gov: companyfacts, companyconcept and frames URLs, the JSON shape, the fy and frame traps, and a CSV export. Tested Python.
+
+- URL: https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
+- Run this exact query on Apify: [Get a company's revenue, net income and EPS history (XBRL)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-xbrl-revenue-eps-history?fpr=v77kxu)
+- Another example on Apify: [Export normalized income statements for a stock](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-normalized-income-statement?fpr=v77kxu)
+- Tags: api, python, finance, datascience
+
+The SEC's XBRL APIs on data.sec.gov return reported financials as JSON, free and with no API key. `companyfacts/CIK##########.json` gives every fact for one company. `companyconcept/CIK##########/us-gaap/{Tag}.json` gives one tag for one company. `frames/us-gaap/{Tag}/{Unit}/CY{Year}.json` gives one tag across all companies for one period. Pad the CIK to 10 digits and send a User-Agent.
+
+This page covers the three endpoints, the JSON they return, and the traps that silently give you wrong numbers. All code was run on 2026-10-14.
+
+## The three endpoints
+
+From the SEC's [EDGAR APIs page](https://www.sec.gov/search-filings/edgar-application-programming-interfaces):
+
+| Endpoint | URL pattern | Returns |
+|---|---|---|
+| Company facts | `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` | "all the company concepts data for a company" |
+| Company concept | `https://data.sec.gov/api/xbrl/companyconcept/CIK##########/us-gaap/AccountsPayableCurrent.json` | "all the XBRL disclosures from a single company (CIK) and concept (a taxonomy and tag)", with "a separate array of facts for each units on measure" |
+| Frames | `https://data.sec.gov/api/xbrl/frames/us-gaap/AccountsPayableCurrent/USD/CY2019Q1I.json` | "one fact for each reporting entity that is last filed that most closely fits the calendrical period requested" |
+
+The SEC says the facts come from financial statements in "forms 10-Q, 10-K, 8-K, 20-F, 40-F, 6-K, and their variants". They are limited to standard taxonomies (`us-gaap`, `ifrs-full`, `dei`, `srt`) and to facts that apply to the whole company. The XBRL APIs update in real time "with a typical processing delay of under a minute".
+
+### Frame periods and units
+
+| Period | Format | Meaning (from the SEC page) |
+|---|---|---|
+| Annual | `CY2024` | Duration of 365 days, plus or minus 30 |
+| Quarterly | `CY2024Q1` | Duration of 91 days, plus or minus 30 |
+| Instant | `CY2024Q1I` | A point in time, for balance-sheet items |
+
+Units are `USD`, `shares`, `pure` (the default XBRL unit), or a ratio joined with `-per-`, such as `USD-per-shares` for EPS. `frames/us-gaap/EarningsPerShareBasic/USD-per-shares/CY2024.json` returned 5,591 companies.
+
+## The JSON
+
+`companyfacts` has the shape `{cik, entityName, facts: {taxonomy: {Tag: {label, description, units: {unit: [fact, ...]}}}}}`. Apple's file on 2026-10-14 was 3.8 MB, with the `dei` and `us-gaap` taxonomies and 503 us-gaap concepts. One fact:
+
+```json
+{"start": "2026-03-29", "end": "2026-06-27", "val": 29789000000,
+ "accn": "0000320193-26-000020", "fy": 2026, "fp": "Q3", "form": "10-Q",
+ "filed": "2026-07-31", "frame": "CY2026Q2"}
+```
+
+| Field | Meaning |
+|---|---|
+| `start`, `end` | The period the value covers. Instant facts have only `end`. |
+| `val` | The value, in the unit you are under |
+| `accn` | Accession number of the filing that reported it |
+| `fy`, `fp` | Fiscal year and period **of the filing**, not of the fact (see trap 1) |
+| `form`, `filed` | Form type and filing date |
+| `frame` | Present on the one fact the SEC chose for that calendar period (see trap 2) |
+
+`frames` has the shape `{taxonomy, tag, ccp, uom, label, description, pts, data: [{accn, cik, entityName, loc, start, end, val}]}`, where `pts` is the number of companies.
+
+## Python: all three, plus a CSV for Excel
+
+```python
+import csv
+import time
+from datetime import date
+import requests
+
+HEADERS = {"User-Agent": "Data Tooly research contact@example.com"}  # use your own name + email
+XBRL = "https://data.sec.gov/api/xbrl"
+
+def get(url):
+    r = requests.get(url, headers=HEADERS, timeout=60)
+    r.raise_for_status()  # 404 = wrong CIK padding, tag, unit or period
+    time.sleep(0.15)      # stay under 10 requests/second
+    return r.json()
+
+def cik10(cik):
+    return f"CIK{int(cik):010d}"
+
+def annual_from_10k(facts):
+    """One value per fiscal year: full-year facts from 10-K filings, latest filing wins."""
+    best = {}
+    for f in facts:
+        if f.get("form") not in ("10-K", "10-K/A") or "start" not in f:
+            continue
+        days = (date.fromisoformat(f["end"]) - date.fromisoformat(f["start"])).days
+        if 350 <= days <= 380 and (f["end"] not in best or f["filed"] > best[f["end"]]["filed"]):
+            best[f["end"]] = f
+    return [best[k] for k in sorted(best)]
+
+# 1. companyfacts: every XBRL fact a company has reported, in one call.
+facts = get(f"{XBRL}/companyfacts/{cik10(320193)}.json")
+print(facts["entityName"], "| taxonomies:", list(facts["facts"]),
+      "| us-gaap concepts:", len(facts["facts"]["us-gaap"]))
+for f in annual_from_10k(facts["facts"]["us-gaap"]["NetIncomeLoss"]["units"]["USD"])[-3:]:
+    print(f"  FY ending {f['end']}: ${f['val']:,}  (fy {f['fy']}, filed {f['filed']}, frame {f.get('frame')})")
+
+# 2. companyconcept: one tag for one company.
+rev = get(f"{XBRL}/companyconcept/{cik10(320193)}/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json")
+last = annual_from_10k(rev["units"]["USD"])[-1]
+print(rev["label"], "| FY ending", last["end"], f"${last['val']:,}")
+
+# 3. frames: one tag for every company, one period.
+frame = get(f"{XBRL}/frames/us-gaap/NetIncomeLoss/USD/CY2024.json")
+print("CY2024 NetIncomeLoss:", frame["pts"], "companies; largest values:")
+for d in sorted(frame["data"], key=lambda d: d["val"], reverse=True)[:5]:
+    print(f"  {d['entityName'][:28]:28s} ${d['val']:,}  accn {d['accn']}")
+
+# 4. Check a suspicious frame value against every fact behind it.
+trr = get(f"{XBRL}/companyfacts/{cik10(1573221)}.json")["facts"]["us-gaap"]["NetIncomeLoss"]["units"]["USD"]
+for f in trr:
+    if f.get("start") == "2024-01-01" and f["end"] == "2024-12-31":
+        print(f"  TheRealReal FY2024: {f['val']:,}  form {f['form']:8s} filed {f['filed']}  frame {f.get('frame')}")
+
+# 5. Save the frame to CSV (opens in Excel).
+with open("net_income_cy2024.csv", "w", newline="", encoding="utf-8") as fh:
+    w = csv.DictWriter(fh, fieldnames=["cik", "entityName", "loc", "start", "end", "val", "accn"])
+    w.writeheader()
+    w.writerows(frame["data"])
+print("wrote", len(frame["data"]), "rows to net_income_cy2024.csv")
+```
+
+Output on 2026-10-14:
+
+```text
+Apple Inc. | taxonomies: ['dei', 'us-gaap'] | us-gaap concepts: 503
+  FY ending 2023-09-30: $96,995,000,000  (fy 2025, filed 2025-10-31, frame CY2023)
+  FY ending 2024-09-28: $93,736,000,000  (fy 2025, filed 2025-10-31, frame CY2024)
+  FY ending 2025-09-27: $112,010,000,000  (fy 2025, filed 2025-10-31, frame CY2025)
+Revenue from Contract with Customer, Excluding Assessed Tax | FY ending 2025-09-27 $416,161,000,000
+CY2024 NetIncomeLoss: 6068 companies; largest values:
+  TheRealReal, Inc.            $134,202,000,000  accn 0001573221-26-000036
+  Alphabet Inc.                $100,118,000,000  accn 0001308179-26-000342
+  HighPeak Energy, Inc.        $95,069,000,000  accn 0001437749-26-014193
+  Apple Inc.                   $93,736,000,000  accn 0000320193-25-000079
+  BERKSHIRE HATHAWAY INC       $88,995,000,000  accn 0001193125-26-083899
+  TheRealReal FY2024: -134,202,000  form 10-K     filed 2025-02-21  frame None
+  TheRealReal FY2024: -134,202,000  form 10-K     filed 2026-02-26  frame None
+  TheRealReal FY2024: 134,202,000,000  form PRE 14A  filed 2026-04-15  frame None
+  TheRealReal FY2024: 134,202,000,000  form DEF 14A  filed 2026-04-27  frame CY2024
+wrote 6068 rows to net_income_cy2024.csv
+```
+
+The first rows of the CSV:
+
+```csv
+cik,entityName,loc,start,end,val,accn
+1750,AAR CORP.,-,2024-06-01,2025-05-31,12500000,0001140361-26-031078
+1800,Abbott Laboratories,US-IL,2024-01-01,2024-12-31,13402000000,0001628280-26-010185
+```
+
+## The traps
+
+### 1. `fy` is the filing's fiscal year, not the fact's
+
+All three Apple values above carry `fy 2025`, including the year that ended in September 2023. They were all reported in the 10-K filed on 2025-10-31, which shows three years of income statement. To label a value by its own period, use `end` (or `start` and `end`). Don't group by `fy`.
+
+### 2. A `frame` value can come from the wrong filing
+
+The frames API returns the fact that was **last filed** for the period. The output above shows what that can do. TheRealReal's 10-Ks report a 2024 net **loss** of $134,202,000. A proxy statement (DEF 14A) filed in April 2026 tagged the same line as **+$134,202,000,000**: the opposite sign and 1,000 times larger. Because it was filed last, it became the `CY2024` frame value, and TheRealReal ranked first in the frame, ahead of Alphabet. HighPeak Energy has the same pattern: $95,069,000 in its 10-Ks, $95,069,000,000 in a DEF 14A.
+
+What to do:
+
+- For one company's history, filter on `form` (`10-K`, `10-K/A`, `10-Q`) and take the latest filing per period, as `annual_from_10k` does, instead of trusting `frame`.
+- For cross-company frames, sanity-check outliers. For any value that looks off, open that company's `companyfacts` and compare the facts behind it.
+
+### 3. Duplicates are normal
+
+The same period appears once for every filing that reported it. Apple's fiscal 2024 net income is in both the 2024 and the 2025 10-K. Only one copy has `frame`. Summing facts without de-duplicating double-counts.
+
+### 4. The tag you guess may not exist
+
+`companyconcept/CIK0000320193/us-gaap/Revenue.json` returned HTTP 404 with an XML `NoSuchKey` body. Apple reports revenue as `RevenueFromContractWithCustomerExcludingAssessedTax`. Across all filers, the CY2024 frame for that tag had 2,972 companies and the frame for `Revenues` had 2,507. The older `SalesRevenueNet` had 1,649 companies in CY2017. Some companies change tags over the years. List the keys of `facts["us-gaap"]` from `companyfacts` to see which tags a company really uses.
+
+### 5. 404s are XML, and the CIK must be padded
+
+Every miss (an unpadded CIK such as `CIK320193.json`, a tag that doesn't exist, or a period without the `CY` prefix) returned HTTP 404 with an XML error body, not JSON. Check the status before parsing.
+
+## Bulk alternative
+
+For every company at once, the SEC publishes `https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip`. It "contains all the data from the XBRL Frame API and the XBRL Company Facts API", is recompiled nightly, and is the SEC's recommended way to fetch large amounts of data.
+
+## Related guides for this API
+
+- [Submissions API and ticker to CIK](https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/): find the CIK these URLs need.
+- [EDGAR full-text search API](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/): find filings by what they say.
+- [SEC rate limits and User-Agent rules](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/): the 403 and the 10-per-second limit.
+- [SEC EDGAR API in Python](https://datatooly.xyz/guides/sec-edgar-api-python-guide/), the overview guide.
+
+## Do it without code
+
+The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) builds a financials query from tickers and shows the output shape. It's a query builder: Chrome drops a custom User-Agent from page requests, so the data is fetched server-side when you run the query.
+
+## At scale
+
+The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify has a `financials` mode that returns normalized income statement, balance sheet and cash flow rows per ticker, and an `xbrl_facts` mode for raw facts by concept (`xbrlConcepts`). It resolves tickers to CIKs, paces requests, and exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The endpoints above work without either.*
+
+Sources: [SEC: EDGAR Application Programming Interfaces](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [SEC: Accessing EDGAR Data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data), and live data.sec.gov responses on 2026-10-14.
+
+## Quick answers
+
+### Where is the official documentation for the SEC EDGAR company facts API?
+
+On sec.gov's "EDGAR Application Programming Interfaces" page (sec.gov/search-filings/edgar-application-programming-interfaces). It documents `data.sec.gov/api/xbrl/companyfacts/CIK##########.json`, `companyconcept/CIK##########/us-gaap/{tag}.json` and `frames/{taxonomy}/{tag}/{unit}/{period}.json`, and says these APIs "do not require any authentication or API keys".
+
+### What is the difference between companyfacts, companyconcept and frames?
+
+`companyfacts` returns every XBRL fact for one company (Apple: 503 us-gaap concepts in one 3.8 MB file on 2026-10-14). `companyconcept` returns one tag for one company. `frames` returns one tag for every company in one period, such as `us-gaap/NetIncomeLoss/USD/CY2024`, which had 6,068 companies.
+
+### How do I download SEC financial data into Excel with the API?
+
+Call the frames API for the tag and period you want, for example `https://data.sec.gov/api/xbrl/frames/us-gaap/NetIncomeLoss/USD/CY2024.json` with a declared User-Agent, and write `data[]` to a CSV file with columns cik, entityName, loc, start, end, val and accn. Excel opens the CSV directly. The Python script on this page does exactly that.
+
+### Do the SEC XBRL APIs need an API key?
+
+No. The SEC states that data.sec.gov's APIs "do not require any authentication or API keys to access." You do need a User-Agent header that identifies you, and you must stay under 10 requests per second.
+
+## Related guides
+
+- [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/)
+- [EDGAR Full-Text Search API: efts.sec.gov Parameters](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/)
+- [SEC EDGAR Rate Limit and User-Agent: Fair Access Rules](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/)
+- [SEC EDGAR API: Submissions JSON and Ticker to CIK](https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/sec-edgar-full-text-search-api/
+
+# EDGAR Full-Text Search API: efts.sec.gov Parameters
+
+> How efts.sec.gov/LATEST/search-index works: q syntax, forms, ciks, startdt/enddt, sort, paging with from, the JSON response and its traps. Tested Python code.
+
+- URL: https://datatooly.xyz/guides/sec-edgar-full-text-search-api/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
+- Run this exact query on Apify: [Full-text search: find 10-Ks that mention "artificial intelligence"](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-ai-10k?fpr=v77kxu)
+- Another example on Apify: [Full-text search within specific companies' filings](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-within-companies?fpr=v77kxu)
+- Tags: api, python, finance, datascience
+
+EDGAR full-text search has a JSON endpoint: `https://efts.sec.gov/LATEST/search-index?q=...`. Pass a phrase in `q`, filter with `forms`, `ciks` (10-digit) and `startdt`/`enddt`, and page with `from` in steps of 100. No API key is needed, but you must send a User-Agent naming you. The SEC doesn't document this endpoint as an API; it's the backend of its Full-Text Search page.
+
+This page documents what each parameter actually does. Every response from the endpoint includes a `query` object, the Elasticsearch query it ran, so the table below comes from those echoes plus live tests on 2026-10-14. It is not from an official spec, because there isn't one.
+
+## What full-text search covers
+
+From the SEC's [Full-Text Search FAQ](https://www.sec.gov/edgar/search/efts-faq.html): it searches "the full text of all EDGAR filings submitted electronically since 2001", and "the full text of a filing includes all data in the filing itself as well as all attachments (such as exhibits)". Natural-language queries aren't supported.
+
+Each result is one **document**, not one filing. A 10-K and its exhibits are separate hits that share an accession number. In one page of 100 hits I found 99 distinct filings.
+
+## Parameters
+
+| Parameter | What it does (from the echoed query) | Example |
+|---|---|---|
+| `q` | Searches document text. A quoted phrase is a phrase match. Words without quotes are each required. | `q="supply chain disruption"` |
+| `forms` | Filters on `root_forms`, comma-separated. Upper case only: `8-k` matched 0 documents where `8-K` matched 831. `10-K` also returns `10-K/A`. | `forms=10-K,8-K` |
+| `ciks` | Filters on `ciks`. Must be zero-padded to 10 digits: `320193` matched 0, `0000320193` matched 12. | `ciks=0000320193` |
+| `startdt`, `enddt` | Range on `file_date`, format `yyyy-mm-dd`. Works with or without `dateRange=custom`. | `startdt=2025-01-01&enddt=2025-12-31` |
+| `dateRange` | Ignored by the endpoint. `30d`, `1y`, `5y` and `all` produced no date filter; the website turns them into `startdt`/`enddt` itself. | |
+| `from` | Offset of the first hit. `from=9900` worked; `from=10000` returned no hits. | `from=100` |
+| `sort` | `desc` or `asc` sorts by `file_date`. Without it, results are ranked by relevance. | `sort=desc` |
+| `locationCodes` | Filters on business-address state (`biz_states`). | `locationCodes=CA` |
+| `locationType=incorporated` | Makes `locationCodes` filter on state of incorporation (`inc_states`) instead. | `locationType=incorporated&locationCodes=DE` |
+| `entityName` | Adds a loose word match on company names. `Apple Inc.` became separate matches for `Apple` and `Inc.`, giving 43 results against 12 for Apple's CIK. Prefer `ciks`. | |
+| `hits`, `size`, `page` | Ignored. The page size is always 100. | |
+
+### Query syntax in `q`
+
+These all ran on 2026-10-14. The syntax matches the FAQ.
+
+| You type | It becomes |
+|---|---|
+| `"supply chain disruption"` | Exact phrase |
+| `software hardware` | Both words required (implied AND) |
+| `tariff OR tariffs -china` | Either word, and not "china" (`-` or `NOT` excludes) |
+| `tariff NEAR(5) china` | Both words within 5 words of each other, in any order (default 10) |
+| `gas*` | Prefix wildcard (only at the end of a word) |
+
+An empty `q` with no other filter returns nothing. But `forms` plus dates with no `q` works: `forms=8-K&startdt=2026-10-13&enddt=2026-10-13` returned the day's 252 8-K documents.
+
+## The response
+
+```json
+{
+  "took": 293,
+  "hits": {
+    "total": {"value": 331, "relation": "eq"},
+    "hits": [{
+      "_id": "0001640334-25-001300:acro_10k.htm",
+      "_source": {
+        "ciks": ["0001622996"],
+        "display_names": ["ACRO BIOMEDICAL CO., LTD.  (CIK 0001622996)"],
+        "form": "10-K", "root_forms": ["10-K"], "file_type": "10-K",
+        "file_date": "2025-07-24", "period_ending": "2024-12-31",
+        "adsh": "0001640334-25-001300", "sequence": 1,
+        "sics": ["7900"], "biz_states": ["IN"], "inc_states": ["NV"],
+        "biz_locations": ["Fishers, IN"], "file_num": ["000-55643"], "items": []
+      }
+    }]
+  },
+  "aggregations": {"entity_filter": {}, "sic_filter": {}, "biz_states_filter": {}, "form_filter": {}},
+  "query": {}
+}
+```
+
+That's a trimmed real hit from the query below. The fields you'll use most:
+
+- `hits.total.value` with `relation`. When `relation` is `"gte"`, the value is capped at 10,000 and the true count is higher.
+- `_id` is `accession:filename`. Together with the first CIK, it gives the document URL (see `doc_url` below).
+- `adsh` is the accession number, the same for every document in a filing.
+- `items` lists 8-K item numbers when the document belongs to an 8-K.
+- `aggregations` gives the top 30 companies, SIC codes, states and forms for the whole result set. That's useful for counts without paging.
+
+## Python: search, page and link to documents
+
+```python
+import time
+import requests
+
+EFTS = "https://efts.sec.gov/LATEST/search-index"
+HEADERS = {"User-Agent": "Data Tooly research contact@example.com"}  # use your own name + email
+
+def search(q, forms=None, ciks=None, start=None, end=None, max_hits=300):
+    """Yield full-text search hits, 100 per page, following `from`."""
+    params = {"q": q}
+    if forms:
+        params["forms"] = ",".join(forms)           # upper case: "8-K", not "8-k"
+    if ciks:
+        params["ciks"] = ",".join(f"{int(c):010d}" for c in ciks)  # must be 10 digits
+    if start or end:
+        params.update(dateRange="custom", startdt=start, enddt=end)  # yyyy-mm-dd
+    offset = 0
+    while offset < max_hits:
+        r = requests.get(EFTS, params={**params, "from": offset}, headers=HEADERS, timeout=60)
+        r.raise_for_status()
+        hits = r.json()["hits"]["hits"]
+        if not hits:
+            return
+        yield from hits
+        offset += len(hits)                         # the page size is fixed at 100
+        time.sleep(0.2)                             # stay well under 10 requests/second
+
+def doc_url(hit):
+    """Build the sec.gov URL of the matching document."""
+    adsh, filename = hit["_id"].split(":", 1)
+    cik = int(hit["_source"]["ciks"][0])
+    return f"https://www.sec.gov/Archives/edgar/data/{cik}/{adsh.replace('-', '')}/{filename}"
+
+first = requests.get(EFTS, headers=HEADERS, timeout=60, params={
+    "q": '"supply chain disruption"', "forms": "10-K",
+    "dateRange": "custom", "startdt": "2025-01-01", "enddt": "2025-12-31"}).json()
+print("total:", first["hits"]["total"])
+print("forms:", [(b["key"], b["doc_count"]) for b in first["aggregations"]["form_filter"]["buckets"]])
+print("top states:", [(b["key"], b["doc_count"]) for b in first["aggregations"]["biz_states_filter"]["buckets"][:3]])
+
+hits = list(search('"supply chain disruption"', forms=["10-K"], start="2025-01-01", end="2025-12-31"))
+print(len(hits), "hits,", len({h["_source"]["adsh"] for h in hits}), "distinct filings")
+h = hits[0]["_source"]
+print(h["display_names"][0], "|", h["form"], h["file_date"], "| period", h["period_ending"])
+print(doc_url(hits[0]))
+
+apple = list(search("tariff", ciks=[320193]))
+print("Apple filings mentioning tariff:", len(apple), sorted({x["_source"]["form"] for x in apple}))
+```
+
+Output on 2026-10-14:
+
+```text
+total: {'value': 331, 'relation': 'eq'}
+forms: [('10-K', 331)]
+top states: [('CA', 68), ('NY', 28), ('TX', 26)]
+300 hits, 299 distinct filings
+ACRO BIOMEDICAL CO., LTD.  (CIK 0001622996) | 10-K 2025-07-24 | period 2024-12-31
+https://www.sec.gov/Archives/edgar/data/1622996/000164033425001300/acro_10k.htm
+Apple filings mentioning tariff: 12 ['10-K', '10-K405', '10-Q', '8-K', 'DEF 14A', 'PX14A6G', 'SC TO-I']
+```
+
+The document URL returned HTTP 200. The filing's index is at the same folder plus `{accession}-index.htm`, or `index.json` for a machine-readable listing.
+
+The same first query with curl:
+
+```bash
+curl -s -A "Data Tooly research contact@example.com" \
+  "https://efts.sec.gov/LATEST/search-index?q=%22supply+chain+disruption%22&forms=10-K&dateRange=custom&startdt=2025-01-01&enddt=2025-12-31"
+```
+
+## Traps that return wrong data without an error
+
+None of these return an error. You just get wrong or empty results:
+
+1. **Unpadded CIK → 0 results.** `ciks=320193` returns an empty result with HTTP 200. Always pad: `f"{cik:010d}"`.
+2. **Lowercase form → 0 results.** `forms=8-k` matched nothing.
+3. **`dateRange=30d` does nothing.** Send `startdt` and `enddt` yourself.
+4. **A badly formatted date is ignored.** `startdt=2026/01/01` returned unfiltered results. Use `yyyy-mm-dd`.
+5. **The 10,000-hit ceiling.** `from` can't go past 9,900. To collect more, split the date range into smaller windows, for example month by month, so each window stays under 10,000.
+6. **Hits are documents.** Count filings with distinct `adsh`, not with `len(hits)`.
+
+## Rate limit and User-Agent
+
+The endpoint follows SEC.gov's fair-access rules: at most 10 requests per second, and a declared User-Agent. With no User-Agent, or with curl's or python-requests' default, efts.sec.gov answered HTTP 403. The [SEC rate limit and User-Agent guide](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/) covers the exact format and the block behavior.
+
+## Related guides for this API
+
+- [SEC EDGAR API in Python: User-Agent, rate limits, XBRL](https://datatooly.xyz/guides/sec-edgar-api-python-guide/), the overview.
+- [Submissions API and ticker to CIK](https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/): get the 10-digit CIK that `ciks=` needs.
+- [Company facts, company concept and frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/): the numbers inside the filings you found.
+- [SEC rate limits and User-Agent rules](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/).
+
+## Do it without code
+
+The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) assembles a full-text search configuration, with tickers, forms and dates, and shows the output shape. It's a query builder, not a live search: Chrome drops a custom User-Agent from page requests, so the query runs server-side.
+
+## At scale
+
+The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify has a `full_text_search` mode (`searchQuery`, `searchCiks`, `forms`, `dateFrom`, `dateTo`) that handles the User-Agent, pacing and paging, and returns clean rows as JSON, CSV or Excel. It also has a `latest_feed` mode for new filings. It's free to start, then pay-as-you-go.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The endpoint works the same without them.*
+
+Sources: [SEC Full-Text Search FAQ](https://www.sec.gov/edgar/search/efts-faq.html), [SEC: Accessing EDGAR Data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data), and live responses from efts.sec.gov on 2026-10-14, including each response's echoed `query` object.
+
+## Quick answers
+
+### What are the efts.sec.gov LATEST search-index API parameters?
+
+`q` (search text, quoted for a phrase), `forms` (comma-separated, upper case, e.g. `10-K,8-K`), `ciks` (10-digit, zero-padded), `startdt` and `enddt` (`yyyy-mm-dd`), `from` (offset), `sort` (`desc` or `asc` by filing date), `locationCodes` and `locationType=incorporated`, and `entityName`. The page size is fixed at 100 and `from` stops at 9,900. Checked against the echoed query on 2026-10-14.
+
+### Is there SEC EDGAR full text search API documentation?
+
+The SEC documents the Full-Text Search page in its FAQ (sec.gov/edgar/search/efts-faq.html), including the query syntax, but it doesn't publish `efts.sec.gov/LATEST/search-index` as a documented API. The parameter behavior on this page comes from live tests and the `query` object each response echoes back. Treat it as an interface that can change without notice.
+
+### How do I call efts.sec.gov from Python with requests?
+
+`requests.get('https://efts.sec.gov/LATEST/search-index', params={'q': '"supply chain disruption"', 'forms': '10-K', 'startdt': '2025-01-01', 'enddt': '2025-12-31'}, headers={'User-Agent': 'Your Name you@example.com'})`. Without a declared User-Agent, python-requests' default got HTTP 403 on 2026-10-14. Read `hits.total.value` for the count and `hits.hits[]._source` for each document.
+
+### How far back does EDGAR full-text search go?
+
+The SEC's FAQ says Full-Text Search covers "the full text of all EDGAR filings submitted electronically since 2001", including attachments such as exhibits.
+
+## Related guides
+
+- [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/)
+- [SEC Company Facts API: companyfacts, concept & frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/)
+- [SEC EDGAR Rate Limit and User-Agent: Fair Access Rules](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/)
+- [SEC EDGAR API: Submissions JSON and Ticker to CIK](https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/
+
+# SEC EDGAR Rate Limit and User-Agent: Fair Access Rules
+
+> SEC fair access in practice: the User-Agent format, the 10 requests/second cap across all machines, what the 403 means, how long a block lasts. Tested client.
+
+- URL: https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-12-22
+- Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
+- Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
+- Another example on Apify: [Run a daily change-detection filing monitor](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-incremental-daily-monitor?fpr=v77kxu)
+- Tags: api, python, finance, webscraping
+
+SEC EDGAR's fair-access rules are short. Send a `User-Agent` with your name or company and a contact email, such as `Acme Research admin@acme.com`, and stay at or under 10 requests per second in total across all your machines. No User-Agent, or a library default, gets HTTP 403. Go over the rate and your IP can be limited until it stays under it for 10 minutes.
+
+The [SEC EDGAR API in Python guide](https://datatooly.xyz/guides/sec-edgar-api-python-guide/) gives the short version. This page goes further: the exact wording of each rule, what the server actually does (tested on 2026-10-14), and a client that follows the rules.
+
+## The rules, in the SEC's words
+
+**User-Agent.** From [Accessing EDGAR Data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data):
+
+> Please declare your user agent in request headers:
+> Sample Declared Bot Request Headers:
+> User-Agent: Sample Company Name AdminContact@&lt;sample company domain&gt;.com
+
+The [webmaster FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions) repeats that sample and adds `Accept-Encoding: gzip, deflate` and `Host: www.sec.gov`.
+
+**Rate.** Accessing EDGAR Data says "Current max request rate: 10 requests/second" and "SEC reserves the right to limit request rates to preserve fair access for all users." The SEC.gov [privacy and security policy](https://www.sec.gov/about/privacy-information) gives the details:
+
+> Current guidelines limit users to a total of no more than 10 requests per second, regardless of the number of machines used to submit requests.
+>
+> If a user or application submits more than 10 requests per second, further requests from the IP address(es) may be limited for a brief period. Once the rate of requests has dropped below the threshold for 10 minutes, the user may resume accessing content on SEC.gov.
+
+Three details matter in practice:
+
+1. **The limit is per user, not per IP.** Ten workers each doing 2 requests per second is 20 per second, which is over the limit.
+2. **The block is not a fixed 10 minutes.** It lasts until your rate has stayed below the threshold for 10 minutes. If you keep retrying at full speed while blocked, the 10 minutes never start.
+3. **It covers all of SEC.gov.** That includes `data.sec.gov` (submissions, XBRL), `efts.sec.gov` (full-text search) and `www.sec.gov` (Archives, `company_tickers.json`).
+
+The SEC also says it doesn't "offer technical support for developing or debugging scripted downloading processes", and that the policy "may change".
+
+## What the server did on 2026-10-14
+
+Each User-Agent below was sent to `https://data.sec.gov/submissions/CIK0000789019.json`, with a one-second pause between requests:
+
+| User-Agent sent | Status |
+|---|---|
+| (header removed) | 403 |
+| `curl/8.15.0` (curl's default) | 403 |
+| `python-requests/2.32.3` (requests' default format) | 403 |
+| `MyApp/1.0` | 200 |
+| `Mozilla/5.0` | 200 |
+| `contact@example.com` | 200 |
+| `Jane Doe jane@example.com` | 200 |
+| `Data Tooly research contact@example.com` | 200 |
+
+curl's default also got 403 from `efts.sec.gov` and from `www.sec.gov` (`/files/company_tickers.json` and an Archives document).
+
+What this shows: the automatic 403 catches **missing and default library** User-Agents. It didn't check whether an email was present. A 200 doesn't make a request compliant, though. The policy asks for company-specific information and a contact, and the SEC can manage traffic it can't identify. Send `Name or Company contact@yourdomain` and you meet the rule as written.
+
+### The 403 page
+
+The 403 body is an HTML page, not JSON. Its key lines:
+
+> Your Request Originates from an Undeclared Automated Tool
+>
+> To allow for equitable access to all users, SEC reserves the right to limit requests originating from undeclared automated tools. Your request has been identified as part of a network of automated tools outside of the acceptable policy and will be managed until action is taken to declare your traffic.
+>
+> Please declare your traffic by updating your user agent to include company specific information.
+
+The page also includes a `Reference ID`. If you think you've been blocked by mistake, the SEC points you to opendata@sec.gov.
+
+## A client that follows the rules
+
+```python
+import threading
+import time
+import requests
+
+class SecClient:
+    """requests.Session that declares a User-Agent, stays under a request rate,
+    and tells an undeclared-tool block apart from a temporary limit."""
+
+    def __init__(self, user_agent, max_per_second=8):
+        self.s = requests.Session()
+        self.s.headers.update({"User-Agent": user_agent, "Accept-Encoding": "gzip, deflate"})
+        self.min_interval = 1.0 / max_per_second
+        self.lock = threading.Lock()  # one shared pace across threads
+        self.last = 0.0
+
+    def _wait_turn(self):
+        with self.lock:
+            delay = self.last + self.min_interval - time.monotonic()
+            if delay > 0:
+                time.sleep(delay)
+            self.last = time.monotonic()
+
+    def get(self, url, retries=4, **kw):
+        for attempt in range(retries + 1):
+            self._wait_turn()
+            r = self.s.get(url, timeout=60, **kw)
+            if r.status_code == 403 and "Undeclared Automated Tool" in r.text:
+                # Retrying won't help: fix the User-Agent.
+                raise RuntimeError("SEC blocked the request as an undeclared automated tool")
+            if r.status_code in (403, 429, 503) and attempt < retries:
+                wait = float(r.headers.get("Retry-After", 0)) or min(60 * 2 ** attempt, 600)
+                time.sleep(wait)  # back off; the SEC lifts limits after 10 quiet minutes
+                continue
+            r.raise_for_status()
+            return r
+        raise RuntimeError(f"gave up on {url}")
+
+sec = SecClient("Data Tooly research contact@example.com")
+
+# 20 requests: the client spaces them at 8 per second.
+t0 = time.monotonic()
+for cik in [320193, 789019, 1652044, 1018724, 1045810] * 4:
+    sec.get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+elapsed = time.monotonic() - t0
+print(f"20 requests in {elapsed:.1f}s = {20 / elapsed:.1f} req/s")
+
+# What a missing or default User-Agent gets.
+bad = SecClient("python-requests/2.32.3")
+try:
+    bad.get("https://data.sec.gov/submissions/CIK0000320193.json")
+except RuntimeError as e:
+    print("blocked:", e)
+```
+
+Output on 2026-10-14:
+
+```text
+20 requests in 3.3s = 6.0 req/s
+blocked: SEC blocked the request as an undeclared automated tool
+```
+
+Design notes:
+
+- **Pace below 10, not at 10.** At 8 per second you have room for clock jitter and a second script you forgot was running. The measured 6 per second is lower because each request also waits for the network; the limiter only sets a ceiling.
+- **One limiter for the whole job.** The lock makes threads share one pace. For several processes or machines, divide the budget between them, because the SEC counts your total.
+- **Don't retry the undeclared-tool 403.** Every retry is another undeclared request. Fix the header instead.
+- **Back off for minutes, not seconds, on other errors.** The SEC doesn't document which status code a rate-limited client gets, and I didn't trigger the limit to find out. The client therefore backs off on 403, 429 and 503, from 1 minute up to 10, which fits the "below the threshold for 10 minutes" rule.
+
+## Need more than 10 per second? Use the bulk files
+
+The SEC's [EDGAR APIs page](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) calls the nightly ZIP archives "the most efficient means to fetch large amounts of API data":
+
+| File | Contains |
+|---|---|
+| `https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip` | All data from the XBRL frames and company facts APIs |
+| `https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip` | The filing history of every filer, from the submissions API |
+
+One download instead of tens of thousands of requests keeps you within the rules without trying.
+
+## Can a browser call the SEC APIs?
+
+Not reliably in a way that meets the rule. [Chrome silently drops a custom User-Agent from Fetch requests](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header), so a web page can't count on declaring itself the way the SEC asks. Run SEC requests server-side, which is why the free tool below is a query builder rather than a live search.
+
+## Related guides for this API
+
+- [SEC EDGAR API in Python](https://datatooly.xyz/guides/sec-edgar-api-python-guide/): the overview, with a full example.
+- [Submissions API and ticker to CIK](https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/).
+- [Company facts, company concept and frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/).
+- [EDGAR full-text search API](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/).
+
+## Do it without code
+
+The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) assembles a ready-to-run query for filings, financials, full-text search or insider trades from plain tickers, and shows the output shape. You run it server-side, where the User-Agent can be set.
+
+## At scale
+
+The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify sends a declared User-Agent, paces its requests and handles paging for you across nine modes: filings, financials, XBRL facts, full-text search, Form 4, 13F, 13D/G, a latest-filings feed and 8-K items. It exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The rules and the client above apply with or without them.*
+
+Sources: [SEC: Accessing EDGAR Data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data), [SEC webmaster FAQ, Developers section](https://www.sec.gov/about/webmaster-frequently-asked-questions), [SEC.gov privacy and security policy](https://www.sec.gov/about/privacy-information), [SEC: EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), and live responses on 2026-10-14.
+
+## Quick answers
+
+### What is the SEC EDGAR API rate limit?
+
+No more than 10 requests per second, "regardless of the number of machines used to submit requests", per SEC.gov's privacy and security policy. If you go over, "further requests from the IP address(es) may be limited for a brief period"; access resumes once your rate has stayed under the threshold for 10 minutes. The same limit covers data.sec.gov, efts.sec.gov and www.sec.gov.
+
+### What does the SEC fair access policy say about 10 requests per second and User-Agent?
+
+Both rules are on the SEC's Accessing EDGAR Data page: "Current max request rate: 10 requests/second" and "Please declare your user agent in request headers", with the sample `User-Agent: Sample Company Name AdminContact@<sample company domain>.com`. The webmaster FAQ adds `Accept-Encoding: gzip, deflate` and `Host: www.sec.gov` to the sample headers.
+
+### Why does SEC EDGAR return 403 Forbidden?
+
+Usually because the request has no User-Agent or a library default. The 403 page is titled "Your Request Originates from an Undeclared Automated Tool" and asks you to "declare your traffic by updating your user agent to include company specific information." On 2026-10-14, no User-Agent, `curl/8.15.0` and `python-requests/...` all got 403 from data.sec.gov.
+
+### What is the SEC user agent API requirement?
+
+Every request to SEC.gov's APIs (data.sec.gov, efts.sec.gov and www.sec.gov files) must carry a User-Agent that names you or your company and gives a contact email, for example `Acme Research admin@acme.com`. There is no API key; the User-Agent is how the SEC identifies automated traffic.
+
+## Related guides
+
+- [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/)
+- [SEC Company Facts API: companyfacts, concept & frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/)
+- [EDGAR Full-Text Search API: efts.sec.gov Parameters](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/)
+- [SEC EDGAR API: Submissions JSON and Ticker to CIK](https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/sec-edgar-api-python-guide/
+
+# SEC EDGAR API in Python: User-Agent Format & Rate Limits
+
+> Use the free SEC EDGAR API in Python: the User-Agent format the SEC asks for, the 10 requests/second limit, ticker-to-CIK and XBRL financials. Code included.
+
+- URL: https://datatooly.xyz/guides/sec-edgar-api-python-guide/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-06-13
+- Updated: 2026-12-22
+- Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
+- Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
+- Another example on Apify: [Get a company's revenue, net income and EPS history (XBRL)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-xbrl-revenue-eps-history?fpr=v77kxu)
+- Tags: api, python, finance, datascience
+
+The SEC EDGAR API is free and needs no API key, but every request must send a `User-Agent` that names you and gives a contact email; without one it returns HTTP 403. The limit is 10 requests per second. Company data is JSON on `https://data.sec.gov`, keyed by a CIK zero-padded to 10 digits.
+
+| Data | Endpoint |
+|---|---|
+| Ticker to CIK map | `https://www.sec.gov/files/company_tickers.json` |
+| A company's filings | `https://data.sec.gov/submissions/CIK##########.json` |
+| One XBRL concept | `https://data.sec.gov/api/xbrl/companyconcept/CIK##########/us-gaap/{concept}.json` |
+| All XBRL facts for a company | `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` |
+| One concept across all companies | `https://data.sec.gov/api/xbrl/frames/us-gaap/{concept}/{unit}/{period}.json` |
+| Full-text search, filings since 2001 | `https://efts.sec.gov/LATEST/search-index?q=...` |
+
+Checked on 22 December 2026: all six endpoints returned HTTP 200 with a declared `User-Agent`. The four I repeated with a bare `curl/8.0` one returned 403, and a CIK without zero-padding returned 404.
+
+## What "the SEC EDGAR API" actually is
+
+There isn't a single endpoint. "The SEC EDGAR API" is really three free public services that work together:
+
+1. **The structured data API** (`data.sec.gov`) — JSON endpoints for company submissions and XBRL financial facts.
+2. **Full-text search** (`efts.sec.gov`) — a keyword search index over the text of every filing submitted since 2001, including exhibits.
+3. **The ticker map** (`company_tickers.json`) — a small file that maps stock tickers and company names to the internal IDs the other two services require.
+
+None of them require registration or an API key. All of them require one HTTP header. We'll get to that.
+
+## The CIK: EDGAR's primary key
+
+EDGAR doesn't index companies by ticker. It uses a **Central Index Key (CIK)** — a unique integer assigned to every filer. Apple's CIK is `320193`.
+
+Two things bite people here:
+
+- You need to translate a ticker (`AAPL`) into a CIK before you can call most endpoints. That's what `company_tickers.json` is for.
+- In API URLs, the CIK **must be zero-padded to exactly 10 digits**. Apple's `320193` becomes `CIK0000320193`. Pass the un-padded number and you'll get a 404.
+
+This is the single most common silent failure when getting started, so bake the padding into a helper and never think about it again.
+
+## The one rule: declare a User-Agent or get a 403
+
+The SEC enforces a **fair-access policy**. Every request must include a `User-Agent` header that identifies who you are, and the policy asks for a contact — typically your name and email. Send a request without it, or with a generic library default, and EDGAR returns **403 Forbidden** and may block your IP for roughly ten minutes.
+
+I confirmed this the hard way while researching this article: an automated fetch of an SEC documentation page with no declared User-Agent came straight back as `403 Forbidden`. That's not an edge case — it's the designed behavior.
+
+This rule has a subtle, important consequence: **a web page is the wrong place to call these endpoints from.** `User-Agent` is no longer a forbidden header for browser JavaScript, but [Chrome still silently drops it from Fetch requests](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header), so a page can't reliably send the contact details the SEC asks for. Run SEC requests server-side. That is why the query builder linked below constructs the request for you instead of fetching live data in your browser. Keep that distinction in mind; it matters when you choose tooling later.
+
+The other half of fair access is a **rate limit of 10 requests per second** per IP. Exceed it and you'll see `429` responses and, again, a temporary block. A simple `time.sleep(0.1)` between calls, or capping yourself a little lower at ~8/s, keeps you safely compliant.
+
+## A correct, runnable Python example
+
+Here's an end-to-end script: resolve a ticker to a CIK, zero-pad it, and pull a specific financial concept (annual revenue) from the XBRL `companyconcept` endpoint. It uses only the standard `requests` library and follows every fair-access rule.
+
+```python
+import time
+import requests
+
+# Identify yourself. The SEC fair-access policy requires a descriptive
+# User-Agent with a contact. Use your real app name + email.
+HEADERS = {"User-Agent": "edgar-demo/1.0 (you@example.com)"}
+
+def get_ticker_cik_map():
+    """Download the official ticker -> CIK map."""
+    url = "https://www.sec.gov/files/company_tickers.json"
+    resp = requests.get(url, headers=HEADERS, timeout=30)
+    resp.raise_for_status()
+    # Keys are arbitrary indices; each value has cik_str, ticker, title.
+    return {row["ticker"].upper(): row["cik_str"] for row in resp.json().values()}
+
+def cik_padded(cik_int):
+    """EDGAR requires the CIK zero-padded to 10 digits."""
+    return f"CIK{int(cik_int):010d}"
+
+def get_concept(cik_int, concept, taxonomy="us-gaap"):
+    """Fetch one XBRL concept (e.g. Revenues) for a company."""
+    url = (
+        f"https://data.sec.gov/api/xbrl/companyconcept/"
+        f"{cik_padded(cik_int)}/{taxonomy}/{concept}.json"
+    )
+    resp = requests.get(url, headers=HEADERS, timeout=30)
+    resp.raise_for_status()
+    return resp.json()
+
+if __name__ == "__main__":
+    tickers = get_ticker_cik_map()
+    cik = tickers["AAPL"]
+    print(f"AAPL CIK: {cik} -> {cik_padded(cik)}")
+
+    time.sleep(0.1)  # stay under 10 req/s
+
+    data = get_concept(cik, "RevenueFromContractWithCustomerExcludingAssessedTax")
+
+    # Print annual (10-K) USD figures.
+    for unit in data["units"]["USD"]:
+        if unit.get("form") == "10-K" and unit.get("fp") == "FY":
+            print(unit["fy"], unit["frame"] if "frame" in unit else "",
+                  f"${unit['val']:,}")
+```
+
+Two things to notice. First, the `User-Agent` is doing real work — remove it and every call 403s. Second, XBRL concepts are *specific*: revenue under modern US-GAAP is usually tagged `RevenueFromContractWithCustomerExcludingAssessedTax`, not a friendly `Revenue`. Discovering the right tag for each company is part of the job.
+
+## The other endpoints worth knowing
+
+Once you're past authentication, the API surface is broad:
+
+- **Submissions** — `https://data.sec.gov/submissions/CIK##########.json` returns a company's filing history: every form type, accession number, and date. This is your entry point for "list all 10-Ks for this company."
+- **Company facts** — `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` returns *all* XBRL facts for a company in one call. Heavy, but great for bulk extraction.
+- **Frames** — `https://data.sec.gov/api/xbrl/frames/us-gaap/{CONCEPT}/{UNIT}/CY{YEAR}.json` flips the axis: one concept across *every* company for a period. Perfect for cross-sectional analysis ("every filer's 2024 revenue").
+- **Full-text search** — `https://efts.sec.gov/LATEST/search-index?q=...` searches the text of all filings since 2001 by keyword, with filters for form type, date range, and entity. No key, same User-Agent rule.
+
+## Where it gets hard (and where a tool helps)
+
+The endpoints are free and well-documented, but turning them into a usable dataset is more work than a single GET. Real projects hit:
+
+- **XBRL tag archaeology** — companies use different, sometimes deprecated, tags for the same concept across years.
+- **Form-specific parsing** — Form 4 (insider trades), Form 13F (institutional holdings), and 8-K item codes each have their own nested structures and quirks.
+- **Pagination, rate-limit backoff, and ticker resolution** plumbing you rewrite on every project.
+- **The browser problem** — you can't reliably prototype a live query from a web page, because Chrome drops a custom `User-Agent`.
+
+If you want to *design* a query before you write the plumbing, a free **[SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/)** lets you assemble the right endpoint and parameters and preview the request shape. Because of the User-Agent problem above, it builds and previews the query — it does not execute a live fetch in your browser; you run the generated request server-side.
+
+When you'd rather skip the plumbing entirely, the **[SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu)** handles the compliant-User-Agent requests, rate limiting, and parsing for you. It exposes nine modes — filings, normalized financials, raw XBRL facts, full-text search, Form 4 insider trades, Form 13F holdings, activist (SC 13D/G) stakes, a latest-filings feed, and parsed 8-K items — with ticker-to-CIK resolution built in and output as JSON, CSV, Excel, or XML. The first 10 chargeable events of every run are free, then it's pay-as-you-go; the run-start fee always applies.
+
+## The takeaway
+
+The SEC EDGAR API gives you institutional-grade financial data for the price of a well-formed HTTP header. Remember the three rules — **declare a User-Agent, zero-pad your CIK to 10 digits, and stay under 10 requests per second** — and the entire corpus of U.S. public-company disclosures is yours to query. Start with the `company_tickers.json` map, graduate to `companyconcept` for targeted facts or `frames` for cross-sectional pulls, and reach for the full-text index when you need to find filings by what they *say*, not just who filed them.
+
+*Disclosure: I'm the author of the SEC EDGAR Scraper actor and the linked query builder.*
+
+Sources: [SEC: Accessing EDGAR Data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data), [SEC: EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [SEC: EDGAR Full Text Search FAQ](https://www.sec.gov/edgar/search/efts-faq.html).
+
+## Quick answers
+
+### What User-Agent format does the SEC fair access policy require?
+
+The SEC asks automated tools to declare a User-Agent that names you and gives a contact email. Its own example is `Sample Company Name AdminContact@<sample company domain>.com`, so in practice: `User-Agent: Acme Research admin@acme.com`. On 2026-10-14 a request to data.sec.gov with curl's default User-Agent returned HTTP 403; the same request with a declared User-Agent returned 200. Source: sec.gov, Accessing EDGAR Data.
+
+### What are the SEC EDGAR API rate limits?
+
+The SEC's current maximum is 10 requests per second, and it reserves the right to limit request rates to keep access fair for all users. No API key is needed. Pace your script (for example `time.sleep(0.12)` between calls) and slow down when requests start failing. Source: sec.gov, Accessing EDGAR Data and the SEC webmaster FAQ.
+
+## Related guides
+
+- [SEC Company Facts API: companyfacts, concept & frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/)
+- [EDGAR Full-Text Search API: efts.sec.gov Parameters](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/)
+- [SEC EDGAR Rate Limit and User-Agent: Fair Access Rules](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/)
+- [SEC EDGAR API: Submissions JSON and Ticker to CIK](https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
+
+---
+
+Source: https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/
+
+# SEC EDGAR API: Submissions JSON and Ticker to CIK
+
+> Yes, EDGAR has a free API with no key: map a ticker to a CIK with company_tickers.json, then list every filing from data.sec.gov/submissions. Tested Python.
+
+- URL: https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-10-14
+- Updated: 2026-10-14
+- Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
+- Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
+- Tags: api, python, finance, datascience
+
+Yes, EDGAR has an API, and it's free with no API key. Map a ticker to a CIK with `https://www.sec.gov/files/company_tickers.json`, then fetch `https://data.sec.gov/submissions/CIK##########.json`, with the CIK zero-padded to 10 digits, to get the company's details and full filing history. The one requirement is a User-Agent header with your name and email.
+
+This page covers the two building blocks every EDGAR project starts with: ticker-to-CIK and the submissions API. The code was run on 2026-10-14.
+
+## The SEC's APIs at a glance
+
+| What | URL | Key? |
+|---|---|---|
+| Ticker → CIK map | `https://www.sec.gov/files/company_tickers.json` | No |
+| Ticker → CIK + exchange | `https://www.sec.gov/files/company_tickers_exchange.json` | No |
+| Filing history + metadata | `https://data.sec.gov/submissions/CIK##########.json` | No |
+| XBRL financials | `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` (and `companyconcept`, `frames`) | No |
+| Full-text search | `https://efts.sec.gov/LATEST/search-index?q=...` | No |
+| Filing documents | `https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/...` | No |
+
+The SEC's [EDGAR APIs page](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) says data.sec.gov's APIs "do not require any authentication or API keys to access." What is required is a declared User-Agent and a rate of no more than 10 requests per second; see the [SEC rate limit and User-Agent guide](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/). A search for "SEC API key" often leads to filer API tokens. Those exist, but they are for submitting filings to EDGAR, not for reading data.
+
+## Ticker to CIK
+
+EDGAR identifies every filer by a Central Index Key (CIK). The SEC says CIKs "remain unique to the filer; they are not recycled." `company_tickers.json` maps tickers to CIKs:
+
+```bash
+curl -s -A "Data Tooly research contact@example.com" "https://www.sec.gov/files/company_tickers.json"
+```
+
+```json
+{"0":{"cik_str":1045810,"ticker":"NVDA","title":"NVIDIA CORP"},"1":{"cik_str":320193,"ticker":"AAPL","title":"Apple Inc."},"2":{"cik_str":1652044,"ticker":"GOOGL","title":"Alphabet Inc."}, ...}
+```
+
+What to know about the file (checked on 2026-10-14):
+
+- The top-level keys (`"0"`, `"1"`, ...) are just row numbers. Build your own index by ticker.
+- `cik_str` is an **integer** despite its name. Pad it yourself: `f"CIK{cik:010d}"`.
+- It held 10,447 tickers for 8,032 CIKs. 1,440 companies have more than one ticker; GOOGL and GOOG both map to 1652044, for example.
+- Share classes use a dash: Berkshire Class B is `BRK-B`, not `BRK.B`. Normalize user input.
+- The SEC says it updates these files periodically "but do[es] not guarantee accuracy or scope". Delisted tickers drop out. For historical work, keep the CIK, not the ticker.
+
+`company_tickers_exchange.json` has the same mapping in a columnar layout with the exchange added: `{"fields": ["cik", "name", "ticker", "exchange"], "data": [[1045810, "NVIDIA CORP", "NVDA", "Nasdaq"], ...]}`.
+
+## The submissions API
+
+```bash
+curl -s -A "Data Tooly research contact@example.com" "https://data.sec.gov/submissions/CIK0000320193.json"
+```
+
+The top-level fields for Apple: `cik`, `entityType`, `sic`, `sicDescription`, `ownerOrg`, `insiderTransactionForOwnerExists`, `insiderTransactionForIssuerExists`, `name`, `tickers`, `exchanges`, `ein`, `lei`, `description`, `website`, `investorWebsite`, `category`, `fiscalYearEnd`, `stateOfIncorporation`, `stateOfIncorporationDescription`, `addresses`, `phone`, `flags`, `formerNames`, `filings`.
+
+`filings` has two parts:
+
+- **`filings.recent`**: per the SEC, "at least one year's of filing or to 1,000 (whichever is more) of the most recent filings in a compact columnar data array". Apple's had 1,001 rows.
+- **`filings.files`**: extra JSON files for older filings, each with `name`, `filingCount`, `filingFrom` and `filingTo`. Apple had one, `CIK0000320193-submissions-001.json`, with 1,264 filings from 1994-01-26 to 2015-09-15.
+
+`recent` is **column-oriented**: one array per field (`accessionNumber`, `filingDate`, `reportDate`, `acceptanceDateTime`, `act`, `form`, `fileNumber`, `filmNumber`, `items`, `core_type`, `size`, `isXBRL`, `isInlineXBRL`, `isXBRLNumeric`, `primaryDocument`, `primaryDocDescription`). Row `i` is the `i`th element of every array.
+
+The SEC says the submissions API updates in real time "with a typical processing delay of less than a second".
+
+## Python: ticker → CIK → filings → document URLs
+
+```python
+import time
+import requests
+
+HEADERS = {"User-Agent": "Data Tooly research contact@example.com"}  # use your own name + email
+
+def get(url):
+    r = requests.get(url, headers=HEADERS, timeout=60)
+    r.raise_for_status()
+    time.sleep(0.15)  # stay under 10 requests/second
+    return r.json()
+
+# 1. Ticker -> CIK, from the SEC's own mapping file.
+tickers = get("https://www.sec.gov/files/company_tickers.json")
+by_ticker = {row["ticker"]: row for row in tickers.values()}
+print(len(by_ticker), "tickers;", by_ticker["AAPL"], by_ticker["BRK-B"])
+
+def cik_for(ticker):
+    return by_ticker[ticker.upper()]["cik_str"]
+
+# 2. Submissions: company metadata plus filing history.
+cik = cik_for("aapl")
+sub = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+print(sub["name"], sub["tickers"], sub["exchanges"], "| SIC", sub["sic"], sub["sicDescription"],
+      "| FY ends", sub["fiscalYearEnd"])
+
+# `recent` is column-oriented: one list per field. Zip it into rows.
+recent = sub["filings"]["recent"]
+rows = [dict(zip(recent, values)) for values in zip(*recent.values())]
+print(len(rows), "recent filings; older pages:", [f["name"] for f in sub["filings"]["files"]])
+
+def filing_urls(cik, row):
+    folder = f"https://www.sec.gov/Archives/edgar/data/{cik}/{row['accessionNumber'].replace('-', '')}"
+    return f"{folder}/{row['primaryDocument']}", f"{folder}/{row['accessionNumber']}-index.htm"
+
+for row in [r for r in rows if r["form"] in ("10-K", "10-Q")][:3]:
+    doc, index = filing_urls(cik, row)
+    print(row["form"], row["filingDate"], "period", row["reportDate"], doc)
+
+# 3. Older filings live in extra files listed under filings.files.
+older = get(f"https://data.sec.gov/submissions/{sub['filings']['files'][0]['name']}")
+print("oldest filing on record:", min(older["filingDate"]), "| rows in older file:", len(older["accessionNumber"]))
+```
+
+Output on 2026-10-14:
+
+```text
+10447 tickers; {'cik_str': 320193, 'ticker': 'AAPL', 'title': 'Apple Inc.'} {'cik_str': 1067983, 'ticker': 'BRK-B', 'title': 'BERKSHIRE HATHAWAY INC'}
+Apple Inc. ['AAPL'] ['Nasdaq'] | SIC 3571 Electronic Computers | FY ends 0926
+1001 recent filings; older pages: ['CIK0000320193-submissions-001.json']
+10-Q 2026-07-31 period 2026-06-27 https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm
+10-Q 2026-05-01 period 2026-03-28 https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm
+10-Q 2026-01-30 period 2025-12-27 https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm
+```
+
+The older file is a bare column dictionary, with no `filings.recent` wrapper, which is why the last step reads `older["filingDate"]` directly.
+
+## Gotchas
+
+- **Pad the CIK in data.sec.gov URLs.** `submissions/CIK320193.json` returned HTTP 404 with an XML body. Archive paths (`/Archives/edgar/data/320193/...`) take the unpadded number.
+- **`cik` comes back as a string here.** The submissions JSON has `"cik": "0000320193"` (padded string), while `company_tickers.json` has an integer. Normalize with `int()` before you compare.
+- **Accession numbers appear in two forms.** The JSON uses `0000320193-25-000079`. Folder paths drop the dashes: `000032019325000079`.
+- **`fiscalYearEnd` is `MMDD`.** Apple's `0926` means its fiscal year ends around September 26.
+- **Recent isn't everything.** For a full history, also fetch every file in `filings.files`.
+- **Bulk option.** The SEC publishes all submissions as one nightly ZIP: `https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip`.
+
+## Related guides for this API
+
+- [Company facts, company concept and frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/): the financial numbers, using the same CIK.
+- [EDGAR full-text search API](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/): find filings by their text, filtered by CIK.
+- [SEC rate limits and User-Agent rules](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/).
+- [SEC EDGAR API in Python](https://datatooly.xyz/guides/sec-edgar-api-python-guide/), the overview guide.
+
+## Do it without code
+
+The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) takes plain tickers, so you don't have to look up or pad CIKs, plus a mode (filings, financials, full-text search or insider trades) and form types. It shows the output shape. It builds the query rather than fetching live, because browsers can't send the User-Agent the SEC requires.
+
+## At scale
+
+The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify resolves tickers to CIKs and pulls filings, financials, Form 4 insider trades, 13F holdings, 13D/G stakes and parsed 8-K items, with the User-Agent and pacing handled. It exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+
+*Disclosure: I build the datatooly query builder and the Apify actor. The endpoints above work without either.*
+
+Sources: [SEC: EDGAR Application Programming Interfaces](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [SEC: Accessing EDGAR Data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data), [SEC webmaster FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions), and live responses on 2026-10-14.
+
+## Quick answers
+
+### Does EDGAR have an API?
+
+Yes. The SEC runs free REST APIs on data.sec.gov: `submissions/CIK##########.json` for a company's filing history and `api/xbrl/...` for financial data. There's also full-text search at efts.sec.gov. The SEC says these APIs "do not require any authentication or API keys to access." You only need a User-Agent header that identifies you.
+
+### Do I need an SEC API key?
+
+No. There's no API key, token or signup for EDGAR data. Send a User-Agent such as `Your Company you@example.com` and stay under 10 requests per second. (The SEC does issue API tokens to filers, but only for submitting filings, not for reading data.)
+
+### How do I convert a stock ticker to a CIK?
+
+Download `https://www.sec.gov/files/company_tickers.json`. Each entry has `cik_str`, `ticker` and `title`, for example `{"cik_str": 320193, "ticker": "AAPL", "title": "Apple Inc."}`. Pad the CIK to 10 digits for API URLs: `CIK0000320193`. On 2026-10-14 the file had 10,447 tickers for 8,032 CIKs.
+
+### What is the SEC submissions API URL?
+
+`https://data.sec.gov/submissions/CIK##########.json`, with the 10-digit zero-padded CIK, for example `https://data.sec.gov/submissions/CIK0000320193.json` for Apple. It returns company metadata plus `filings.recent` (at least one year or 1,000 filings, whichever is more) and `filings.files` for older history.
+
+## Related guides
+
+- [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/)
+- [SEC Company Facts API: companyfacts, concept & frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/)
+- [EDGAR Full-Text Search API: efts.sec.gov Parameters](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/)
+- [SEC EDGAR Rate Limit and User-Agent: Fair Access Rules](https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+- [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)

@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/h1b-salary-database-by-employer/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-06-30
+- Updated: 2026-12-22
 - Free tool: [What does a role pay? H-1B/PERM salary benchmarks](https://datatooly.xyz/salary-benchmark-lookup/)
 - Run this exact query on Apify: [Export raw H-1B salary filings for one company](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-raw-h1b-filings-by-company?fpr=v77kxu)
 - Another example on Apify: [Benchmark Google software engineer salaries](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-google-engineer-pay?fpr=v77kxu)
 - Tags: datascience, api, python, career
 
-If you've searched for an **H-1B salary database by employer** and hoped to find a clean JSON API you could just hit, you've probably been disappointed. There isn't one — at least not from the government. But the underlying data is fully public, authoritative, and very queryable once you know where it actually lives. This post shows you the real source, what's in it, and how to query H-1B salary data by employer and role programmatically with Python.
+There is no official H-1B salary API. Sites that list H-1B salaries by employer republish the US Department of Labor's LCA disclosure data, which is free to download as Excel files from the OFLC performance page. Keep rows where `CASE_STATUS` is `Certified`, convert `WAGE_RATE_OF_PAY_FROM` to an annual figure, then filter by `EMPLOYER_NAME`.
+
+Checked on 22 December 2026: the [OFLC performance page](https://www.dol.gov/agencies/eta/foreign-labor/performance) lists four LCA files for fiscal 2026, Q1 to Q4; the newest is `LCA_Disclosure_Data_FY2026_Q4.xlsx`.
 
 ## Where the data actually comes from
 
@@ -24,6 +26,7 @@ Here's how it works. Before an employer can file an H-1B petition, it must submi
 A few things worth being precise about, because most blog posts get them fuzzy:
 
 - **It's bulk download, not a live API.** OFLC posts Excel (`.xlsx`) files — one per quarter since FY2020, and one per year for older years going back to 2008. There is no real-time query endpoint. You download the file and parse it yourself.
+- **Check which months a quarterly file covers.** OFLC's page says its data sets are cumulative for the fiscal year, but the LCA files don't always follow that. The FY2026 Q4 file downloaded on 12 December 2026 holds 119,207 cases, all decided from July to September 2026, so it is one quarter and not the full year. The FY2026 Q3 file downloaded on 29 September 2026 was cumulative: 437,496 cases decided from October 2025 to June 2026. Look at the range of `DECISION_DATE`, and drop repeated `CASE_NUMBER` values when you join files.
 - **Each row is one application, not one approval.** The `CASE_STATUS` column tells you whether it was Certified, Denied, Withdrawn, etc. If you want "real" offers, filter to `Certified`.
 - **The wage is a disclosed offered wage, not actual paid salary.** It's the wage the employer attested to on the application. That's still the single best public benchmark for "what does Company X pay for Role Y," but it's not the same as a verified paystub.
 
@@ -55,6 +58,7 @@ FILE = "LCA_Disclosure_Data_FY2026_Q1.xlsx"
 
 # Only read the columns we need — the full file has 75+ and is slow to load whole.
 COLS = [
+    "CASE_NUMBER", "DECISION_DATE",  # used to join files further down
     "CASE_STATUS", "EMPLOYER_NAME", "JOB_TITLE", "SOC_TITLE",
     "WAGE_RATE_OF_PAY_FROM", "WAGE_UNIT_OF_PAY",
     "WORKSITE_CITY", "WORKSITE_STATE",
@@ -116,7 +120,16 @@ for f in glob.glob("LCA_Disclosure_Data_FY20*.xlsx"):
     avail = pd.read_excel(f, nrows=0, engine="openpyxl").columns
     frames.append(pd.read_excel(f, usecols=[c for c in COLS if c in avail], engine="openpyxl"))
 full = pd.concat(frames, ignore_index=True)
+
+# A case can appear in more than one file (cumulative files, or a later status
+# change such as a withdrawal). Keep only its most recent decision.
+full["DECISION_DATE"] = pd.to_datetime(full["DECISION_DATE"], errors="coerce")
+full = (full.dropna(subset=["CASE_NUMBER"])
+            .sort_values("DECISION_DATE", na_position="first")
+            .drop_duplicates("CASE_NUMBER", keep="last"))
 ```
+
+Run this step before filtering to `Certified`, so that a case later withdrawn isn't counted as certified. For a full fiscal year, load every quarterly file OFLC lists for it: the newest file alone may hold only one quarter.
 
 That's also where the work starts to add up: downloading every quarterly file, handling the column-name drift between years, deduplicating employers, and keeping it refreshed each quarter when OFLC posts new data. None of it is hard — it's just plumbing — but it's the part that turns "I found a CSV" into "I have a queryable benchmark."
 
@@ -138,4 +151,4 @@ There is no official H-1B salary JSON API. But the data behind every H-1B salary
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

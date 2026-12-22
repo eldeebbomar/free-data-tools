@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/linkedin-x-ray-search-recently-updated-profiles/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Find LinkedIn profiles by job title and location](https://datatooly.xyz/linkedin-people-search/)
 - Run this exact query on Apify: [Find people who recently changed jobs or updated their profile](https://apify.com/constructive_calm/linkedin-people-finder/examples/find-people-who-recently-updated-profiles?fpr=v77kxu)
 - Another example on Apify: [Find people on LinkedIn by job title and location](https://apify.com/constructive_calm/linkedin-people-finder/examples/find-candidates-by-job-title-and-location?fpr=v77kxu)
@@ -26,6 +26,8 @@ site:linkedin.com/in "Data Engineer" "Lisbon" -recruiter -hiring
 - `site:linkedin.com/in` limits results to personal profiles. Company pages (`/company/`), posts (`/posts/`) and schools fall out.
 - Quote **every** term, even single words. Unquoted, Google stems and substitutes ("engineer" pulls in "engineering", a city pulls in its country), which quietly widens the search past what you asked for.
 - `-recruiter -hiring` removes the recruiters who put the same title and city in their own headlines.
+
+Google documents `site:`, quoted phrases and `-` in its [search operator help](https://support.google.com/websearch/answer/2466433).
 
 The time filter is a URL parameter: `tbs=qdr:w` is the past week and `tbs=qdr:m` the past month. It's the same filter as the Tools menu.
 
@@ -129,7 +131,7 @@ The free [LinkedIn people search builder](https://datatooly.xyz/linkedin-people-
 
 ## At scale
 
-[LinkedIn People Search on Apify](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu) runs the discovery for you through a public search index, with no LinkedIn login, account or cookies. It turns titles × locations into quoted queries, can expand title synonyms and nearby cities, and applies `freshness: "past_week"` or `"past_month"`. Every row carries `locationConfidence` (`exact`, `mentioned` or `unknown`). Short mode returns name, headline, current title, company and URL. Full mode also opens each public profile for about, work history, education and follower counts. Set `dedupeMode: "auto"` with a weekly Apify schedule and each run returns only people you haven't been given before. The seen-set lives in a named key-value store in your own account. It's free to start, then pay-as-you-go per profile delivered. Search pages and deduplicated profiles are never billed.
+[LinkedIn People Search on Apify](https://apify.com/constructive_calm/linkedin-people-finder?fpr=v77kxu) runs the discovery for you through a public search index, with no LinkedIn login, account or cookies. It turns titles × locations into quoted queries, can expand title synonyms and nearby cities, and applies `freshness: "past_week"` or `"past_month"`. Every row carries `locationConfidence` (`exact`, `mentioned` or `unknown`). Short mode returns name, headline, current title, company and URL. Full mode also opens each public profile for about, work history, education and follower counts. Set `dedupeMode: "auto"` with a weekly Apify schedule and each run returns only people you haven't been given before. The seen-set lives in a named key-value store in your own account. It's pay-as-you-go per profile delivered plus a start fee, with no separate free trial. Apify's free plan includes $5 of usage a month, no credit card required. Search pages and deduplicated profiles are never billed.
 
 *Disclosure: I built the query builder and the actor. The script above works on its own.*
 
@@ -161,4 +163,4 @@ Collect the profile URLs, normalize them to slugs, and write name, headline, URL
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

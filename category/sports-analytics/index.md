@@ -1,15 +1,15 @@
 # Football & sports analytics data tools
 
-> Two football data sources live here. Fantasy Premier League publishes public JSON endpoints for players, fixtures and managers' squads, but sends no CORS header, so browsers cannot call them directly. Understat publishes expected-goals analytics (xG, xA, npxG and more) for the top European leagues since 2014/15, embedded in its pages rather than offered as an API. Both tools are query builders: each assembles a ready-to-run configuration and previews a fixed example of the output. The actual export runs on the backing Apify actor.
+> Two football data sources live here. Fantasy Premier League publishes public JSON endpoints for players, fixtures and managers' squads, but sends no CORS header, so browsers cannot call them directly. The FPL tool is a query builder: it assembles a ready-to-run configuration, and the export runs on the backing Apify actor. Understat published expected-goals analytics (xG, xA, npxG and more) for six European leagues from 2014/15, but understat.com has been offline since 3 November 2026, so that data cannot be exported at the moment. Its page here is a reference for the fields and leagues until the source returns.
 
 - URL: https://datatooly.xyz/category/sports-analytics/
-- Tools: 2 (0 live, 2 query builders)
-- Updated: 2026-10-20
+- Tools: 2 (0 live, 1 query builder, 1 paused: source offline)
+- Updated: 2026-12-22
 
 ## Tools
 
 - [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/) (query builder): The main public FPL API endpoints in one list (bootstrap-static, fixtures, picks, live gameweek), plus a free builder for manager and gameweek queries.
-- [Understat xG football analytics — export](https://datatooly.xyz/understat-football-stats/) (query builder): Build a ready-to-run query for Understat xG data — players, teams, shots across 6 leagues since 2014/15 — preview the output shape, then run it live.
+- [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (source offline since 3 November 2026): Understat has been offline since 3 November 2026, so its xG data cannot be exported right now. Reference for the fields, leagues and seasons it covered.
 
 ## Guides
 
@@ -18,7 +18,7 @@
 - [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/): Read FPL's own price-change predictions from the free bootstrap-static API in Python: price_change_percent, projections, likelihood, and the ±100 rule.
 - [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/): Compute any FPL team's gameweek score from event/{gw}/live and picks: multipliers, captaincy, chips, hits and auto-subs. Python checked against 300 teams.
 - [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/): Where to find your Fantasy Premier League manager (team) ID, then pull every gameweek, chip, transfer and past season for it from the free FPL API in Python.
-- [Understat xG Data Export: Pull Expected Goals with Python + CSV](https://datatooly.xyz/guides/understat-xg-data-export/): A practical guide to Understat xG data export: how the data is embedded in the page, a Python scraper that decodes it, and league and player xG to CSV.
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/): Understat has been offline since November 2026. What its xG data covered, the old inline-JSON method for exporting it, and why no export script works today.
 
 ## Other categories
 

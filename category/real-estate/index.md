@@ -1,15 +1,15 @@
 # Real estate listing data tools
 
-> These tools cover property listings in two markets: Egypt (Aqarmap, Dubizzle Egypt and Property Finder Egypt) and Saudi Arabia (portals such as Bayut.sa, Wasalt, Aqar.fm and PropertyFinder.sa). Both are query builders. Each assembles a ready-to-run configuration and shows a fixed example of the listing record you will get, such as price, area, location, bedrooms and agent details, and for Saudi listings the REGA advertising-license number. Neither shows live listings in the browser; the export runs on the matching Apify actor as JSON or CSV.
+> These tools cover property listings in two markets: Egypt (Property Finder Egypt, plus Dubizzle Egypt when it accepts the request) and Saudi Arabia (Bayut.sa, Wasalt and PropertyFinder.sa). Aqarmap is retired and Aqar.fm has refused cloud requests since December 2026. Both are query builders. Each assembles a ready-to-run configuration and shows a fixed example of the listing record you will get, such as price, area, location, bedrooms and agent details, and for Saudi listings the REGA advertising-license number. Neither shows live listings in the browser; the export runs on the matching Apify actor as JSON or CSV.
 
 - URL: https://datatooly.xyz/category/real-estate/
 - Tools: 2 (0 live, 2 query builders)
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 
 ## Tools
 
-- [Egypt real-estate listings — search & export](https://datatooly.xyz/egypt-real-estate-search/) (query builder): Build a query for Egypt property listings data from Aqarmap, Dubizzle &amp; Property Finder, preview the output shape, then run it on Apify to export CSV/JSON.
-- [Saudi real-estate listings — search & export](https://datatooly.xyz/saudi-real-estate-search/) (query builder): Build a query for Saudi Arabia property data across Bayut.sa, Wasalt, Aqar.fm and PropertyFinder.sa, preview the output shape, then run it live to export listings.
+- [Egypt real-estate listings — search & export](https://datatooly.xyz/egypt-real-estate-search/) (query builder): Build a query for Egypt property listings data from Property Finder Egypt, preview the output shape, then run it on Apify to export CSV or JSON.
+- [Saudi real-estate listings — search & export](https://datatooly.xyz/saudi-real-estate-search/) (query builder): Build a query for Saudi Arabia property data from Wasalt, PropertyFinder.sa and Bayut.sa, preview the output shape, then run it live to export listings.
 
 ## Guides
 

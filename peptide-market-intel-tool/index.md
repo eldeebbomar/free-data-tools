@@ -5,10 +5,10 @@
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Health & Pharma](https://datatooly.xyz/category/health-pharma/)
 - URL: https://datatooly.xyz/peptide-market-intel-tool/
-- Backing Apify actor: [peptide-market-intel](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [peptide-market-intel](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Track GLP-1 (semaglutide, tirzepatide) demand and sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-glp1-sentiment-reddit-youtube-amazon?fpr=v77kxu)
 - Another example on Apify: [Monitor BPC-157 and TB-500 mentions](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-bpc157-tb500-healing-tracker?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [Track Peptide & GLP-1 Mentions on YouTube with Python (No API Key)](https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/)
 
 Pick sources and compound categories and preview the peptide and GLP-1 mentions the actor extracts from YouTube, Amazon and Reddit: compound, intent, sentiment and vendors.
@@ -23,20 +23,6 @@ Pick sources and compound categories and preview the peptide and GLP-1 mentions 
 - Useful for DTC supplement brands, market researchers and brand-risk teams monitoring unregulated peptide and GLP-1 demand signals.
 - Set maxItemsPerSource low (e.g. 30) to keep a preview run cheap; only the first 10 chargeable events per run are free, mention rows are charged first, and with aggregates on (the default) up to 4 aggregate reports are charged after them.
 
-## How it works
-
-### 1. Choose your sources and compounds
-
-Select which platforms to scan. YouTube and Amazon are enabled by default; Reddit is an opt-in extra. A source that is blocked is reported as blocked, never as zero results. Optionally narrow to compound categories like GLP-1, healing, cosmetic or longevity, and add any custom vocabulary terms you want matched.
-
-### 2. Set the item limit
-
-Set maxItemsPerSource. Use a small number such as 30 for a low-cost preview run; raise it for fuller weekly scans once you've confirmed the output shape. Only the first 10 chargeable events per run are free: mention rows are charged first, then up to 4 aggregate reports.
-
-### 3. Enable aggregates and trend tracking
-
-includeAggregates is on by default, generating the TOP_COMPOUNDS, VENDOR_LEADERBOARD and SENTIMENT_BY_COMPOUND reports. Schedule the actor and TRENDING_COMPOUNDS_7D reports week-over-week deltas across runs; the history lives in a named key-value store in your account (trendingStoreName).
-
 ## How to use it
 
 1. **Choose your sources and compounds** — Select which platforms to scan. YouTube and Amazon are enabled by default; Reddit is an opt-in extra. A source that is blocked is reported as blocked, never as zero results. Optionally narrow to compound categories like GLP-1, healing, cosmetic or longevity, and add any custom vocabulary terms you want matched.
@@ -47,15 +33,15 @@ includeAggregates is on by default, generating the TOP_COMPOUNDS, VENDOR_LEADERB
 
 ## Example output
 
-A fixed sample of the fields the peptide-market-intel actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the peptide-market-intel actor. Your results will differ.
 
 | compounds | source | intent | sentiment | vendorMentions |
 | --- | --- | --- | --- | --- |
-| ["semaglutide"] | youtube | experience-report | {"label":"positive","score":0.62} | [] |
-| ["BPC-157"] | amazon | side-effect | {"label":"negative","score":-0.41} | ["ExampleLabs"] |
-| ["tirzepatide"] | youtube | dosage-question | {"label":"neutral","score":0.05} | [] |
-| ["TB-500","BPC-157"] | reddit | vendor-question | {"label":"neutral","score":0} | ["SampleSource"] |
-| ["GHK-Cu"] | amazon | experience-report | {"label":"positive","score":0.55} | ["PlaceholderSkin"] |
+| semaglutide | youtube | experience-report | positive |  |
+| semaglutide | youtube | side-effect | neutral |  |
+| BPC-157, TB-500 | youtube | experience-report | neutral | Marek Health |
+| semaglutide | amazon | other | neutral |  |
+| semaglutide | amazon | other | neutral |  |
 
 ## Ready-to-run actor input
 
@@ -72,12 +58,10 @@ A fixed sample of the fields the peptide-market-intel actor returns — example 
 
 ## Key facts
 
-- The global GLP-1 receptor agonist market was valued around USD 53.5 billion in 2024, with multiple forecasts projecting roughly 17-22% CAGR into the early 2030s. (Source: Third-party market-research estimates that vary by publisher; confirm the latest figures with the publishers directly. Treat as projections, not guarantees.)
-- Semaglutide held the largest single-compound share of the GLP-1 segment in 2024 by most market analyses. (Source: Third-party GLP-1 receptor agonist market analyses; specific share percentages vary by publisher and should be re-checked at the source.)
-- Academic researchers have analyzed hundreds of thousands of GLP-1-related Reddit discussions with large language models, generally finding neutral-to-positive sentiment. (Source: Summarized from third-party peer-reviewed Reddit-based studies; verify exact counts and findings with the original publications.)
-- Reddit-based pharmacovigilance studies have surfaced patient-reported GLP-1 side effects (for example menstrual changes and chills/hot flashes) that are not prominent in trial labeling. (Source: Third-party academic reporting on Reddit pharmacovigilance studies; confirm specifics with the cited research before relying on them.)
-- The actor tracks 30+ peptide compounds and their aliases across YouTube, Amazon and optional Reddit, with an experimental TikTok source disabled by default. (Source: From the actor's README and input schema (constructive_calm/peptide-market-intel). The 30+ total combines a static seed vocabulary with a runtime UniProt query plus a consumer overlay.)
-- The backing actor is pay-as-you-go, charging per enriched mention row and per aggregate report, with the first 10 chargeable events per run free. (Source: From the actor's README and pay_per_event configuration; mentions are charged first and the up-to-4 aggregate reports after them; only the first 10 chargeable events per run are free. Confirm current rates on the Apify page.)
+- Grand View Research valued the global GLP-1 receptor agonist market at USD 66.4 billion in 2025 and forecasts 12.4% annual growth from 2026 to 2033. (Source: [Grand View Research](https://www.grandviewresearch.com/industry-analysis/glp-1-receptor-agonist-market))
+- Semaglutide held 52.83% of GLP-1 receptor agonist market revenue in 2025, according to the same report. (Source: [Grand View Research](https://www.grandviewresearch.com/industry-analysis/glp-1-receptor-agonist-market))
+- The actor tracks 30+ peptide compounds and their aliases across YouTube, Amazon and optional Reddit, with an experimental TikTok source disabled by default. (Source: [Peptide Market Intel on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu))
+- The backing actor charges $0.012 per mention row and $0.025 per aggregate report, plus a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB). The first 10 rows or reports of every run are free. (Source: [Peptide Market Intel on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu))
 
 ## FAQ
 
@@ -91,7 +75,7 @@ No. It is a query builder. You pick sources, compound categories and item limits
 
 ### How much does it cost to run the query?
 
-Building and previewing the query here is free. The backing Apify actor is pay-as-you-go, and Apify's platform-level free credits let you start without adding a card. Per the actor's pricing it charges per enriched mention row and per aggregate report document, with the first 10 chargeable events per run free. Mention rows are charged first and the aggregate reports after them, so a preview run that finds more than 10 mentions will already be past that free allowance; always confirm current pricing on the actor's Apify page.
+Building and previewing the query here is free. The backing Apify actor is pay-as-you-go, and Apify's platform-level free credits let you start without adding a card. The actor charges $0.012 per mention row and $0.025 per aggregate report, plus a $0.04 start fee at the default 4 GB memory, with the first 10 rows or reports of every run free. Mention rows are charged first and the aggregate reports after them, so a preview run that finds more than 10 mentions will already be past that free allowance; always confirm current pricing on the actor's Apify page.
 
 ### Which peptide compounds and sources are covered?
 
@@ -107,7 +91,7 @@ Yes. Schedule recurring runs with the same inputs and the actor produces a TREND
 
 ### Who uses peptide market intelligence like this?
 
-Typical users are DTC supplement and peptide brands, market-intelligence and competitive-intelligence teams, and brand-risk or pharmacovigilance analysts. They use community signal to gauge demand for emerging compounds (for example retatrutide), benchmark vendor reputation, and spot patient-reported side effects before they surface in formal channels. Academic studies have analyzed large samples of GLP-1 Reddit posts for similar purposes.
+Typical users are DTC supplement and peptide brands, market-intelligence and competitive-intelligence teams, and brand-risk or pharmacovigilance analysts. They use community signal to gauge demand for emerging compounds (for example retatrutide), benchmark vendor reputation, and spot patient-reported side effects before they surface in formal channels.
 
 ### Is scraping Reddit and Amazon for this allowed?
 
@@ -115,7 +99,7 @@ The actor collects publicly visible posts, video metadata and product listings, 
 
 ### How is the sentiment and compound matching generated?
 
-When enrichmentMode is set to full, the actor uses Gemini 2.5 Flash to disambiguate compounds (collapsing slang like 'sema' and 'tirz' to canonical names), classify sentiment with a confidence score, extract intent, and identify vendor and brand names. Setting enrichmentMode to raw skips AI enrichment and returns matched mentions without the sentiment and intent layers.
+When enrichmentMode is set to full, the actor uses Gemini 3.5 Flash-Lite to disambiguate compounds (collapsing slang like 'sema' and 'tirz' to canonical names), classify sentiment with a confidence score, extract intent, and identify vendor and brand names. Setting enrichmentMode to raw skips AI enrichment and returns matched mentions without the sentiment and intent layers.
 
 ## Related tools
 

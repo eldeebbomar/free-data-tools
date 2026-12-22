@@ -5,15 +5,23 @@
 - URL: https://datatooly.xyz/guides/build-linkedin-profile-scraper/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-09-29
+- Updated: 2026-12-22
 - Free tool: [Extract LinkedIn profiles — posts & articles](https://datatooly.xyz/linkedin-profile-lookup/)
 - Run this exact query on Apify: [Scrape a LinkedIn profile by URL (no login)](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-scrape-profile-by-url?fpr=v77kxu)
 - Another example on Apify: [Bulk-enrich a list of LinkedIn profiles](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-bulk-profile-enrichment-clay?fpr=v77kxu)
 - Tags: api, webscraping, datascience, leadgen
 
-If you have ever tried to build a **LinkedIn profile scraper**, you have probably discovered that the obvious path — "just call the API" — is a dead end. LinkedIn does not hand out programmatic access to arbitrary member profiles, and most of the tutorials that promise a five-line solution quietly skip the parts that actually matter: the data source, the legal posture, and why naive HTML parsing breaks.
+LinkedIn has no open API for reading other people's profiles. To build a LinkedIn profile scraper, request the public profile page without logging in and parse its JSON-LD: a `<script type="application/ld+json">` block with a schema.org `Person`, sometimes nested in a `ProfilePage`. LinkedIn's user agreement prohibits scraping, so check the legal position first.
 
 This article is the honest version. I will show you where public profile data genuinely lives, a correct code pattern for reading it, and the legal nuance you need to understand before you point any automation at LinkedIn. No fabricated benchmarks, no "100% undetectable" nonsense.
+
+| JSON-LD key | What it holds |
+|---|---|
+| `@type` | `Person`, or `ProfilePage` with the person under `mainEntity` |
+| `name` | Full name |
+| `jobTitle`, `description` | Headline; use whichever is present |
+| `image` | A URL string, or an object with `contentUrl` |
+| `sameAs` | Linked profile URLs |
 
 ## There is no open public API for profiles
 
@@ -138,4 +146,4 @@ The durable lesson is that a good **LinkedIn profile scraper** is mostly an exer
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
 - [Back in Stock Alert Scraper: Products, Sizes, Colours](https://datatooly.xyz/guides/back-in-stock-alert-scraper/)
-- [Back to School Price Tracker: Tax Holidays & Laptops](https://datatooly.xyz/guides/back-to-school-price-tracker/)
+- [Compare Black Friday Prices Across Stores (Google Shopping)](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/)

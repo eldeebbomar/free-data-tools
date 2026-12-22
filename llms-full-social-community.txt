@@ -1,0 +1,1472 @@
+# Data Tooly — Social & Community
+
+> 11 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+
+---
+
+Source: https://datatooly.xyz/category/social-community/
+
+# Social media & community data tools
+
+> These tools cover public social and community data: Reddit posts and comments, Threads profiles and keyword searches, public Telegram channels and YouTube Shorts. None of these sources can be read reliably from a visitor's browser (Reddit's JSON, for example, is CORS-blocked and refused from datacenter IPs), so every tool here is a query builder. Each one assembles a ready-to-run configuration and shows a fixed example of the output shape, clearly labelled as an example rather than live results. The real extraction runs on the matching Apify actor, free to start and then pay-as-you-go.
+
+- URL: https://datatooly.xyz/category/social-community/
+- Tools: 5 (0 live, 5 query builders)
+- Updated: 2026-12-22
+
+## Tools
+
+- [Search Reddit by keyword or subreddit — and export it clean](https://datatooly.xyz/reddit-search-builder/) (query builder): Build a Reddit keyword/subreddit search query free in your browser, preview the output, then export posts + comments to CSV/JSON. No API key, no login.
+- [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/) (query builder): Build a ready-to-run config to scrape Telegram channel posts, views, and reactions. Preview the output shape, then run it live on the Apify actor.
+- [Scrape Threads profiles, posts & hashtags](https://datatooly.xyz/threads-profile-search/) (query builder): Free Threads scraper query builder. Configure profile, posts & hashtag scrapes, preview the output shape, then run live on Apify. No login needed.
+- [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/) (query builder): Build a Threads keyword or hashtag search, then schedule monitoring for new matching posts. Cookie-free public-web config for the Apify actor. Free to start.
+- [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/) (query builder): Scrape YouTube Shorts by channel, keyword, hashtag, or URL. Get view, like and comment counts, a viral score and engagement rate, with no API key or quota.
+
+## Guides
+
+- [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/): A precise, honest guide to scraping Reddit without the API: what still works in 2026, the login-wall and 403/CORS traps, and old.reddit.com.
+- [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/): A verified, runnable guide to scraping public Telegram channels without login, an API key or a phone number, using the t.me/s/ preview and plain HTTP.
+- [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/): What Meta's threads_keyword_search permission unlocks, why unapproved apps only search your own posts, the 2,200 queries/24h cap, and a Python monitor.
+- [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/): A practical, honest guide to building a Threads scraper for Meta's threads.com — what loads cookie-free, what doesn't, and a runnable example.
+- [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/): Scrape YouTube Shorts data with exact view, like and comment counts: where the official Data API falls short, how the internal API works, and runnable code.
+
+## Other categories
+
+- [Hiring & Sales Signals](https://datatooly.xyz/category/hiring-sales-signals/)
+- [Patents & IP](https://datatooly.xyz/category/patents-ip/)
+- [Dev & Community](https://datatooly.xyz/category/dev-community/)
+- [App Intelligence](https://datatooly.xyz/category/app-intelligence/)
+- [Health & Pharma](https://datatooly.xyz/category/health-pharma/)
+- [E-commerce Intelligence](https://datatooly.xyz/category/ecommerce-intelligence/)
+- [News & Crypto](https://datatooly.xyz/category/news-crypto/)
+- [Real Estate](https://datatooly.xyz/category/real-estate/)
+- [Ads Intelligence](https://datatooly.xyz/category/ads-intelligence/)
+- [Sports Analytics](https://datatooly.xyz/category/sports-analytics/)
+- [Automotive](https://datatooly.xyz/category/automotive/)
+- [Lead Generation](https://datatooly.xyz/category/lead-generation/)
+- [AI & SEO](https://datatooly.xyz/category/ai-seo/)
+- [Crypto & DeFi](https://datatooly.xyz/category/crypto-defi/)
+- [SaaS & SEO](https://datatooly.xyz/category/saas-seo/)
+- [Finance & Filings](https://datatooly.xyz/category/finance-filings/)
+- [Jobs & Visas](https://datatooly.xyz/category/jobs-visas/)
+
+---
+
+Source: https://datatooly.xyz/reddit-search-builder/
+
+# Search Reddit by keyword or subreddit — and export it clean
+
+> Reddit keyword search means finding every Reddit post or comment that mentions a term, optionally scoped by subreddit, author, title, or date using operators like subreddit:, author:, and "exact phrase". This free builder writes a ready-to-run export input and shows the clean output shape you'll get. Reddit's JSON is CORS-blocked in browsers, so an honest export has to run server-side, in a scraper like the Reddit Scraper actor.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Social & Community](https://datatooly.xyz/category/social-community/)
+- URL: https://datatooly.xyz/reddit-search-builder/
+- Backing Apify actor: [reddit-scraper-pro](https://apify.com/constructive_calm/reddit-scraper-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Search all of Reddit for a keyword](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-sitewide-keyword-search?fpr=v77kxu)
+- Another example on Apify: [Search for a keyword inside one subreddit](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-search-within-subreddit?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/)
+
+Compose a precise Reddit query as a simple list of targets — a keyword, r/subreddit, r/subreddit keyword, u/user or any Reddit link, one per entry — with sort and time range, and see an example of the structured posts the actor returns: title, subreddit, score, comment count, author, URL. Free to set up; export at scale with the actor.
+
+## Key takeaways
+
+- Reddit keyword search finds posts and comments containing a term; advanced operators (subreddit:, author:, title:, selftext:, flair:, plus AND/OR/NOT and quoted phrases) narrow it precisely.
+- Reddit's .json endpoints send no CORS header for third-party sites (verified with a direct browser probe), so no honest in-browser live fetch is possible.
+- Reddit's own search is built for browsing, not for complete exports: it ranks by relevance and can return loose matches, so check the results before you treat them as every mention.
+- Pushshift, the long-standing Reddit archive, is now limited to Reddit-approved moderators, for moderation use only.
+- Reddit's Data API allows 100 queries per minute per OAuth client ID and blocks traffic without OAuth. Commercial use needs a separate agreement with Reddit.
+- This free tool builds the run input and previews the exact schema; it does not fake a live fetch. The Reddit Scraper actor then exports the full result set to CSV/JSON at $0.0025 per post, billed from the first item.
+
+## How it works
+
+### 1. List your targets
+
+Each entry is auto-detected: plain text is a keyword search across Reddit, r/name is a subreddit feed, r/name words searches inside one subreddit, u/name pulls a user's posts and comments, and any Reddit post or search link works too. Quote exact phrases. The builder emits a valid run input instantly.
+
+### 2. Preview the structured posts
+
+The sample shows the real field names the actor returns: title, subreddit, score, numComments, author, createdAt, url and body — ready for analysis, not a screenshot.
+
+### 3. Export at scale
+
+The Reddit Scraper actor handles pagination, comment threads for post links, a postedAfter date cut-off and an onlyNew switch for scheduled runs that return just the posts published since the last run — the parts that break when you DIY it.
+
+## How to use it
+
+1. **Enter your keyword** — Type the term or exact phrase you want to find on Reddit. Wrap multi-word phrases in quotes (e.g. "customer churn") so the query matches the phrase, not loose words.
+2. **Scope and refine with operators** — Optionally add a subreddit (subreddit:saas), an author (author:username), restrict to titles (title:) or post bodies (selftext:), and combine terms with AND/OR/NOT. Keyword entries run through Reddit's own search, so these operators work inside them; to stay inside one community, start the entry with r/name.
+3. **Preview the output shape** — Review the sample schema the tool displays: title, subreddit, author, score, numComments, createdAt, url and body are the actor's real field names. It is a fixed example of the shape; no live fetch is faked.
+4. **Copy your run input** — Copy the finished run input (JSON), or paste the same lines into the actor's Targets field.
+5. **Run the export for clean CSV/JSON** — Open the Reddit Scraper actor, paste the input and run it, then download the dataset as CSV or JSON. Pagination is handled for you, so the export isn't truncated to a single 25-post page.
+
+## Example output
+
+Real output captured on December 22, 2026 from the reddit-scraper-pro actor. Your results will differ.
+
+| title | subreddit | score | numComments |
+| --- | --- | --- | --- |
+| X Is Down for Everyone | technology | 3147 | 455 |
+| New bipartisan bill would ban AI making health insurance denials | technology | 3078 | 75 |
+| Congress passes bill banning prediction market bets on war, death, and terrorism | technology | 3298 | 166 |
+| Tesla spent 2026 quietly quitting the car business | technology | 1868 | 466 |
+| Microsoft will ask you to voluntarily sync your passwords and browsing history to Copilot for Windows 11 from January, if you use Edge | technology | 328 | 182 |
+
+## Ready-to-run actor input
+
+```json
+{
+  "targets": [
+    "r/technology",
+    "web scraping"
+  ],
+  "sort": "auto",
+  "timeFilter": "all",
+  "maxPostsPerTarget": 25,
+  "maxItems": 50
+}
+```
+
+## Key facts
+
+- Pushshift access is limited to Reddit-approved moderators, for moderation use only. (Source: [Reddit Help: Pushshift access request](https://support.reddithelp.com/hc/en-us/articles/16470271632404-Pushshift-Access-Request))
+- Reddit's Data API allows 100 queries per minute per OAuth client ID, averaged over 10 minutes. Traffic without OAuth is blocked. (Source: [Reddit Data API Wiki](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki))
+- Commercial use of Reddit's Data API needs a separate agreement with Reddit. (Source: [Reddit Data API Terms](https://redditinc.com/policies/data-api-terms))
+- The Reddit Scraper actor charges $0.0025 per post fetched ($0.0008/comment, $0.003/search result, $0.004/user-history item, $0.0025/monitor delta), billed from the first item, and takes one targets list that auto-detects keywords, subreddits, subreddit searches, users and post links. (Source: [Reddit Scraper on Apify](https://apify.com/constructive_calm/reddit-scraper-pro?fpr=v77kxu))
+
+## FAQ
+
+### How do I search Reddit for a specific keyword across all subreddits?
+
+Use reddit.com/search/?q=YOUR_KEYWORD, or the search bar. For precision add operators: wrap exact phrases in quotes, use subreddit:name to scope a community, author:username for one poster, title: to match only titles, and selftext: for post bodies. Reddit also supports AND, OR, and NOT (case-sensitive). This page explains each operator, and the builder turns your keywords into a ready-to-run export input.
+
+### Why does Reddit search miss posts I know exist?
+
+Reddit's search is built for browsing, not for complete recall. It ranks results by relevance unless you change the sort, and it can return loose matches for rare or misspelled words. For better coverage, run several narrower searches, sort by new, and collect the comments of the posts you find separately, which a dedicated scraper can do for you.
+
+### Can I scrape Reddit without using the official API?
+
+Yes, for public pages. The Reddit Scraper actor reads public subreddit feeds, search results, user pages and comment threads server-side, with no Reddit account, OAuth app or API key, then exports clean CSV/JSON. The free builder here only constructs the run input and previews the schema.
+
+### Why can't this free tool show me live Reddit results in the browser?
+
+Honesty matters: Reddit's .json endpoints send no Access-Control-Allow-Origin header for third-party origins, so browsers block the request (CORS). That was verified directly with a browser probe. So the tool builds your run input and shows a real sample output shape instead of faking a live fetch.
+
+### What replaced Pushshift for Reddit data?
+
+Nothing replaced it as a free public archive. Pushshift itself still exists, but access is limited to Reddit-approved moderators, for moderation use only. The practical options now are Reddit's official Data API, which needs OAuth and a separate agreement for commercial use, or a scraper that reads Reddit's public pages, like the Reddit Scraper actor.
+
+### How do I export Reddit posts to CSV?
+
+The free builder shows the exact columns you'll get (title, subreddit, author, score, upvoteRatio, numComments, createdAt, url, body, flair). To produce the file, put your keyword or r/subreddit in the Reddit Scraper actor's targets list, run it, and download the dataset as CSV (or JSON, or pull it from the dataset API). It handles pagination so the export is the full set, not a truncated 25-row page.
+
+### Is scraping Reddit legal?
+
+Scraping publicly visible pages is generally permissible, but Reddit's User Agreement restricts automated access and commercial reuse, and a 2025 Reddit lawsuit against Anthropic shows Reddit actively enforces its terms. Respect rate limits and robots directives, avoid republishing personal data, and get counsel for commercial use. This is general information, not legal advice.
+
+### How much does the Reddit API cost now?
+
+Reddit's Data API allows 100 queries per minute per OAuth client ID, averaged over 10 minutes, and blocks traffic without OAuth. Commercial use needs a separate agreement, and Reddit does not list a price for it in its Data API terms. The Reddit Scraper actor needs no OAuth setup and charges $0.0025 per post fetched, billed from the first item.
+
+### Can I monitor a keyword on Reddit for new mentions?
+
+Yes. Turn on the Reddit Scraper actor's onlyNew option and schedule it: the first run saves a baseline, and every later run returns only posts published since the previous run, tracked separately for each subreddit and keyword line. Free tools like F5Bot email keyword alerts, but for structured, exportable, recurring data feeds for brand and social-listening workflows a scraper is more complete.
+
+### What's the difference between searching a subreddit and searching all of Reddit?
+
+An all-of-Reddit search (reddit.com/search) scans every public community for your term; a subreddit search (reddit.com/r/name/search with restrict_sr=on) limits results to that one community. Scoping to a subreddit usually returns more relevant, less noisy results. In the builder, a plain keyword searches all of Reddit, while an entry like r/saas churn searches inside that one subreddit.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [LinkedIn profile scraper](https://datatooly.xyz/linkedin-profile-lookup/)
+- [Threads profile scraper](https://datatooly.xyz/threads-profile-search/)
+- [Threads keyword monitor](https://datatooly.xyz/threads-keyword-monitor/)
+- [Telegram channel scraper](https://datatooly.xyz/telegram-channel-search/)
+
+---
+
+Source: https://datatooly.xyz/telegram-channel-search/
+
+# Extract Telegram public channel posts
+
+> To scrape a Telegram channel, point a scraper at its public web preview (t.me/s/<channel>), which renders recent posts as server-side HTML with no login or API key. This page is a query builder: enter channel handles and a post limit, preview the exact output shape, then run the config live on the backing Apify actor (free to start, then pay-as-you-go).
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Social & Community](https://datatooly.xyz/category/social-community/)
+- URL: https://datatooly.xyz/telegram-channel-search/
+- Backing Apify actor: [telegram-intelligence-pro](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Snapshot public Telegram channels and their recent posts](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-channel-snapshot-news?fpr=v77kxu)
+- Another example on Apify: [Pull a channel's Telegram post history](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-posts-history-archive?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/)
+
+Enter public Telegram channel handles and a post limit, and preview the post records the actor extracts from t.me with no login: text, views, reactions and forwards.
+
+## Key takeaways
+
+- This tool builds a ready-to-run query and previews the output shape; it does not fetch live channel data in your browser. You run the finished config on the Apify actor.
+- Public channels expose a server-rendered preview at t.me/s/<channel> that includes post text, view counts, reactions, media URLs, and forwarded-from info with no login or API key.
+- The web preview only exposes a recent window of posts, not full channel history; extracting a channel's complete archive requires Telegram's official MTProto API (e.g. Telethon) and credentials.
+- Private channels and groups cannot be scraped this way because no authenticated session is used; the method works for public channels only.
+- The backing actor (telegram-intelligence-pro) charges $0.008 per non-empty post. The first 10 events of each snapshot, history or keyword-search run are free; new posts found in monitor mode are billed from the first one.
+- Four modes cover different jobs: channel_snapshot (recent posts), posts_history (deep paginated history), search_by_keyword, and monitor_channels (delta detection).
+
+## How to use it
+
+1. **Enter the public channel handles** — In the channels field, add one or more public channel handles (the part after t.me/, without the @). Private channels and groups will not work because the method uses no login. The builder keeps mode set to channel_snapshot by default for a single pull of recent posts.
+2. **Set the post limit and field options** — Set maxPostsPerChannel to cap how many recent posts to pull per channel (default 50). Optionally toggle includeReactions and includeForwards to control which fields appear. For deeper history, switch mode to posts_history; for cross-channel scanning, use search_by_keyword.
+3. **Preview the output shape** — Review the fixed example output the builder renders: a channel record (handle, title, subscriber count, verified status, media counts) and post records (text, postId, postedAt, viewCount, reactions, mediaUrls, forwardedFromHandle). This confirms the exact fields you'll receive before spending anything.
+4. **Copy the generated config** — Copy the assembled JSON input the builder produces. This is a ready-to-run configuration for the backing actor; nothing is fetched live in your browser at this step.
+5. **Run it live on the Apify actor** — Open the telegram-intelligence-pro actor on Apify, paste the config as the input, and run it. The actor performs the real extraction against the public previews. It's free to start, then pay-as-you-go per non-empty post.
+
+## Example output
+
+Placeholder rows that show the field shape only; no real person's data is published here.
+
+| channelHandle | text | viewCount | reactionsTotal | postedAt |
+| --- | --- | --- | --- | --- |
+| example_channel | Example post text 1 | 100 | 10 | 2026-01-01T00:00:00.000Z |
+| example_channel | Example post text 2 | 100 | 10 | 2026-01-01T00:00:00.000Z |
+| example_channel | Example post text 3 | 100 | 10 | 2026-01-01T00:00:00.000Z |
+| example_channel | Example post text 4 | 100 | 10 | 2026-01-01T00:00:00.000Z |
+| example_channel | Example post text 5 | 100 | 10 | 2026-01-01T00:00:00.000Z |
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "channel_snapshot",
+  "maxPostsPerChannel": 50
+}
+```
+
+## Key facts
+
+- Public Telegram channels currently expose a server-rendered web preview at t.me/s/<channel> that returns recent posts as HTML the actor can parse without a login or API key. (Source: [Telegram web preview (official channel)](https://t.me/s/telegram))
+- The preview pages backward through older posts with the ?before= parameter. (Source: [Telegram web preview, older posts](https://t.me/s/telegram?before=441))
+- Per-post fields available from the preview include text, view counts, reaction emoji counts, media URLs, and forwarded-from information. (Source: [Telegram Intelligence Pro on Apify](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu))
+- The backing actor charges $0.008 per non-empty post. The first 10 events of each snapshot, history or keyword-search run are free; new posts found in monitor mode are billed from the first one. (Source: [Telegram Intelligence Pro on Apify](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu))
+
+## FAQ
+
+### Can I scrape a Telegram channel without the API or a phone number?
+
+Yes, for public channels. Every public channel has a web preview at t.me/s/<channel> that Telegram renders as server-side HTML, so an HTTP request and an HTML parser can read recent posts with no api_id, api_hash, bot token, or phone number. This is exactly what the builder targets. Private channels and groups still require an authenticated MTProto session via a library like Telethon.
+
+### How far back can I pull posts from a Telegram channel?
+
+The public web preview only serves a recent window of a channel's posts, paginating backward with the ?before= parameter rather than exposing the full archive. For complete channel history beyond that window you need Telegram's official MTProto API with credentials. In this builder, set maxPostsPerChannel for a snapshot, or use posts_history mode for deeper backward scrolling within whatever the preview still serves.
+
+### Is it legal to scrape a Telegram channel?
+
+Public channel previews are designed to be publicly viewable, and extracting publicly available factual data is generally considered lawful in many jurisdictions. That is not legal advice: you should review Telegram's Terms of Service, respect copyright and personal-data rules like GDPR, and avoid abusive automation, which can get accounts restricted. Consult counsel for high-stakes or commercial use cases.
+
+### What data can I extract from a Telegram channel?
+
+The public preview exposes channel metadata (handle, title, description, verified status, subscriber count, media counts, avatar) and per-post fields: text, post ID, posted-at timestamp, view count, reaction emojis with counts, forwards, forwarded-from handle/name, and media URLs. The builder's preview shows the full output shape with channel records and post records so you know the exact fields before you run.
+
+### Can I download media and images attached to channel posts?
+
+The web preview includes media URLs (photos, videos, files) attached to each post, which the output exposes in a mediaUrls field. That gives you direct links to fetch the media yourself. The builder previews where these URLs appear in the output shape; actually retrieving the live URLs happens when you run the generated config on the backing actor.
+
+### What is the difference between this query builder and a live scraper?
+
+This page is a builder: you enter channel handles and options, it assembles a valid input config and shows a fixed example of the output shape. It does not fetch live posts in your browser, because the source is not open to in-browser cross-origin requests. To get real data, copy the generated config and run it on the backing Apify actor, which performs the actual extraction.
+
+### How do I watch a Telegram channel for new posts?
+
+Use monitor_channels mode. The actor stores a checkpoint of the last seen post per channel and, on each scheduled run, returns only the delta (new posts since last time). Build the config here by listing your channels, then schedule the actor to run on a cron in Apify. You are not re-billed for posts you already captured, though each new post costs $0.005 from the first one, so cost scales with how much fresh content a channel publishes between runs, not with its backlog.
+
+### What does it cost to run the backing Telegram actor?
+
+The telegram-intelligence-pro actor is pay-per-event with no start fee: $0.008 per non-empty post, $0.005 per resolved channel, $0.01 per keyword match and $0.005 per new post in monitor mode. The first 10 events of each snapshot, history or keyword-search run are free. Monitor mode is not covered by the free events, but a channel's first monitor run only sets the baseline and costs nothing.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [LinkedIn profile scraper](https://datatooly.xyz/linkedin-profile-lookup/)
+- [Threads profile scraper](https://datatooly.xyz/threads-profile-search/)
+- [Threads keyword monitor](https://datatooly.xyz/threads-keyword-monitor/)
+- [Reddit search tool](https://datatooly.xyz/reddit-search-builder/)
+
+---
+
+Source: https://datatooly.xyz/threads-profile-search/
+
+# Scrape Threads profiles, posts & hashtags
+
+> A Threads scraper extracts public data from threads.com — profiles, posts, hashtags, and search results — into structured JSON or CSV. This free query builder lets you configure a scrape (mode, usernames, post limits) and preview the exact output shape, then run it live on the backing Apify actor, which is free to start and then pay-as-you-go. No login or API key is required for public data.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Social & Community](https://datatooly.xyz/category/social-community/)
+- URL: https://datatooly.xyz/threads-profile-search/
+- Backing Apify actor: [threads-scraper](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Scrape recent Threads posts from a list of users](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-user-posts?fpr=v77kxu)
+- Another example on Apify: [Scrape Threads profile data, bio and follower counts](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-profile-data?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/)
+
+Enter Threads usernames and preview the public profile records the actor extracts without a login: bio, follower count, verification and links.
+
+## Key takeaways
+
+- This page is a query builder: you configure the scrape and preview the output shape here, then run it live on the Apify actor — it does not fetch live Threads results in your browser.
+- The backing actor scrapes public threads.com data in six modes: posts by user, profile, post detail (discussion tree), search, hashtag, and monitor (new posts since last run).
+- No Threads login or API key is needed — public profiles and posts are read from server-rendered JSON embedded in the page.
+- Output includes username, userId, follower count, bio, verification status, post text, engagement metrics (likes, replies, reposts, quotes), media URLs, and timestamps.
+- The actor is pay-as-you-go: $3.50 per 1,000 posts and $5 per 1,000 profiles, with no start fee. The first 10 events are free once per Apify account, not per run.
+- Private accounts, full follower lists, and deep nested reply chains cannot be scraped without login; per-profile post volume is limited by what Threads serves publicly.
+
+## How to use it
+
+1. **Choose a scrape mode** — Select what you want to extract: posts by user (recent posts feed), profile (user info), hashtag, search, post detail (a post plus its public discussion tree), or monitor (only new posts since the last run). The default template uses posts-by-user mode.
+2. **Enter usernames or queries** — Add the Threads usernames you want (without the @), or a hashtag/keyword for hashtag and search modes. For post detail mode, paste full threads.com post URLs. The builder accepts a list, so you can target several accounts in one run.
+3. **Set the post limit** — Set maxPostsPerUser to cap how many recent posts to keep per account (the template defaults to 25). Threads shows logged-out visitors only about 4 to 5 recent posts per profile, so a higher cap does not return more.
+4. **Preview the output shape** — Review the example output shown here — username, follower count, bio, post text, engagement metrics, media URLs, and timestamps — so you know the dataset structure before you run anything.
+5. **Run it live on Apify** — Copy the generated config into the backing Apify actor and start the run. The first 10 events are free once per Apify account, then it is pay-as-you-go. The actor executes the scrape and returns the dataset as JSON, CSV, or Excel.
+
+## Example output
+
+Placeholder rows that show the field shape only; no real person's data is published here.
+
+| username | fullName | followerCount | isVerified | biography |
+| --- | --- | --- | --- | --- |
+| example-handle-1 | Example Person 1 | 100 | false | Example bio text |
+| example-handle-2 | Example Person 2 | 100 | false | Example bio text |
+| example-handle-3 | Example Person 3 | 100 | false | Example bio text |
+| example-handle-4 | Example Person 4 | 100 | false | Example bio text |
+| example-handle-5 | Example Person 5 | 100 | false | Example bio text |
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "profile",
+  "maxPostsPerUser": 25
+}
+```
+
+## Key facts
+
+- Meta offers an official Threads API for developers. The backing actor does not use it: it reads public Threads pages. (Source: [Meta for Developers: Threads API](https://developers.facebook.com/docs/threads/overview))
+- The backing actor reads public Threads profiles, posts, hashtags and search results without a login or cookies. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
+- The backing actor charges $3.50 per 1,000 posts, $5 per 1,000 profiles and $1.50 per 1,000 discussion posts, with no start fee. The first 10 events are free once per Apify account. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
+- Threads shows logged-out visitors about 4 to 5 recent posts per profile and about 20 results per search. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
+- In hiQ Labs v. LinkedIn (April 2022), the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. It was not a final ruling that scraping is legal. (Source: [Ninth Circuit opinion, 18 April 2022](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/18/17-16783.pdf))
+
+## FAQ
+
+### What is a Threads scraper?
+
+A Threads scraper is a tool that extracts public data from Meta's Threads (threads.com) — user profiles, posts, hashtags, and search results — and returns it as structured JSON or CSV instead of raw HTML. It reads data Threads already embeds in the page as server-rendered JSON. This builder configures the scrape and previews the output shape; the backing Apify actor runs it live and is free to start, then pay-as-you-go.
+
+### Do I need to log in or get an API key to scrape Threads?
+
+No. Public Threads profiles and posts load without authentication, and the backing actor reads them cookie-free, so you do not need a Threads login or an official API key. Meta also offers an official Threads API for developers, which the actor does not use. Logged-out visitors see about 20 results per search, and full follower lists are not available without a login.
+
+### Does this page scrape Threads live in my browser?
+
+No. This is a query builder. You pick a mode (posts by user, profile, hashtag, search, post detail, or monitor), enter usernames or queries, set limits, and preview the exact output shape. The browser cannot fetch threads.com results directly because the page is not CORS-open to other sites. You copy the generated config and run it on the backing Apify actor, which executes the scrape and returns the dataset.
+
+### What data fields can I extract from a Threads profile?
+
+Profile mode returns username, userId, full name, biography, follower count, verification status, and profile/bio links. Post records add the post text, engagement metrics (likes, replies, reposts, and quotes), media URLs, timestamps, and whether a post is a reply or repost. An optional bio-contact step can parse emails and phone numbers from public bios for outreach.
+
+### How many posts per profile can I scrape?
+
+Threads shows logged-out visitors only the most recent few posts of a profile, about 4 to 5 as of November 2026. The maxPostsPerUser setting is an upper limit, not a promise, and the run log says when Threads showed fewer posts than your cap. Older posts sit behind a login, so you cannot page through an account's full history.
+
+### Is scraping Threads legal?
+
+In hiQ Labs v. LinkedIn (April 2022) the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. That is not a final ruling that scraping is legal. Meta's Terms of Use restrict automated collection, and GDPR or similar laws can apply when you process personal data of EU residents. Scrape only public data, keep request rates reasonable, and review the relevant terms before commercial use.
+
+### How much does the backing Threads actor cost?
+
+The backing Apify actor has no start fee. It charges $3.50 per 1,000 posts, $5 per 1,000 profiles, $1.50 per 1,000 discussion posts, $0.01 per new post in monitor mode and $0.02 per bio-contact lookup. The first 10 events are free once per Apify account, not per run.
+
+### Can I scrape Threads followers or a full follower list?
+
+Not completely. Threads does not display the entire follower or following list for large accounts to anonymous visitors, so no tool can export the full list without login — the unlisted entries simply are not served. You can reliably capture a profile's aggregate follower count, bio, links, and recent posts, but treat exhaustive follower-by-follower exports as out of scope for public scraping.
+
+### Can I monitor a Threads account for new posts?
+
+Yes. The backing actor has a monitor mode that detects only posts published since the previous run for the usernames you specify, instead of re-fetching everything. It keeps a per-user watermark in a named key-value store in your account, so scheduled runs can track a watchlist. Each run also returns and bills every user's profile row ($0.005) plus $0.01 per new post. You configure the usernames in this builder and then schedule the actor run on Apify to keep the dataset incrementally updated.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [LinkedIn profile scraper](https://datatooly.xyz/linkedin-profile-lookup/)
+- [Threads keyword monitor](https://datatooly.xyz/threads-keyword-monitor/)
+- [Reddit search tool](https://datatooly.xyz/reddit-search-builder/)
+- [Telegram channel scraper](https://datatooly.xyz/telegram-channel-search/)
+
+---
+
+Source: https://datatooly.xyz/threads-keyword-monitor/
+
+# Monitor Threads by keyword or hashtag
+
+> This is a query builder for searching Threads (threads.com) by keyword or hashtag and scheduling monitoring of saved searches for new matching posts. You configure the mode (search, hashtag, or monitor), terms, and limits here, then run it on the backing Apify actor. It scrapes public Threads cookie-free — no login or API token — finding posts that match your terms, not a single profile.
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Social & Community](https://datatooly.xyz/category/social-community/)
+- URL: https://datatooly.xyz/threads-keyword-monitor/
+- Backing Apify actor: [threads-search-monitor](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
+- Another example on Apify: [Monitor Threads keywords for new posts](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-monitor-keywords-schedule?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/)
+
+Enter keywords or hashtags and preview the matching public Threads posts the actor finds (author, text, likes, replies and the query that matched), or schedule it as a monitor.
+
+## Key takeaways
+
+- This page builds a config for keyword and hashtag SEARCH plus scheduled MONITORING of saved searches — it is distinct from the threads-profile-search page, which extracts one given user's profile and posts.
+- Three modes: search (keyword or phrase), hashtag (topic-tag feed), and monitor (re-runs a saved search on a schedule and returns only new matching posts since the last run).
+- Cookie-free: it reads public threads.com pages with no Threads login, OAuth token, or official API key — search and monitor find posts matching your terms, not a specific profile.
+- Common uses are brand monitoring, lead generation, and trend tracking — surface every post mentioning your brand, product, niche, or hashtag.
+- Optional add-ons: reply-tree extraction, author bio contacts (email or phone parsed from public bios), and linktree or beacons link resolution.
+- This is a builder and fixed-sample preview, not live in-browser results — Threads pages are not CORS-open, so you copy the generated config into the Apify actor to run it.
+- The backing actor is free to start, then pay-as-you-go via Apify platform credits using a pay-per-event model; your first 10 chargeable events are free once per Apify account (a lifetime allowance, not per run, and it does not apply to repeat monitor runs).
+
+## How to use it
+
+1. **Choose a mode** — Pick search for a keyword or phrase, hashtag for a topic tag, or monitor to track new matching posts for a saved search on a schedule. Search and hashtag are for one-off pulls; monitor is for recurring brand, lead, or trend tracking.
+2. **Enter your terms and limits** — Add keywords or phrases (search mode) or tags (hashtag mode), then set the per-query result cap and optional date range. You can include several terms in one run; results carry a matchedQuery field so you know which term surfaced each post.
+3. **Toggle optional enrichments** — Optionally enable reply-tree extraction with a depth limit, author bio contact resolution (email and phone), and linktree resolution. Each is opt-in and, on the actor, billed as a separate event, so turn on only what your use case needs.
+4. **Preview the output shape** — Review the fixed sample to see the record structure — matchedQuery, post id, username, text, timestamp, engagement counts, media URLs, and any reply or author fields — before you run anything at scale.
+5. **Run or schedule it on Apify** — Copy the generated config into the backing Apify actor and start it, or set mode to monitor and create a schedule. The actor runs cookie-free and returns the dataset as JSON, CSV, or Excel; it is free to start, then pay-as-you-go.
+
+## Example output
+
+Placeholder rows that show the field shape only; no real person's data is published here.
+
+| username | text | likeCount | replyCount | matchedQuery |
+| --- | --- | --- | --- | --- |
+| example-handle-1 | Example post text 1 | 100 | 10 | example keyword |
+| example-handle-2 | Example post text 2 | 100 | 10 | example keyword |
+| example-handle-3 | Example post text 3 | 100 | 10 | example keyword |
+| example-handle-4 | Example post text 4 | 100 | 10 | example keyword |
+| example-handle-5 | Example post text 5 | 100 | 10 | example keyword |
+
+## Ready-to-run actor input
+
+```json
+{
+  "mode": "search",
+  "sort": "top",
+  "maxItems": 50
+}
+```
+
+## Key facts
+
+- Meta said on its Q3 2025 earnings call that Threads had recently passed 150 million daily active users. (Source: [Meta Q3 2025 earnings call transcript](https://s21.q4cdn.com/399680738/files/doc_financials/2025/q3/META-Q3-2025-Earnings-Call-Transcript.pdf))
+- Meta's official Threads keyword search API needs an access token and allows 2,200 queries per user in a rolling 24 hours. The backing actor reads public Threads pages instead. (Source: [Meta for Developers: Threads keyword search](https://developers.facebook.com/docs/threads/keyword-search))
+- The backing Apify actor is free to start, then pay-as-you-go via Apify platform credits, with the first 10 chargeable events free once per Apify account (a lifetime allowance, not per run). (Source: [Threads Search Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu))
+
+## FAQ
+
+### How is this different from the Threads profile search page?
+
+The threads-profile-search page targets a specific account: you give it a username and it returns that user's profile and recent posts. This page is the opposite starting point — you give it a keyword or hashtag and it finds posts across Threads that match those terms, regardless of who posted them. It also adds monitor mode, which re-runs a saved search on a schedule and returns only new matching posts. Use profile search when you know the account; use this when you are tracking a topic, brand, or tag.
+
+### Does Threads have a public search, and is there an official API?
+
+Threads (Meta's X competitor at threads.com) supports searching public posts and topic tags on its public web. Meta also ships an official Threads API with a keyword_search endpoint, but that path requires OAuth login and is rate-limited (around 2,200 queries per user in a rolling 24 hours), and it is oriented around an authenticated app context. The backing actor instead reads the public Threads web cookie-free, so you do not need a token or login. Logged-in search on Threads itself may surface a fuller set, but public search returns real results.
+
+### What are the search, hashtag, and monitor modes?
+
+Search mode takes keywords or phrases and returns matching public posts. Hashtag mode takes topic tags (Threads' version of hashtags) and pulls that tag's feed. Monitor mode is for scheduled runs: it stores a watermark of what it has already seen and, on each new run, returns only posts that have appeared since the last run for your saved search. Monitor is what turns a one-off search into ongoing brand monitoring, lead-gen, or trend tracking.
+
+### Does this page return live Threads results in my browser?
+
+No. It is a query builder. You choose the mode, enter your keywords or hashtags, set limits, and preview a fixed example of the output shape so you know the dataset structure. A browser cannot fetch threads.com results directly because the page is not CORS-open to other sites. You copy the generated config into the backing Apify actor, which executes the scrape server-side and returns the dataset as JSON, CSV, or Excel.
+
+### What does each result record contain?
+
+Post records include the matched query, post id, username, full name, post text, timestamp, engagement counts (likes, replies, reposts, quotes), media type and media URLs, and the post URL. When reply trees are enabled, reply records add a depth and a parent post id. When contact extraction is enabled, author records add parsed emails, phone numbers, and bio links. A recordType field labels each row as a post, reply, or author.
+
+### Can it extract author contact details and resolve linktrees?
+
+Optionally, yes. Turn on contact resolution and the actor parses public bios for emails and phone numbers and collects bio links — useful for lead generation from people posting about your niche. Linktree resolution follows Linktree, Beacons, or Stan links from the bio to surface the destinations behind them. Both are opt-in because they add per-author processing and, on the actor, are priced as separate events. Only scrape and use public contact data in line with applicable terms and privacy law.
+
+### How much does the backing actor cost?
+
+The actor is free to start, then pay-as-you-go using Apify platform credits on a pay-per-event model, and your first 10 chargeable events are free once per Apify account (a lifetime allowance, not per run, and it does not apply to repeat monitor runs). Current per-event pricing: $0.01 per run start, $0.0035 per surfaced search result, $0.0015 per fetched reply, $0.01 per monitor delta (new post detected), and $0.02 per unique author for the optional bio-contact extraction. Once the free allowance is used, a 50-post search runs roughly $0.19. Check the Apify listing for current pricing.
+
+### How do I run this on a schedule for monitoring?
+
+Build a search or hashtag config here, then on Apify set the actor's mode to monitor and create a schedule (for example hourly or daily). On each run, monitor mode compares against its stored watermark and writes only new matching posts to the dataset, so you get an incrementally updated feed instead of re-fetching everything. Pair it with Apify integrations to push new matches to Slack, a webhook, or a sheet for live brand or trend alerts.
+
+### Is scraping Threads search results legal?
+
+In hiQ Labs v. LinkedIn (April 2022) the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. That is not a final ruling that scraping is legal. Meta's Terms of Use restrict automated collection, and GDPR or similar laws apply when you process personal data of EU residents, which is especially relevant if you extract author contacts. Scrape only public data, keep request rates reasonable, and review the relevant terms before commercial use. This is not legal advice.
+
+### What are the coverage limits of cookie-free public search?
+
+Public, cookie-free search reads what Threads serves to anonymous visitors, so it does not deep-paginate an unlimited archive — set realistic per-query caps rather than expecting an exhaustive backfill of every historical post for a term. Logged-in or official-API search may surface a fuller set. Private accounts are out of scope, and very deep nested reply chains can be partial. The actor is honest about these bounds; use monitor mode going forward to capture new posts reliably rather than trying to scrape the entire past.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [LinkedIn profile scraper](https://datatooly.xyz/linkedin-profile-lookup/)
+- [Threads profile scraper](https://datatooly.xyz/threads-profile-search/)
+- [Reddit search tool](https://datatooly.xyz/reddit-search-builder/)
+- [Telegram channel scraper](https://datatooly.xyz/telegram-channel-search/)
+- [Search Hacker News for the same keyword (live)](https://datatooly.xyz/hacker-news-search/)
+
+---
+
+Source: https://datatooly.xyz/youtube-shorts-search/
+
+# YouTube Shorts Scraper — find viral Shorts by channel or keyword
+
+> YouTube Shorts Scraper Pro is an Apify actor that scrapes Shorts by channel handle, keyword, hashtag or Short URL, auto-detecting each input line. It reads YouTube's own internal data API with no login, API key or daily quota and returns view, like and comment counts plus two computed metrics: viralScore (views divided by channel subscribers; above 1 means the Short beat the channel's audience) and engagementRate ((likes + comments) divided by views).
+
+- Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
+- Category: [Social & Community](https://datatooly.xyz/category/social-community/)
+- URL: https://datatooly.xyz/youtube-shorts-search/
+- Backing Apify actor: [youtube-shorts-scraper-pro](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+- Run this exact query on Apify: [Scrape YouTube Shorts by keyword search](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-by-keyword?fpr=v77kxu)
+- Another example on Apify: [Find viral YouTube Shorts by view count](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-find-viral?fpr=v77kxu)
+- Updated: 2026-12-22
+- Full guide: [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/)
+
+Enter channels, keywords, hashtags or Short URLs and preview the YouTube Shorts records the actor returns: views, likes, comments, viralScore and engagementRate.
+
+## Key takeaways
+
+- Accepts four input types on one list — channel handle (@MrBeast), keyword ("cooking tips"), hashtag (#asmr), or a direct Short URL — and auto-detects each line, so no mode switching is needed.
+- Reads YouTube's internal data API, the same one the website uses. In our sample rows, large comment counts are round numbers such as 20,000, so treat those as approximate.
+- Requires no API key, no OAuth, and no login, and is not subject to the official API's daily quota.
+- Adds two computed metrics calculated by the actor, not supplied by YouTube: viralScore (views ÷ channel subscribers) and engagementRate ((likes + comments) ÷ views).
+- An optional flag pulls comments (maxComments default 20). Video downloads are not possible at the moment: since December 2026 YouTube asks for a sign-in or bot check before it hands over the file.
+- Public data only, fetched through residential proxies; $2.50 per 1,000 Shorts with no start fee. Your first 10 Shorts or comments are free once per Apify account.
+
+## How to use it
+
+1. **Add your inputs** — Put one or more lines in the required startUrls list — any mix of channel handles (@MrBeast), keywords ("cooking tips"), hashtags (#asmr), or direct Short URLs. Each line is auto-detected.
+2. **Set scope and recency** — Choose maxResults per input (default 10), optionally set publishedAfter to a date (YYYY-MM-DD) or a relative window like "7 days", and pick sortOrder: newest, popular, or oldest.
+3. **Enable optional extras** — Turn on includeComments (with maxComments, default 20) to pull comments. Leave downloadVideos off: YouTube currently blocks video downloads.
+4. **Run the actor** — Start the run on Apify. It queries YouTube's internal data API through residential proxies — no API key, login, or quota is needed.
+5. **Collect the output** — Read the dataset: each Short returns videoId, url, title, description, hashtags, view, like and comment counts, durationSeconds, publishedAt, thumbnail, channel details, plus computed viralScore and engagementRate.
+
+## Example output
+
+Real output captured on December 22, 2026 from the youtube-shorts-scraper-pro actor. Your results will differ.
+
+| title | channelName | viewCount | viralScore | engagementRate |
+| --- | --- | --- | --- | --- |
+| Guess The Flag | MrBeast | 214823937 | 0.4038 | 0.01511 |
+| Beast Games: Season 3 | MrBeast | 3045374 | 0.0057 | 0.04475 |
+| Can You Cut It Perfectly in Half? | MrBeast | 56094473 |  | 0.01445 |
+| Angry Birds in Real Life | MrBeast | 25735296 | 0.0484 | 0.01793 |
+| Can Arnold Schwarzenegger Guess the Weight? | MrBeast | 98795322 | 0.1857 | 0.02171 |
+
+## Ready-to-run actor input
+
+```json
+{
+  "startUrls": [
+    "@MrBeast"
+  ],
+  "maxResults": 10,
+  "sortOrder": "newest"
+}
+```
+
+## Key facts
+
+- The YouTube Data API v3 has a default quota of 10,000 units per day for most endpoints. Searches (search.list) have their own limit. (Source: [YouTube Data API: quota costs](https://developers.google.com/youtube/v3/determine_quota_cost))
+- By default the YouTube Data API v3 allows 100 search.list calls per day. (Source: [YouTube Data API: quota costs](https://developers.google.com/youtube/v3/determine_quota_cost))
+- The YouTube Data API v3 requires an API key or OAuth 2.0 credentials to make requests. (Source: [YouTube Data API: getting started](https://developers.google.com/youtube/v3/getting-started))
+- YouTube Shorts can be up to 3 minutes long. (Source: [YouTube Help: three-minute Shorts](https://support.google.com/youtube/answer/15424877))
+- viralScore (views ÷ channel subscribers) and engagementRate ((likes + comments) ÷ views) are computed by the actor itself and are not fields returned by YouTube. (Source: [YouTube Shorts Scraper Pro on Apify](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu))
+
+## FAQ
+
+### How is this different from the official YouTube Data API v3?
+
+The official API needs an API key or OAuth, and by default allows 100 searches a day plus 10,000 quota units a day for other calls. This actor reads YouTube's internal data API instead, so it needs no key, has no daily quota, and returns only Shorts.
+
+### Do I need a YouTube or Google API key?
+
+No. The actor authenticates nothing on YouTube's side — no API key, no OAuth, and no login. You only need an Apify account to run it.
+
+### What inputs can I give it?
+
+A startUrls list is the only required field. Each line can be a channel handle like @MrBeast, a keyword like "cooking tips", a hashtag like #asmr, or a direct Short URL. The actor auto-detects the type of each line, so you can mix them freely.
+
+### Are the view and like counts exact or estimated?
+
+The actor returns the numbers from the same internal data source youtube.com uses. View and like counts come back as full integers. Large comment counts can be rounded: our sample rows include values such as 20,000 and 8,000, so treat those as approximate.
+
+### What are viralScore and engagementRate?
+
+They are the actor's own computed metrics, not values from YouTube. viralScore is views divided by the channel's subscriber count (above 1 means the Short outperformed the channel's audience; above 5 is a breakout), and engagementRate is (likes + comments) divided by views. They are provided as convenience analytics on top of the raw fields.
+
+### Can it download the actual Short video?
+
+Not at the moment. Since December 2026 YouTube asks for a sign-in or bot check before it hands over the video file, and the actor does not get around that. The downloadVideos option still exists so saved inputs keep working, but it returns no file and you are not charged for one.
+
+### How do I control how many results and how recent they are?
+
+Set maxResults per input (default 10), publishedAfter as either a date (YYYY-MM-DD) or a relative window like "7 days", and sortOrder as newest, popular, or oldest.
+
+### What does it cost to run?
+
+$2.50 per 1,000 Shorts and $0.40 per 1,000 comments, with no start fee. Your first 10 Shorts or comments are free once per Apify account, not per run. The actor collects public data only.
+
+## Related tools
+
+- [Browse all free data tools](https://datatooly.xyz/)
+- [LinkedIn profile scraper](https://datatooly.xyz/linkedin-profile-lookup/)
+- [Threads profile scraper](https://datatooly.xyz/threads-profile-search/)
+- [Threads keyword monitor](https://datatooly.xyz/threads-keyword-monitor/)
+- [Reddit search tool](https://datatooly.xyz/reddit-search-builder/)
+
+---
+
+Source: https://datatooly.xyz/guides/scrape-reddit-without-api/
+
+# How to Scrape Reddit Without the API (After the 2023 Price Changes)
+
+> A precise, honest guide to scraping Reddit without the API: what still works in 2026, the login-wall and 403/CORS traps, and old.reddit.com.
+
+- URL: https://datatooly.xyz/guides/scrape-reddit-without-api/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-05-31
+- Updated: 2026-12-22
+- Free tool: [Search Reddit by keyword or subreddit — and export it clean](https://datatooly.xyz/reddit-search-builder/)
+- Run this exact query on Apify: [Search all of Reddit for a keyword](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-sitewide-keyword-search?fpr=v77kxu)
+- Another example on Apify: [Scrape a subreddit's top posts of the week](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-scrape-subreddit-top-posts?fpr=v77kxu)
+- Tags: webscraping, python, api, datascience
+
+You can scrape Reddit without the API by parsing the server-rendered HTML at `old.reddit.com`, but since 2026 it redirects browser and custom bot user agents to a login page. The `.json` URLs on `www.reddit.com` return HTTP 403. At small volume, Reddit's official Data API (roughly 100 requests a minute with OAuth) is the simplest compliant route.
+
+This article walks through what genuinely works in 2026, what *looks* like it works but doesn't, and the constraints you'll hit no matter which path you choose. The code paths you can verify yourself in a terminal; the rate limits, the ~250 search cap and the Pushshift/terms details are drawn from Reddit's docs and widely-reported community experience (links where it matters), and real-world enforcement is more erratic than any documented figure.
+
+| Route | Result | Limit |
+|---|---|---|
+| `www.reddit.com/r/{sub}/.json` | HTTP 403 from servers, CORS-blocked in browsers | Not usable |
+| `old.reddit.com/r/{sub}/` | `302` to `/login/?reason=lor2` for browser and custom bot user agents | HTTP `429` when you go too fast |
+| Reddit search | Works where the page loads | About 250 results per query (observed) |
+| Official Data API | Works with a registered app | Roughly 100 requests a minute with OAuth; commercial use needs a separate agreement |
+
+Checked on 22 December 2026: `/r/programming/.json` returned HTTP 403, and `old.reddit.com/r/programming/` returned a `302` to `/login/?reason=lor2`, with both a browser and a custom user agent.
+
+## The thing everyone tries first (and why it fails)
+
+The classic "no API" trick is appending `.json` to any Reddit URL:
+
+```
+https://www.reddit.com/r/programming/.json
+https://www.reddit.com/r/programming/comments/<id>/.json
+```
+
+This is a real, undocumented JSON view of the page. The problem is *where* you call it from.
+
+- **From a browser (client-side JS):** it's **CORS-blocked**. Reddit doesn't send `Access-Control-Allow-Origin` for these endpoints, so `fetch()` from your web app throws before you ever see data. No amount of header tweaking fixes CORS from the browser — it's enforced by the browser, not by your code.
+- **From a server:** `www.reddit.com/.../.json` returns **HTTP 403**. When I re-tested on 29 September 2026 it did so for every user agent I tried, from a residential connection as well as from datacenter IPs. Reddit tightened this after the API changes specifically to stop the "just hit `.json` from a Lambda" pattern.
+
+So the `www.reddit.com` `.json` approach dies in the two places people most want to use it: the browser and servers. It is not a foundation you want a pipeline on.
+
+## What actually works: old.reddit.com server-rendered HTML
+
+The long-standing no-API path is the **old Reddit interface**, `old.reddit.com`. Unlike the modern React SPA (which hydrates data client-side and is painful to parse), old Reddit ships **fully server-rendered HTML, cookie-free**. You request a page, you get the listing already in the markup.
+
+Two important nuances I want to be honest about:
+
+1. **The gate is the user agent, not the IP.** In 2026 `old.reddit.com` answers ordinary browser user agents, and custom bot user agents like the one below, with a `302` redirect to `/login/?reason=lor2`, from residential and datacenter IPs alike. When I tested on 29 September 2026, only link-preview crawler user agents (the bots that build link previews for chat and social apps) still received the public page.
+2. **Past that gate, datacenter IPs are fine.** In my actor's runs, subreddit listings, search, user pages and comment threads all load from datacenter IPs. The limit you actually hit is Reddit's rate limiting (HTTP `429`), so pace your requests and back off.
+
+Here's the classic minimal example that pulls the front page of a subreddit from old Reddit and extracts post titles and links. It uses `requests` + `BeautifulSoup`, with a real, descriptive User-Agent (Reddit reliably rejects the default `python-requests` UA). **Heads-up:** when I ran it on 29 September 2026 it stopped at the login check, because that descriptive UA is now redirected to the login page. The parsing logic is still correct for the page old Reddit serves to clients it lets through. I haven't rewritten it to pose as another company's crawler, because that contradicts the honest-User-Agent advice at the end of this post; if you need data today, use Reddit's official Data API or a managed scraper.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+HEADERS = {
+    # A real, descriptive UA. Reddit blocks the default python-requests UA.
+    "User-Agent": "research-bot/1.0 (contact: you@example.com)"
+}
+
+def scrape_subreddit(subreddit: str):
+    url = f"https://old.reddit.com/r/{subreddit}/"
+    resp = requests.get(url, headers=HEADERS, timeout=20)
+    resp.raise_for_status()  # 403/429 will surface here
+    if "/login" in resp.url:
+        # Since 2026 old.reddit redirects most user agents to a login page.
+        raise RuntimeError(f"Redirected to Reddit's login wall: {resp.url}")
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    posts = []
+    for thing in soup.select("div.thing[data-fullname]"):
+        title_el = thing.select_one("a.title")
+        if not title_el:
+            continue
+        posts.append({
+            "id": thing.get("data-fullname"),
+            "title": title_el.get_text(strip=True),
+            "permalink": thing.get("data-permalink"),
+            "score": thing.get("data-score"),
+            "author": thing.get("data-author"),
+            "subreddit": thing.get("data-subreddit"),
+        })
+    return posts
+
+if __name__ == "__main__":
+    for p in scrape_subreddit("programming")[:5]:
+        print(p["score"], "-", p["title"])
+```
+
+The `div.thing` element carries most of what you need as `data-*` attributes — `data-fullname` (the post ID like `t3_abc123`), `data-score`, `data-author`, `data-permalink`. That's why old Reddit is so pleasant: the structure is stable and the data is right there in attributes instead of buried in a hydration blob.
+
+### Pagination
+
+Old Reddit paginates with a `?count=25&after=<fullname>` query string. The "next" button's `href` gives you the URL directly:
+
+```python
+next_btn = soup.select_one("span.next-button a")
+next_url = next_btn["href"] if next_btn else None
+```
+
+Follow that link to walk listings. Add a polite delay (1–2 seconds) between requests and reuse a `requests.Session` so connections are kept alive.
+
+## The hard limits you cannot engineer around
+
+Before you build anything ambitious, internalize these constraints. They're properties of Reddit, not of your scraper.
+
+**Search caps at ~250 results (observed).** In practice Reddit's search — whether via the API or the HTML interface — appears to return roughly the top ~250 matches for a query and then stops, with no deep pagination past that. It's widely-observed behavior rather than an officially documented number, but it's consistent enough to plan around. If your use case is "give me every post ever mentioning X," search alone will not deliver it.
+
+**Comment indexing is weak.** Reddit search indexes *post* titles and bodies far better than it indexes *comments*. A keyword that lives only in comment threads will frequently not surface in search at all. This trips up sentiment and brand-monitoring projects constantly.
+
+**Pushshift is gone for you (probably).** Pushshift used to be the answer for historical, full-text, deep Reddit search. Since 2023 it has been **restricted to verified subreddit moderators**. Unless you're a mod with approved access, treat Pushshift as unavailable.
+
+**The official Data API is metered and commercial-use-restricted.** For completeness: the official route allows roughly **100 requests/minute with OAuth** (about **10/minute unauthenticated**), and [Reddit's Data API terms](https://redditinc.com/policies/data-api-terms) **restrict commercial use** without a separate licensing/paid agreement. So even if you go "official," you're capped and legally boxed in for anything revenue-adjacent.
+
+Put together: there is no magic endpoint that gives you unlimited, deep, full-text Reddit history for free. Anyone who tells you otherwise is selling something or about to get blocked.
+
+## A sane workflow: build the query first, then export
+
+A mistake I see often is jumping straight to code, then discovering the query was wrong after burning a bunch of requests. Because search is capped at ~250 results and comment indexing is weak, **the precision of your query matters more than the speed of your scraper**.
+
+So the workflow I'd recommend:
+
+1. **Compose and preview the query before you fetch anything.** A free, no-signup helper for this is the [Reddit Search Builder](https://datatooly.xyz/reddit-search-builder/). It lets you assemble a precise Reddit query (subreddit filters, time windows, sort, exact-phrase syntax) and previews the result schema so you know exactly which fields you'll get back before committing to a run. Getting the query right up front is the single biggest lever given the 250-result ceiling.
+
+2. **Run small to validate** the HTML parser against real markup, and confirm you are getting listings rather than the login redirect (selectors drift; verify before scaling).
+
+3. **Scale the export with proper IP rotation.** This is where a DIY scraper gets painful — you need a way past the login wall that fits your terms-of-use position, rotating IPs, retry/backoff on `403`/`429`, and dedup across pages. Maintaining that yourself is a real project.
+
+If you'd rather not run and maintain the proxy + retry + parsing stack, the [Reddit Scraper](https://apify.com/constructive_calm/reddit-scraper-pro?fpr=v77kxu) actor on Apify is the do-this-at-scale option I built around exactly the constraints above (disclosure: it's my actor). It takes **one list of targets** (keywords, `r/subreddit`, `r/subreddit keyword`, `u/user` or any Reddit link, each auto-detected), fetches comment threads for post links, has an `onlyNew` switch for scheduled monitoring, and handles **datacenter-first with residential fallback** so the easy routes stay cheap and the hard routes still work, with retry/backoff on `403`/`429` to keep success rates high. Pricing is **$0.0025 per post, billed from the first item**; Apify's free monthly credit covers a small test run on a real query. It reads the same public `old.reddit.com` pages described here, just with the IP rotation, backoff, and schema normalization already wired up.
+
+## A quick decision guide
+
+- **Need a few subreddit or user listings, occasionally?** The parsing logic above is enough once you have page access. Since the 2026 login wall, the simplest compliant route at small volume is Reddit's official Data API.
+- **Need search results or comment trees at any volume?** Plan for Reddit's rate limits and accept the ~250-result search ceiling. Build your query carefully first.
+- **Need scale, reliability, or scheduled monitoring?** Either invest serious time in a rotating-proxy pipeline, or hand it to a managed actor and spend your time on the analysis instead of the plumbing.
+
+## One honest closing note
+
+Whatever path you pick, respect the source. Reddit's terms prohibit unauthorized commercial use of its data, the official API is rate-limited for a reason, and aggressive scraping gets IPs and projects banned. Scrape conservatively, identify your bot honestly in the `User-Agent`, cache what you fetch so you don't re-hammer the same pages, and don't republish content in ways that violate users' or Reddit's rights. "Without the API" is a technical choice — it isn't a license to ignore the terms behind it. Build accordingly, and your pipeline will outlast the next round of changes.
+
+## Related guides
+
+- [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/)
+- [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/)
+- [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/)
+- [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+
+---
+
+Source: https://datatooly.xyz/guides/scrape-telegram-channel-without-login/
+
+# How to Scrape a Telegram Channel Without Login (No API Key)
+
+> A verified, runnable guide to scraping public Telegram channels without login, an API key or a phone number, using the t.me/s/ preview and plain HTTP.
+
+- URL: https://datatooly.xyz/guides/scrape-telegram-channel-without-login/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-06-30
+- Updated: 2026-12-22
+- Free tool: [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/)
+- Run this exact query on Apify: [Pull a channel's Telegram post history](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-posts-history-archive?fpr=v77kxu)
+- Another example on Apify: [Snapshot public Telegram channels and their recent posts](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-channel-snapshot-news?fpr=v77kxu)
+- Tags: python, webscraping, api, osint
+
+To scrape a public Telegram channel without login, fetch `https://t.me/s/<channel>`. It is a server-rendered HTML preview with the latest posts (roughly 16–20), including text, timestamp and view count, and it needs no API key, bot token or phone number. Add `?before=<message_id>` for older posts. Private channels and all groups are out of reach.
+
+Let me show you exactly how it works, give you a runnable script, and be honest about where this approach hits a wall.
+
+| What you need | Where it is in the HTML |
+|---|---|
+| One post | `.tgme_widget_message` |
+| Message ID | its `data-post` attribute, for example `durov/123` |
+| Text | `.tgme_widget_message_text` |
+| Timestamp (ISO 8601) | `datetime` on `.tgme_widget_message_date time` |
+| Views | `.tgme_widget_message_views`, for example `12.4K` |
+| Older posts | `?before=<message_id>` on the URL |
+
+Checked on 22 December 2026: [`t.me/s/telegram`](https://t.me/s/telegram) returned 20 posts to a plain HTTP request, and `?before=300` returned posts 279 to 299.
+
+## The trick: t.me/s/&lt;channel&gt;
+
+Telegram publishes a public web preview for every public channel at:
+
+```
+https://t.me/s/<channelname>
+```
+
+The `/s/` is the important part — it serves the "preview" (the embeddable, indexable version). Hit `https://t.me/s/durov` in a browser with JavaScript turned off and you'll still see the posts. That's the tell: the HTML is **server-rendered**, so a basic HTTP client receives the fully-populated page. No headless browser required.
+
+Inside that HTML, each post lives in a predictable structure. The classes are the same ones the official [Telegram post widget](https://core.telegram.org/widgets/post) uses, and have been stable in practice:
+
+- `.tgme_widget_message` — the container for a single post. It carries a `data-post` attribute like `durov/123`, where `123` is the message ID.
+- `.tgme_widget_message_text` — the post body (with inline HTML for links, bold, etc.).
+- `.tgme_widget_message_date time` — a `<time>` element whose `datetime` attribute is an ISO-8601 timestamp.
+- `.tgme_widget_message_views` — the view count, rendered as a human string like `12.4K`.
+- `.tgme_widget_message_photo_wrap` / `.tgme_widget_message_video_wrap` — media wrappers; the image URL is tucked into a `background-image` CSS rule.
+
+That's everything you need to reconstruct a structured feed.
+
+## A runnable example
+
+Here's a self-contained Python script using `requests` and `beautifulsoup4`. It fetches one page of a public channel and extracts each post's ID, text, timestamp, and view count.
+
+```python
+import re
+import requests
+from bs4 import BeautifulSoup
+
+def scrape_channel(channel: str):
+    url = f"https://t.me/s/{channel}"
+    # A normal browser UA avoids the occasional stripped-down response.
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; my-scraper/1.0)"}
+    resp = requests.get(url, headers=headers, timeout=20)
+    resp.raise_for_status()
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+    posts = []
+
+    for msg in soup.select(".tgme_widget_message"):
+        data_post = msg.get("data-post", "")          # e.g. "durov/123"
+        msg_id = data_post.split("/")[-1] if data_post else None
+
+        text_el = msg.select_one(".tgme_widget_message_text")
+        text = text_el.get_text("\n", strip=True) if text_el else ""
+
+        time_el = msg.select_one(".tgme_widget_message_date time")
+        timestamp = time_el["datetime"] if time_el and time_el.has_attr("datetime") else None
+
+        views_el = msg.select_one(".tgme_widget_message_views")
+        views = views_el.get_text(strip=True) if views_el else None
+
+        posts.append({
+            "id": msg_id,
+            "text": text,
+            "datetime": timestamp,
+            "views": views,
+        })
+
+    return posts
+
+
+if __name__ == "__main__":
+    for p in scrape_channel("telegram"):
+        print(f"[{p['datetime']}] ({p['views']} views) #{p['id']}")
+        print(p["text"][:200])
+        print("-" * 40)
+```
+
+Install the two dependencies and run it:
+
+```bash
+pip install requests beautifulsoup4
+python scrape.py
+```
+
+You'll get the most recent posts on the channel's preview page printed as structured records. No keys, no login, nothing to authorize.
+
+## Paginating backwards with ?before=
+
+A single fetch of `t.me/s/<channel>` returns roughly the latest 16–20 posts. To go further back, use the `before=` query parameter with a message ID. Telegram then returns the page of posts *older* than that ID:
+
+```
+https://t.me/s/<channel>?before=<message_id>
+```
+
+So the loop is simple: grab a page, find the **smallest** `data-post` message ID on it, then request the next page with `?before=<that_id>`. Repeat until you hit your target count or stop getting new posts.
+
+```python
+def scrape_paginated(channel: str, max_posts: int = 200):
+    collected, before = [], None
+    while len(collected) < max_posts:
+        url = f"https://t.me/s/{channel}"
+        if before:
+            url += f"?before={before}"
+        # scrape_channel_from_url = the parse logic from the first example,
+        # factored out to accept a full URL instead of building it from the channel name
+        page = scrape_channel_from_url(url)
+        if not page:
+            break
+        collected.extend(page)
+        # oldest message id on this page becomes the next cursor
+        ids = [int(p["id"]) for p in page if p["id"] and p["id"].isdigit()]
+        if not ids:
+            break
+        new_before = min(ids)
+        if new_before == before:              # no progress -> reached the end
+            break
+        before = new_before
+    return collected[:max_posts]
+```
+
+Add a short `time.sleep()` between requests to be polite, and dedupe by message ID since page boundaries can overlap by one or two posts.
+
+## Where this approach stops working (be honest)
+
+This method is genuinely useful, but it has hard limits you should know up front:
+
+1. **Public channels only.** Private channels, and *all* groups, are invisible to `t.me/s/`. Groups in particular require Telethon/MTProto with [API credentials](https://core.telegram.org/api/obtaining_api_id) *and* membership — there is no login-free path.
+2. **Recent messages, not full archives.** Paginating with `before=` walks backwards, but Telegram does not serve unbounded deep history through the preview reliably. You can get a healthy window of recent posts; you cannot count on dumping a channel's entire multi-year backlog this way.
+3. **Rendered fields only.** You get what the preview shows — text, dates, view counts, media URLs, link previews. You do not get the raw API objects (reactions breakdowns, forward chains, edit history) that MTProto exposes.
+4. **Rate limiting.** It's an HTTP endpoint like any other. Hammer it from one IP and you'll get throttled. Space out requests and rotate if you're going wide.
+
+If your use case fits inside "recent posts from public channels," none of this matters and you're done. If you need full history at scale, you've outgrown the preview.
+
+## When you outgrow the snippet
+
+Two things that saved me time, in increasing order of scale:
+
+- To stop hand-checking class names and `before=` cursors, I built a small free **query builder** at [datatooly.xyz/telegram-channel-search](https://datatooly.xyz/telegram-channel-search/). You type a channel and pick the preview shape you want, and it generates the request configuration for you. It's a builder — it composes the query, it doesn't run a live scrape inside your browser.
+
+- When you need full history, many channels in parallel, media URLs, and managed proxies instead of babysitting a `requests` loop, that's where a hosted actor earns its keep. I run [**Telegram Intelligence Pro**](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu) on Apify for exactly that — it's free to start, then pay-as-you-go, so you can try it on one channel before committing to a bulk job.
+
+*Disclosure: I build the datatooly tool and the Apify actor linked above; the t.me/s/ technique and the code here work entirely on their own without either.*
+
+## TL;DR
+
+To **scrape a Telegram channel without login**: fetch `https://t.me/s/<channel>`, parse `.tgme_widget_message` blocks for `data-post` IDs, `.tgme_widget_message_text`, the `<time datetime>` attribute, and `.tgme_widget_message_views`, then page backwards with `?before=<oldest_id>`. No API key, no phone number, no MTProto — just HTTP and an HTML parser. Mind the limits (public channels, recent posts) and reach for a hosted tool only when you actually need scale.
+
+## Related guides
+
+- [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/)
+- [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/)
+- [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/)
+- [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+
+---
+
+Source: https://datatooly.xyz/guides/threads-keyword-search-without-app-review/
+
+# threads_keyword_search: App Review, 2,200 Limit, Workaround
+
+> What Meta's threads_keyword_search permission unlocks, why unapproved apps only search your own posts, the 2,200 queries/24h cap, and a Python monitor.
+
+- URL: https://datatooly.xyz/guides/threads-keyword-search-without-app-review/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-09-29
+- Updated: 2026-12-22
+- Free tool: [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/)
+- Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
+- Another example on Apify: [Search Threads within a date range](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-date-window-search?fpr=v77kxu)
+- Tags: python, webscraping, socialmedia, api
+
+Without app review, Meta's Threads `keyword_search` endpoint only searches posts owned by the authenticated user. Public posts become searchable only after Meta approves your app for the `threads_keyword_search` permission. To monitor public keywords before (or instead of) that approval, read the public search page at `threads.com/search?q=…` and dedupe posts by their `code` between runs.
+
+That is the whole trick. The rest of this guide covers what the official endpoint gives you once approved, how the public page ships its data, a monitoring script that only prints new posts, and where the public route stops.
+
+## Why your keyword search only returns your own posts
+
+The official endpoint is `GET /keyword_search` on the Threads Graph API. Per [Meta's documentation](https://developers.facebook.com/documentation/threads/keyword-search) (checked on 29 September 2026, and again on 22 December 2026):
+
+- It needs two permissions: `threads_basic` and `threads_keyword_search`.
+- Until your app is approved for `threads_keyword_search`, "the search will be performed only on posts owned by the authenticated user." That is why a fresh app returns your own posts and nothing else.
+- A user can send at most 2,200 queries in a rolling 24-hour window. Queries that return no results do not count.
+- Parameters: `q` (required), `search_type` (`TOP` or `RECENT`), `search_mode` (`KEYWORD` or `TAG`), `media_type`, `since` / `until`, `limit` (default 25, max 100), and `author_username`.
+
+If you can get through app review, use the API. It is the sanctioned route, and it gives you date bounds and 100 results per page, which the public page does not. The rest of this guide is for the case where you can't, or not yet: a prototype, a one-off research pull, or a team without a Meta business app.
+
+## The public route: server-rendered search pages
+
+Threads has three public URLs that matter for keyword monitoring:
+
+| URL | What it shows |
+|---|---|
+| `https://www.threads.com/search?q=<term>&serp_type=default` | Relevance-ranked results for a keyword |
+| `https://www.threads.com/search?q=<term>&serp_type=recent` | Newest-first results for the same keyword |
+| `https://www.threads.com/tag/<name>` | A topic tag's feed (Threads' version of a hashtag) |
+
+Meta serves these pages with the post data embedded as JSON inside `<script type="application/json">` blocks when the request identifies as a link-preview crawler (`facebookexternalhit/1.1`, the user agent Facebook itself uses when unfurling links). A normal browser user agent gets a thin app shell instead, because the browser is expected to fetch the data with JavaScript afterwards.
+
+The JSON is nested inside Meta's module envelope, and the exact path moves around between releases. So don't hard-code a path. Walk every block recursively and pick out anything that looks like a post: an object with a string `code`, a `caption`, a string `pk`, and either `taken_at` or `like_count`.
+
+Two properties of these pages shape everything below:
+
+1. **There is no cursor.** The page's `page_info` reports `has_next_page: false`. Each view renders a bounded sample, typically a few dozen posts, and you can't page deeper without logging in.
+2. **The two views differ.** `default` (relevance) and `recent` (newest) overlap but aren't identical, so fetching both and merging on `code` widens what you see per term.
+
+## Runnable Python: print only new posts per keyword
+
+This script fetches both views for each term, merges them, and compares the result with a local state file. It keeps each post's `code` plus a "high-water mark" timestamp, and prints only posts it hasn't returned before. Run it on a cron and you have a keyword monitor.
+
+```python
+import json, re, sys, time, pathlib, requests
+from urllib.parse import quote
+
+UA = "facebookexternalhit/1.1"   # Meta server-renders embedded JSON for link-preview crawlers
+SCRIPT_RE = re.compile(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', re.S)
+STATE = pathlib.Path("threads_seen.json")
+
+def walk(node, posts, depth=0):
+    """Collect post nodes: code + caption + pk + (taken_at or like_count)."""
+    if depth > 30 or node is None:
+        return
+    if isinstance(node, list):
+        for v in node:
+            walk(v, posts, depth + 1)
+    elif isinstance(node, dict):
+        if (isinstance(node.get("code"), str) and "caption" in node
+                and isinstance(node.get("pk"), str)
+                and ("taken_at" in node or "like_count" in node)):
+            old = posts.get(node["code"])
+            if old is None or len(json.dumps(node)) > len(json.dumps(old)):
+                posts[node["code"]] = node          # keep the richest copy
+        for v in node.values():
+            walk(v, posts, depth + 1)
+
+def fetch_view(term, view, attempts=3):
+    url = f"https://www.threads.com/search?q={quote(term)}&serp_type={view}"
+    for i in range(attempts):
+        try:
+            r = requests.get(url, timeout=25, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+            r.raise_for_status()
+            posts = {}
+            for block in SCRIPT_RE.findall(r.text):
+                try:
+                    walk(json.loads(block), posts)
+                except ValueError:
+                    continue
+            if posts:
+                return list(posts.values())
+            # 200 with zero posts: a login gate, a data-less shell, or a real "no results".
+        except requests.RequestException:
+            pass
+        time.sleep(2 * (i + 1))
+    return []
+
+def to_row(p, term):
+    user, info = p.get("user") or {}, p.get("text_post_app_info") or {}
+    return {
+        "matchedQuery": term,
+        "code": p["code"],
+        "url": f"https://www.threads.com/@{user.get('username')}/post/{p['code']}",
+        "username": user.get("username"),
+        "text": (p.get("caption") or {}).get("text"),
+        "takenAt": p.get("taken_at"),                  # unix seconds
+        "likes": p.get("like_count"),
+        "replies": info.get("direct_reply_count"),
+        "reposts": info.get("repost_count"),
+        "quotes": info.get("quote_count"),
+    }
+
+def monitor(terms):
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    new_rows = []
+    for term in terms:
+        prior = state.get(term, {})
+        seen, high_water = set(prior.get("codes", [])), prior.get("lastTakenAt", 0)
+        union = {}
+        for view in ("recent", "default"):              # recency view first, then relevance
+            for p in fetch_view(term, view):
+                union.setdefault(p["code"], p)
+        fresh = [p for p in union.values()
+                 if p["code"] not in seen
+                 and (p.get("taken_at") is None or p["taken_at"] > high_water)]
+        new_rows += [to_row(p, term) for p in fresh]
+        stamps = [p.get("taken_at") or 0 for p in union.values()] + [high_water]
+        codes = list(dict.fromkeys([*union, *prior.get("codes", [])]))[:2000]   # newest first, capped
+        state[term] = {"codes": codes, "lastTakenAt": max(stamps)}
+        print(f"{term!r}: {len(union)} gathered, {len(fresh)} new", file=sys.stderr)
+    STATE.write_text(json.dumps(state))
+    return new_rows
+
+if __name__ == "__main__":
+    for row in monitor(sys.argv[1:] or ["web scraping"]):
+        print(json.dumps(row, ensure_ascii=False))
+```
+
+```bash
+pip install requests
+python threads_monitor.py "web scraping" "n8n"
+```
+
+The first run for a term prints everything currently visible. That's your baseline. After that, a post has to clear two gates to print: its `code` has never been seen, and it's newer than the last timestamp recorded for that term. The code check stops repeats. The timestamp check stops a post from coming back after its code ages out of the capped list.
+
+## Field reference
+
+These are the raw keys on each post node the walker collects, and what the script maps them to:
+
+| Raw key | Script field | Notes |
+|---|---|---|
+| `code` | `code` | Short post ID, used in the URL. The dedupe key. |
+| `pk` | — | Numeric post ID as a string |
+| `user.username` | `username` | Author handle |
+| `caption.text` | `text` | Post body. `caption` can be present with empty text. |
+| `taken_at` | `takenAt` | Unix seconds |
+| `like_count` | `likes` | |
+| `text_post_app_info.direct_reply_count` | `replies` | |
+| `text_post_app_info.repost_count` | `reposts` | |
+| `text_post_app_info.quote_count` | `quotes` | |
+| `image_versions2`, `carousel_media`, `video_versions` | — | Media candidates. Pick the largest `width × height`. |
+
+The post URL is built as `https://www.threads.com/@<username>/post/<code>`. Use `threads.com`: `threads.net` URLs redirect, and a redirect is one more hop to go wrong.
+
+## Pitfalls
+
+- **A 200 with zero posts is ambiguous.** Meta sometimes answers a crawler request with a full-size page that has the data blocks stripped, or with a "Threads · Log in" gate. This varies by IP and by moment. It's why the script retries and logs "0 gathered" instead of treating the term as dead. From the connection I wrote this on, every request came back as the data-less shell, so the script above ran cleanly but returned nothing. That was the IP, not the method: the same approach run on Apify's cloud through its proxies on the same day returned 10 posts for "web scraping". Output from a clean IP is what the field table documents. If you're on a hot IP, try from another egress before concluding a term has no posts.
+- **Coverage is a sample, not an archive.** With no cursor, one term yields a few dozen posts at most, even when thousands exist. Widen coverage by monitoring related terms and by running more often, not by trying to page backwards.
+- **Busy terms rotate.** For a high-volume keyword, consecutive fetches can surface different slices. Early runs will look "new-heavy" until the seen-set fills.
+- **Tags are separate.** Topic tags live at `/tag/<name>`. Searching `q=%23name` gives an overlapping but different sample, so fetch both if a tag matters.
+- **Date filters only narrow.** Filtering on `taken_at` trims what the page showed you. It can't reach older posts the page never exposed.
+- **Terms and privacy.** Meta's terms restrict automated collection, and post authors are people. Collect public posts only, keep request rates modest, and have a lawful basis before you store or contact anyone.
+
+## Do it without code
+
+The free [Threads keyword monitor query builder](https://datatooly.xyz/threads-keyword-monitor/) lets you pick a mode (search, hashtag, or monitor), enter your terms, and set sort and limits. It generates a ready-to-run input and shows a fixed example of the output shape. It's a query builder: Threads isn't open to cross-site browser requests, so it doesn't fetch live posts in your browser.
+
+## At scale
+
+[Threads Search & Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu) runs the same public-page approach with the parts that are tedious to maintain yourself. It fetches through Apify datacenter proxies and automatically retries gated pages through residential. It merges the relevance and recency views (and the tag view for hashtags). Its monitor mode keeps the seen-codes and high-water state in a named key-value store in your own Apify account, so a scheduled run returns only new posts. Reply trees and author bio contacts are both opt-in. It's free to start, then pay-as-you-go, charged per post returned. In monitor mode, only new posts are charged.
+
+*Disclosure: I built the query builder and the actor. The script above works on its own.*
+
+## FAQ
+
+### Does the Threads API support keyword search?
+
+Yes. `GET /keyword_search` accepts `q`, `search_type` (`TOP` or `RECENT`), `search_mode` (`KEYWORD` or `TAG`), `since`/`until` and `limit` up to 100. It needs the `threads_keyword_search` permission, and a user can make at most 2,200 queries per rolling 24 hours.
+
+### Why does keyword_search only return my own posts?
+
+Your app hasn't been approved for `threads_keyword_search` yet. Until it is, Meta scopes the search to posts owned by the authenticated user. Public posts become searchable after approval through App Review.
+
+### Can I search Threads without logging in?
+
+For public posts, yes. `threads.com/search?q=<term>` and `threads.com/tag/<name>` render public results for anonymous visitors. Private accounts and anything behind the login wall stay out of reach, and there's no cursor for deeper pages.
+
+### How many posts can I get per keyword without the API?
+
+A bounded sample per view, typically a few dozen posts. Merging the `default` and `recent` views widens it somewhat. For broader coverage, monitor several related terms on a schedule instead of trying to backfill one term's history.
+
+### How do I get only new Threads posts for a keyword?
+
+Store each post's `code` plus the newest `taken_at` you've seen for that term. On every run, emit only posts whose code is new and whose timestamp is newer than the stored mark, then update both. The script above does exactly this in a local JSON file.
+
+### Is it threads.net or threads.com?
+
+`threads.com`. Old `threads.net` links still redirect, but build URLs on `threads.com` directly.
+
+## Quick answers
+
+### What does the threads_keyword_search permission allow?
+
+It lets an app call `GET /keyword_search` on the Threads API, together with `threads_basic`. Until Meta approves the app for `threads_keyword_search`, searches only cover posts owned by the authenticated user; after approval they cover public posts. A user can send at most 2,200 queries in a rolling 24-hour period, and queries that return no results don't count. `limit` goes up to 100. Source: Meta's Threads keyword search documentation, checked 2026-10-14.
+
+## Related guides
+
+- [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/)
+- [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/)
+- [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/)
+- [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+
+---
+
+Source: https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/
+
+# How to Build a Threads Scraper for Meta Profiles and Posts
+
+> A practical, honest guide to building a Threads scraper for Meta's threads.com — what loads cookie-free, what doesn't, and a runnable example.
+
+- URL: https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-06-13
+- Updated: 2026-12-22
+- Free tool: [Scrape Threads profiles, posts & hashtags](https://datatooly.xyz/threads-profile-search/)
+- Run this exact query on Apify: [Scrape Threads profile data, bio and follower counts](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-profile-data?fpr=v77kxu)
+- Another example on Apify: [Scrape recent Threads posts from a list of users](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-user-posts?fpr=v77kxu)
+- Tags: api, webscraping, socialmedia, datascience
+
+To build a Threads scraper, request public profile pages at `https://www.threads.com/@username` as a link-preview crawler and parse the JSON embedded in the server-rendered HTML. Profiles and recent posts load without login; search, hashtags and reply trees return only a sample. Meta's official Threads API covers publishing and limited reading, and needs a registered app.
+
+This guide is the honest version. I'll show you what loads without authentication, what doesn't, where Meta's official API helps versus where it doesn't, and a runnable code example you can adapt today.
+
+| Data | Logged out | How complete |
+|---|---|---|
+| Profile | Yes | Name, handle, bio, follower count, links |
+| A user's posts | Yes | Recent posts |
+| Reply trees | Partly | Roughly 15–30 public posts that quote or reference the post |
+| Keyword search and hashtags | Partly | A top sample, not an archive |
+
+Checked on 22 December 2026: `threads.net/@zuck` redirected (301) to `threads.com`, and a request with a normal browser user agent got a page with no JSON-LD in it. Meta documents its link-preview user agent, `facebookexternalhit/1.1`, on its [web crawlers page](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers).
+
+## Fact #1: It's threads.com now, not threads.net
+
+A surprising number of tutorials still hardcode `threads.net`. That's stale. On **April 24, 2025**, Meta officially migrated the canonical domain from `threads.net` to **`threads.com`**. Meta didn't own the `.com` at launch — it belonged to a messaging startup — and acquired it in September 2024 before flipping the canonical domain the following spring. Old `threads.net` URLs now redirect, but if you're writing a **Threads scraper**, target `threads.com` directly so you skip a redirect hop and avoid brittle string matching.
+
+```python
+# Do this
+PROFILE_URL = "https://www.threads.com/@zuck"
+
+# Not this (redirects, and you may parse a redirect interstitial)
+# PROFILE_URL = "https://www.threads.net/@zuck"
+```
+
+## Fact #2: There is no open public API for general scraping
+
+This is the part people get wrong in both directions, so let's be precise.
+
+Meta *does* publish an official [Threads API](https://developers.facebook.com/documentation/threads/overview), opened to developers in 2024. It is genuinely useful for some things: publishing posts on behalf of an authenticated user, tokenless **oEmbed** for embedding public posts, and a limited ability to search public posts by author or media type. But it is **not an open data firehose**. To use it meaningfully you register a Meta Developer App and go through App Review, and the read surface is narrow and account-scoped — it's built for "let my app post and embed," not "let me pull arbitrary public profiles and their post history at scale."
+
+So when someone says "just use the API," the honest answer is: the official API solves *publishing* well and *bulk public reading* poorly. For competitive research, audience analysis, or trend tracking across accounts you don't own, you're going to read the public web surface instead. Which brings us to the good news.
+
+## Fact #3: Public profiles and posts render cookie-free
+
+Threads is, relative to Instagram or LinkedIn, friendly to logged-out reading. **Public posts render in the initial server-side HTML** for unauthenticated visitors. You don't need cookies, a logged-in session, or GraphQL `doc_id` juggling to read a public profile's recent posts — the data is in the page Meta serves to crawlers.
+
+The cleanest way to trigger that crawler-friendly server-rendered HTML is to identify as Meta's own link-preview crawler, `facebookexternalhit`. This is the bot Meta runs to build link previews when a URL is shared, and it reliably receives the SSR variant of the page. Combined with structured data embedded in the HTML, you get profile and post fields without browser automation.
+
+Here's a minimal, correct example in Python. It fetches a public profile page with the crawler user-agent and pulls structured data out of the HTML. No login, no headless browser.
+
+```python
+import json
+import re
+import urllib.request
+
+UA = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"
+
+def fetch_public_profile(username: str) -> str:
+    url = f"https://www.threads.com/@{username}"
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+def extract_jsonld(html: str):
+    """Pull <script type='application/ld+json'> blocks (structured data)."""
+    blocks = re.findall(
+        r'<script type="application/ld\+json"[^>]*>(.*?)</script>',
+        html,
+        flags=re.DOTALL,
+    )
+    out = []
+    for b in blocks:
+        try:
+            out.append(json.loads(b.strip()))
+        except json.JSONDecodeError:
+            continue
+    return out
+
+if __name__ == "__main__":
+    html = fetch_public_profile("zuck")
+    for obj in extract_jsonld(html):
+        # ProfilePage / Person objects carry name, handle, description, etc.
+        print(json.dumps(obj, indent=2)[:800])
+```
+
+A few notes so this holds up in production:
+
+- **Parse the JSON, don't regex the fields.** The HTML markup churns constantly; the embedded structured-data and inline JSON blobs are far more stable. Find the script blocks, `json.loads` them, then walk the objects.
+- **Expect more than one JSON shape.** Threads has shipped at least two structured-data layouts over time (a bare `Person` object and a `ProfilePage` wrapping `mainEntity`). Handle both, or your parser silently returns nulls after Meta ships a tweak.
+- **Validate the host.** If you accept arbitrary input URLs, make sure the host is *exactly* `threads.com` (or `www.threads.com`). A naive suffix check like "ends with threads.com" will happily accept `notthreads.com` and open you to SSRF. Match the host, not a substring.
+
+## Fact #4: Search and reply-trees are the hard part
+
+Here's where logged-out reading hits its ceiling, and where honest expectation-setting matters.
+
+**Profiles and a profile's recent posts: easy.** Public, in the SSR HTML, cookie-free.
+
+**Full reply trees: limited.** Without an authenticated session, a post's discussion tree returns only the publicly-indexed posts that reference or quote it — roughly 15–30 — not the complete comment list. The deep thread requires a login Threads doesn't hand to anonymous crawlers.
+
+**Keyword search and hashtags: partial.** You can pull top results for a tag or query from the public surface, but the volume and depth are capped by what Threads chooses to expose to logged-out users. Treat search/hashtag as "top sample," not "exhaustive archive," and design your downstream analytics around a sample, not a census.
+
+This isn't a flaw in your code — it's the platform boundary. A good **Threads scraper** is explicit about which mode returns complete data (profile, posts-by-user) and which returns a public subset (search, hashtag, reply-tree). On the legal side, logged-out scraping of public data has generally been treated more favorably by US case law than authenticated scraping (e.g., *hiQ v. LinkedIn*, *Meta v. Bright Data*) — but that's a posture, not legal advice. Read Meta's terms and your own jurisdiction.
+
+## Putting it together: modes you actually want
+
+A complete Threads scraper usually exposes these modes:
+
+1. **Profile** — handle, bio, follower count, bio links, verification.
+2. **Posts by user** — recent posts for one or more usernames.
+3. **Post detail** — a source post plus its public quote-reposts/references.
+4. **Search** — top results for a keyword (sampled).
+5. **Hashtag** — top posts for a tag (sampled).
+6. **Monitor** — emit only posts new since your last run, for ongoing tracking.
+
+The first three return complete-ish public data; the last three are sample-or-delta by nature. Knowing that distinction up front saves you from promising stakeholders an "everything" dataset the platform won't give you.
+
+## A faster path than hand-rolling it
+
+The code above works, but going from "fetches one profile" to "handles both JSON shapes, retries transient failures, rotates IPs when Meta rate-limits, paginates posts, and dedupes a monitor run" is real engineering. If you'd rather skip the maintenance treadmill, I built two things to help.
+
+First, a free **[Threads query builder](https://datatooly.xyz/threads-profile-search/)**. Important honest caveat: it is a *query builder*, **not** a live in-browser scraper. Threads isn't CORS-open, so nothing fetches live results in your tab. You pick a mode, type usernames or a query, set limits, and it previews the exact **output shape** so you know the field structure before you run anything. It's the fastest way to design your schema.
+
+Second, the backing **[Threads Scraper actor on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu)** runs the configured job for real. It uses the cookie-free SSR approach described here (no login, no cookie management), supports all six modes above including monitor-deltas and bio-contact extraction, and is **free to start, then pay-as-you-go** — your first 10 chargeable events are free once per Apify account (not per run), so you can validate output on real data before spending anything.
+
+*Disclosure: I built the query-builder tool and the Apify actor referenced above.*
+
+Whether you hand-roll it with the snippet here or run the actor, the takeaways are the same: target `threads.com`, expect no open public API, lean on cookie-free SSR for profiles and posts, and treat search/hashtag/reply-trees as public samples rather than complete archives. Build for those boundaries and your scraper stays correct as Threads keeps shipping changes.
+
+## Related guides
+
+- [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/)
+- [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/)
+- [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/)
+- [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
+
+---
+
+Source: https://datatooly.xyz/guides/scrape-youtube-shorts-data/
+
+# Scrape YouTube Shorts Data: Exact Views, Likes & Comments
+
+> Scrape YouTube Shorts data with exact view, like and comment counts: where the official Data API falls short, how the internal API works, and runnable code.
+
+- URL: https://datatooly.xyz/guides/scrape-youtube-shorts-data/
+- Author: Omar Eldeeb (https://datatooly.xyz/about/)
+- Published: 2026-07-06
+- Updated: 2026-12-22
+- Free tool: [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/)
+- Run this exact query on Apify: [Get data for a single YouTube Short URL](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-single-url?fpr=v77kxu)
+- Another example on Apify: [Scrape a YouTube channel's newest Shorts](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-channel-newest?fpr=v77kxu)
+- Tags: webscraping, youtube, api, datascience
+
+To scrape YouTube Shorts data with exact view, like and comment counts, read the JSON that the YouTube website's own internal API returns for Shorts, channel and search pages. The official YouTube Data API v3 suits small jobs, but it has no Shorts filter and allows 100 `search.list` calls a day by default.
+
+This post walks through the real options: what the official API does and does not give you, how the "internal API" scraping approach actually works, and a runnable example you can drop into a script today.
+
+| | YouTube Data API v3 | Internal JSON API |
+|---|---|---|
+| Access | Google Cloud project and API key | No key |
+| Default quota | 100 `search.list` calls a day, plus 10,000 units for other methods | No published quota; needs proxies at volume |
+| Shorts filter | None; a Short is an ordinary video resource | Shorts feeds are separate |
+| Stability | Documented and supported | Undocumented; keys change without notice |
+
+Checked on 22 December 2026: Google's [quota page](https://developers.google.com/youtube/v3/determine_quota_cost) gives `search.list` its own limit, separate from the 10,000 units shared by other methods.
+
+## Why scraping YouTube Shorts data is harder than it should be
+
+The obvious first stop is the **YouTube Data API v3**. It is a legitimate, well-documented REST API, and for many jobs it is the right tool. But three things make it awkward specifically for Shorts work:
+
+1. **Quota.** By default a project gets **100 `search.list` calls per day**, in a quota bucket of their own, and each extra page of results is another call. Most other methods share **10,000 units per day**. A plain `videos.list` read costs 1 unit, but you can only call it once you already have the video IDs, and getting those IDs by keyword or hashtag is the search step with the 100-call limit. ([Google's quota calculator](https://developers.google.com/youtube/v3/determine_quota_cost) lists the per-method costs.)
+
+2. **No clean Shorts filter.** The Data API has no `type=short` parameter. A Short is returned as an ordinary video resource. You can heuristically guess (short duration, vertical aspect ratio, `#shorts` in the description) but there is no first-class "give me this channel's Shorts" endpoint.
+
+3. **API key / OAuth setup.** You need a Google Cloud project, an enabled API, and a key — and for some data, OAuth. That is fine for a product, but heavy for a one-off dataset.
+
+To be clear: the official API is **not** unusable. If you need a handful of videos per day and you already manage an API key, it is a fine, fully-supported choice. The friction is real but bounded — it is the quota and the missing Shorts isolation that push people toward scraping when they need volume or richer data.
+
+## The internal-API approach (how scraping actually works)
+
+Here is the part most tutorials get wrong. You do **not** scrape YouTube Shorts by parsing HTML with regex, and there is **no secret public REST endpoint** you can `curl`. What actually powers `youtube.com` in your browser is an internal JSON API (the same backend the web player talks to as you scroll). When you load a Shorts feed, a channel page, or a search results page, the site sends structured JSON payloads containing every field the UI renders — titles, exact view counts, like counts, publish timestamps, channel subscriber counts, and more.
+
+The scraping approach, conceptually, is:
+
+- Issue the same requests the browser issues, with the right context/client parameters, so YouTube returns those JSON payloads instead of a rendered page.
+- Walk the (deeply nested, frequently-renamed) JSON to pull out the fields you care about.
+- Rotate residential proxies so you are not making thousands of requests from one datacenter IP.
+
+The payoff over the official API: because you are reading the **same data the site itself renders**, you get **exact** counts (e.g. `viewCount: 4823117`) rather than the rounded values (`4.8M`) you often see, no API key, no OAuth, and no daily API quota.
+
+The cost is engineering time. YouTube renames those JSON keys and changes the request envelope regularly, so a scraper you write today will quietly break in a few months. That is the maintenance treadmill you are signing up for if you build it yourself — and the reason a maintained tool is often worth it for this specific target.
+
+## Doing it without building the parser yourself
+
+Rather than reverse-engineer the payload walking, you can call a maintained actor that already does it. Here is a complete, runnable Node.js example using the Apify client to scrape Shorts by channel handle, keyword, hashtag, or a direct Short URL — each input line is auto-detected, so you do not configure any "mode":
+
+```js
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+const run = await client.actor('constructive_calm/youtube-shorts-scraper-pro').call({
+  // Each line is auto-detected: @handle, keyword, #hashtag, or a Short URL
+  startUrls: [
+    '@MrBeast',
+    'cooking tips',
+    '#asmr',
+    'https://www.youtube.com/shorts/abcdEFGhijk',
+  ],
+  maxResults: 25,            // per input line
+  publishedAfter: '30 days', // date "2026-01-01" or relative "7 days"
+  sortOrder: 'popular',      // newest | popular | oldest
+  includeComments: true,
+  maxComments: 20,
+});
+
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+
+for (const s of items) {
+  console.log(
+    `${s.viewCount.toLocaleString()} views | ` +
+    `viralScore ${s.viralScore} | ${s.title}`
+  );
+}
+```
+
+`startUrls` is the only required input. Everything else has sensible defaults (`maxResults` is 10, `maxComments` is 20).
+
+### What you get back per Short
+
+Each dataset item is a flat object, which makes it trivial to dump to CSV or load into pandas:
+
+```json
+{
+  "videoId": "abcdEFGhijk",
+  "url": "https://www.youtube.com/shorts/abcdEFGhijk",
+  "title": "60-second garlic butter trick",
+  "description": "…",
+  "hashtags": ["cooking", "shorts"],
+  "viewCount": 4823117,
+  "likeCount": 312044,
+  "commentCount": 1876,
+  "durationSeconds": 58,
+  "publishedAt": "2026-06-14T09:32:00Z",
+  "thumbnail": "https://i.ytimg.com/…",
+  "channelName": "Example Kitchen",
+  "channelId": "UC…",
+  "channelSubscribers": 2450000,
+  "channelVerified": true,
+  "viralScore": 1.969,
+  "engagementRate": 0.06509
+}
+```
+
+The first block of fields comes straight from YouTube's own data. The last two — `viralScore` (views ÷ channel subscribers, so anything above 1 beat the channel's own audience) and `engagementRate` ((likes + comments) ÷ views) — are **computed by the actor**, not values YouTube publishes. They are handy for ranking a batch of Shorts by breakout potential without writing your own formula, but treat them as a derived heuristic, not an official metric.
+
+## A quick note on choosing your approach
+
+- **A few Shorts, occasionally, and you already have an API key?** Use the official Data API. It is free within quota and fully supported.
+- **You need Shorts isolated by channel/keyword/hashtag, exact counts, and volume?** Either write an internal-API scraper (and accept the maintenance) or use a maintained one.
+
+If you want to see the exact input/output shape before running anything, there is a free **[query-builder tool](https://datatooly.xyz/youtube-shorts-search/)** where you paste your inputs and preview the resulting output schema in the browser. It does not fetch live results client-side — YouTube is not CORS-open, so no browser page can — it just helps you construct and understand the request.
+
+To run it for real against live data, the backing actor is **[youtube-shorts-scraper-pro](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu)** on Apify. It is free to start, then pay-as-you-go, and it handles the residential-proxy rotation and the JSON-walking so you do not inherit the breakage treadmill.
+
+However you go about it, keep it to **public data only** — public Shorts, public channel stats, public comments — and you have a clean, repeatable way to pull YouTube Shorts data with exact numbers instead of rounded guesses.
+
+*Disclosure: I build and maintain the youtube-shorts-scraper-pro actor referenced above.*
+
+## Related guides
+
+- [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/)
+- [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/)
+- [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/)
+- [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/)
+- [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)

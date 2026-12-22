@@ -5,15 +5,24 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-api-python-guide/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Another example on Apify: [Get a company's revenue, net income and EPS history (XBRL)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-xbrl-revenue-eps-history?fpr=v77kxu)
 - Tags: api, python, finance, datascience
 
-The **SEC EDGAR API** is one of the best-kept secrets in financial data engineering: every mandatory disclosure filed by every U.S. public company, available as clean JSON, for free, with no API key. If you've ever paid for a "fundamentals" data vendor or scraped a brokerage page for a balance sheet, you've been working harder than you need to. The raw, authoritative source — quarterly revenue, insider trades, institutional holdings, 8-K event filings — is sitting on `data.sec.gov` waiting for an HTTP GET.
+The SEC EDGAR API is free and needs no API key, but every request must send a `User-Agent` that names you and gives a contact email; without one it returns HTTP 403. The limit is 10 requests per second. Company data is JSON on `https://data.sec.gov`, keyed by a CIK zero-padded to 10 digits.
 
-The catch is small but absolute, and it trips up almost everyone on their first request. Let's walk through how the API actually works, write a correct, runnable Python example, and cover the one rule that will get your IP blocked if you ignore it.
+| Data | Endpoint |
+|---|---|
+| Ticker to CIK map | `https://www.sec.gov/files/company_tickers.json` |
+| A company's filings | `https://data.sec.gov/submissions/CIK##########.json` |
+| One XBRL concept | `https://data.sec.gov/api/xbrl/companyconcept/CIK##########/us-gaap/{concept}.json` |
+| All XBRL facts for a company | `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` |
+| One concept across all companies | `https://data.sec.gov/api/xbrl/frames/us-gaap/{concept}/{unit}/{period}.json` |
+| Full-text search, filings since 2001 | `https://efts.sec.gov/LATEST/search-index?q=...` |
+
+Checked on 22 December 2026: all six endpoints returned HTTP 200 with a declared `User-Agent`. The four I repeated with a bare `curl/8.0` one returned 403, and a CIK without zero-padding returned 404.
 
 ## What "the SEC EDGAR API" actually is
 
@@ -42,7 +51,7 @@ The SEC enforces a **fair-access policy**. Every request must include a `User-Ag
 
 I confirmed this the hard way while researching this article: an automated fetch of an SEC documentation page with no declared User-Agent came straight back as `403 Forbidden`. That's not an edge case — it's the designed behavior.
 
-This rule has a subtle, important consequence: **a normal web browser cannot consume these endpoints directly.** Browser JavaScript is forbidden by the Fetch spec from setting the `User-Agent` header — it's a "forbidden header name." So a pure in-browser tool physically cannot make a compliant request to `data.sec.gov`. Any browser-based EDGAR helper is therefore a *query builder* or *preview* — it constructs the right URL for you to run server-side — not a live in-browser fetcher. Keep that distinction in mind; it matters when you choose tooling later.
+This rule has a subtle, important consequence: **a web page is the wrong place to call these endpoints from.** `User-Agent` is no longer a forbidden header for browser JavaScript, but [Chrome still silently drops it from Fetch requests](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header), so a page can't reliably send the contact details the SEC asks for. Run SEC requests server-side. That is why the query builder linked below constructs the request for you instead of fetching live data in your browser. Keep that distinction in mind; it matters when you choose tooling later.
 
 The other half of fair access is a **rate limit of 10 requests per second** per IP. Exceed it and you'll see `429` responses and, again, a temporary block. A simple `time.sleep(0.1)` between calls, or capping yourself a little lower at ~8/s, keeps you safely compliant.
 
@@ -114,11 +123,11 @@ The endpoints are free and well-documented, but turning them into a usable datas
 - **XBRL tag archaeology** — companies use different, sometimes deprecated, tags for the same concept across years.
 - **Form-specific parsing** — Form 4 (insider trades), Form 13F (institutional holdings), and 8-K item codes each have their own nested structures and quirks.
 - **Pagination, rate-limit backoff, and ticker resolution** plumbing you rewrite on every project.
-- **The browser problem** — you can't prototype a live query from a web UI because of the User-Agent restriction.
+- **The browser problem** — you can't reliably prototype a live query from a web page, because Chrome drops a custom `User-Agent`.
 
-If you want to *design* a query before you write the plumbing, a free **[SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/)** lets you assemble the right endpoint and parameters and preview the request shape. Because of the User-Agent rule above, it builds and previews the query — it does not execute a live fetch in your browser; you run the generated request server-side.
+If you want to *design* a query before you write the plumbing, a free **[SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/)** lets you assemble the right endpoint and parameters and preview the request shape. Because of the User-Agent problem above, it builds and previews the query — it does not execute a live fetch in your browser; you run the generated request server-side.
 
-When you'd rather skip the plumbing entirely, the **[SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu)** handles the compliant-User-Agent requests, rate limiting, and parsing for you. It exposes nine modes — filings, normalized financials, raw XBRL facts, full-text search, Form 4 insider trades, Form 13F holdings, activist (SC 13D/G) stakes, a latest-filings feed, and parsed 8-K items — with ticker-to-CIK resolution built in and output as JSON, CSV, Excel, or XML. It's free to start (the first 50 chargeable events per run are free), then pay-as-you-go.
+When you'd rather skip the plumbing entirely, the **[SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu)** handles the compliant-User-Agent requests, rate limiting, and parsing for you. It exposes nine modes — filings, normalized financials, raw XBRL facts, full-text search, Form 4 insider trades, Form 13F holdings, activist (SC 13D/G) stakes, a latest-filings feed, and parsed 8-K items — with ticker-to-CIK resolution built in and output as JSON, CSV, Excel, or XML. The first 10 chargeable events of every run are free, then it's pay-as-you-go; the run-start fee always applies.
 
 ## The takeaway
 

@@ -4,11 +4,11 @@
 
 - URL: https://datatooly.xyz/category/saas-seo/
 - Tools: 1 (0 live, 1 query builder)
-- Updated: 2026-10-20
+- Updated: 2026-12-22
 
 ## Tools
 
-- [Track SaaS pricing & plan changes](https://datatooly.xyz/saas-pricing-tracker-tool/) (query builder): Build a ready-to-run query to track competitor SaaS pricing and plan changes. Preview the structured output shape, then run it live on Apify. Free to start.
+- [Track SaaS pricing & plan changes](https://datatooly.xyz/saas-pricing-tracker-tool/) (query builder): Build a ready-to-run query to track competitor SaaS pricing and plan changes. Preview the structured output shape, then run it live on Apify.
 
 ## Guides
 

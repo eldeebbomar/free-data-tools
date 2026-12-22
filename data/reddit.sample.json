@@ -1,8 +1,52 @@
 [
-  { "recordType": "post", "input": "offshore recruiting", "title": "What's everyone using for offshore/remote recruiting in 2026?", "subreddit": "recruiting", "author": "talent_ops", "score": 412, "upvoteRatio": 0.94, "numComments": 187, "createdAt": "2026-03-14T09:12:00.000Z", "url": "https://www.reddit.com/r/recruiting/comments/example1/" },
-  { "recordType": "post", "input": "r/productivity", "title": "We tried 6 'Notion alternatives' so you don't have to — honest writeup", "subreddit": "productivity", "author": "build_in_public", "score": 2840, "upvoteRatio": 0.97, "numComments": 503, "createdAt": "2026-02-02T17:40:00.000Z", "url": "https://www.reddit.com/r/productivity/comments/example2/" },
-  { "recordType": "post", "input": "r/sales intent data", "title": "Is anyone actually getting ROI from buying-intent data tools?", "subreddit": "sales", "author": "quota_crusher", "score": 318, "upvoteRatio": 0.91, "numComments": 142, "createdAt": "2026-04-21T13:05:00.000Z", "url": "https://www.reddit.com/r/sales/comments/example3/" },
-  { "recordType": "post", "input": "monitor keyword subreddits", "title": "Best way to monitor a keyword across multiple subreddits?", "subreddit": "DataHoarder", "author": "scrape_or_die", "score": 596, "upvoteRatio": 0.95, "numComments": 98, "createdAt": "2026-01-19T21:30:00.000Z", "url": "https://www.reddit.com/r/DataHoarder/comments/example4/" },
-  { "recordType": "post", "input": "r/webdev", "title": "Reddit API pricing killed my side project — what are people doing now?", "subreddit": "webdev", "author": "indie_dev_77", "score": 1733, "upvoteRatio": 0.96, "numComments": 421, "createdAt": "2026-03-30T08:15:00.000Z", "url": "https://www.reddit.com/r/webdev/comments/example5/" },
-  { "recordType": "post", "input": "competitor research", "title": "How do you do competitor research without a $1k/mo SaaS?", "subreddit": "Entrepreneur", "author": "bootstrapped_ceo", "score": 884, "upvoteRatio": 0.93, "numComments": 233, "createdAt": "2026-04-08T15:50:00.000Z", "url": "https://www.reddit.com/r/Entrepreneur/comments/example6/" }
+  {
+    "recordType": "post",
+    "input": "r/technology",
+    "title": "X Is Down for Everyone",
+    "subreddit": "technology",
+    "score": 3147,
+    "upvoteRatio": 0.94,
+    "numComments": 455,
+    "createdAt": "2026-12-22T19:20:30.000Z"
+  },
+  {
+    "recordType": "post",
+    "input": "r/technology",
+    "title": "New bipartisan bill would ban AI making health insurance denials",
+    "subreddit": "technology",
+    "score": 3078,
+    "upvoteRatio": 0.99,
+    "numComments": 75,
+    "createdAt": "2026-12-22T18:42:14.000Z"
+  },
+  {
+    "recordType": "post",
+    "input": "r/technology",
+    "title": "Congress passes bill banning prediction market bets on war, death, and terrorism",
+    "subreddit": "technology",
+    "score": 3298,
+    "upvoteRatio": 0.99,
+    "numComments": 166,
+    "createdAt": "2026-12-22T12:26:26.000Z"
+  },
+  {
+    "recordType": "post",
+    "input": "r/technology",
+    "title": "Tesla spent 2026 quietly quitting the car business",
+    "subreddit": "technology",
+    "score": 1868,
+    "upvoteRatio": 0.9,
+    "numComments": 466,
+    "createdAt": "2026-12-22T12:23:05.000Z"
+  },
+  {
+    "recordType": "post",
+    "input": "r/technology",
+    "title": "Microsoft will ask you to voluntarily sync your passwords and browsing history to Copilot for Windows 11 from January, if you use Edge",
+    "subreddit": "technology",
+    "score": 328,
+    "upvoteRatio": 0.92,
+    "numComments": 182,
+    "createdAt": "2026-12-22T16:00:35.000Z"
+  }
 ]

@@ -1,60 +1,48 @@
 # Saudi real-estate listings — search & export
 
-> Saudi Arabia property data is structured listing information — price in SAR, location, bedrooms, area, agent contact, and the REGA advertising-license number — pulled from portals like Bayut.sa, Wasalt, Aqar.fm and PropertyFinder.sa. This tool builds a ready-to-run query and previews the output shape; you run it live on the backing Apify actor to export real listings as JSON or CSV.
+> Saudi Arabia property data is structured listing information — price in SAR, location, bedrooms, area, agent contact, and the REGA advertising-license number — pulled from Wasalt.sa, PropertyFinder.sa and Bayut.sa. Aqar.fm is also supported but has refused cloud requests since December 2026. This tool builds a ready-to-run query and previews the output shape; you run it live on the backing Apify actor to export real listings as JSON or CSV.
 
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Real Estate](https://datatooly.xyz/category/real-estate/)
 - URL: https://datatooly.xyz/saudi-real-estate-search/
-- Backing Apify actor: [saudi-real-estate-scraper](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [saudi-real-estate-scraper](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape Riyadh apartments for sale on Bayut.sa](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-bayut-riyadh-apartments-sale?fpr=v77kxu)
-- Another example on Apify: [Scrape all 4 Saudi property portals in one run](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-all-platforms-saudi-sweep?fpr=v77kxu)
-- Updated: 2026-10-14
+- Another example on Apify: [Scrape Bayut, Wasalt and PropertyFinder.sa in one run (Aqar.fm part returns nothing)](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-all-platforms-saudi-sweep?fpr=v77kxu)
+- Updated: 2026-12-22
 - Full guide: [How to Extract Saudi Arabia Property Data from 4 Listing Portals](https://datatooly.xyz/guides/saudi-arabia-property-data/)
 
-Choose Bayut.sa, Wasalt, Aqar.fm or PropertyFinder.sa, cities and a listing type, and preview the Saudi property listings the actor exports: price in SAR, area, city and REGA licence.
+As of 22 December 2026: Aqar.fm has refused requests from cloud servers since December 2026, so the actor returns no Aqar.fm listings. Bayut.sa, Wasalt and PropertyFinder.sa are the sources to use.
+
+Choose Bayut.sa, Wasalt or PropertyFinder.sa, cities and a listing type, and preview the Saudi property listings the actor exports: price in SAR, area, city and REGA licence.
 
 ## Key takeaways
 
 - This page is a query builder: you configure platforms, cities, listing type and a result cap, preview the fixed output shape, then run the query live on the Apify actor — it does not fetch live listings in your browser.
-- Covers four Saudi portals: Bayut.sa, Wasalt.sa (PIF-owned), Aqar.fm and PropertyFinder.sa, normalized into one schema.
+- Offers four Saudi portals in one schema: Wasalt.sa (PIF-owned), PropertyFinder.sa, Bayut.sa and Aqar.fm. As of December 2026 Aqar.fm refuses the actor's cloud requests, so rows come from the other three.
 - The REGA (Real Estate General Authority) advertising-license number acts as a cross-platform join key — Bayut, Wasalt and PropertyFinder expose it, letting you de-duplicate the same property across portals.
 - listingType supports sale, rent, off_plan and auction; you can also filter by city, price range in SAR, and Vision 2030 zones like NEOM, Red Sea and ROSHN.
-- The backing actor is free to start, then pay-as-you-go — roughly $0.004 per listing, with the first 10 chargeable events per run free for trialing.
-- Output is normalized JSON/CSV: common fields (price, area, beds, coordinates, agent) plus platform-specific extras like Aqar.fm installment plans.
-
-## How it works
-
-### 1. Choose your platforms
-
-Select which Saudi portals to query — Bayut.sa, Wasalt.sa, Aqar.fm and/or PropertyFinder.sa. The default template starts with bayut_sa; add more to compare inventory across sources in one normalized dataset.
-
-### 2. Set cities and listing type
-
-Add target cities (e.g. Riyadh, Jeddah) and pick a listingType: sale, rent, off_plan or auction. Optionally narrow further with a SAR price range or a Vision 2030 zone filter for NEOM, Red Sea or ROSHN areas.
-
-### 3. Cap the result volume
-
-Set maxListingsPerPlatform (the actor defaults to 200; this template uses 100) to control cost and runtime. Start small to trial the output within the first 10 free chargeable events before scaling up.
+- The backing actor charges $0.004 per listing, $0.001 per proxy-routed request and $0.01 per run start, with the first 10 chargeable events of every run free.
+- Output is normalized JSON/CSV: common fields (price, area, beds, coordinates, agent) plus platform-specific extras.
 
 ## How to use it
 
-1. **Choose your platforms** — Select which Saudi portals to query — Bayut.sa, Wasalt.sa, Aqar.fm and/or PropertyFinder.sa. The default template starts with bayut_sa; add more to compare inventory across sources in one normalized dataset.
+1. **Choose your platforms** — Select which Saudi portals to query: Wasalt.sa, PropertyFinder.sa or Bayut.sa. You can add several to compare inventory across sources in one normalized dataset. Aqar.fm is refusing cloud requests at the moment, so it returns no rows.
 2. **Set cities and listing type** — Add target cities (e.g. Riyadh, Jeddah) and pick a listingType: sale, rent, off_plan or auction. Optionally narrow further with a SAR price range or a Vision 2030 zone filter for NEOM, Red Sea or ROSHN areas.
-3. **Cap the result volume** — Set maxListingsPerPlatform (default 100) to control cost and runtime. Start small to trial the output within the first 10 free chargeable events before scaling up.
+3. **Cap the result volume** — Set maxListingsPerPlatform (actor default 200) to control cost and runtime. Start small to trial the output within the first 10 free chargeable events before scaling up.
 4. **Preview the output shape** — Review the fixed example output the builder shows — price, location, beds, area, agent contact, REGA license number and platform-specific extras — so you know exactly which fields your export will contain.
 5. **Run it live on the actor** — Send the generated query to the backing Apify actor to fetch real listings. Download the dataset as CSV or JSON, or pull it via the Apify API into your own analysis pipeline.
 
 ## Example output
 
-A fixed sample of the fields the saudi-real-estate-scraper actor returns — example data, not live results.
+Real output captured on December 22, 2026 from the saudi-real-estate-scraper actor. Your results will differ.
 
 | title_en | price_sar | city_en | rega_license_number | is_rega_verified |
 | --- | --- | --- | --- | --- |
-| Apartment for sale in Al Malqa | 1250000 | Riyadh | 7100000001 | true |
-| Villa for sale in Al Narjis with roof annex | 3400000 | Riyadh | 7100000002 | true |
-| Off-plan apartment in a ROSHN community | 980000 | Riyadh | 7100000003 | true |
-| Townhouse for sale in Obhur Al Shamaliyah | 2100000 | Jeddah | 7100000004 | false |
-| Apartment for sale in Al Shati | 1650000 | Dammam | 7100000005 | true |
+| Al-Munsiyah District, Riyadh \|Alargan × GS Korea | 826679 | Riyadh | 7201116237 |  |
+| 6 BR Villa with 3 Parking Slots, 420 Sqm | 1900000 | Riyadh | 7201219748 |  |
+| A Luxury serviced apartment for sale | 1360000 | Riyadh | 7200966941 |  |
+| Luxury Fully Furnished Apartment | 1170000 | Riyadh | 7201063260 |  |
+|  | 2150000 | Riyadh | 7100347506 | true |
 
 ## Ready-to-run actor input
 
@@ -70,21 +58,18 @@ A fixed sample of the fields the saudi-real-estate-scraper actor returns — exa
 
 ## Key facts
 
-- Aqar.fm reports over 12 million app downloads and around 400 million monthly property searches in Saudi Arabia. (Source: Aqar platform figures surfaced via web search of Saudi real-estate portals (May 2026); verify against Aqar's own site for current numbers.)
-- A REGA real-estate advertising license is valid for one year and may be extended for a period not exceeding five years. (Source: Real Estate General Authority (rega.gov.sa) advertisement-license issuance service description, accessed 2026.)
-- The backing actor covers four Saudi portals with reported inventories of roughly 72,000+ listings on Bayut.sa, 24,000+ on Wasalt.sa, and about 1.5 million total on Aqar.fm. (Source: Figures stated on the actor's Apify Store listing (constructive_calm/saudi-real-estate-scraper); platform counts fluctuate over time.)
-- In Riyadh, average villa rents rose about 17.2% year-on-year to roughly SAR 88,715, per market data cited in 2026 coverage. (Source: Global Property Guide / market-review figures surfaced via web search (2026); directional context only, not produced by this tool.)
-- The backing Apify actor is free to start, then pay-as-you-go at approximately $0.004 per listing, with the first 10 chargeable events per run free. (Source: Pricing stated on the actor's Apify Store page; confirm live pricing before running large exports.)
+- The backing actor offers four Saudi portals: Wasalt.sa, PropertyFinder.sa, Bayut.sa and Aqar.fm. As of December 2026, Aqar.fm refuses its cloud requests, so rows come from the other three. (Source: [Saudi Real Estate Scraper on Apify](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu))
+- The backing actor charges $0.004 per listing, $0.001 per proxy-routed request and $0.01 per run start. The first 10 chargeable events of every run are free. (Source: [Saudi Real Estate Scraper on Apify](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu))
 
 ## FAQ
 
 ### What is Saudi Arabia property data and what does it include?
 
-Saudi Arabia property data is structured information about real-estate listings in the Kingdom: asking price in SAR, property type, bedrooms, bathrooms, built area, city and district, map coordinates, agent or broker contact, photo URLs, and timestamps. For Saudi listings it also includes the REGA advertising-license number and, on Aqar.fm, installment-plan terms. This builder lets you select which fields and platforms you want before running the query.
+Saudi Arabia property data is structured information about real-estate listings in the Kingdom: asking price in SAR, property type, bedrooms, bathrooms, built area, city and district, map coordinates, agent or broker contact, photo URLs, and timestamps. For Saudi listings it also includes the REGA advertising-license number and, when Aqar.fm answers, installment-plan terms. This builder lets you select which fields and platforms you want before running the query.
 
 ### Which platforms does this Saudi property data tool cover?
 
-It targets four Saudi portals: Bayut.sa, Wasalt.sa (owned by the Public Investment Fund), Aqar.fm, and PropertyFinder.sa. You choose any combination in the platforms input — the default template uses bayut_sa. Each platform's results are normalized into one unified schema, so common fields line up across sources while platform-specific extras (like Aqar.fm installment plans) are preserved rather than dropped.
+It offers four Saudi portals: Wasalt.sa (owned by the Public Investment Fund), PropertyFinder.sa, Bayut.sa and Aqar.fm. As of December 2026, Aqar.fm answers the actor's cloud servers with HTTP 403, so selecting it returns no Aqar rows; the run says so and charges nothing for listings from it. Each platform's results are normalized into one schema, so common fields line up across sources.
 
 ### Does this tool return live listings directly in my browser?
 
@@ -92,7 +77,7 @@ No. It is a query builder. You configure platforms, cities, listingType and a re
 
 ### What is a REGA license number and why does it matter for Saudi property data?
 
-REGA is Saudi Arabia's Real Estate General Authority. Every property advertisement must carry a REGA advertising license, valid for one year and renewable. Because Bayut, Wasalt and PropertyFinder display this license number, it works as a cross-platform join key: you can match the same physical property advertised on multiple portals and de-duplicate, or filter to REGA-verified listings only.
+REGA is Saudi Arabia's Real Estate General Authority. Property advertisements carry a REGA advertising-license number. Because Wasalt, PropertyFinder and Bayut expose it, it works as a cross-platform join key: you can match the same physical property advertised on multiple portals and de-duplicate, or filter to REGA-verified listings only.
 
 ### Is scraping Saudi real-estate listings legal?
 

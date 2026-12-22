@@ -5,10 +5,10 @@
 - Type: Live tool (fetches real data in your browser)
 - Category: [App Intelligence](https://datatooly.xyz/category/app-intelligence/)
 - URL: https://datatooly.xyz/app-store-top-charts/
-- Backing Apify actor: [app-store-rank-tracker](https://apify.com/constructive_calm/app-store-rank-tracker?fpr=v77kxu) (free to start, then pay-as-you-go)
+- Backing Apify actor: [app-store-rank-tracker](https://apify.com/constructive_calm/app-store-rank-tracker?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Track the US Top Free App Store chart](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-us-top-free-snapshot?fpr=v77kxu)
 - Another example on Apify: [Track all App Store charts across the EU G5 markets](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-europe-g5-all-charts?fpr=v77kxu)
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Full guide: [App Store Top Charts API: Free JSON by Country, No Key](https://datatooly.xyz/guides/app-store-top-charts-api/)
 
 Pick a country and a chart — Top Free, Top Paid, or Top Grossing — and see the live App Store rankings right in your browser: rank, app, developer, category. Straight from Apple's official feed. Free, no login, no API key.
@@ -64,12 +64,9 @@ The Rank Tracker actor covers 150+ countries and category charts, enriches each 
 
 ## Key facts
 
-- Apple's public iTunes RSS top-charts feed returns a maximum of 100 ranked apps per chart per country. (Source: Verified live 2026-06-01 against the Apple iTunes RSS feed (itunes.apple.com/us/rss/topfreeapplications): the feed.entry array returned the ranked apps in order. Apple's RSS feed limit is up to 100 per chart.)
-- The live feed returns each app's name, developer, and category, plus icon and App Store URL. (Source: Directly observed in the JSON structure of the iTunes RSS feed on 2026-06-01 (fields im:name, im:artist, category).)
-- The feed is published by Apple and the data is Apple's; respect Apple's terms when reusing it. (Source: Apple iTunes RSS feed is an official Apple endpoint; chart data is Apple's property.)
-- Apple is reported to refresh its charts several times per day (exact cadence is not officially published); Google Play is generally reported to update roughly once per day. (Source: Refresh cadence is Apple-side and not officially published; figures here are widely-reported approximations, not an Apple SLA.)
-- Top Free and Top Paid charts rank by download velocity, while Top Grossing ranks by total revenue including in-app purchases (ad revenue excluded). (Source: ASO industry sources (aso.dev, AppTweak) surfaced via WebSearch, May 2026.)
-- The Apple RSS top-charts feed is CORS-open (Access-Control-Allow-Origin: *), allowing direct browser fetch with no API key. (Source: Verified 2026-06-01: itunes.apple.com/{cc}/rss/* returns a permissive Access-Control-Allow-Origin header, so the cross-origin browser fetch succeeds without a proxy.)
+- Apple's iTunes RSS top-charts feed returns at most 100 apps per chart and country: asking for 200 still returned 100 on 22 December 2026. (Source: [Apple iTunes RSS feed](https://itunes.apple.com/us/rss/topfreeapplications/limit=200/json))
+- The live feed returns each app's name, developer, and category, plus icon and App Store URL. (Source: [Apple iTunes RSS feed](https://itunes.apple.com/us/rss/topfreeapplications/limit=200/json))
+- The Apple RSS top-charts feed is CORS-open (Access-Control-Allow-Origin: *), allowing direct browser fetch with no API key. (Source: [Apple iTunes RSS feed](https://itunes.apple.com/us/rss/topfreeapplications/limit=200/json))
 
 ## FAQ
 
@@ -87,7 +84,7 @@ Top Free ranks apps by free download volume, and Top Paid ranks apps by paid dow
 
 ### How often do the App Store top charts update?
 
-Apple refreshes its charts multiple times per day. Apple is widely reported to refresh charts several times a day (exact cadence is not officially published). Because this tool reads Apple's RSS feed live each time you load it, you always see Apple's most recently published ranking rather than a snapshot from yesterday. Google Play, by contrast, typically updates its charts once per day.
+Apple does not publish an update schedule for its charts. Because this tool reads Apple's RSS feed live each time you load it, you always see the ranking Apple most recently published rather than a saved snapshot. To see how ranks move over time, save the chart on a schedule, which the Rank Tracker actor does for you.
 
 ### Why are App Store rankings different in each country?
 

@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/fpl-api-endpoints-reference/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-22
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Download per-gameweek FPL player data for a season](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-historical-per-gameweek-archive?fpr=v77kxu)
 - Another example on Apify: [Build an FPL manager season dashboard](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-manager-season-dashboard?fpr=v77kxu)
@@ -14,6 +14,8 @@
 The Fantasy Premier League API is a free, keyless JSON API at `https://fantasy.premierleague.com/api/`. Its main endpoints are `bootstrap-static/` (all players, teams and gameweeks), `fixtures/`, `element-summary/{player_id}/`, `event/{gw}/live/`, `entry/{manager_id}/` with `/history/`, `/event/{gw}/picks/` and `/transfers/`, and `leagues-classic/{league_id}/standings/`. It has no official documentation and no CORS header.
 
 The Premier League doesn't document this API, so this reference comes from live responses. I called every endpoint below on 2026-10-14, during the 2026/27 season, between gameweek 6 (finished) and gameweek 7 (deadline 2026-10-17 10:00 UTC). Each returned HTTP 200 unless marked otherwise.
+
+Checked on 22 December 2026: [`bootstrap-static/`](https://fantasy.premierleague.com/api/bootstrap-static/), `fixtures/`, `event-status/`, `element-summary/101/`, `event/7/live/`, `entry/1/`, `entry/1/history/` and `leagues-classic/314/standings/` still returned HTTP 200 without a key, and none sent an `Access-Control-Allow-Origin` header.
 
 ## The endpoints at a glance
 
@@ -171,7 +173,7 @@ How to find a manager ID, and a full history script: [Find your FPL manager ID a
 
 - **No browser calls.** The responses I checked (`bootstrap-static/`, `fixtures/`, `entry/{id}/`) carried no `Access-Control-Allow-Origin` header, so a web page can't `fetch()` them. Use a server, a script or a scheduled job.
 - **No published rate limit.** FPL documents none. Cache `bootstrap-static/` (it's 1.7 MB and only changes every five minutes), pause between requests, and back off on errors. My scripts send a descriptive `User-Agent`; the API also answered without one.
-- **The API only shows now.** It doesn't keep yesterday's prices, ownership or price-change progress. Save snapshots if you need history; for past seasons, the community vaastav/Fantasy-Premier-League archive on GitHub is the usual source.
+- **The API only shows now.** It doesn't keep yesterday's prices, ownership or price-change progress. Save snapshots if you need history; for past seasons, the community [vaastav/Fantasy-Premier-League](https://github.com/vaastav/Fantasy-Premier-League) archive on GitHub is the usual source.
 - **Prices are in tenths.** `now_cost: 61` is £6.1m, and `squad_total_spend: 1000` is £100.0m.
 
 ## Related guides for this API
@@ -187,7 +189,7 @@ The free [FPL query builder](https://datatooly.xyz/fpl-intelligence-tool/) lets 
 
 ## At scale
 
-The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify calls these endpoints server-side and turns them into ready answers: captain, transfer and differential picks, a wildcard optimizer, mini-league intel, a manager dashboard, live gameweek tracking, a price-change predictor, and past seasons from the vaastav archive. It exports JSON, CSV or Excel and runs on a schedule. It's free to start, then pay-as-you-go.
+The [FPL Intelligence actor](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu) on Apify calls these endpoints server-side and turns them into ready answers: captain, transfer and differential picks, a wildcard optimizer, mini-league intel, a manager dashboard, live gameweek tracking, a price-change predictor, and past seasons from the vaastav archive. It exports JSON, CSV or Excel and runs on a schedule. It's pay-per-event with no free events. Apify's free monthly credit can cover trial runs.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. Every endpoint above works without either.*
 
@@ -221,5 +223,5 @@ League 314 is the Overall league, the global ranking of every FPL manager. `leag
 - [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
 - [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
 - [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
-- [Understat xG Data Export: Pull Expected Goals with Python + CSV](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
