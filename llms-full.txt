@@ -1,6 +1,6 @@
 # Data Tooly — full text by category
 
-> The full markdown text of https://datatooly.xyz, split into one file per category. Generated 2026-12-22. Short overview with a link to every page: https://datatooly.xyz/llms.txt
+> The full markdown text of https://datatooly.xyz, split into one file per category. Generated 2026-12-23. Short overview with a link to every page: https://datatooly.xyz/llms.txt
 
 ## Files
 
@@ -15,7 +15,7 @@
 - [News & Crypto](https://datatooly.xyz/llms-full-news-crypto.txt): 2 pages, 24 KB
 - [Real Estate](https://datatooly.xyz/llms-full-real-estate.txt): 5 pages, 46 KB
 - [Ads Intelligence](https://datatooly.xyz/llms-full-ads-intelligence.txt): 5 pages, 47 KB
-- [Sports Analytics](https://datatooly.xyz/llms-full-sports-analytics.txt): 9 pages, 96 KB
+- [Sports Analytics](https://datatooly.xyz/llms-full-sports-analytics.txt): 9 pages, 100 KB
 - [Automotive](https://datatooly.xyz/llms-full-automotive.txt): 2 pages, 21 KB
 - [Lead Generation](https://datatooly.xyz/llms-full-lead-generation.txt): 5 pages, 50 KB
 - [AI & SEO](https://datatooly.xyz/llms-full-ai-seo.txt): 6 pages, 78 KB

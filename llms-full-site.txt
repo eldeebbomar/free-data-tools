@@ -1,6 +1,6 @@
 # Data Tooly — Home, about and guides index
 
-> 3 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+> 3 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-23. Index of all parts: https://datatooly.xyz/llms-full.txt
 
 ---
 
@@ -10,11 +10,11 @@ Source: https://datatooly.xyz/
 
 > Free developer data tools are small, single-purpose web utilities that do one data task fast — with no login, no signup, and no install. This hub offers free in-browser query-builder and data tools for developers, analysts, and researchers. Each tool is backed by a production Apify data actor, so you can build a query free and run it at scale when you need full results.
 
-29 free, no-login data tools: 5 live tools that fetch real data in the browser and 23 query builders that assemble a ready-to-run query and show a fixed example of the output shape. 1 more page is paused because the data source is offline. Each hands off to a production Apify actor for bulk, scheduled or exported runs. Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+29 free, no-login data tools: 5 live tools that fetch real data in the browser and 24 query builders that assemble a ready-to-run query and show a fixed example of the output shape. Each hands off to a production Apify actor for bulk, scheduled or exported runs. Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 
 - URL: https://datatooly.xyz/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Tools by category
 
@@ -91,7 +91,7 @@ Hub: https://datatooly.xyz/category/ads-intelligence/
 Hub: https://datatooly.xyz/category/sports-analytics/
 
 - [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/) (query builder): The main public FPL API endpoints in one list (bootstrap-static, fixtures, picks, live gameweek), plus a free builder for manager and gameweek queries.
-- [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (source offline since 3 November 2026): Understat has been offline since 3 November 2026, so its xG data cannot be exported right now. Reference for the fields, leagues and seasons it covered.
+- [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (query builder): Understat xG data for six leagues: xG, xA, npxG and shots. understat.com is offline, but 2014/15 to 2025/26 is archived and 2026/27 comes from a new provider.
 
 ### Automotive
 
@@ -204,7 +204,7 @@ Hub: https://datatooly.xyz/category/jobs-visas/
 - [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/): A practical, honest guide to building a Threads scraper for Meta's threads.com — what loads cookie-free, what doesn't, and a runnable example.
 - [TikTok Ad Library API: Who Gets Access and What Still Works](https://datatooly.xyz/guides/tiktok-ad-library-api/): TikTok's EU Ad Library has needed a human CAPTCHA since December 2026. What it covers, who gets the official API, and what you can still export.
 - [Track AI Brand Mentions Over Time: Schedules and Drift](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/): Monitor how often ChatGPT and other AI assistants mention your brand over time: what to hold fixed, how often to run, what causes drift, how to compare runs.
-- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/): Understat has been offline since November 2026. What its xG data covered, the old inline-JSON method for exporting it, and why no export script works today.
+- [Understat xG Data Export: Site Offline, What Still Works](https://datatooly.xyz/guides/understat-xg-data-export/): Understat has been offline since November 2026. How to still export its xG data up to 2025/26, what covers 2026/27, and why the old scraping scripts fail.
 - [PERM Disclosure Data FY2026 in Python: Green Card Sponsors](https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/): Find green card sponsors by employer, city and job in the DOL's free PERM disclosure Excel files with Python: where the FY2026 files moved, key columns, traps.
 - [Walmart and Target Price Scraper: Search and Product Pages](https://datatooly.xyz/guides/walmart-target-price-scraper/): Scrape Walmart and Target prices from search, category and product pages: real output, GTIN matching between the two, the was-price, stock, cost and caveats.
 - [What Slippage Should I Set to Avoid Sandwich Attacks?](https://datatooly.xyz/guides/what-slippage-to-set-to-avoid-sandwich-attacks/): Pick a slippage tolerance from pool depth and the pool's MEV risk: why loose settings invite sandwich bots, a rule-of-thumb table, and what to check first.
@@ -268,7 +268,7 @@ Source: https://datatooly.xyz/about/
 > Who builds Data Tooly, how its live tools and query builders differ, where the data comes from, plus the affiliate disclosure and privacy note.
 
 - URL: https://datatooly.xyz/about/
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Who builds it
 
@@ -286,9 +286,8 @@ Data Tooly is a static collection of 29 free, no-login data tools grouped into 1
 Every tool is exactly one of two kinds, and the page says which:
 - **Live tool** (5 today): genuinely fetches real data in your browser. This is only possible when the source's public API allows cross-origin browser requests and needs no header a browser cannot send.
 
-- **Query builder** (23 today): assembles a ready-to-run query and, where a sample is available, shows a fixed, bundled one that is labelled as example output: real rows captured on a stated date, or placeholder rows that only show the field shape. A builder never presents a static sample as results for what you typed.
+- **Query builder** (24 today): assembles a ready-to-run query and, where a sample is available, shows a fixed, bundled one that is labelled as example output: real rows captured on a stated date, or placeholder rows that only show the field shape. A builder never presents a static sample as results for what you typed.
 
-Paused because the data source is offline: [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (since 3 November 2026).
 When in doubt a tool is a builder. A source is only marked live after its browser access has been tested.
 
 ## Where the data comes from
@@ -323,7 +322,7 @@ Source: https://datatooly.xyz/guides/
 > 70 practical, code-first guides to public data sources: which official APIs exist, what they block, and how to get the data out as JSON or CSV.
 
 - URL: https://datatooly.xyz/guides/
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Guides
 
@@ -386,7 +385,7 @@ Source: https://datatooly.xyz/guides/
 - [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/) (2026-06-30): A practical guide to querying H-1B salary data by employer and role, using the authoritative DOL OFLC LCA disclosure files with runnable Python.
 - [How to Extract Saudi Arabia Property Data from 4 Listing Portals](https://datatooly.xyz/guides/saudi-arabia-property-data/) (2026-06-30): A practical guide to collecting Saudi Arabia property data from the major portals, including the REGA license trick that dedupes listings across platforms.
 - [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/) (2026-06-30): A verified, runnable guide to scraping public Telegram channels without login, an API key or a phone number, using the t.me/s/ preview and plain HTTP.
-- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/) (2026-06-30): Understat has been offline since November 2026. What its xG data covered, the old inline-JSON method for exporting it, and why no export script works today.
+- [Understat xG Data Export: Site Offline, What Still Works](https://datatooly.xyz/guides/understat-xg-data-export/) (2026-06-30): Understat has been offline since November 2026. How to still export its xG data up to 2025/26, what covers 2026/27, and why the old scraping scripts fail.
 - [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/) (2026-06-13): Meta's Ad Library API returns commercial ads only if they reached the EU. How the API works, and how to get other commercial ads from the public library.
 - [How to Build a LinkedIn Profile Scraper: The Honest Technical Guide](https://datatooly.xyz/guides/build-linkedin-profile-scraper/) (2026-06-13): A practical, honest guide to building a LinkedIn profile scraper: why there's no public API, how public pages embed JSON-LD, and the legal reality.
 - [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/) (2026-06-13): Use the free SEC EDGAR API in Python: the User-Agent format the SEC asks for, the 10 requests/second limit, ticker-to-CIK and XBRL financials. Code included.

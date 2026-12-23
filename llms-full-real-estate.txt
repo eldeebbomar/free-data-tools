@@ -1,6 +1,6 @@
 # Data Tooly — Real Estate
 
-> 5 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-22. Index of all parts: https://datatooly.xyz/llms-full.txt
+> 5 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-23. Index of all parts: https://datatooly.xyz/llms-full.txt
 
 ---
 

@@ -1,17 +1,17 @@
-# Understat xG Data: Offline Since November 2026
+# Understat xG Data Export: Site Offline, What Still Works
 
-> Understat has been offline since November 2026. What its xG data covered, the old inline-JSON method for exporting it, and why no export script works today.
+> Understat has been offline since November 2026. How to still export its xG data up to 2025/26, what covers 2026/27, and why the old scraping scripts fail.
 
 - URL: https://datatooly.xyz/guides/understat-xg-data-export/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-12-22
-- Status and field reference: [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/)
+- Updated: 2026-12-23
+- Free tool: [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/)
+- Run this exact query on Apify: [Export Premier League 2024/25 player xG and xA (50 players)](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-player-xg-season?fpr=v77kxu)
+- Another example on Apify: [Export EPL 2024/25 shots with xG and coordinates (first 500)](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-season-shots-heatmap?fpr=v77kxu)
 - Tags: python, datascience, api, football
 
-> **understat.com has been offline since 3 November 2026.** Every page on it returns a "We will come back soon" placeholder, so none of the data described here can be exported at the moment, by our actor or by any other scraper. This page will be updated when the source returns.
-
-You can't export Understat xG data today: understat.com is offline. When checked on 22 December 2026, every page tried returned a "We will come back soon" notice last modified on 3 November 2026. Understat never had an official public API. The inline-JSON method below is historical and does not work now.
+You can't export xG data from understat.com today: the site has been offline since 3 November 2026. Understat's own figures for 2014/15 to 2025/26 still exist in an archive. The Apify actor described below exports them. Understat never had an official public API, and the inline-JSON method in this guide is historical.
 
 ## Status of Understat, 22 December 2026
 
@@ -119,11 +119,17 @@ Two details matter if you have saved pages to decode:
 
 ## The tools on this site
 
-I built an [Understat query builder](https://datatooly.xyz/understat-football-stats/) and the [Understat Football Analytics actor](https://apify.com/constructive_calm/understat-football-analytics?fpr=v77kxu) on Apify. Both depend on understat.com. The actor is marked as under maintenance, and its runs fail while the source is offline, so don't use it until Understat is back.
+I built an [Understat query builder](https://datatooly.xyz/understat-football-stats/) and the [Understat xG and shot data actor](https://apify.com/constructive_calm/understat-football-analytics?fpr=v77kxu) on Apify. The actor failed during the outage. Since 23 December 2026 it works again, because it no longer reads understat.com:
+
+- **2014/15 to 2025/26:** Understat's own figures from a stored archive, with the same fields and the same player, team and match IDs. The Russian Premier League 2025/26 stops on 2 November 2025.
+- **2026/27:** live data from a new provider, in the same row layout. The xG model is different (xG is about 9% lower per team and match, xA about 19% lower per player), so don't compare this season with older ones. Some fields are always empty, such as `xGChain`, `xGBuildup` and `deep`.
+
+The actor is paid, from the first row: $0.0008 per player-season and $0.0006 per shot, plus small fees per run, per league-season and, for shots, per match. All 562 players of the Premier League 2024/25 cost $0.46, plus a start fee of $0.01 per GB of run memory. The actor's README lists the gaps in the archive.
 
 ## Summary
 
 - Understat is offline, with a notice page dated 3 November 2026.
+- Its figures for 2014/15 to 2025/26 can still be exported from an archive. For 2026/27 you need another provider, with another xG model.
 - It never had an official public API.
 - The inline `JSON.parse` method in older tutorials, including earlier versions of this one, stopped matching the site's pages between December 2025 and January 2026.
 - If the site returns, check how the page loads its data before you reuse any older script.

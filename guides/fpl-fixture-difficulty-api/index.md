@@ -186,5 +186,5 @@ Call `fixtures/?future=1`; on 2026-10-14 it returned the 320 fixtures not yet pl
 - [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
 - [FPL Live Gameweek Points from the API: Picks Math](https://datatooly.xyz/guides/fpl-live-gameweek-points-api/)
 - [Find Your FPL Manager ID and Pull Your Team History](https://datatooly.xyz/guides/fpl-manager-id-team-history-api/)
-- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/)
+- [Understat xG Data Export: Site Offline, What Still Works](https://datatooly.xyz/guides/understat-xg-data-export/)
 - [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)

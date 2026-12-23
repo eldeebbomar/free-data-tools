@@ -2,11 +2,11 @@
 
 > Free developer data tools are small, single-purpose web utilities that do one data task fast — with no login, no signup, and no install. This hub offers free in-browser query-builder and data tools for developers, analysts, and researchers. Each tool is backed by a production Apify data actor, so you can build a query free and run it at scale when you need full results.
 
-29 free, no-login data tools: 5 live tools that fetch real data in the browser and 23 query builders that assemble a ready-to-run query and show a fixed example of the output shape. 1 more page is paused because the data source is offline. Each hands off to a production Apify actor for bulk, scheduled or exported runs. Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
+29 free, no-login data tools: 5 live tools that fetch real data in the browser and 24 query builders that assemble a ready-to-run query and show a fixed example of the output shape. Each hands off to a production Apify actor for bulk, scheduled or exported runs. Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 
 - URL: https://datatooly.xyz/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Tools by category
 
@@ -83,7 +83,7 @@ Hub: https://datatooly.xyz/category/ads-intelligence/
 Hub: https://datatooly.xyz/category/sports-analytics/
 
 - [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/) (query builder): The main public FPL API endpoints in one list (bootstrap-static, fixtures, picks, live gameweek), plus a free builder for manager and gameweek queries.
-- [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (source offline since 3 November 2026): Understat has been offline since 3 November 2026, so its xG data cannot be exported right now. Reference for the fields, leagues and seasons it covered.
+- [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (query builder): Understat xG data for six leagues: xG, xA, npxG and shots. understat.com is offline, but 2014/15 to 2025/26 is archived and 2026/27 comes from a new provider.
 
 ### Automotive
 
@@ -196,7 +196,7 @@ Hub: https://datatooly.xyz/category/jobs-visas/
 - [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/): A practical, honest guide to building a Threads scraper for Meta's threads.com — what loads cookie-free, what doesn't, and a runnable example.
 - [TikTok Ad Library API: Who Gets Access and What Still Works](https://datatooly.xyz/guides/tiktok-ad-library-api/): TikTok's EU Ad Library has needed a human CAPTCHA since December 2026. What it covers, who gets the official API, and what you can still export.
 - [Track AI Brand Mentions Over Time: Schedules and Drift](https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/): Monitor how often ChatGPT and other AI assistants mention your brand over time: what to hold fixed, how often to run, what causes drift, how to compare runs.
-- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/): Understat has been offline since November 2026. What its xG data covered, the old inline-JSON method for exporting it, and why no export script works today.
+- [Understat xG Data Export: Site Offline, What Still Works](https://datatooly.xyz/guides/understat-xg-data-export/): Understat has been offline since November 2026. How to still export its xG data up to 2025/26, what covers 2026/27, and why the old scraping scripts fail.
 - [PERM Disclosure Data FY2026 in Python: Green Card Sponsors](https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/): Find green card sponsors by employer, city and job in the DOL's free PERM disclosure Excel files with Python: where the FY2026 files moved, key columns, traps.
 - [Walmart and Target Price Scraper: Search and Product Pages](https://datatooly.xyz/guides/walmart-target-price-scraper/): Scrape Walmart and Target prices from search, category and product pages: real output, GTIN matching between the two, the was-price, stock, cost and caveats.
 - [What Slippage Should I Set to Avoid Sandwich Attacks?](https://datatooly.xyz/guides/what-slippage-to-set-to-avoid-sandwich-attacks/): Pick a slippage tolerance from pool depth and the pool's MEV risk: why loose settings invite sandwich bots, a rule-of-thumb table, and what to check first.

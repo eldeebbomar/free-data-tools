@@ -3,7 +3,7 @@
 > 70 practical, code-first guides to public data sources: which official APIs exist, what they block, and how to get the data out as JSON or CSV.
 
 - URL: https://datatooly.xyz/guides/
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Guides
 
@@ -66,7 +66,7 @@
 - [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/) (2026-06-30): A practical guide to querying H-1B salary data by employer and role, using the authoritative DOL OFLC LCA disclosure files with runnable Python.
 - [How to Extract Saudi Arabia Property Data from 4 Listing Portals](https://datatooly.xyz/guides/saudi-arabia-property-data/) (2026-06-30): A practical guide to collecting Saudi Arabia property data from the major portals, including the REGA license trick that dedupes listings across platforms.
 - [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/) (2026-06-30): A verified, runnable guide to scraping public Telegram channels without login, an API key or a phone number, using the t.me/s/ preview and plain HTTP.
-- [Understat xG Data: Offline Since November 2026](https://datatooly.xyz/guides/understat-xg-data-export/) (2026-06-30): Understat has been offline since November 2026. What its xG data covered, the old inline-JSON method for exporting it, and why no export script works today.
+- [Understat xG Data Export: Site Offline, What Still Works](https://datatooly.xyz/guides/understat-xg-data-export/) (2026-06-30): Understat has been offline since November 2026. How to still export its xG data up to 2025/26, what covers 2026/27, and why the old scraping scripts fail.
 - [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/) (2026-06-13): Meta's Ad Library API returns commercial ads only if they reached the EU. How the API works, and how to get other commercial ads from the public library.
 - [How to Build a LinkedIn Profile Scraper: The Honest Technical Guide](https://datatooly.xyz/guides/build-linkedin-profile-scraper/) (2026-06-13): A practical, honest guide to building a LinkedIn profile scraper: why there's no public API, how public pages embed JSON-LD, and the legal reality.
 - [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/) (2026-06-13): Use the free SEC EDGAR API in Python: the User-Agent format the SEC asks for, the 10 requests/second limit, ticker-to-CIK and XBRL financials. Code included.

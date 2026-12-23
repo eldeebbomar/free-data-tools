@@ -3,7 +3,7 @@
 > Who builds Data Tooly, how its live tools and query builders differ, where the data comes from, plus the affiliate disclosure and privacy note.
 
 - URL: https://datatooly.xyz/about/
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Who builds it
 
@@ -21,9 +21,8 @@ Data Tooly is a static collection of 29 free, no-login data tools grouped into 1
 Every tool is exactly one of two kinds, and the page says which:
 - **Live tool** (5 today): genuinely fetches real data in your browser. This is only possible when the source's public API allows cross-origin browser requests and needs no header a browser cannot send.
 
-- **Query builder** (23 today): assembles a ready-to-run query and, where a sample is available, shows a fixed, bundled one that is labelled as example output: real rows captured on a stated date, or placeholder rows that only show the field shape. A builder never presents a static sample as results for what you typed.
+- **Query builder** (24 today): assembles a ready-to-run query and, where a sample is available, shows a fixed, bundled one that is labelled as example output: real rows captured on a stated date, or placeholder rows that only show the field shape. A builder never presents a static sample as results for what you typed.
 
-Paused because the data source is offline: [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/) (since 3 November 2026).
 When in doubt a tool is a builder. A source is only marked live after its browser access has been tested.
 
 ## Where the data comes from
