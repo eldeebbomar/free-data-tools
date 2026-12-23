@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/hacker-news-algolia-api-reference/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
 - Run this exact query on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
 - Another example on Apify: [Search Hacker News comments by one author](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-search-comments-by-author?fpr=v77kxu)
@@ -197,7 +197,7 @@ The free [Hacker News search tool](https://datatooly.xyz/hacker-news-search/) ca
 
 ## At scale
 
-The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify uses both official APIs. It has nine modes: top, new, best, ask, show and job lists, keyword search, a user's submissions, and the monthly "Who is hiring?" threads as job rows. It can attach comment trees and author karma, filter by score, comment count, date and domain, and export JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify uses both official APIs. It has nine modes: top, new, best, ask, show and job lists, keyword search, a user's submissions, and the monthly "Who is hiring?" threads as job rows. It can attach comment trees and author karma, filter by score, comment count, date and domain, and export JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. Everything above works with the public API alone.*
 

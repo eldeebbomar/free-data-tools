@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/app-store-top-charts-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-01
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [App Store Top Charts — live, any country, free](https://datatooly.xyz/app-store-top-charts/)
 - Run this exact query on Apify: [Track the US Top Free App Store chart](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-us-top-free-snapshot?fpr=v77kxu)
 - Another example on Apify: [Track all App Store charts across the EU G5 markets](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-europe-g5-all-charts?fpr=v77kxu)
@@ -132,7 +132,7 @@ This is the other honest caveat. There is **no equivalent CORS-open, key-free JS
 
 If you just want to *see* the App Store top charts right now without writing a line of code, I built a free tool that runs this exact iTunes RSS feed **live in your browser**: **[datatooly.xyz/app-store-top-charts](https://datatooly.xyz/app-store-top-charts/)**. Pick a country and a chart type and it fetches the real feed client-side — the same endpoint described above, no key, nothing fake. It's a good way to eyeball the data shape before you wire it into your own code.
 
-When you outgrow the 100-app, one-country-at-a-time, no-history ceiling of the raw feed, the same data is available at scale through the **[App Store + Google Play Rank Tracker actor on Apify](https://apify.com/constructive_calm/app-store-rank-tracker?fpr=v77kxu)**. It covers 150+ countries, all chart types plus category charts, per-app enrichment (ratings, reviews, screenshots), rank deltas with risers/fallers and a forecast, scheduled history so you can track movement over time, and JSON/CSV/API output — including Google Play, which (as noted) you can't reach from the browser. It's free to start, then pay-as-you-go.
+When you outgrow the 100-app, one-country-at-a-time, no-history ceiling of the raw feed, the same data is available at scale through the **[App Store + Google Play Rank Tracker actor on Apify](https://apify.com/constructive_calm/app-store-rank-tracker?fpr=v77kxu)**. It covers 150+ countries, all chart types plus category charts, per-app enrichment (ratings, reviews, screenshots), rank deltas with risers/fallers and a forecast, scheduled history so you can track movement over time, and JSON/CSV/API output — including Google Play, which (as noted) you can't reach from the browser. It's pay-as-you-go.
 
 Disclosure: I built both the free tool and the Apify actor.
 

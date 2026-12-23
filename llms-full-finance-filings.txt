@@ -16,7 +16,7 @@ Source: https://datatooly.xyz/sec-edgar-search/
 - Backing Apify actor: [sec-edgar-scraper](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Another example on Apify: [Track insider buying (Form 4 purchases)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-insider-buying-form4?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/)
 - More guides: [SEC Company Facts API: companyfacts, concept & frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/)
 - More guides: [EDGAR Full-Text Search API: efts.sec.gov Parameters](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/)
@@ -32,7 +32,7 @@ Enter tickers and a mode (filings, XBRL financials, full-text search or insider 
 - Because the User-Agent header cannot be set from browser JavaScript, EDGAR is effectively blocked in-browser, so the builder produces a config instead of fetching live results here.
 - Official endpoints live on data.sec.gov: submissions, XBRL companyfacts, and companyconcept; the CIK must be zero-padded to 10 digits (Apple = CIK0000320193).
 - The SEC caps automated access at 10 requests per second per IP (since July 27, 2021); exceeding it triggers a temporary block.
-- The backing actor (constructive_calm/sec-edgar-scraper) is pay-as-you-go with the first 10 events of every run free, covering filings, XBRL facts, normalized statements, full-text search and Form 4 insider trades.
+- The backing actor (constructive_calm/sec-edgar-scraper) is pay-as-you-go, covering filings, XBRL facts, normalized statements, full-text search and Form 4 insider trades.
 
 ## How to use it
 
@@ -40,7 +40,7 @@ Enter tickers and a mode (filings, XBRL financials, full-text search or insider 
 2. **Choose a mode** — Select what you want: filings (raw documents), financials (XBRL numbers like revenue and net income), or insider trades (Form 4). The mode determines which EDGAR endpoint and output shape the query targets.
 3. **Pick forms and a limit** — Set the form types you care about (10-K, 10-Q, 8-K, Form 4, 13F-HR, and more) and a maxItems cap to control how many records the run returns and what it costs.
 4. **Preview the output shape** — Review the fixed example output so you know the exact fields you'll receive — type discriminator, cik, ticker, companyName, form, accessionNumber, filingDate, and mode-specific data. This confirms the schema before you spend anything.
-5. **Run it live on the actor** — Copy the generated config into the backing Apify actor (constructive_calm/sec-edgar-scraper) and run it. The actor sets the required User-Agent header, respects the 10-requests-per-second limit, and returns live EDGAR data — free to start, then pay-as-you-go.
+5. **Run it live on the actor** — Copy the generated config into the backing Apify actor (constructive_calm/sec-edgar-scraper) and run it. The actor sets the required User-Agent header, respects the 10-requests-per-second limit, and returns live EDGAR data — pay-as-you-go.
 
 ## Example output
 
@@ -74,7 +74,7 @@ Real output captured on December 22, 2026 from the sec-edgar-scraper actor. Your
 - Official endpoints live on data.sec.gov, and the CIK must be zero-padded to 10 digits (e.g., Apple = CIK0000320193) for the submissions and XBRL companyfacts/companyconcept JSON endpoints. (Source: [SEC: EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces))
 - A Form 4 must be filed before the end of the second business day after the insider transaction. (Source: [17 CFR 240.16a-3 (Cornell Legal Information Institute)](https://www.law.cornell.edu/cfr/text/17/240.16a-3))
 - Companies generally have four business days to file a Form 8-K after a triggering event. (Source: [Investor.gov: Form 8-K](https://www.investor.gov/introduction-investing/investing-basics/glossary/form-8-k))
-- The backing actor charges $0.40 per 1,000 filings, plus $0.01 per GB of run memory at start. The first 10 events of every run are free. (Source: [SEC EDGAR Scraper on Apify](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu))
+- The backing actor charges $0.40 per 1,000 filings, plus $0.01 per GB of run memory at start ($0.01 at the default 1 GB). (Source: [SEC EDGAR Scraper on Apify](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -84,7 +84,7 @@ The SEC asks automated tools to declare a User-Agent that names you and gives a 
 
 ### Is the SEC EDGAR API free and does it need an API key?
 
-Yes. The SEC EDGAR API is free, public, and requires no API key, token, or login. The only requirement is a descriptive User-Agent header that names your application and a contact email (for example, "Sample Company AdminContact@example.com"). Requests without it return 403 Forbidden. The backing actor that runs your query is separate: it is free to start, then pay-as-you-go per event.
+Yes. The SEC EDGAR API is free, public, and requires no API key, token, or login. The only requirement is a descriptive User-Agent header that names your application and a contact email (for example, "Sample Company AdminContact@example.com"). Requests without it return 403 Forbidden. The backing actor that runs your query is separate: it is pay-as-you-go per event.
 
 ### Why can't this tool fetch SEC EDGAR data live in my browser?
 
@@ -136,7 +136,7 @@ Source: https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/
 - URL: https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get a company's revenue, net income and EPS history (XBRL)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-xbrl-revenue-eps-history?fpr=v77kxu)
 - Another example on Apify: [Export normalized income statements for a stock](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-normalized-income-statement?fpr=v77kxu)
@@ -325,7 +325,7 @@ The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) buil
 
 ## At scale
 
-The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify has a `financials` mode that returns normalized income statement, balance sheet and cash flow rows per ticker, and an `xbrl_facts` mode for raw facts by concept (`xbrlConcepts`). It resolves tickers to CIKs, paces requests, and exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify has a `financials` mode that returns normalized income statement, balance sheet and cash flow rows per ticker, and an `xbrl_facts` mode for raw facts by concept (`xbrlConcepts`). It resolves tickers to CIKs, paces requests, and exports JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. The endpoints above work without either.*
 
@@ -369,7 +369,7 @@ Source: https://datatooly.xyz/guides/sec-edgar-full-text-search-api/
 - URL: https://datatooly.xyz/guides/sec-edgar-full-text-search-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Full-text search: find 10-Ks that mention "artificial intelligence"](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-ai-10k?fpr=v77kxu)
 - Another example on Apify: [Full-text search within specific companies' filings](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-within-companies?fpr=v77kxu)
@@ -549,7 +549,7 @@ The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) asse
 
 ## At scale
 
-The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify has a `full_text_search` mode (`searchQuery`, `searchCiks`, `forms`, `dateFrom`, `dateTo`) that handles the User-Agent, pacing and paging, and returns clean rows as JSON, CSV or Excel. It also has a `latest_feed` mode for new filings. It's free to start, then pay-as-you-go.
+The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify has a `full_text_search` mode (`searchQuery`, `searchCiks`, `forms`, `dateFrom`, `dateTo`) that handles the User-Agent, pacing and paging, and returns clean rows as JSON, CSV or Excel. It also has a `latest_feed` mode for new filings. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. The endpoint works the same without them.*
 
@@ -593,7 +593,7 @@ Source: https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/
 - URL: https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Another example on Apify: [Run a daily change-detection filing monitor](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-incremental-daily-monitor?fpr=v77kxu)
@@ -757,7 +757,7 @@ The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) asse
 
 ## At scale
 
-The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify sends a declared User-Agent, paces its requests and handles paging for you across nine modes: filings, financials, XBRL facts, full-text search, Form 4, 13F, 13D/G, a latest-filings feed and 8-K items. It exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify sends a declared User-Agent, paces its requests and handles paging for you across nine modes: filings, financials, XBRL facts, full-text search, Form 4, 13F, 13D/G, a latest-filings feed and 8-K items. It exports JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. The rules and the client above apply with or without them.*
 
@@ -801,7 +801,7 @@ Source: https://datatooly.xyz/guides/sec-edgar-api-python-guide/
 - URL: https://datatooly.xyz/guides/sec-edgar-api-python-guide/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Another example on Apify: [Get a company's revenue, net income and EPS history (XBRL)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-xbrl-revenue-eps-history?fpr=v77kxu)
@@ -923,7 +923,7 @@ The endpoints are free and well-documented, but turning them into a usable datas
 
 If you want to *design* a query before you write the plumbing, a free **[SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/)** lets you assemble the right endpoint and parameters and preview the request shape. Because of the User-Agent problem above, it builds and previews the query — it does not execute a live fetch in your browser; you run the generated request server-side.
 
-When you'd rather skip the plumbing entirely, the **[SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu)** handles the compliant-User-Agent requests, rate limiting, and parsing for you. It exposes nine modes — filings, normalized financials, raw XBRL facts, full-text search, Form 4 insider trades, Form 13F holdings, activist (SC 13D/G) stakes, a latest-filings feed, and parsed 8-K items — with ticker-to-CIK resolution built in and output as JSON, CSV, Excel, or XML. The first 10 chargeable events of every run are free, then it's pay-as-you-go; the run-start fee always applies.
+When you'd rather skip the plumbing entirely, the **[SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu)** handles the compliant-User-Agent requests, rate limiting, and parsing for you. It exposes nine modes — filings, normalized financials, raw XBRL facts, full-text search, Form 4 insider trades, Form 13F holdings, activist (SC 13D/G) stakes, a latest-filings feed, and parsed 8-K items — with ticker-to-CIK resolution built in and output as JSON, CSV, Excel, or XML. It's pay-as-you-go: $0.40 per 1,000 filings, plus a start fee of $0.01 per GB of run memory ($0.01 at the default 1 GB).
 
 ## The takeaway
 
@@ -963,7 +963,7 @@ Source: https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/
 - URL: https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Tags: api, python, finance, datascience
@@ -1105,7 +1105,7 @@ The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) take
 
 ## At scale
 
-The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify resolves tickers to CIKs and pulls filings, financials, Form 4 insider trades, 13F holdings, 13D/G stakes and parsed 8-K items, with the User-Agent and pacing handled. It exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify resolves tickers to CIKs and pulls filings, financials, Form 4 insider trades, 13F holdings, 13D/G stakes and parsed 8-K items, with the User-Agent and pacing handled. It exports JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. The endpoints above work without either.*
 

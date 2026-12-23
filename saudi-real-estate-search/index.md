@@ -8,7 +8,7 @@
 - Backing Apify actor: [saudi-real-estate-scraper](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape Riyadh apartments for sale on Bayut.sa](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-bayut-riyadh-apartments-sale?fpr=v77kxu)
 - Another example on Apify: [Scrape Bayut, Wasalt and PropertyFinder.sa in one run (Aqar.fm part returns nothing)](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-all-platforms-saudi-sweep?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [How to Extract Saudi Arabia Property Data from 4 Listing Portals](https://datatooly.xyz/guides/saudi-arabia-property-data/)
 
 As of 22 December 2026: Aqar.fm has refused requests from cloud servers since December 2026, so the actor returns no Aqar.fm listings. Bayut.sa, Wasalt and PropertyFinder.sa are the sources to use.
@@ -21,14 +21,14 @@ Choose Bayut.sa, Wasalt or PropertyFinder.sa, cities and a listing type, and pre
 - Offers four Saudi portals in one schema: Wasalt.sa (PIF-owned), PropertyFinder.sa, Bayut.sa and Aqar.fm. As of December 2026 Aqar.fm refuses the actor's cloud requests, so rows come from the other three.
 - The REGA (Real Estate General Authority) advertising-license number acts as a cross-platform join key — Bayut, Wasalt and PropertyFinder expose it, letting you de-duplicate the same property across portals.
 - listingType supports sale, rent, off_plan and auction; you can also filter by city, price range in SAR, and Vision 2030 zones like NEOM, Red Sea and ROSHN.
-- The backing actor charges $0.004 per listing, $0.001 per proxy-routed request and $0.01 per run start, with the first 10 chargeable events of every run free.
+- The backing actor charges $0.004 per listing, $0.001 per proxy-routed request and $0.01 per run start.
 - Output is normalized JSON/CSV: common fields (price, area, beds, coordinates, agent) plus platform-specific extras.
 
 ## How to use it
 
 1. **Choose your platforms** — Select which Saudi portals to query: Wasalt.sa, PropertyFinder.sa or Bayut.sa. You can add several to compare inventory across sources in one normalized dataset. Aqar.fm is refusing cloud requests at the moment, so it returns no rows.
 2. **Set cities and listing type** — Add target cities (e.g. Riyadh, Jeddah) and pick a listingType: sale, rent, off_plan or auction. Optionally narrow further with a SAR price range or a Vision 2030 zone filter for NEOM, Red Sea or ROSHN areas.
-3. **Cap the result volume** — Set maxListingsPerPlatform (actor default 200) to control cost and runtime. Start small to trial the output within the first 10 free chargeable events before scaling up.
+3. **Cap the result volume** — Set maxListingsPerPlatform (actor default 200) to control cost and runtime. Start small to check the output before scaling up.
 4. **Preview the output shape** — Review the fixed example output the builder shows — price, location, beds, area, agent contact, REGA license number and platform-specific extras — so you know exactly which fields your export will contain.
 5. **Run it live on the actor** — Send the generated query to the backing Apify actor to fetch real listings. Download the dataset as CSV or JSON, or pull it via the Apify API into your own analysis pipeline.
 
@@ -59,7 +59,7 @@ Real output captured on December 22, 2026 from the saudi-real-estate-scraper act
 ## Key facts
 
 - The backing actor offers four Saudi portals: Wasalt.sa, PropertyFinder.sa, Bayut.sa and Aqar.fm. As of December 2026, Aqar.fm refuses its cloud requests, so rows come from the other three. (Source: [Saudi Real Estate Scraper on Apify](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu))
-- The backing actor charges $0.004 per listing, $0.001 per proxy-routed request and $0.01 per run start. The first 10 chargeable events of every run are free. (Source: [Saudi Real Estate Scraper on Apify](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu))
+- The backing actor charges $0.004 per listing, $0.001 per proxy-routed request and $0.01 per run start. (Source: [Saudi Real Estate Scraper on Apify](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -85,7 +85,7 @@ The tool reads publicly visible listing pages — it does not bypass logins or a
 
 ### How much does it cost to run the Saudi property data query?
 
-The backing Apify actor is free to start, then pay-as-you-go. Pricing is roughly $0.01 per run start plus about $0.004 per listing (around $4 per 1,000 listings), with a small per-fetch proxy charge on PropertyFinder. The first 10 chargeable events per run are free, so you can trial a small query before committing to a larger export. Always check the actor's Store page for current pricing.
+The backing Apify actor is pay-as-you-go. Pricing is roughly $0.01 per run start plus about $0.004 per listing (around $4 per 1,000 listings), with a small per-fetch proxy charge on PropertyFinder. Listings are charged from the first one, so start with a small query before committing to a larger export. Always check the actor's Store page for current pricing.
 
 ### Can I filter Saudi listings by Vision 2030 mega-projects like NEOM or ROSHN?
 

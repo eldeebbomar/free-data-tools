@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/hacker-news-api-get-all-comments/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
 - Run this exact query on Apify: [Export HN stories with their full comment trees](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-stories-with-comment-trees-rag?fpr=v77kxu)
 - Another example on Apify: [Export HN comments as a flat, spreadsheet-ready list](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-flat-comments-spreadsheet-export?fpr=v77kxu)
@@ -213,7 +213,7 @@ The free [Hacker News search tool](https://datatooly.xyz/hacker-news-search/) se
 
 ## At scale
 
-The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify attaches comment trees to stories (`includeComments`, with a `maxCommentDepth` cap), can flatten them into rows, and can add each author's karma. It walks the official Firebase API level by level, so replies under deleted comments aren't lost. Its `hiring_threads` mode turns the monthly "Who is hiring?" thread into job rows. It exports JSON, CSV or Excel, and it's free to start, then pay-as-you-go.
+The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify attaches comment trees to stories (`includeComments`, with a `maxCommentDepth` cap), can flatten them into rows, and can add each author's karma. It walks the official Firebase API level by level, so replies under deleted comments aren't lost. Its `hiring_threads` mode turns the monthly "Who is hiring?" thread into job rows. It exports JSON, CSV or Excel, and it's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. The script above needs neither.*
 

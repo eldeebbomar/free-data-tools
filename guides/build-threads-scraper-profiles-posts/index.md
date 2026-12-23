@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Scrape Threads profiles, posts & hashtags](https://datatooly.xyz/threads-profile-search/)
 - Run this exact query on Apify: [Scrape Threads profile data, bio and follower counts](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-profile-data?fpr=v77kxu)
 - Another example on Apify: [Scrape recent Threads posts from a list of users](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-user-posts?fpr=v77kxu)
@@ -124,7 +124,7 @@ The code above works, but going from "fetches one profile" to "handles both JSON
 
 First, a free **[Threads query builder](https://datatooly.xyz/threads-profile-search/)**. Important honest caveat: it is a *query builder*, **not** a live in-browser scraper. Threads isn't CORS-open, so nothing fetches live results in your tab. You pick a mode, type usernames or a query, set limits, and it previews the exact **output shape** so you know the field structure before you run anything. It's the fastest way to design your schema.
 
-Second, the backing **[Threads Scraper actor on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu)** runs the configured job for real. It uses the cookie-free SSR approach described here (no login, no cookie management), supports all six modes above including monitor-deltas and bio-contact extraction, and is **free to start, then pay-as-you-go** — your first 10 chargeable events are free once per Apify account (not per run), so you can validate output on real data before spending anything.
+Second, the backing **[Threads Scraper actor on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu)** runs the configured job for real. It uses the cookie-free SSR approach described here (no login, no cookie management), supports all six modes above including monitor-deltas and bio-contact extraction, and is **pay-as-you-go**: $3.50 per 1,000 posts and $5 per 1,000 profiles, with no start fee, so you can validate output on a small run first.
 
 *Disclosure: I built the query-builder tool and the Apify actor referenced above.*
 

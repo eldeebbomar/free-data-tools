@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Peptide & GLP-1 market intelligence](https://datatooly.xyz/peptide-market-intel-tool/)
 - Run this exact query on Apify: [Scrape YouTube peptide videos with sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-youtube-mentions-sentiment-scraper?fpr=v77kxu)
 - Another example on Apify: [Track GLP-1 (semaglutide, tirzepatide) demand and sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-glp1-sentiment-reddit-youtube-amazon?fpr=v77kxu)
@@ -165,7 +165,7 @@ The free [peptide market intelligence query builder](https://datatooly.xyz/pepti
 
 ## At scale
 
-The [Peptide Market Intelligence actor on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu) runs this kind of collection across YouTube and Amazon search results by default, with Reddit as an opt-in source, and records exact YouTube upload times where the page data has them. It resolves 30+ compounds and their aliases to canonical names, and it optionally adds AI-labelled sentiment, intent and vendor/brand mentions to each row. It also writes aggregate reports (top compounds, vendor leaderboard, sentiment by compound, plus week-over-week deltas across scheduled runs, kept in a named key-value store in your account). The first 10 chargeable events in each run are free, then it's pay-as-you-go. The same caveat applies to its output: it is public-conversation data for market research, not medical information.
+The [Peptide Market Intelligence actor on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu) runs this kind of collection across YouTube and Amazon search results by default, with Reddit as an opt-in source, and records exact YouTube upload times where the page data has them. It resolves 30+ compounds and their aliases to canonical names, and it optionally adds AI-labelled sentiment, intent and vendor/brand mentions to each row. It also writes aggregate reports (top compounds, vendor leaderboard, sentiment by compound, plus week-over-week deltas across scheduled runs, kept in a named key-value store in your account). It's pay-as-you-go: $0.012 per mention and $0.025 per aggregate report, plus a $0.01 start fee at the default 1 GB memory. The same caveat applies to its output: it is public-conversation data for market research, not medical information.
 
 *Disclosure: I built the query builder and the actor. The script above works on its own with no account.*
 

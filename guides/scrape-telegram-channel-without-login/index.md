@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/scrape-telegram-channel-without-login/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/)
 - Run this exact query on Apify: [Pull a channel's Telegram post history](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-posts-history-archive?fpr=v77kxu)
 - Another example on Apify: [Snapshot public Telegram channels and their recent posts](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-channel-snapshot-news?fpr=v77kxu)
@@ -157,7 +157,7 @@ Two things that saved me time, in increasing order of scale:
 
 - To stop hand-checking class names and `before=` cursors, I built a small free **query builder** at [datatooly.xyz/telegram-channel-search](https://datatooly.xyz/telegram-channel-search/). You type a channel and pick the preview shape you want, and it generates the request configuration for you. It's a builder — it composes the query, it doesn't run a live scrape inside your browser.
 
-- When you need full history, many channels in parallel, media URLs, and managed proxies instead of babysitting a `requests` loop, that's where a hosted actor earns its keep. I run [**Telegram Intelligence Pro**](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu) on Apify for exactly that — it's free to start, then pay-as-you-go, so you can try it on one channel before committing to a bulk job.
+- When you need full history, many channels in parallel, media URLs, and managed proxies instead of babysitting a `requests` loop, that's where a hosted actor earns its keep. I run [**Telegram Intelligence Pro**](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu) on Apify for exactly that — it's pay-as-you-go, so you can try it on one channel before committing to a bulk job.
 
 *Disclosure: I build the datatooly tool and the Apify actor linked above; the t.me/s/ technique and the code here work entirely on their own without either.*
 

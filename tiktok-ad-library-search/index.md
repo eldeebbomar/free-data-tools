@@ -8,7 +8,7 @@
 - Backing Apify actor: [tiktok-ad-library-pro](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Find top TikTok ads in Germany, France and Spain](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-europe-germany-france-spain?fpr=v77kxu)
 - Another example on Apify: [Find top US TikTok lead-generation ads](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-lead-generation-campaigns?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [TikTok Ad Library API: Who Gets Access and What Still Works](https://datatooly.xyz/guides/tiktok-ad-library-api/)
 
 As of 22 December 2026: TikTok has put a human verification challenge in front of its EU Ad Library since December 2026, so the actor's EU Ad Library mode returns no ads. Creative Center, used on this page, is not affected.
@@ -23,7 +23,7 @@ Pick countries, a time window and a ranking to build a TikTok Creative Center To
 - Creative Center is a leaderboard, not an archive: each combination of filters returns at most 20 ads, and you cannot search it for every ad from one advertiser.
 - Creative Center rows do not include age, gender or reach targeting. Only the EU Ad Library publishes that.
 - This page is a query builder: you pick countries, a time window and a ranking, preview real example rows, then run the query on the backing Apify actor (it does not fetch live ads in your browser).
-- The backing actor 'tiktok-ad-library-pro' by constructive_calm is free to start, then pay-as-you-go — the first 10 chargeable events per run are free.
+- The backing actor 'tiktok-ad-library-pro' by constructive_calm is pay-as-you-go: $2.50 per 1,000 Creative Center ads, with no run-start fee.
 
 ## How to use it
 
@@ -31,7 +31,7 @@ Pick countries, a time window and a ranking to build a TikTok Creative Center To
 2. **Choose a time window** — Pick the last 7, 30 or 180 days. If you later add an industry filter in the actor, use 180 days, because narrow filters are often empty over shorter windows.
 3. **Choose a ranking** — Rank by CTR, likes, 2-second hook rate, For You (trending) or impressions. Each ranking returns its own top 20.
 4. **Preview the output** — Look at the example rows: ad title, brand, country, CTR, likes and landing page. They are real rows from an earlier run, not results for your query.
-5. **Run the query on the actor** — Copy the input into the Apify actor and start it. It is free to start, then pay-as-you-go, with the first 10 chargeable events per run free, and exports JSON or CSV.
+5. **Run the query on the actor** — Copy the input into the Apify actor and start it. It is pay-as-you-go and exports JSON or CSV.
 
 ## Example output
 
@@ -69,7 +69,7 @@ Real output captured on December 22, 2026 from the tiktok-ad-library-pro actor. 
 - As of December 2026, a scripted search on TikTok's EU Ad Library returns HTTP 200 with an empty body and a bdturing-verify header: a human CAPTCHA, not zero results. (Source: [TikTok Ad Library Pro on Apify](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu))
 - TikTok offers its Commercial Content API to the public and researchers. You have to apply, TikTok says it replies within 2 working days, and the API covers ads shown in the EU. (Source: [TikTok for Developers: Commercial Content API](https://developers.tiktok.com/products/commercial-content-api))
 - TikTok Creative Center's Top Ads list returns at most 20 ads per filter combination, so wider coverage comes from combining countries, time windows and rankings. (Source: [TikTok Ad Library Pro on Apify](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu))
-- The backing actor is free to start, then pay-as-you-go, charging $0.0025 per Creative Center ad with no run-start fee ($2.50 per 1,000 ads), plus $0.0015 per ad for optional detail, with the first 10 chargeable events per run free. (Source: [TikTok Ad Library Pro on Apify](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu))
+- The backing actor is pay-as-you-go, charging $0.0025 per Creative Center ad with no run-start fee ($2.50 per 1,000 ads), plus $0.0015 per ad for optional detail. (Source: [TikTok Ad Library Pro on Apify](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu))
 
 ## FAQ
 
@@ -103,7 +103,7 @@ TikTok returns at most 20 ads for each combination of filters and has no deeper 
 
 ### Is it free?
 
-The query builder on this page is free. The Apify actor costs $2.50 per 1,000 Creative Center ads, plus $1.50 per 1,000 when detail is on, with no run-start fee. The first 10 chargeable events of every run are free, so you can check the output first.
+The query builder on this page is free. The Apify actor costs $2.50 per 1,000 Creative Center ads, plus $1.50 per 1,000 when detail is on, with no run-start fee.
 
 ### Why does this tool build a query instead of returning live ads?
 

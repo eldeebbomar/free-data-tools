@@ -8,7 +8,7 @@
 - Backing Apify actor: [peptide-market-intel](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Track GLP-1 (semaglutide, tirzepatide) demand and sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-glp1-sentiment-reddit-youtube-amazon?fpr=v77kxu)
 - Another example on Apify: [Monitor BPC-157 and TB-500 mentions](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-bpc157-tb500-healing-tracker?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [Track Peptide & GLP-1 Mentions on YouTube with Python (No API Key)](https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/)
 
 Pick sources and compound categories and preview the peptide and GLP-1 mentions the actor extracts from YouTube, Amazon and Reddit: compound, intent, sentiment and vendors.
@@ -21,12 +21,12 @@ Pick sources and compound categories and preview the peptide and GLP-1 mentions 
 - Each mention row carries sentiment (positive/neutral/negative + 0-1 score), intent (vendor-question, experience-report, dosage-question, side-effect, price-inquiry), and extracted vendor/brand mentions.
 - Optional aggregate reports include TOP_COMPOUNDS, VENDOR_LEADERBOARD, SENTIMENT_BY_COMPOUND and TRENDING_COMPOUNDS_7D for week-over-week tracking.
 - Useful for DTC supplement brands, market researchers and brand-risk teams monitoring unregulated peptide and GLP-1 demand signals.
-- Set maxItemsPerSource low (e.g. 30) to keep a preview run cheap; only the first 10 chargeable events per run are free, mention rows are charged first, and with aggregates on (the default) up to 4 aggregate reports are charged after them.
+- Set maxItemsPerSource low (e.g. 30) to keep a preview run cheap: mention rows cost $0.012 each, and with aggregates on (the default) up to 4 aggregate reports at $0.025 each are charged after them.
 
 ## How to use it
 
 1. **Choose your sources and compounds** — Select which platforms to scan. YouTube and Amazon are enabled by default; Reddit is an opt-in extra. A source that is blocked is reported as blocked, never as zero results. Optionally narrow to compound categories like GLP-1, healing, cosmetic or longevity, and add any custom vocabulary terms you want matched.
-2. **Set the item limit** — Set maxItemsPerSource. Use a small number such as 30 for a low-cost preview run; raise it for fuller weekly scans once you've confirmed the output shape. Note that mention rows are charged first and aggregate reports are charged after mentions, so a small preview may only partly fit inside the actor's first 10 free events per run.
+2. **Set the item limit** — Set maxItemsPerSource. Use a small number such as 30 for a low-cost preview run; raise it for fuller weekly scans once you've confirmed the output shape. Note that mention rows are charged first and aggregate reports are charged after mentions.
 3. **Enable aggregates and trend tracking** — includeAggregates is on by default, generating the TOP_COMPOUNDS, VENDOR_LEADERBOARD and SENTIMENT_BY_COMPOUND reports. Schedule the actor and TRENDING_COMPOUNDS_7D reports week-over-week deltas across runs; the history lives in a named key-value store in your account (trendingStoreName).
 4. **Copy the generated query and preview the shape** — The builder outputs a ready-to-run JSON config and a fixed example of the output rows (mention text, compounds, sentiment, intent, vendor/brand mentions) so you know exactly what fields to expect before spending anything.
 5. **Run it live on the Apify actor** — Paste the config into the backing actor (constructive_calm/peptide-market-intel) on Apify and run it. The actor performs the live collection and Gemini enrichment and returns your real dataset on a pay-as-you-go basis.
@@ -61,7 +61,7 @@ Real output captured on December 22, 2026 from the peptide-market-intel actor. Y
 - Grand View Research valued the global GLP-1 receptor agonist market at USD 66.4 billion in 2025 and forecasts 12.4% annual growth from 2026 to 2033. (Source: [Grand View Research](https://www.grandviewresearch.com/industry-analysis/glp-1-receptor-agonist-market))
 - Semaglutide held 52.83% of GLP-1 receptor agonist market revenue in 2025, according to the same report. (Source: [Grand View Research](https://www.grandviewresearch.com/industry-analysis/glp-1-receptor-agonist-market))
 - The actor tracks 30+ peptide compounds and their aliases across YouTube, Amazon and optional Reddit, with an experimental TikTok source disabled by default. (Source: [Peptide Market Intel on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu))
-- The backing actor charges $0.012 per mention row and $0.025 per aggregate report, plus a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB). The first 10 rows or reports of every run are free. (Source: [Peptide Market Intel on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu))
+- The backing actor charges $0.012 per mention row and $0.025 per aggregate report, plus a start fee of $0.01 per GB of run memory ($0.01 at the default 1 GB). (Source: [Peptide Market Intel on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu))
 
 ## FAQ
 
@@ -75,7 +75,7 @@ No. It is a query builder. You pick sources, compound categories and item limits
 
 ### How much does it cost to run the query?
 
-Building and previewing the query here is free. The backing Apify actor is pay-as-you-go, and Apify's platform-level free credits let you start without adding a card. The actor charges $0.012 per mention row and $0.025 per aggregate report, plus a $0.04 start fee at the default 4 GB memory, with the first 10 rows or reports of every run free. Mention rows are charged first and the aggregate reports after them, so a preview run that finds more than 10 mentions will already be past that free allowance; always confirm current pricing on the actor's Apify page.
+Building and previewing the query here is free. The backing Apify actor is pay-as-you-go, and Apify's platform-level free credits let you start without adding a card. The actor charges $0.012 per mention row and $0.025 per aggregate report, plus a $0.01 start fee at the default 1 GB memory. Mention rows are charged first and the aggregate reports after them; always confirm current pricing on the actor's Apify page.
 
 ### Which peptide compounds and sources are covered?
 

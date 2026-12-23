@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/threads-keyword-search-without-app-review/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/)
 - Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
 - Another example on Apify: [Search Threads within a date range](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-date-window-search?fpr=v77kxu)
@@ -176,7 +176,7 @@ The free [Threads keyword monitor query builder](https://datatooly.xyz/threads-k
 
 ## At scale
 
-[Threads Search & Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu) runs the same public-page approach with the parts that are tedious to maintain yourself. It fetches through Apify datacenter proxies and automatically retries gated pages through residential. It merges the relevance and recency views (and the tag view for hashtags). Its monitor mode keeps the seen-codes and high-water state in a named key-value store in your own Apify account, so a scheduled run returns only new posts. Reply trees and author bio contacts are both opt-in. It's free to start, then pay-as-you-go, charged per post returned. In monitor mode, only new posts are charged.
+[Threads Search & Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu) runs the same public-page approach with the parts that are tedious to maintain yourself. It fetches through Apify datacenter proxies and automatically retries gated pages through residential. It merges the relevance and recency views (and the tag view for hashtags). Its monitor mode keeps the seen-codes and high-water state in a named key-value store in your own Apify account, so a scheduled run returns only new posts. Reply trees and author bio contacts are both opt-in. It's pay-as-you-go, charged per post returned. In monitor mode, only new posts are charged.
 
 *Disclosure: I built the query builder and the actor. The script above works on its own.*
 

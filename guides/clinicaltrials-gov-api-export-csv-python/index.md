@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find Phase 3 recruiting trials for one condition (non-small cell lung cancer)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
 - Another example on Apify: [Find recruiting trials in one country (Germany)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-recruiting-trials-by-country-germany?fpr=v77kxu)
@@ -156,7 +156,7 @@ If you only need to see which trials match before you write any code, try the fr
 
 ## At scale
 
-The script covers one registry. Things get harder when you need trials joined with FDA drug approvals, 510(k) and PMA device clearances, adverse events, recalls and drug shortages, rolled up per sponsor and re-checked on a schedule. For that I run the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. It uses the same `nextPageToken` pagination internally. It resolves sponsors by ticker or name, has a monitor mode for change detection, and exports to JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+The script covers one registry. Things get harder when you need trials joined with FDA drug approvals, 510(k) and PMA device clearances, adverse events, recalls and drug shortages, rolled up per sponsor and re-checked on a schedule. For that I run the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. It uses the same `nextPageToken` pagination internally. It resolves sponsors by ticker or name, has a monitor mode for change detection, and exports to JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. The API details and the script above work without either.*
 

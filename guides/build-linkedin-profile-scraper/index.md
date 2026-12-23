@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/build-linkedin-profile-scraper/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Extract LinkedIn profiles — posts & articles](https://datatooly.xyz/linkedin-profile-lookup/)
 - Run this exact query on Apify: [Scrape a LinkedIn profile by URL (no login)](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-scrape-profile-by-url?fpr=v77kxu)
 - Another example on Apify: [Bulk-enrich a list of LinkedIn profiles](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-bulk-profile-enrichment-clay?fpr=v77kxu)
@@ -130,7 +130,7 @@ Treat "public + no login + respect the ToS posture + minimize footprint + know y
 
 If you want to see the exact shape of the data before writing any code, I built a free **[LinkedIn Profile Lookup query builder](https://datatooly.xyz/linkedin-profile-lookup/)**. Important: it is a *query builder*, not a live scraper — it assembles a ready-to-run input config and previews the JSON output shape (name, headline, work history, education, recent posts, articles) right in the page. It does **not** fetch live results in your browser. It is just the fastest way to design your query and know what fields you will get back.
 
-When you are ready to actually run extraction at scale, that config drops straight into the **[LinkedIn Profile Pro actor on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu)**, which implements the cookie-free JSON-LD approach described above (social-preview UA + datacenter proxy, with residential fallback). It returns the parsed profile plus up to roughly ten recent posts and articles per profile, and it is **free to start, then pay-as-you-go** — your first 10 resolved profiles are free once per Apify account for testing, and you are not charged for duplicates or invalid slugs.
+When you are ready to actually run extraction at scale, that config drops straight into the **[LinkedIn Profile Pro actor on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu)**, which implements the cookie-free JSON-LD approach described above (social-preview UA + datacenter proxy, with residential fallback). It returns the parsed profile plus up to roughly ten recent posts and articles per profile, and it is **pay-as-you-go** at $0.004 per resolved profile, and you are not charged for duplicates or invalid slugs.
 
 *Disclosure: I built both the query builder and the Apify actor linked above.*
 

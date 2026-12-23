@@ -8,7 +8,7 @@
 - Backing Apify actor: [sec-edgar-scraper](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Another example on Apify: [Track insider buying (Form 4 purchases)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-insider-buying-form4?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/)
 - More guides: [SEC Company Facts API: companyfacts, concept & frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/)
 - More guides: [EDGAR Full-Text Search API: efts.sec.gov Parameters](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/)
@@ -24,7 +24,7 @@ Enter tickers and a mode (filings, XBRL financials, full-text search or insider 
 - Because the User-Agent header cannot be set from browser JavaScript, EDGAR is effectively blocked in-browser, so the builder produces a config instead of fetching live results here.
 - Official endpoints live on data.sec.gov: submissions, XBRL companyfacts, and companyconcept; the CIK must be zero-padded to 10 digits (Apple = CIK0000320193).
 - The SEC caps automated access at 10 requests per second per IP (since July 27, 2021); exceeding it triggers a temporary block.
-- The backing actor (constructive_calm/sec-edgar-scraper) is pay-as-you-go with the first 10 events of every run free, covering filings, XBRL facts, normalized statements, full-text search and Form 4 insider trades.
+- The backing actor (constructive_calm/sec-edgar-scraper) is pay-as-you-go, covering filings, XBRL facts, normalized statements, full-text search and Form 4 insider trades.
 
 ## How to use it
 
@@ -32,7 +32,7 @@ Enter tickers and a mode (filings, XBRL financials, full-text search or insider 
 2. **Choose a mode** — Select what you want: filings (raw documents), financials (XBRL numbers like revenue and net income), or insider trades (Form 4). The mode determines which EDGAR endpoint and output shape the query targets.
 3. **Pick forms and a limit** — Set the form types you care about (10-K, 10-Q, 8-K, Form 4, 13F-HR, and more) and a maxItems cap to control how many records the run returns and what it costs.
 4. **Preview the output shape** — Review the fixed example output so you know the exact fields you'll receive — type discriminator, cik, ticker, companyName, form, accessionNumber, filingDate, and mode-specific data. This confirms the schema before you spend anything.
-5. **Run it live on the actor** — Copy the generated config into the backing Apify actor (constructive_calm/sec-edgar-scraper) and run it. The actor sets the required User-Agent header, respects the 10-requests-per-second limit, and returns live EDGAR data — free to start, then pay-as-you-go.
+5. **Run it live on the actor** — Copy the generated config into the backing Apify actor (constructive_calm/sec-edgar-scraper) and run it. The actor sets the required User-Agent header, respects the 10-requests-per-second limit, and returns live EDGAR data — pay-as-you-go.
 
 ## Example output
 
@@ -66,7 +66,7 @@ Real output captured on December 22, 2026 from the sec-edgar-scraper actor. Your
 - Official endpoints live on data.sec.gov, and the CIK must be zero-padded to 10 digits (e.g., Apple = CIK0000320193) for the submissions and XBRL companyfacts/companyconcept JSON endpoints. (Source: [SEC: EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces))
 - A Form 4 must be filed before the end of the second business day after the insider transaction. (Source: [17 CFR 240.16a-3 (Cornell Legal Information Institute)](https://www.law.cornell.edu/cfr/text/17/240.16a-3))
 - Companies generally have four business days to file a Form 8-K after a triggering event. (Source: [Investor.gov: Form 8-K](https://www.investor.gov/introduction-investing/investing-basics/glossary/form-8-k))
-- The backing actor charges $0.40 per 1,000 filings, plus $0.01 per GB of run memory at start. The first 10 events of every run are free. (Source: [SEC EDGAR Scraper on Apify](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu))
+- The backing actor charges $0.40 per 1,000 filings, plus $0.01 per GB of run memory at start ($0.01 at the default 1 GB). (Source: [SEC EDGAR Scraper on Apify](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -76,7 +76,7 @@ The SEC asks automated tools to declare a User-Agent that names you and gives a 
 
 ### Is the SEC EDGAR API free and does it need an API key?
 
-Yes. The SEC EDGAR API is free, public, and requires no API key, token, or login. The only requirement is a descriptive User-Agent header that names your application and a contact email (for example, "Sample Company AdminContact@example.com"). Requests without it return 403 Forbidden. The backing actor that runs your query is separate: it is free to start, then pay-as-you-go per event.
+Yes. The SEC EDGAR API is free, public, and requires no API key, token, or login. The only requirement is a descriptive User-Agent header that names your application and a contact email (for example, "Sample Company AdminContact@example.com"). Requests without it return 403 Forbidden. The backing actor that runs your query is separate: it is pay-as-you-go per event.
 
 ### Why can't this tool fetch SEC EDGAR data live in my browser?
 

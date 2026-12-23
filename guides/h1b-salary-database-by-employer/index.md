@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/h1b-salary-database-by-employer/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [What does a role pay? H-1B/PERM salary benchmarks](https://datatooly.xyz/salary-benchmark-lookup/)
 - Run this exact query on Apify: [Export raw H-1B salary filings for one company](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-raw-h1b-filings-by-company?fpr=v77kxu)
 - Another example on Apify: [Benchmark Google software engineer salaries](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-google-engineer-pay?fpr=v77kxu)
@@ -137,7 +137,7 @@ That's also where the work starts to add up: downloading every quarterly file, h
 
 If you just want to sketch the query you'd run — employer + role + state — before committing to the full ETL, I put together a small free **query-builder** that lets you compose the lookup and preview the shape of the result: [datatooly.xyz/salary-benchmark-lookup](https://datatooly.xyz/salary-benchmark-lookup/). It builds the query for you; it does not run the dataset live in your browser (these files are far too large for that).
 
-And if you want the parsed, normalized, deduplicated data delivered as structured JSON without maintaining the pipeline yourself, I built an Apify actor for exactly this — **[SalaryBench IQ](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu)** — which queries the DOL LCA disclosure data by employer/role/state and returns clean records. It's free to start, then pay-as-you-go.
+And if you want the parsed, normalized, deduplicated data delivered as structured JSON without maintaining the pipeline yourself, I built an Apify actor for exactly this — **[SalaryBench IQ](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu)** — which queries the DOL LCA disclosure data by employer/role/state and returns clean records. It's pay-as-you-go.
 
 *Disclosure: I built both of those tools, so treat that section as me telling you about my own work — the DOL-source facts and the code above stand entirely on their own.*
 

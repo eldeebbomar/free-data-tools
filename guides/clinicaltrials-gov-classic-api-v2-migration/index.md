@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-classic-api-v2-migration/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
 - Another example on Apify: [Get full trial details by NCT ID](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-full-trial-details-by-nct-id?fpr=v77kxu)
@@ -156,7 +156,7 @@ The free [ClinicalTrials.gov search tool](https://datatooly.xyz/clinical-trials-
 
 ## At scale
 
-If you'd rather not maintain an API client at all, the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify uses API v2 with `nextPageToken` paging, and adds FDA approvals, device clearances, adverse events, recalls and shortages. It exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+If you'd rather not maintain an API client at all, the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify uses API v2 with `nextPageToken` paging, and adds FDA approvals, device clearances, adverse events, recalls and shortages. It exports JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. The migration steps above don't depend on either.*
 

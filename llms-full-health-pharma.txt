@@ -62,7 +62,7 @@ Source: https://datatooly.xyz/clinical-trials-search/
 - Backing Apify actor: [clinical-trials-fda-scraper](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Find Phase 3 recruiting trials for one condition (non-small cell lung cancer)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
 - Another example on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [ClinicalTrials.gov API v2 in Python: query.cond, Phase, CSV](https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/)
 - More guides: [Get Completed Clinical Trial Results with the API](https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-results/)
 - More guides: [ClinicalTrials.gov API: Look Up a Study by NCT Number](https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/)
@@ -78,7 +78,7 @@ Type a medical condition or drug and search the official ClinicalTrials.gov regi
 - The classic (legacy) ClinicalTrials.gov API was retired in June 2024. The current version is the v2 API, built on OpenAPI 3.0.
 - ClinicalTrials.gov listed 617,293 registered studies on 22 December 2026, each with its own NCT identifier.
 - This in-browser tool covers trial search only. For FDA drug approvals, 510(k)/PMA device clearances, FAERS adverse events, recalls, drug shortages, and sponsor pipeline rollups, the Clinical Trials & FDA Pipeline actor adds nine more modes plus CSV/JSON/Excel export.
-- The backing Apify actor is free to start, then pay-as-you-go: the first 10 chargeable events of every run are free, and a 100-trial search costs roughly $0.04 ($0.01 run start + 90 paid trials at $0.0003).
+- The backing Apify actor is pay-as-you-go: a 100-trial search costs $0.04 ($0.01 run start + 100 trials at $0.0003).
 
 ## How it works
 
@@ -100,7 +100,7 @@ The Clinical Trials & FDA Pipeline actor merges trials with FDA drug approvals, 
 2. **Run the live search** — Click search. The tool sends a fetch() request straight to https://clinicaltrials.gov/api/v2/studies from your browser — there's no backend in between because the API is CORS-open.
 3. **Read the real results** — Each matching study shows its NCT ID, brief title, overall status (e.g., RECRUITING, COMPLETED), phase, and lead sponsor — pulled live from the official registry, not a cached sample.
 4. **Open a study by NCT ID** — Click an NCT identifier to open its full ClinicalTrials.gov record, or fetch it programmatically at https://clinicaltrials.gov/api/v2/studies/{NCTId} for eligibility, arms, and outcome measures.
-5. **Scale up with the actor** — For FDA approvals, device clearances, adverse events, recalls, shortages, sponsor pipeline rollups, monitoring, and CSV/JSON/Excel export, run the Clinical Trials & FDA Pipeline actor — free to start, then pay-as-you-go.
+5. **Scale up with the actor** — For FDA approvals, device clearances, adverse events, recalls, shortages, sponsor pipeline rollups, monitoring, and CSV/JSON/Excel export, run the Clinical Trials & FDA Pipeline actor — pay-as-you-go.
 
 ## Ready-to-run actor input
 
@@ -118,7 +118,7 @@ The Clinical Trials & FDA Pipeline actor merges trials with FDA drug approvals, 
 - The 500,000th study was posted on ClinicalTrials.gov in 2024. (Source: [NLM Director's blog, April 2025](https://nlmdirector.nlm.nih.gov/2025/04/02/clinicaltrials-gov-a-25-year-journey-to-a-half-million-registered-studies/))
 - The classic ClinicalTrials.gov API was retired in June 2024. Its replacement, version 2, uses the OpenAPI 3.0 specification. (Source: [NLM Technical Bulletin](https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html))
 - The v2 API answers requests without an API key or login. (Source: [ClinicalTrials.gov API v2](https://clinicaltrials.gov/api/v2/studies?pageSize=1))
-- The backing Clinical Trials & FDA Pipeline actor is free to start, then pay-as-you-go: the first 10 chargeable events per run are free and a 100-trial search costs about $0.04 ($0.01 run start + 90 paid trials at $0.0003). (Source: [Clinical Trials & FDA Pipeline on Apify](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu))
+- The backing Clinical Trials & FDA Pipeline actor is pay-as-you-go: a 100-trial search costs $0.04 ($0.01 run start + 100 trials at $0.0003). (Source: [Clinical Trials & FDA Pipeline on Apify](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -160,7 +160,7 @@ Request the single-study endpoint: https://clinicaltrials.gov/api/v2/studies/NCT
 
 ### What's the difference between this free tool and the paid Clinical Trials & FDA Pipeline actor?
 
-This page searches ClinicalTrials.gov trials live, in your browser, for free. The Apify actor (free to start, then pay-as-you-go) adds nine more modes: full trial details, FDA drug approvals, 510(k)/PMA device clearances, FAERS adverse events, recalls, drug shortages, sponsor pipeline rollups, change monitoring, and AI summaries — plus sponsor resolution, filters, and CSV/JSON/Excel export. The first 10 chargeable events per run are free.
+This page searches ClinicalTrials.gov trials live, in your browser, for free. The Apify actor (pay-as-you-go) adds nine more modes: full trial details, FDA drug approvals, 510(k)/PMA device clearances, FAERS adverse events, recalls, drug shortages, sponsor pipeline rollups, change monitoring, and AI summaries — plus sponsor resolution, filters, and CSV/JSON/Excel export. It costs $0.01 per run start plus $0.0003 per trial.
 
 ## Related tools
 
@@ -183,7 +183,7 @@ Source: https://datatooly.xyz/peptide-market-intel-tool/
 - Backing Apify actor: [peptide-market-intel](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Track GLP-1 (semaglutide, tirzepatide) demand and sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-glp1-sentiment-reddit-youtube-amazon?fpr=v77kxu)
 - Another example on Apify: [Monitor BPC-157 and TB-500 mentions](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-bpc157-tb500-healing-tracker?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [Track Peptide & GLP-1 Mentions on YouTube with Python (No API Key)](https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/)
 
 Pick sources and compound categories and preview the peptide and GLP-1 mentions the actor extracts from YouTube, Amazon and Reddit: compound, intent, sentiment and vendors.
@@ -196,12 +196,12 @@ Pick sources and compound categories and preview the peptide and GLP-1 mentions 
 - Each mention row carries sentiment (positive/neutral/negative + 0-1 score), intent (vendor-question, experience-report, dosage-question, side-effect, price-inquiry), and extracted vendor/brand mentions.
 - Optional aggregate reports include TOP_COMPOUNDS, VENDOR_LEADERBOARD, SENTIMENT_BY_COMPOUND and TRENDING_COMPOUNDS_7D for week-over-week tracking.
 - Useful for DTC supplement brands, market researchers and brand-risk teams monitoring unregulated peptide and GLP-1 demand signals.
-- Set maxItemsPerSource low (e.g. 30) to keep a preview run cheap; only the first 10 chargeable events per run are free, mention rows are charged first, and with aggregates on (the default) up to 4 aggregate reports are charged after them.
+- Set maxItemsPerSource low (e.g. 30) to keep a preview run cheap: mention rows cost $0.012 each, and with aggregates on (the default) up to 4 aggregate reports at $0.025 each are charged after them.
 
 ## How to use it
 
 1. **Choose your sources and compounds** — Select which platforms to scan. YouTube and Amazon are enabled by default; Reddit is an opt-in extra. A source that is blocked is reported as blocked, never as zero results. Optionally narrow to compound categories like GLP-1, healing, cosmetic or longevity, and add any custom vocabulary terms you want matched.
-2. **Set the item limit** — Set maxItemsPerSource. Use a small number such as 30 for a low-cost preview run; raise it for fuller weekly scans once you've confirmed the output shape. Note that mention rows are charged first and aggregate reports are charged after mentions, so a small preview may only partly fit inside the actor's first 10 free events per run.
+2. **Set the item limit** — Set maxItemsPerSource. Use a small number such as 30 for a low-cost preview run; raise it for fuller weekly scans once you've confirmed the output shape. Note that mention rows are charged first and aggregate reports are charged after mentions.
 3. **Enable aggregates and trend tracking** — includeAggregates is on by default, generating the TOP_COMPOUNDS, VENDOR_LEADERBOARD and SENTIMENT_BY_COMPOUND reports. Schedule the actor and TRENDING_COMPOUNDS_7D reports week-over-week deltas across runs; the history lives in a named key-value store in your account (trendingStoreName).
 4. **Copy the generated query and preview the shape** — The builder outputs a ready-to-run JSON config and a fixed example of the output rows (mention text, compounds, sentiment, intent, vendor/brand mentions) so you know exactly what fields to expect before spending anything.
 5. **Run it live on the Apify actor** — Paste the config into the backing actor (constructive_calm/peptide-market-intel) on Apify and run it. The actor performs the live collection and Gemini enrichment and returns your real dataset on a pay-as-you-go basis.
@@ -236,7 +236,7 @@ Real output captured on December 22, 2026 from the peptide-market-intel actor. Y
 - Grand View Research valued the global GLP-1 receptor agonist market at USD 66.4 billion in 2025 and forecasts 12.4% annual growth from 2026 to 2033. (Source: [Grand View Research](https://www.grandviewresearch.com/industry-analysis/glp-1-receptor-agonist-market))
 - Semaglutide held 52.83% of GLP-1 receptor agonist market revenue in 2025, according to the same report. (Source: [Grand View Research](https://www.grandviewresearch.com/industry-analysis/glp-1-receptor-agonist-market))
 - The actor tracks 30+ peptide compounds and their aliases across YouTube, Amazon and optional Reddit, with an experimental TikTok source disabled by default. (Source: [Peptide Market Intel on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu))
-- The backing actor charges $0.012 per mention row and $0.025 per aggregate report, plus a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB). The first 10 rows or reports of every run are free. (Source: [Peptide Market Intel on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu))
+- The backing actor charges $0.012 per mention row and $0.025 per aggregate report, plus a start fee of $0.01 per GB of run memory ($0.01 at the default 1 GB). (Source: [Peptide Market Intel on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu))
 
 ## FAQ
 
@@ -250,7 +250,7 @@ No. It is a query builder. You pick sources, compound categories and item limits
 
 ### How much does it cost to run the query?
 
-Building and previewing the query here is free. The backing Apify actor is pay-as-you-go, and Apify's platform-level free credits let you start without adding a card. The actor charges $0.012 per mention row and $0.025 per aggregate report, plus a $0.04 start fee at the default 4 GB memory, with the first 10 rows or reports of every run free. Mention rows are charged first and the aggregate reports after them, so a preview run that finds more than 10 mentions will already be past that free allowance; always confirm current pricing on the actor's Apify page.
+Building and previewing the query here is free. The backing Apify actor is pay-as-you-go, and Apify's platform-level free credits let you start without adding a card. The actor charges $0.012 per mention row and $0.025 per aggregate report, plus a $0.01 start fee at the default 1 GB memory. Mention rows are charged first and the aggregate reports after them; always confirm current pricing on the actor's Apify page.
 
 ### Which peptide compounds and sources are covered?
 
@@ -294,7 +294,7 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find Phase 3 recruiting trials for one condition (non-small cell lung cancer)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
 - Another example on Apify: [Find recruiting trials in one country (Germany)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-recruiting-trials-by-country-germany?fpr=v77kxu)
@@ -445,7 +445,7 @@ If you only need to see which trials match before you write any code, try the fr
 
 ## At scale
 
-The script covers one registry. Things get harder when you need trials joined with FDA drug approvals, 510(k) and PMA device clearances, adverse events, recalls and drug shortages, rolled up per sponsor and re-checked on a schedule. For that I run the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. It uses the same `nextPageToken` pagination internally. It resolves sponsors by ticker or name, has a monitor mode for change detection, and exports to JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+The script covers one registry. Things get harder when you need trials joined with FDA drug approvals, 510(k) and PMA device clearances, adverse events, recalls and drug shortages, rolled up per sponsor and re-checked on a schedule. For that I run the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. It uses the same `nextPageToken` pagination internally. It resolves sponsors by ticker or name, has a monitor mode for change detection, and exports to JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. The API details and the script above work without either.*
 
@@ -501,7 +501,7 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-resu
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-results/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find completed trials with posted results](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-completed-trials-with-results?fpr=v77kxu)
 - Tags: api, python, healthcare, datascience
@@ -666,7 +666,7 @@ Use the free [ClinicalTrials.gov search tool](https://datatooly.xyz/clinical-tri
 
 ## At scale
 
-To track a sponsor's or an indication's trials over time, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. It returns `hasResults` and the completion dates for each trial. Its `monitor` mode re-checks the trials you list and emits a `trial_results_posted` change when results appear. The actor doesn't parse the outcome tables themselves; use the script above for that. It's free to start, then pay-as-you-go.
+To track a sponsor's or an indication's trials over time, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. It returns `hasResults` and the completion dates for each trial. Its `monitor` mode re-checks the trials you list and emits a `trial_results_posted` change when results appear. The actor doesn't parse the outcome tables themselves; use the script above for that. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. The API and the script above work without either.*
 
@@ -706,7 +706,7 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Get full trial details by NCT ID](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-full-trial-details-by-nct-id?fpr=v77kxu)
 - Tags: api, python, healthcare, datascience
@@ -880,7 +880,7 @@ The free [ClinicalTrials.gov search tool](https://datatooly.xyz/clinical-trials-
 
 ## At scale
 
-To look up hundreds of NCT numbers and join the trials with FDA approvals, device clearances, adverse events and recalls, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. Its `trial_details` mode takes a list of NCT IDs (`nctIds`) and returns one flat row per trial: status, phase, enrollment, primary and secondary endpoints, eligibility criteria, sponsors and locations. It exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+To look up hundreds of NCT numbers and join the trials with FDA approvals, device clearances, adverse events and recalls, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. Its `trial_details` mode takes a list of NCT IDs (`nctIds`) and returns one flat row per trial: status, phase, enrollment, primary and secondary endpoints, eligibility criteria, sponsors and locations. It exports JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. Everything above works with the public API alone.*
 
@@ -924,7 +924,7 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-v2-query-parameters/
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-v2-query-parameters/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Filter trials by condition, phase and status (Phase 3, recruiting)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
 - Another example on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
@@ -1113,7 +1113,7 @@ The free [ClinicalTrials.gov search tool](https://datatooly.xyz/clinical-trials-
 
 ## At scale
 
-For scheduled pulls across many conditions or sponsors, with FDA approvals, device clearances, adverse events, recalls and shortages joined on, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. Its `trials` mode takes conditions, interventions, phases, statuses, countries and a date range, and pages through `nextPageToken` for you. It's free to start, then pay-as-you-go.
+For scheduled pulls across many conditions or sponsors, with FDA approvals, device clearances, adverse events, recalls and shortages joined on, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. Its `trials` mode takes conditions, interventions, phases, statuses, countries and a date range, and pages through `nextPageToken` for you. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. The API works the same without them.*
 
@@ -1157,7 +1157,7 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-classic-api-v2-migration
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-classic-api-v2-migration/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
 - Another example on Apify: [Get full trial details by NCT ID](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-full-trial-details-by-nct-id?fpr=v77kxu)
@@ -1308,7 +1308,7 @@ The free [ClinicalTrials.gov search tool](https://datatooly.xyz/clinical-trials-
 
 ## At scale
 
-If you'd rather not maintain an API client at all, the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify uses API v2 with `nextPageToken` paging, and adds FDA approvals, device clearances, adverse events, recalls and shortages. It exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+If you'd rather not maintain an API client at all, the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify uses API v2 with `nextPageToken` paging, and adds FDA approvals, device clearances, adverse events, recalls and shortages. It exports JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. The migration steps above don't depend on either.*
 
@@ -1348,7 +1348,7 @@ Source: https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/
 - URL: https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Peptide & GLP-1 market intelligence](https://datatooly.xyz/peptide-market-intel-tool/)
 - Run this exact query on Apify: [Scrape YouTube peptide videos with sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-youtube-mentions-sentiment-scraper?fpr=v77kxu)
 - Another example on Apify: [Track GLP-1 (semaglutide, tirzepatide) demand and sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-glp1-sentiment-reddit-youtube-amazon?fpr=v77kxu)
@@ -1508,7 +1508,7 @@ The free [peptide market intelligence query builder](https://datatooly.xyz/pepti
 
 ## At scale
 
-The [Peptide Market Intelligence actor on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu) runs this kind of collection across YouTube and Amazon search results by default, with Reddit as an opt-in source, and records exact YouTube upload times where the page data has them. It resolves 30+ compounds and their aliases to canonical names, and it optionally adds AI-labelled sentiment, intent and vendor/brand mentions to each row. It also writes aggregate reports (top compounds, vendor leaderboard, sentiment by compound, plus week-over-week deltas across scheduled runs, kept in a named key-value store in your account). The first 10 chargeable events in each run are free, then it's pay-as-you-go. The same caveat applies to its output: it is public-conversation data for market research, not medical information.
+The [Peptide Market Intelligence actor on Apify](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu) runs this kind of collection across YouTube and Amazon search results by default, with Reddit as an opt-in source, and records exact YouTube upload times where the page data has them. It resolves 30+ compounds and their aliases to canonical names, and it optionally adds AI-labelled sentiment, intent and vendor/brand mentions to each row. It also writes aggregate reports (top compounds, vendor leaderboard, sentiment by compound, plus week-over-week deltas across scheduled runs, kept in a named key-value store in your account). It's pay-as-you-go: $0.012 per mention and $0.025 per aggregate report, plus a $0.01 start fee at the default 1 GB memory. The same caveat applies to its output: it is public-conversation data for market research, not medical information.
 
 *Disclosure: I built the query builder and the actor. The script above works on its own with no account.*
 

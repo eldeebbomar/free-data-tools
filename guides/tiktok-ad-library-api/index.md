@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/tiktok-ad-library-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Search TikTok Top Ads (Creative Center)](https://datatooly.xyz/tiktok-ad-library-search/)
 - Run this exact query on Apify: [Find top TikTok ads in Germany, France and Spain](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-europe-germany-france-spain?fpr=v77kxu)
 - Another example on Apify: [Find top travel and hotel TikTok ads in the US and UK](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-travel-hotel-creatives?fpr=v77kxu)
@@ -106,7 +106,7 @@ That demographic breakdown is richer than the comparable Meta Ad Library, which 
 
 I maintain a small free query builder, [TikTok Top Ads search](https://datatooly.xyz/tiktok-ad-library-search/), that assembles a Creative Center query (countries, time window and ranking) and shows real example rows. It is a **query builder and previewer**, not a live in-browser scraper.
 
-To pull the ads, you can run that query on my Apify actor, [TikTok Ad Library Pro](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu). It returns the ad title, brand when TikTok shows one, CTR, likes and video, plus landing pages with detail turned on, across 81 countries. It is **free to start, then pay-as-you-go** (the first chargeable events on each run are free). Its EU Ad Library mode is still listed, but it stops at TikTok's CAPTCHA and returns no ads, so use the Creative Center mode.
+To pull the ads, you can run that query on my Apify actor, [TikTok Ad Library Pro](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu). It returns the ad title, brand when TikTok shows one, CTR, likes and video, plus landing pages with detail turned on, across 81 countries. It is **pay-as-you-go** at $2.50 per 1,000 Creative Center ads, with no run-start fee. Its EU Ad Library mode is still listed, but it stops at TikTok's CAPTCHA and returns no ads, so use the Creative Center mode.
 
 *Disclosure: I built both the free query builder and the Apify actor linked above.*
 

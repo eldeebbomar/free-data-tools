@@ -8,7 +8,7 @@
 - Backing Apify actor: [hacker-news-scraper](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
 - Another example on Apify: [Search Hacker News stories within a date range](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-date-ranged-research-corpus?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [The Hacker News Search API: Free, No-Key, and Surprisingly Powerful](https://datatooly.xyz/guides/hacker-news-search-api/)
 - More guides: [HN Algolia API Reference: Search, Tags, Filters, Limits](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/)
 - More guides: [Get All Comments for a Hacker News Story with the API](https://datatooly.xyz/guides/hacker-news-api-get-all-comments/)
@@ -24,7 +24,7 @@ Type a keyword and search Hacker News live, right here in your browser — real 
 - Filter by tag (story, comment, ask_hn, show_hn, poll, front_page, author_X) and by numericFilters (points, num_comments, created_at_i Unix timestamp).
 - The HN Search API allows 10,000 requests per hour from one IP address and pages only through the first 1,000 results of a query: fine for ad-hoc search, a wall for scale.
 - Use the Firebase API for raw/real-time front-page and item data; use Algolia for keyword search and full comment trees — most projects combine both.
-- For scale, monitoring, full nested comment trees, user profiles and the monthly Who-is-hiring parser, the Hacker News Scraper actor (free to start, then pay-as-you-go) handles pagination, retries and CSV/JSON/API export.
+- For scale, monitoring, full nested comment trees, user profiles and the monthly Who-is-hiring parser, the Hacker News Scraper actor (pay-as-you-go) handles pagination, retries and CSV/JSON/API export.
 
 ## How it works
 
@@ -46,7 +46,7 @@ The Hacker News Scraper actor adds 9 modes — top/new/best, full nested comment
 2. **Pick a tag filter** — Narrow to stories, comments, Ask HN, or Show HN using the tag control. This maps to the API's tags parameter (story, comment, ask_hn, show_hn) so you only see the content type you care about.
 3. **Choose relevance or date sort** — Switch between relevance (the /search endpoint, ranked by points and comments) and newest-first (the /search_by_date endpoint). Use date sort when you are monitoring fresh mentions.
 4. **Set a minimum points floor** — Use the min-points filter to hide low-signal posts. This applies the API's numericFilters=points>N constraint so only stories above your threshold appear.
-5. **Scale up with the actor** — When you need full comment trees, user profiles, the Who-is-hiring parser, or thousands of rows exported to CSV/JSON/API, switch to the Hacker News Scraper actor — free to start, then pay-as-you-go, with pagination and retries handled for you.
+5. **Scale up with the actor** — When you need full comment trees, user profiles, the Who-is-hiring parser, or thousands of rows exported to CSV/JSON/API, switch to the Hacker News Scraper actor — pay-as-you-go, with pagination and retries handled for you.
 
 ## Ready-to-run actor input
 
@@ -64,7 +64,7 @@ The Hacker News Scraper actor adds 9 modes — top/new/best, full nested comment
 - The HN Search API answers read-only searches without an API key or login. (Source: [HN Search API documentation](https://hn.algolia.com/api))
 - Supported tag filters include story, comment, ask_hn, show_hn, poll, front_page, and author_USERNAME / story_ID prefixes. (Source: [HN Search API documentation](https://hn.algolia.com/api))
 - The December 2026 "Ask HN: Who is hiring?" thread had 318 top-level comments on 22 December 2026. The five threads before it had between 265 and 319. (Source: [Hacker News: December 2026 thread](https://news.ycombinator.com/item?id=50716606))
-- The Hacker News Scraper actor supports 9 modes. The first 10 events of every run are free, then it is pay-as-you-go. (Source: [Hacker News Scraper on Apify](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu))
+- The Hacker News Scraper actor supports 9 modes and is pay-as-you-go: $0.01 to start a run at the default 1 GB memory, then $0.0004 per story. (Source: [Hacker News Scraper on Apify](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -102,7 +102,7 @@ The Ask HN: Who is hiring? thread posts on the first of each month and draws rou
 
 ### What does the live tool give me versus the Hacker News Scraper actor?
 
-The live tool answers a single keyword query instantly in your browser: matching stories with points, comments, author and date, plus tag, sort and min-points filters. The Hacker News Scraper actor is the scale path — 9 modes (top/new/best/ask/show/jobs/search/user/hiring_threads), full nested comment trees, user profiles, the Who-is-hiring parser, date/score/domain filters and CSV/JSON/API export. It is free to start, then pay-as-you-go, with the first 10 events of every run free.
+The live tool answers a single keyword query instantly in your browser: matching stories with points, comments, author and date, plus tag, sort and min-points filters. The Hacker News Scraper actor is the scale path — 9 modes (top/new/best/ask/show/jobs/search/user/hiring_threads), full nested comment trees, user profiles, the Who-is-hiring parser, date/score/domain filters and CSV/JSON/API export. It is pay-as-you-go: $0.01 to start a run at the default 1 GB memory, then $0.0004 per story.
 
 ## Related tools
 

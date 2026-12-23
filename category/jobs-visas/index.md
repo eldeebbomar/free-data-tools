@@ -4,12 +4,12 @@
 
 - URL: https://datatooly.xyz/category/jobs-visas/
 - Tools: 2 (0 live, 2 query builders)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Tools
 
 - [Find H-1B & green-card visa sponsors + salary data](https://datatooly.xyz/visa-sponsor-finder/) (query builder): Free H-1B visa sponsor lookup query builder. Set a role + city, preview the output shape, then run it live on real DOL LCA & PERM sponsor data.
-- [What does a role pay? H-1B/PERM salary benchmarks](https://datatooly.xyz/salary-benchmark-lookup/) (query builder): Benchmark what a role pays using public DOL H-1B/PERM wage disclosure data — percentiles by city, state, or employer, or individual records. Free to start.
+- [What does a role pay? H-1B/PERM salary benchmarks](https://datatooly.xyz/salary-benchmark-lookup/) (query builder): Benchmark what a role pays using public DOL H-1B/PERM wage disclosure data — percentiles by city, state, or employer, or individual records.
 
 ## Guides
 

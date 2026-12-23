@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-full-text-search-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Full-text search: find 10-Ks that mention "artificial intelligence"](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-ai-10k?fpr=v77kxu)
 - Another example on Apify: [Full-text search within specific companies' filings](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-within-companies?fpr=v77kxu)
@@ -185,7 +185,7 @@ The free [SEC EDGAR query builder](https://datatooly.xyz/sec-edgar-search/) asse
 
 ## At scale
 
-The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify has a `full_text_search` mode (`searchQuery`, `searchCiks`, `forms`, `dateFrom`, `dateTo`) that handles the User-Agent, pacing and paging, and returns clean rows as JSON, CSV or Excel. It also has a `latest_feed` mode for new filings. It's free to start, then pay-as-you-go.
+The [SEC EDGAR Scraper actor](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu) on Apify has a `full_text_search` mode (`searchQuery`, `searchCiks`, `forms`, `dateFrom`, `dateTo`) that handles the User-Agent, pacing and paging, and returns clean rows as JSON, CSV or Excel. It also has a `latest_feed` mode for new filings. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly query builder and the Apify actor. The endpoint works the same without them.*
 

@@ -1,6 +1,6 @@
 # Scrape Threads profiles, posts & hashtags
 
-> A Threads scraper extracts public data from threads.com — profiles, posts, hashtags, and search results — into structured JSON or CSV. This free query builder lets you configure a scrape (mode, usernames, post limits) and preview the exact output shape, then run it live on the backing Apify actor, which is free to start and then pay-as-you-go. No login or API key is required for public data.
+> A Threads scraper extracts public data from threads.com — profiles, posts, hashtags, and search results — into structured JSON or CSV. This free query builder lets you configure a scrape (mode, usernames, post limits) and preview the exact output shape, then run it live on the backing Apify actor, which is pay-as-you-go. No login or API key is required for public data.
 
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Social & Community](https://datatooly.xyz/category/social-community/)
@@ -8,7 +8,7 @@
 - Backing Apify actor: [threads-scraper](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape recent Threads posts from a list of users](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-user-posts?fpr=v77kxu)
 - Another example on Apify: [Scrape Threads profile data, bio and follower counts](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-profile-data?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/)
 
 Enter Threads usernames and preview the public profile records the actor extracts without a login: bio, follower count, verification and links.
@@ -19,7 +19,7 @@ Enter Threads usernames and preview the public profile records the actor extract
 - The backing actor scrapes public threads.com data in six modes: posts by user, profile, post detail (discussion tree), search, hashtag, and monitor (new posts since last run).
 - No Threads login or API key is needed — public profiles and posts are read from server-rendered JSON embedded in the page.
 - Output includes username, userId, follower count, bio, verification status, post text, engagement metrics (likes, replies, reposts, quotes), media URLs, and timestamps.
-- The actor is pay-as-you-go: $3.50 per 1,000 posts and $5 per 1,000 profiles, with no start fee. The first 10 events are free once per Apify account, not per run.
+- The actor is pay-as-you-go: $3.50 per 1,000 posts and $5 per 1,000 profiles, with no start fee.
 - Private accounts, full follower lists, and deep nested reply chains cannot be scraped without login; per-profile post volume is limited by what Threads serves publicly.
 
 ## How to use it
@@ -28,7 +28,7 @@ Enter Threads usernames and preview the public profile records the actor extract
 2. **Enter usernames or queries** — Add the Threads usernames you want (without the @), or a hashtag/keyword for hashtag and search modes. For post detail mode, paste full threads.com post URLs. The builder accepts a list, so you can target several accounts in one run.
 3. **Set the post limit** — Set maxPostsPerUser to cap how many recent posts to keep per account (the template defaults to 25). Threads shows logged-out visitors only about 4 to 5 recent posts per profile, so a higher cap does not return more.
 4. **Preview the output shape** — Review the example output shown here — username, follower count, bio, post text, engagement metrics, media URLs, and timestamps — so you know the dataset structure before you run anything.
-5. **Run it live on Apify** — Copy the generated config into the backing Apify actor and start the run. The first 10 events are free once per Apify account, then it is pay-as-you-go. The actor executes the scrape and returns the dataset as JSON, CSV, or Excel.
+5. **Run it live on Apify** — Copy the generated config into the backing Apify actor and start the run. It is pay-as-you-go: $3.50 per 1,000 posts and $5 per 1,000 profiles, with no start fee. The actor executes the scrape and returns the dataset as JSON, CSV, or Excel.
 
 ## Example output
 
@@ -55,7 +55,7 @@ Placeholder rows that show the field shape only; no real person's data is publis
 
 - Meta offers an official Threads API for developers. The backing actor does not use it: it reads public Threads pages. (Source: [Meta for Developers: Threads API](https://developers.facebook.com/docs/threads/overview))
 - The backing actor reads public Threads profiles, posts, hashtags and search results without a login or cookies. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
-- The backing actor charges $3.50 per 1,000 posts, $5 per 1,000 profiles and $1.50 per 1,000 discussion posts, with no start fee. The first 10 events are free once per Apify account. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
+- The backing actor charges $3.50 per 1,000 posts, $5 per 1,000 profiles and $1.50 per 1,000 discussion posts, with no start fee. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
 - Threads shows logged-out visitors about 4 to 5 recent posts per profile and about 20 results per search. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
 - In hiQ Labs v. LinkedIn (April 2022), the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. It was not a final ruling that scraping is legal. (Source: [Ninth Circuit opinion, 18 April 2022](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/18/17-16783.pdf))
 
@@ -63,7 +63,7 @@ Placeholder rows that show the field shape only; no real person's data is publis
 
 ### What is a Threads scraper?
 
-A Threads scraper is a tool that extracts public data from Meta's Threads (threads.com) — user profiles, posts, hashtags, and search results — and returns it as structured JSON or CSV instead of raw HTML. It reads data Threads already embeds in the page as server-rendered JSON. This builder configures the scrape and previews the output shape; the backing Apify actor runs it live and is free to start, then pay-as-you-go.
+A Threads scraper is a tool that extracts public data from Meta's Threads (threads.com) — user profiles, posts, hashtags, and search results — and returns it as structured JSON or CSV instead of raw HTML. It reads data Threads already embeds in the page as server-rendered JSON. This builder configures the scrape and previews the output shape; the backing Apify actor runs it live and is pay-as-you-go.
 
 ### Do I need to log in or get an API key to scrape Threads?
 
@@ -87,7 +87,7 @@ In hiQ Labs v. LinkedIn (April 2022) the Ninth Circuit upheld a preliminary inju
 
 ### How much does the backing Threads actor cost?
 
-The backing Apify actor has no start fee. It charges $3.50 per 1,000 posts, $5 per 1,000 profiles, $1.50 per 1,000 discussion posts, $0.01 per new post in monitor mode and $0.02 per bio-contact lookup. The first 10 events are free once per Apify account, not per run.
+The backing Apify actor has no start fee. It charges $3.50 per 1,000 posts, $5 per 1,000 profiles, $1.50 per 1,000 discussion posts, $0.01 per new post in monitor mode and $0.02 per bio-contact lookup.
 
 ### Can I scrape Threads followers or a full follower list?
 

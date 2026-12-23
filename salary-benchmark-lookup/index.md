@@ -8,7 +8,7 @@
 - Backing Apify actor: [salarybench-iq](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Benchmark US H-1B software engineer salaries](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-h1b-software-engineer-benchmark?fpr=v77kxu)
 - Another example on Apify: [Benchmark product manager salaries in New York City](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-product-manager-nyc?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/)
 
 Enter a role and location and preview the salary percentiles SalaryBench IQ computes from public H-1B and PERM wage filings, P10 to P90 per role and city.
@@ -21,7 +21,7 @@ Enter a role and location and preview the salary percentiles SalaryBench IQ comp
 - Honest scope: this is visa-sponsored wage data (a real-salary signal but a subset of all US jobs) and it is the base offered wage, excluding bonus and equity.
 - Role is the only field you type (mode is preset); employer, city, state, visaTypes (default H-1B), fiscalYears, minSalary/maxSalary, and maxItems are optional filters.
 - The page is a query BUILDER — it outputs a ready-to-run config plus a fixed example output shape; it does not run live searches in the browser.
-- The actor charges $0.004 per benchmark row and $0.003 per sample filing, plus a start fee of $0.04 at the default 4 GB memory. The first 10 result rows are free once per Apify account.
+- The actor charges $0.004 per benchmark row and $0.003 per sample filing, plus a start fee of $0.04 at the default 4 GB memory.
 
 ## How to use it
 
@@ -29,7 +29,7 @@ Enter a role and location and preview the salary percentiles SalaryBench IQ comp
 2. **Add location and employer filters** — Optionally narrow by city, state, and employer. Location matters because the DOL prevailing wage is defined per occupation per area, so a city or state filter gives you a location-adjusted range instead of a blended national figure.
 3. **Choose visa types and fiscal years** — Set visaTypes (defaults to H-1B; add H-1B1, E-3, or PERM as needed) and pick fiscalYears to control how recent the data is. Optionally bound results with minSalary, maxSalary, and maxItems.
 4. **Pick benchmark or samples mode** — Choose salary-benchmark for aggregate percentiles (P10, P25, median, P75, P90) and a top-employer summary, or salary-samples to return the individual disclosed wage records with case number, SOC code, offered wage, and worksite.
-5. **Copy the config and run the actor on Apify** — The builder produces a ready-to-run configuration and a fixed example output shape. Open SalaryBench IQ on Apify, paste the config, and run it — free to start, then pay-as-you-go on your Apify platform credits.
+5. **Copy the config and run the actor on Apify** — The builder produces a ready-to-run configuration and a fixed example output shape. Open SalaryBench IQ on Apify, paste the config, and run it — pay-as-you-go on your Apify platform credits.
 
 ## Example output
 
@@ -96,7 +96,7 @@ The DOL releases public disclosure files quarterly, and each release is cumulati
 
 ### Does this page return live salary results in my browser?
 
-No. This page is a query builder. It assembles a ready-to-run configuration from your inputs and shows a fixed example of the output shape so you know what to expect. To get actual results you run the SalaryBench IQ actor on Apify with that config. The actor is free to start and then pay-as-you-go on your Apify platform credits.
+No. This page is a query builder. It assembles a ready-to-run configuration from your inputs and shows a fixed example of the output shape so you know what to expect. To get actual results you run the SalaryBench IQ actor on Apify with that config. The actor is pay-as-you-go on your Apify platform credits.
 
 ### Can I compare salaries across employers?
 

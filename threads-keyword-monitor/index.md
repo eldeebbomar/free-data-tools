@@ -8,7 +8,7 @@
 - Backing Apify actor: [threads-search-monitor](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
 - Another example on Apify: [Monitor Threads keywords for new posts](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-monitor-keywords-schedule?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/)
 
 Enter keywords or hashtags and preview the matching public Threads posts the actor finds (author, text, likes, replies and the query that matched), or schedule it as a monitor.
@@ -21,7 +21,7 @@ Enter keywords or hashtags and preview the matching public Threads posts the act
 - Common uses are brand monitoring, lead generation, and trend tracking — surface every post mentioning your brand, product, niche, or hashtag.
 - Optional add-ons: reply-tree extraction, author bio contacts (email or phone parsed from public bios), and linktree or beacons link resolution.
 - This is a builder and fixed-sample preview, not live in-browser results — Threads pages are not CORS-open, so you copy the generated config into the Apify actor to run it.
-- The backing actor is free to start, then pay-as-you-go via Apify platform credits using a pay-per-event model; your first 10 chargeable events are free once per Apify account (a lifetime allowance, not per run, and it does not apply to repeat monitor runs).
+- The backing actor is pay-as-you-go via Apify platform credits using a pay-per-event model: $0.01 per run start, then $0.0035 per search result.
 
 ## How to use it
 
@@ -29,7 +29,7 @@ Enter keywords or hashtags and preview the matching public Threads posts the act
 2. **Enter your terms and limits** — Add keywords or phrases (search mode) or tags (hashtag mode), then set the per-query result cap and optional date range. You can include several terms in one run; results carry a matchedQuery field so you know which term surfaced each post.
 3. **Toggle optional enrichments** — Optionally enable reply-tree extraction with a depth limit, author bio contact resolution (email and phone), and linktree resolution. Each is opt-in and, on the actor, billed as a separate event, so turn on only what your use case needs.
 4. **Preview the output shape** — Review the fixed sample to see the record structure — matchedQuery, post id, username, text, timestamp, engagement counts, media URLs, and any reply or author fields — before you run anything at scale.
-5. **Run or schedule it on Apify** — Copy the generated config into the backing Apify actor and start it, or set mode to monitor and create a schedule. The actor runs cookie-free and returns the dataset as JSON, CSV, or Excel; it is free to start, then pay-as-you-go.
+5. **Run or schedule it on Apify** — Copy the generated config into the backing Apify actor and start it, or set mode to monitor and create a schedule. The actor runs cookie-free and returns the dataset as JSON, CSV, or Excel; it is pay-as-you-go.
 
 ## Example output
 
@@ -57,7 +57,7 @@ Placeholder rows that show the field shape only; no real person's data is publis
 
 - Meta said on its Q3 2025 earnings call that Threads had recently passed 150 million daily active users. (Source: [Meta Q3 2025 earnings call transcript](https://s21.q4cdn.com/399680738/files/doc_financials/2025/q3/META-Q3-2025-Earnings-Call-Transcript.pdf))
 - Meta's official Threads keyword search API needs an access token and allows 2,200 queries per user in a rolling 24 hours. The backing actor reads public Threads pages instead. (Source: [Meta for Developers: Threads keyword search](https://developers.facebook.com/docs/threads/keyword-search))
-- The backing Apify actor is free to start, then pay-as-you-go via Apify platform credits, with the first 10 chargeable events free once per Apify account (a lifetime allowance, not per run). (Source: [Threads Search Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu))
+- The backing Apify actor is pay-as-you-go via Apify platform credits: $0.01 per run start, then $0.0035 per search result. (Source: [Threads Search Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu))
 
 ## FAQ
 
@@ -87,7 +87,7 @@ Optionally, yes. Turn on contact resolution and the actor parses public bios for
 
 ### How much does the backing actor cost?
 
-The actor is free to start, then pay-as-you-go using Apify platform credits on a pay-per-event model, and your first 10 chargeable events are free once per Apify account (a lifetime allowance, not per run, and it does not apply to repeat monitor runs). Current per-event pricing: $0.01 per run start, $0.0035 per surfaced search result, $0.0015 per fetched reply, $0.01 per monitor delta (new post detected), and $0.02 per unique author for the optional bio-contact extraction. Once the free allowance is used, a 50-post search runs roughly $0.19. Check the Apify listing for current pricing.
+The actor is pay-as-you-go using Apify platform credits on a pay-per-event model. Current per-event pricing: $0.01 per run start, $0.0035 per surfaced search result, $0.0015 per fetched reply, $0.01 per monitor delta (new post detected), and $0.02 per unique author for the optional bio-contact extraction. A 50-post search runs roughly $0.19. Check the Apify listing for current pricing.
 
 ### How do I run this on a schedule for monitoring?
 

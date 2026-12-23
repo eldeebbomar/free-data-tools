@@ -8,7 +8,7 @@
 - Backing Apify actor: [clinical-trials-fda-scraper](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Find Phase 3 recruiting trials for one condition (non-small cell lung cancer)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
 - Another example on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [ClinicalTrials.gov API v2 in Python: query.cond, Phase, CSV](https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/)
 - More guides: [Get Completed Clinical Trial Results with the API](https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-results/)
 - More guides: [ClinicalTrials.gov API: Look Up a Study by NCT Number](https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/)
@@ -24,7 +24,7 @@ Type a medical condition or drug and search the official ClinicalTrials.gov regi
 - The classic (legacy) ClinicalTrials.gov API was retired in June 2024. The current version is the v2 API, built on OpenAPI 3.0.
 - ClinicalTrials.gov listed 617,293 registered studies on 22 December 2026, each with its own NCT identifier.
 - This in-browser tool covers trial search only. For FDA drug approvals, 510(k)/PMA device clearances, FAERS adverse events, recalls, drug shortages, and sponsor pipeline rollups, the Clinical Trials & FDA Pipeline actor adds nine more modes plus CSV/JSON/Excel export.
-- The backing Apify actor is free to start, then pay-as-you-go: the first 10 chargeable events of every run are free, and a 100-trial search costs roughly $0.04 ($0.01 run start + 90 paid trials at $0.0003).
+- The backing Apify actor is pay-as-you-go: a 100-trial search costs $0.04 ($0.01 run start + 100 trials at $0.0003).
 
 ## How it works
 
@@ -46,7 +46,7 @@ The Clinical Trials & FDA Pipeline actor merges trials with FDA drug approvals, 
 2. **Run the live search** — Click search. The tool sends a fetch() request straight to https://clinicaltrials.gov/api/v2/studies from your browser — there's no backend in between because the API is CORS-open.
 3. **Read the real results** — Each matching study shows its NCT ID, brief title, overall status (e.g., RECRUITING, COMPLETED), phase, and lead sponsor — pulled live from the official registry, not a cached sample.
 4. **Open a study by NCT ID** — Click an NCT identifier to open its full ClinicalTrials.gov record, or fetch it programmatically at https://clinicaltrials.gov/api/v2/studies/{NCTId} for eligibility, arms, and outcome measures.
-5. **Scale up with the actor** — For FDA approvals, device clearances, adverse events, recalls, shortages, sponsor pipeline rollups, monitoring, and CSV/JSON/Excel export, run the Clinical Trials & FDA Pipeline actor — free to start, then pay-as-you-go.
+5. **Scale up with the actor** — For FDA approvals, device clearances, adverse events, recalls, shortages, sponsor pipeline rollups, monitoring, and CSV/JSON/Excel export, run the Clinical Trials & FDA Pipeline actor — pay-as-you-go.
 
 ## Ready-to-run actor input
 
@@ -64,7 +64,7 @@ The Clinical Trials & FDA Pipeline actor merges trials with FDA drug approvals, 
 - The 500,000th study was posted on ClinicalTrials.gov in 2024. (Source: [NLM Director's blog, April 2025](https://nlmdirector.nlm.nih.gov/2025/04/02/clinicaltrials-gov-a-25-year-journey-to-a-half-million-registered-studies/))
 - The classic ClinicalTrials.gov API was retired in June 2024. Its replacement, version 2, uses the OpenAPI 3.0 specification. (Source: [NLM Technical Bulletin](https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html))
 - The v2 API answers requests without an API key or login. (Source: [ClinicalTrials.gov API v2](https://clinicaltrials.gov/api/v2/studies?pageSize=1))
-- The backing Clinical Trials & FDA Pipeline actor is free to start, then pay-as-you-go: the first 10 chargeable events per run are free and a 100-trial search costs about $0.04 ($0.01 run start + 90 paid trials at $0.0003). (Source: [Clinical Trials & FDA Pipeline on Apify](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu))
+- The backing Clinical Trials & FDA Pipeline actor is pay-as-you-go: a 100-trial search costs $0.04 ($0.01 run start + 100 trials at $0.0003). (Source: [Clinical Trials & FDA Pipeline on Apify](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -106,7 +106,7 @@ Request the single-study endpoint: https://clinicaltrials.gov/api/v2/studies/NCT
 
 ### What's the difference between this free tool and the paid Clinical Trials & FDA Pipeline actor?
 
-This page searches ClinicalTrials.gov trials live, in your browser, for free. The Apify actor (free to start, then pay-as-you-go) adds nine more modes: full trial details, FDA drug approvals, 510(k)/PMA device clearances, FAERS adverse events, recalls, drug shortages, sponsor pipeline rollups, change monitoring, and AI summaries — plus sponsor resolution, filters, and CSV/JSON/Excel export. The first 10 chargeable events per run are free.
+This page searches ClinicalTrials.gov trials live, in your browser, for free. The Apify actor (pay-as-you-go) adds nine more modes: full trial details, FDA drug approvals, 510(k)/PMA device clearances, FAERS adverse events, recalls, drug shortages, sponsor pipeline rollups, change monitoring, and AI summaries — plus sponsor resolution, filters, and CSV/JSON/Excel export. It costs $0.01 per run start plus $0.0003 per trial.
 
 ## Related tools
 

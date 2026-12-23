@@ -8,7 +8,7 @@
 - Backing Apify actor: [app-store-rank-tracker](https://apify.com/constructive_calm/app-store-rank-tracker?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Track the US Top Free App Store chart](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-us-top-free-snapshot?fpr=v77kxu)
 - Another example on Apify: [Track all App Store charts across the EU G5 markets](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-europe-g5-all-charts?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [App Store Top Charts API: Free JSON by Country, No Key](https://datatooly.xyz/guides/app-store-top-charts-api/)
 
 Pick a country and a chart — Top Free, Top Paid, or Top Grossing — and see the live App Store rankings right in your browser: rank, app, developer, category. Straight from Apple's official feed. Free, no login, no API key.
@@ -20,7 +20,7 @@ Pick a country and a chart — Top Free, Top Paid, or Top Grossing — and see t
 - Apple limits the public RSS feed to the top 100 apps per chart per country, so this tool shows ranks 1 through 100.
 - Charts are country-specific because demand, competition, localization, and spending power differ by region, so the #1 app in the US is often not #1 elsewhere.
 - Each row shows rank, app name, developer, and category pulled straight from Apple's feed.
-- For 150+ countries, category charts, rank-change deltas, risers/fallers, forecasts, scheduled history, and per-app enrichment, the App Store + Google Play Rank Tracker actor is free to start, then pay-as-you-go.
+- For 150+ countries, category charts, rank-change deltas, risers/fallers, forecasts, scheduled history, and per-app enrichment, the App Store + Google Play Rank Tracker actor is pay-as-you-go.
 - Google Play's charts are not reliably browser-fetchable (they typically need a proxy server-side), which is why this in-browser tool covers the Apple App Store only.
 
 ## How it works
@@ -43,7 +43,7 @@ The Rank Tracker actor covers 150+ countries and category charts, enriches each 
 2. **Choose a chart type** — Select Top Free, Top Paid, or Top Grossing. Top Free and Top Paid rank by downloads; Top Grossing ranks by total revenue including in-app purchases.
 3. **Load the live ranking** — The tool fetches Apple's official iTunes RSS feed directly in your browser and renders the real current ranking, up to Apple's cap of 100 apps.
 4. **Read each app's details** — Scan the list for rank position, app name, developer, and category to spot leaders, newcomers, and category competitors.
-5. **Upgrade for depth** — For 150+ countries, category charts, rank-change deltas, risers/fallers, forecasts, scheduled history, and CSV/JSON/API export, run the App Store + Google Play Rank Tracker actor, free to start, then pay-as-you-go.
+5. **Upgrade for depth** — For 150+ countries, category charts, rank-change deltas, risers/fallers, forecasts, scheduled history, and CSV/JSON/API export, run the App Store + Google Play Rank Tracker actor, pay-as-you-go.
 
 ## Ready-to-run actor input
 
@@ -76,7 +76,7 @@ It is genuinely live. When you pick a country and chart, the tool fetches Apple'
 
 ### How many apps does the App Store top charts feed show?
 
-Apple's public iTunes RSS feed caps each chart at the top 100 apps per country, so this tool shows ranks 1 through 100. Verified live, the US Top Free feed returns exactly 100 results, from rank #1 down to rank #100. To go deeper than 100, track category charts, or pull 150+ countries, use the App Store + Google Play Rank Tracker actor, which is free to start, then pay-as-you-go.
+Apple's public iTunes RSS feed caps each chart at the top 100 apps per country, so this tool shows ranks 1 through 100. Verified live, the US Top Free feed returns exactly 100 results, from rank #1 down to rank #100. To go deeper than 100, track category charts, or pull 150+ countries, use the App Store + Google Play Rank Tracker actor, which is pay-as-you-go.
 
 ### What is the difference between Top Free, Top Paid, and Top Grossing?
 
@@ -92,11 +92,11 @@ Apple maintains separate charts per storefront because demand, competition, loca
 
 ### Can I see the App Store top charts for free?
 
-Yes. This tool is free to use with no signup, no key, and no quota, because it reads Apple's open RSS feed in your browser. For heavier needs (150+ countries, all three chart types at once, category charts, rank-change deltas, risers and fallers, statistical forecasts, scheduled history, and CSV/JSON/API export), the backing App Store + Google Play Rank Tracker actor on Apify is free to start, then pay-as-you-go.
+Yes. This tool is free to use with no signup, no key, and no quota, because it reads Apple's open RSS feed in your browser. For heavier needs (150+ countries, all three chart types at once, category charts, rank-change deltas, risers and fallers, statistical forecasts, scheduled history, and CSV/JSON/API export), the backing App Store + Google Play Rank Tracker actor on Apify is pay-as-you-go.
 
 ### Does this tool cover Google Play top charts too?
 
-This in-browser tool covers the Apple App Store only, because Apple's RSS feed is CORS-open and safe to fetch from a browser. Google Play top charts are not browser-fetchable; they require a residential proxy server-side. The App Store + Google Play Rank Tracker actor handles both stores server-side, so if you need Google Play rankings alongside iOS, use the actor, which is free to start, then pay-as-you-go.
+This in-browser tool covers the Apple App Store only, because Apple's RSS feed is CORS-open and safe to fetch from a browser. Google Play top charts are not browser-fetchable; they require a residential proxy server-side. The App Store + Google Play Rank Tracker actor handles both stores server-side, so if you need Google Play rankings alongside iOS, use the actor, which is pay-as-you-go.
 
 ### What data fields does each top-charts row include?
 
@@ -104,7 +104,7 @@ Each row in this tool shows the app's rank position, app name, developer, and ca
 
 ### How is this different from Sensor Tower, AppTweak, or Appfigures top charts?
 
-Those platforms layer analytics, history, and estimates on top of chart data, usually behind signup or paid tiers. This tool is the opposite: a zero-friction, no-signup window onto Apple's own live RSS ranking, ideal for a quick real-time check. When you outgrow the 100-app, single-country, current-snapshot limit, the Rank Tracker actor adds history, deltas, forecasts, and 150+ countries, free to start, then pay-as-you-go.
+Those platforms layer analytics, history, and estimates on top of chart data, usually behind signup or paid tiers. This tool is the opposite: a zero-friction, no-signup window onto Apple's own live RSS ranking, ideal for a quick real-time check. When you outgrow the 100-app, single-country, current-snapshot limit, the Rank Tracker actor adds history, deltas, forecasts, and 150+ countries, pay-as-you-go.
 
 ## Related tools
 

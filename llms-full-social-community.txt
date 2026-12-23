@@ -8,18 +8,18 @@ Source: https://datatooly.xyz/category/social-community/
 
 # Social media & community data tools
 
-> These tools cover public social and community data: Reddit posts and comments, Threads profiles and keyword searches, public Telegram channels and YouTube Shorts. None of these sources can be read reliably from a visitor's browser (Reddit's JSON, for example, is CORS-blocked and refused from datacenter IPs), so every tool here is a query builder. Each one assembles a ready-to-run configuration and shows a fixed example of the output shape, clearly labelled as an example rather than live results. The real extraction runs on the matching Apify actor, free to start and then pay-as-you-go.
+> These tools cover public social and community data: Reddit posts and comments, Threads profiles and keyword searches, public Telegram channels and YouTube Shorts. None of these sources can be read reliably from a visitor's browser (Reddit's JSON, for example, is CORS-blocked and refused from datacenter IPs), so every tool here is a query builder. Each one assembles a ready-to-run configuration and shows a fixed example of the output shape, clearly labelled as an example rather than live results. The real extraction runs on the matching Apify actor, which is pay-as-you-go.
 
 - URL: https://datatooly.xyz/category/social-community/
 - Tools: 5 (0 live, 5 query builders)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 
 ## Tools
 
 - [Search Reddit by keyword or subreddit — and export it clean](https://datatooly.xyz/reddit-search-builder/) (query builder): Build a Reddit keyword/subreddit search query free in your browser, preview the output, then export posts + comments to CSV/JSON. No API key, no login.
 - [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/) (query builder): Build a ready-to-run config to scrape Telegram channel posts, views, and reactions. Preview the output shape, then run it live on the Apify actor.
 - [Scrape Threads profiles, posts & hashtags](https://datatooly.xyz/threads-profile-search/) (query builder): Free Threads scraper query builder. Configure profile, posts & hashtag scrapes, preview the output shape, then run live on Apify. No login needed.
-- [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/) (query builder): Build a Threads keyword or hashtag search, then schedule monitoring for new matching posts. Cookie-free public-web config for the Apify actor. Free to start.
+- [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/) (query builder): Build a Threads keyword or hashtag search, then schedule monitoring for new matching posts. Cookie-free public-web config for the Apify actor.
 - [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/) (query builder): Scrape YouTube Shorts by channel, keyword, hashtag, or URL. Get view, like and comment counts, a viral score and engagement rate, with no API key or quota.
 
 ## Guides
@@ -190,7 +190,7 @@ Source: https://datatooly.xyz/telegram-channel-search/
 
 # Extract Telegram public channel posts
 
-> To scrape a Telegram channel, point a scraper at its public web preview (t.me/s/<channel>), which renders recent posts as server-side HTML with no login or API key. This page is a query builder: enter channel handles and a post limit, preview the exact output shape, then run the config live on the backing Apify actor (free to start, then pay-as-you-go).
+> To scrape a Telegram channel, point a scraper at its public web preview (t.me/s/<channel>), which renders recent posts as server-side HTML with no login or API key. This page is a query builder: enter channel handles and a post limit, preview the exact output shape, then run the config live on the backing Apify actor (pay-as-you-go).
 
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Social & Community](https://datatooly.xyz/category/social-community/)
@@ -198,7 +198,7 @@ Source: https://datatooly.xyz/telegram-channel-search/
 - Backing Apify actor: [telegram-intelligence-pro](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Snapshot public Telegram channels and their recent posts](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-channel-snapshot-news?fpr=v77kxu)
 - Another example on Apify: [Pull a channel's Telegram post history](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-posts-history-archive?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/)
 
 Enter public Telegram channel handles and a post limit, and preview the post records the actor extracts from t.me with no login: text, views, reactions and forwards.
@@ -209,7 +209,7 @@ Enter public Telegram channel handles and a post limit, and preview the post rec
 - Public channels expose a server-rendered preview at t.me/s/<channel> that includes post text, view counts, reactions, media URLs, and forwarded-from info with no login or API key.
 - The web preview only exposes a recent window of posts, not full channel history; extracting a channel's complete archive requires Telegram's official MTProto API (e.g. Telethon) and credentials.
 - Private channels and groups cannot be scraped this way because no authenticated session is used; the method works for public channels only.
-- The backing actor (telegram-intelligence-pro) charges $0.008 per non-empty post. The first 10 events of each snapshot, history or keyword-search run are free; new posts found in monitor mode are billed from the first one.
+- The backing actor (telegram-intelligence-pro) charges $0.008 per non-empty post and $0.005 per new post found in monitor mode, billed from the first one.
 - Four modes cover different jobs: channel_snapshot (recent posts), posts_history (deep paginated history), search_by_keyword, and monitor_channels (delta detection).
 
 ## How to use it
@@ -218,7 +218,7 @@ Enter public Telegram channel handles and a post limit, and preview the post rec
 2. **Set the post limit and field options** — Set maxPostsPerChannel to cap how many recent posts to pull per channel (default 50). Optionally toggle includeReactions and includeForwards to control which fields appear. For deeper history, switch mode to posts_history; for cross-channel scanning, use search_by_keyword.
 3. **Preview the output shape** — Review the fixed example output the builder renders: a channel record (handle, title, subscriber count, verified status, media counts) and post records (text, postId, postedAt, viewCount, reactions, mediaUrls, forwardedFromHandle). This confirms the exact fields you'll receive before spending anything.
 4. **Copy the generated config** — Copy the assembled JSON input the builder produces. This is a ready-to-run configuration for the backing actor; nothing is fetched live in your browser at this step.
-5. **Run it live on the Apify actor** — Open the telegram-intelligence-pro actor on Apify, paste the config as the input, and run it. The actor performs the real extraction against the public previews. It's free to start, then pay-as-you-go per non-empty post.
+5. **Run it live on the Apify actor** — Open the telegram-intelligence-pro actor on Apify, paste the config as the input, and run it. The actor performs the real extraction against the public previews. It's pay-as-you-go per non-empty post.
 
 ## Example output
 
@@ -246,7 +246,7 @@ Placeholder rows that show the field shape only; no real person's data is publis
 - Public Telegram channels currently expose a server-rendered web preview at t.me/s/<channel> that returns recent posts as HTML the actor can parse without a login or API key. (Source: [Telegram web preview (official channel)](https://t.me/s/telegram))
 - The preview pages backward through older posts with the ?before= parameter. (Source: [Telegram web preview, older posts](https://t.me/s/telegram?before=441))
 - Per-post fields available from the preview include text, view counts, reaction emoji counts, media URLs, and forwarded-from information. (Source: [Telegram Intelligence Pro on Apify](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu))
-- The backing actor charges $0.008 per non-empty post. The first 10 events of each snapshot, history or keyword-search run are free; new posts found in monitor mode are billed from the first one. (Source: [Telegram Intelligence Pro on Apify](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu))
+- The backing actor charges $0.008 per non-empty post and $0.005 per new post found in monitor mode, billed from the first one. (Source: [Telegram Intelligence Pro on Apify](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu))
 
 ## FAQ
 
@@ -280,7 +280,7 @@ Use monitor_channels mode. The actor stores a checkpoint of the last seen post p
 
 ### What does it cost to run the backing Telegram actor?
 
-The telegram-intelligence-pro actor is pay-per-event with no start fee: $0.008 per non-empty post, $0.005 per resolved channel, $0.01 per keyword match and $0.005 per new post in monitor mode. The first 10 events of each snapshot, history or keyword-search run are free. Monitor mode is not covered by the free events, but a channel's first monitor run only sets the baseline and costs nothing.
+The telegram-intelligence-pro actor is pay-per-event with no start fee: $0.008 per non-empty post, $0.005 per resolved channel, $0.01 per keyword match and $0.005 per new post in monitor mode. A channel's first monitor run only sets the baseline and costs nothing.
 
 ## Related tools
 
@@ -296,7 +296,7 @@ Source: https://datatooly.xyz/threads-profile-search/
 
 # Scrape Threads profiles, posts & hashtags
 
-> A Threads scraper extracts public data from threads.com — profiles, posts, hashtags, and search results — into structured JSON or CSV. This free query builder lets you configure a scrape (mode, usernames, post limits) and preview the exact output shape, then run it live on the backing Apify actor, which is free to start and then pay-as-you-go. No login or API key is required for public data.
+> A Threads scraper extracts public data from threads.com — profiles, posts, hashtags, and search results — into structured JSON or CSV. This free query builder lets you configure a scrape (mode, usernames, post limits) and preview the exact output shape, then run it live on the backing Apify actor, which is pay-as-you-go. No login or API key is required for public data.
 
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Social & Community](https://datatooly.xyz/category/social-community/)
@@ -304,7 +304,7 @@ Source: https://datatooly.xyz/threads-profile-search/
 - Backing Apify actor: [threads-scraper](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape recent Threads posts from a list of users](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-user-posts?fpr=v77kxu)
 - Another example on Apify: [Scrape Threads profile data, bio and follower counts](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-profile-data?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/)
 
 Enter Threads usernames and preview the public profile records the actor extracts without a login: bio, follower count, verification and links.
@@ -315,7 +315,7 @@ Enter Threads usernames and preview the public profile records the actor extract
 - The backing actor scrapes public threads.com data in six modes: posts by user, profile, post detail (discussion tree), search, hashtag, and monitor (new posts since last run).
 - No Threads login or API key is needed — public profiles and posts are read from server-rendered JSON embedded in the page.
 - Output includes username, userId, follower count, bio, verification status, post text, engagement metrics (likes, replies, reposts, quotes), media URLs, and timestamps.
-- The actor is pay-as-you-go: $3.50 per 1,000 posts and $5 per 1,000 profiles, with no start fee. The first 10 events are free once per Apify account, not per run.
+- The actor is pay-as-you-go: $3.50 per 1,000 posts and $5 per 1,000 profiles, with no start fee.
 - Private accounts, full follower lists, and deep nested reply chains cannot be scraped without login; per-profile post volume is limited by what Threads serves publicly.
 
 ## How to use it
@@ -324,7 +324,7 @@ Enter Threads usernames and preview the public profile records the actor extract
 2. **Enter usernames or queries** — Add the Threads usernames you want (without the @), or a hashtag/keyword for hashtag and search modes. For post detail mode, paste full threads.com post URLs. The builder accepts a list, so you can target several accounts in one run.
 3. **Set the post limit** — Set maxPostsPerUser to cap how many recent posts to keep per account (the template defaults to 25). Threads shows logged-out visitors only about 4 to 5 recent posts per profile, so a higher cap does not return more.
 4. **Preview the output shape** — Review the example output shown here — username, follower count, bio, post text, engagement metrics, media URLs, and timestamps — so you know the dataset structure before you run anything.
-5. **Run it live on Apify** — Copy the generated config into the backing Apify actor and start the run. The first 10 events are free once per Apify account, then it is pay-as-you-go. The actor executes the scrape and returns the dataset as JSON, CSV, or Excel.
+5. **Run it live on Apify** — Copy the generated config into the backing Apify actor and start the run. It is pay-as-you-go: $3.50 per 1,000 posts and $5 per 1,000 profiles, with no start fee. The actor executes the scrape and returns the dataset as JSON, CSV, or Excel.
 
 ## Example output
 
@@ -351,7 +351,7 @@ Placeholder rows that show the field shape only; no real person's data is publis
 
 - Meta offers an official Threads API for developers. The backing actor does not use it: it reads public Threads pages. (Source: [Meta for Developers: Threads API](https://developers.facebook.com/docs/threads/overview))
 - The backing actor reads public Threads profiles, posts, hashtags and search results without a login or cookies. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
-- The backing actor charges $3.50 per 1,000 posts, $5 per 1,000 profiles and $1.50 per 1,000 discussion posts, with no start fee. The first 10 events are free once per Apify account. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
+- The backing actor charges $3.50 per 1,000 posts, $5 per 1,000 profiles and $1.50 per 1,000 discussion posts, with no start fee. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
 - Threads shows logged-out visitors about 4 to 5 recent posts per profile and about 20 results per search. (Source: [Threads Scraper on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu))
 - In hiQ Labs v. LinkedIn (April 2022), the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. It was not a final ruling that scraping is legal. (Source: [Ninth Circuit opinion, 18 April 2022](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/18/17-16783.pdf))
 
@@ -359,7 +359,7 @@ Placeholder rows that show the field shape only; no real person's data is publis
 
 ### What is a Threads scraper?
 
-A Threads scraper is a tool that extracts public data from Meta's Threads (threads.com) — user profiles, posts, hashtags, and search results — and returns it as structured JSON or CSV instead of raw HTML. It reads data Threads already embeds in the page as server-rendered JSON. This builder configures the scrape and previews the output shape; the backing Apify actor runs it live and is free to start, then pay-as-you-go.
+A Threads scraper is a tool that extracts public data from Meta's Threads (threads.com) — user profiles, posts, hashtags, and search results — and returns it as structured JSON or CSV instead of raw HTML. It reads data Threads already embeds in the page as server-rendered JSON. This builder configures the scrape and previews the output shape; the backing Apify actor runs it live and is pay-as-you-go.
 
 ### Do I need to log in or get an API key to scrape Threads?
 
@@ -383,7 +383,7 @@ In hiQ Labs v. LinkedIn (April 2022) the Ninth Circuit upheld a preliminary inju
 
 ### How much does the backing Threads actor cost?
 
-The backing Apify actor has no start fee. It charges $3.50 per 1,000 posts, $5 per 1,000 profiles, $1.50 per 1,000 discussion posts, $0.01 per new post in monitor mode and $0.02 per bio-contact lookup. The first 10 events are free once per Apify account, not per run.
+The backing Apify actor has no start fee. It charges $3.50 per 1,000 posts, $5 per 1,000 profiles, $1.50 per 1,000 discussion posts, $0.01 per new post in monitor mode and $0.02 per bio-contact lookup.
 
 ### Can I scrape Threads followers or a full follower list?
 
@@ -415,7 +415,7 @@ Source: https://datatooly.xyz/threads-keyword-monitor/
 - Backing Apify actor: [threads-search-monitor](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
 - Another example on Apify: [Monitor Threads keywords for new posts](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-monitor-keywords-schedule?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/)
 
 Enter keywords or hashtags and preview the matching public Threads posts the actor finds (author, text, likes, replies and the query that matched), or schedule it as a monitor.
@@ -428,7 +428,7 @@ Enter keywords or hashtags and preview the matching public Threads posts the act
 - Common uses are brand monitoring, lead generation, and trend tracking — surface every post mentioning your brand, product, niche, or hashtag.
 - Optional add-ons: reply-tree extraction, author bio contacts (email or phone parsed from public bios), and linktree or beacons link resolution.
 - This is a builder and fixed-sample preview, not live in-browser results — Threads pages are not CORS-open, so you copy the generated config into the Apify actor to run it.
-- The backing actor is free to start, then pay-as-you-go via Apify platform credits using a pay-per-event model; your first 10 chargeable events are free once per Apify account (a lifetime allowance, not per run, and it does not apply to repeat monitor runs).
+- The backing actor is pay-as-you-go via Apify platform credits using a pay-per-event model: $0.01 per run start, then $0.0035 per search result.
 
 ## How to use it
 
@@ -436,7 +436,7 @@ Enter keywords or hashtags and preview the matching public Threads posts the act
 2. **Enter your terms and limits** — Add keywords or phrases (search mode) or tags (hashtag mode), then set the per-query result cap and optional date range. You can include several terms in one run; results carry a matchedQuery field so you know which term surfaced each post.
 3. **Toggle optional enrichments** — Optionally enable reply-tree extraction with a depth limit, author bio contact resolution (email and phone), and linktree resolution. Each is opt-in and, on the actor, billed as a separate event, so turn on only what your use case needs.
 4. **Preview the output shape** — Review the fixed sample to see the record structure — matchedQuery, post id, username, text, timestamp, engagement counts, media URLs, and any reply or author fields — before you run anything at scale.
-5. **Run or schedule it on Apify** — Copy the generated config into the backing Apify actor and start it, or set mode to monitor and create a schedule. The actor runs cookie-free and returns the dataset as JSON, CSV, or Excel; it is free to start, then pay-as-you-go.
+5. **Run or schedule it on Apify** — Copy the generated config into the backing Apify actor and start it, or set mode to monitor and create a schedule. The actor runs cookie-free and returns the dataset as JSON, CSV, or Excel; it is pay-as-you-go.
 
 ## Example output
 
@@ -464,7 +464,7 @@ Placeholder rows that show the field shape only; no real person's data is publis
 
 - Meta said on its Q3 2025 earnings call that Threads had recently passed 150 million daily active users. (Source: [Meta Q3 2025 earnings call transcript](https://s21.q4cdn.com/399680738/files/doc_financials/2025/q3/META-Q3-2025-Earnings-Call-Transcript.pdf))
 - Meta's official Threads keyword search API needs an access token and allows 2,200 queries per user in a rolling 24 hours. The backing actor reads public Threads pages instead. (Source: [Meta for Developers: Threads keyword search](https://developers.facebook.com/docs/threads/keyword-search))
-- The backing Apify actor is free to start, then pay-as-you-go via Apify platform credits, with the first 10 chargeable events free once per Apify account (a lifetime allowance, not per run). (Source: [Threads Search Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu))
+- The backing Apify actor is pay-as-you-go via Apify platform credits: $0.01 per run start, then $0.0035 per search result. (Source: [Threads Search Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu))
 
 ## FAQ
 
@@ -494,7 +494,7 @@ Optionally, yes. Turn on contact resolution and the actor parses public bios for
 
 ### How much does the backing actor cost?
 
-The actor is free to start, then pay-as-you-go using Apify platform credits on a pay-per-event model, and your first 10 chargeable events are free once per Apify account (a lifetime allowance, not per run, and it does not apply to repeat monitor runs). Current per-event pricing: $0.01 per run start, $0.0035 per surfaced search result, $0.0015 per fetched reply, $0.01 per monitor delta (new post detected), and $0.02 per unique author for the optional bio-contact extraction. Once the free allowance is used, a 50-post search runs roughly $0.19. Check the Apify listing for current pricing.
+The actor is pay-as-you-go using Apify platform credits on a pay-per-event model. Current per-event pricing: $0.01 per run start, $0.0035 per surfaced search result, $0.0015 per fetched reply, $0.01 per monitor delta (new post detected), and $0.02 per unique author for the optional bio-contact extraction. A 50-post search runs roughly $0.19. Check the Apify listing for current pricing.
 
 ### How do I run this on a schedule for monitoring?
 
@@ -531,7 +531,7 @@ Source: https://datatooly.xyz/youtube-shorts-search/
 - Backing Apify actor: [youtube-shorts-scraper-pro](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape YouTube Shorts by keyword search](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-by-keyword?fpr=v77kxu)
 - Another example on Apify: [Find viral YouTube Shorts by view count](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-find-viral?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/)
 
 Enter channels, keywords, hashtags or Short URLs and preview the YouTube Shorts records the actor returns: views, likes, comments, viralScore and engagementRate.
@@ -543,7 +543,7 @@ Enter channels, keywords, hashtags or Short URLs and preview the YouTube Shorts 
 - Requires no API key, no OAuth, and no login, and is not subject to the official API's daily quota.
 - Adds two computed metrics calculated by the actor, not supplied by YouTube: viralScore (views ÷ channel subscribers) and engagementRate ((likes + comments) ÷ views).
 - An optional flag pulls comments (maxComments default 20). Video downloads are not possible at the moment: since December 2026 YouTube asks for a sign-in or bot check before it hands over the file.
-- Public data only, fetched through residential proxies; $2.50 per 1,000 Shorts with no start fee. Your first 10 Shorts or comments are free once per Apify account.
+- Public data only, fetched through residential proxies; $2.50 per 1,000 Shorts with no start fee.
 
 ## How to use it
 
@@ -617,7 +617,7 @@ Set maxResults per input (default 10), publishedAfter as either a date (YYYY-MM-
 
 ### What does it cost to run?
 
-$2.50 per 1,000 Shorts and $0.40 per 1,000 comments, with no start fee. Your first 10 Shorts or comments are free once per Apify account, not per run. The actor collects public data only.
+$2.50 per 1,000 Shorts and $0.40 per 1,000 comments, with no start fee. The actor collects public data only.
 
 ## Related tools
 
@@ -792,7 +792,7 @@ Source: https://datatooly.xyz/guides/scrape-telegram-channel-without-login/
 - URL: https://datatooly.xyz/guides/scrape-telegram-channel-without-login/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/)
 - Run this exact query on Apify: [Pull a channel's Telegram post history](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-posts-history-archive?fpr=v77kxu)
 - Another example on Apify: [Snapshot public Telegram channels and their recent posts](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-channel-snapshot-news?fpr=v77kxu)
@@ -944,7 +944,7 @@ Two things that saved me time, in increasing order of scale:
 
 - To stop hand-checking class names and `before=` cursors, I built a small free **query builder** at [datatooly.xyz/telegram-channel-search](https://datatooly.xyz/telegram-channel-search/). You type a channel and pick the preview shape you want, and it generates the request configuration for you. It's a builder — it composes the query, it doesn't run a live scrape inside your browser.
 
-- When you need full history, many channels in parallel, media URLs, and managed proxies instead of babysitting a `requests` loop, that's where a hosted actor earns its keep. I run [**Telegram Intelligence Pro**](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu) on Apify for exactly that — it's free to start, then pay-as-you-go, so you can try it on one channel before committing to a bulk job.
+- When you need full history, many channels in parallel, media URLs, and managed proxies instead of babysitting a `requests` loop, that's where a hosted actor earns its keep. I run [**Telegram Intelligence Pro**](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu) on Apify for exactly that — it's pay-as-you-go, so you can try it on one channel before committing to a bulk job.
 
 *Disclosure: I build the datatooly tool and the Apify actor linked above; the t.me/s/ technique and the code here work entirely on their own without either.*
 
@@ -971,7 +971,7 @@ Source: https://datatooly.xyz/guides/threads-keyword-search-without-app-review/
 - URL: https://datatooly.xyz/guides/threads-keyword-search-without-app-review/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/)
 - Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
 - Another example on Apify: [Search Threads within a date range](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-date-window-search?fpr=v77kxu)
@@ -1142,7 +1142,7 @@ The free [Threads keyword monitor query builder](https://datatooly.xyz/threads-k
 
 ## At scale
 
-[Threads Search & Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu) runs the same public-page approach with the parts that are tedious to maintain yourself. It fetches through Apify datacenter proxies and automatically retries gated pages through residential. It merges the relevance and recency views (and the tag view for hashtags). Its monitor mode keeps the seen-codes and high-water state in a named key-value store in your own Apify account, so a scheduled run returns only new posts. Reply trees and author bio contacts are both opt-in. It's free to start, then pay-as-you-go, charged per post returned. In monitor mode, only new posts are charged.
+[Threads Search & Monitor on Apify](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu) runs the same public-page approach with the parts that are tedious to maintain yourself. It fetches through Apify datacenter proxies and automatically retries gated pages through residential. It merges the relevance and recency views (and the tag view for hashtags). Its monitor mode keeps the seen-codes and high-water state in a named key-value store in your own Apify account, so a scheduled run returns only new posts. Reply trees and author bio contacts are both opt-in. It's pay-as-you-go, charged per post returned. In monitor mode, only new posts are charged.
 
 *Disclosure: I built the query builder and the actor. The script above works on its own.*
 
@@ -1197,7 +1197,7 @@ Source: https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/
 - URL: https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Scrape Threads profiles, posts & hashtags](https://datatooly.xyz/threads-profile-search/)
 - Run this exact query on Apify: [Scrape Threads profile data, bio and follower counts](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-profile-data?fpr=v77kxu)
 - Another example on Apify: [Scrape recent Threads posts from a list of users](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-user-posts?fpr=v77kxu)
@@ -1316,7 +1316,7 @@ The code above works, but going from "fetches one profile" to "handles both JSON
 
 First, a free **[Threads query builder](https://datatooly.xyz/threads-profile-search/)**. Important honest caveat: it is a *query builder*, **not** a live in-browser scraper. Threads isn't CORS-open, so nothing fetches live results in your tab. You pick a mode, type usernames or a query, set limits, and it previews the exact **output shape** so you know the field structure before you run anything. It's the fastest way to design your schema.
 
-Second, the backing **[Threads Scraper actor on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu)** runs the configured job for real. It uses the cookie-free SSR approach described here (no login, no cookie management), supports all six modes above including monitor-deltas and bio-contact extraction, and is **free to start, then pay-as-you-go** — your first 10 chargeable events are free once per Apify account (not per run), so you can validate output on real data before spending anything.
+Second, the backing **[Threads Scraper actor on Apify](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu)** runs the configured job for real. It uses the cookie-free SSR approach described here (no login, no cookie management), supports all six modes above including monitor-deltas and bio-contact extraction, and is **pay-as-you-go**: $3.50 per 1,000 posts and $5 per 1,000 profiles, with no start fee, so you can validate output on a small run first.
 
 *Disclosure: I built the query-builder tool and the Apify actor referenced above.*
 
@@ -1341,7 +1341,7 @@ Source: https://datatooly.xyz/guides/scrape-youtube-shorts-data/
 - URL: https://datatooly.xyz/guides/scrape-youtube-shorts-data/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-07-06
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/)
 - Run this exact query on Apify: [Get data for a single YouTube Short URL](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-single-url?fpr=v77kxu)
 - Another example on Apify: [Scrape a YouTube channel's newest Shorts](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-channel-newest?fpr=v77kxu)
@@ -1457,7 +1457,7 @@ The first block of fields comes straight from YouTube's own data. The last two �
 
 If you want to see the exact input/output shape before running anything, there is a free **[query-builder tool](https://datatooly.xyz/youtube-shorts-search/)** where you paste your inputs and preview the resulting output schema in the browser. It does not fetch live results client-side — YouTube is not CORS-open, so no browser page can — it just helps you construct and understand the request.
 
-To run it for real against live data, the backing actor is **[youtube-shorts-scraper-pro](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu)** on Apify. It is free to start, then pay-as-you-go, and it handles the residential-proxy rotation and the JSON-walking so you do not inherit the breakage treadmill.
+To run it for real against live data, the backing actor is **[youtube-shorts-scraper-pro](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu)** on Apify. It is pay-as-you-go, and it handles the residential-proxy rotation and the JSON-walking so you do not inherit the breakage treadmill.
 
 However you go about it, keep it to **public data only** — public Shorts, public channel stats, public comments — and you have a clean, repeatable way to pull YouTube Shorts data with exact numbers instead of rounded guesses.
 

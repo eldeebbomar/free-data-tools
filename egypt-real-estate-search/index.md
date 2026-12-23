@@ -8,7 +8,7 @@
 - Backing Apify actor: [egypt-real-estate-scraper](https://apify.com/constructive_calm/egypt-real-estate-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape apartments for sale in Cairo (Property Finder, Dubizzle when it answers)](https://apify.com/constructive_calm/egypt-real-estate-scraper/examples/egy-re-all-platforms-cairo-sale?fpr=v77kxu)
 - Another example on Apify: [Compare price per sqm for New Cairo apartments](https://apify.com/constructive_calm/egypt-real-estate-scraper/examples/egy-re-investor-price-per-sqm-newcairo?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [Price per sqm by Compound in New Cairo: Compute It with Python](https://datatooly.xyz/guides/new-cairo-price-per-sqm-by-compound-python/)
 
 As of 22 December 2026: Aqarmap is retired, because its site forbids automated access, and Dubizzle often refuses requests from cloud servers. Property Finder is the source that delivers.
@@ -60,7 +60,7 @@ Real output captured on December 22, 2026 from the egypt-real-estate-scraper act
 
 - As of December 2026 the actor's rows come from Property Finder Egypt. Dubizzle Egypt can be selected but often refuses requests from cloud servers, and Aqarmap is retired and no longer requested. (Source: [Egyptian Real Estate Scraper on Apify](https://apify.com/constructive_calm/egypt-real-estate-scraper?fpr=v77kxu))
 - Property Finder Egypt rows carry GPS coordinates, agent phone and description without an extra page visit. (Source: [Egyptian Real Estate Scraper on Apify](https://apify.com/constructive_calm/egypt-real-estate-scraper?fpr=v77kxu))
-- The backing Apify actor is pay-as-you-go: $0.01 per GB of run memory at start ($0.04 at the default 4 GB), $0.005 per listing extracted, and a one-time $0.03 per run when the AI vision fallback delivers listings, so 100 listings total is about $0.54. (Source: [Egyptian Real Estate Scraper on Apify](https://apify.com/constructive_calm/egypt-real-estate-scraper?fpr=v77kxu))
+- The backing Apify actor is pay-as-you-go: $0.01 per GB of run memory at start ($0.02 at the default 2 GB), $0.005 per listing extracted, and a one-time $0.03 per run when the AI vision fallback delivers listings, so 100 listings total is about $0.52. (Source: [Egyptian Real Estate Scraper on Apify](https://apify.com/constructive_calm/egypt-real-estate-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -86,7 +86,7 @@ Build your query here to confirm the platforms, listing type and location, then 
 
 ### Is this tool free?
 
-The query builder on this page is free to use. The backing Apify actor is pay-as-you-go: $0.01 per GB of run memory at start ($0.04 at the default 4 GB), $0.005 per listing extracted, and a one-time $0.03 per run only when the AI vision fallback delivers listings. There is no separate actor-specific free tier, but Apify's platform-level free credits cover light starting usage. As a rough guide, 100 listings total is about $0.54 at the default memory. Check the actor's Store page for current pricing before a large run.
+The query builder on this page is free to use. The backing Apify actor is pay-as-you-go: $0.01 per GB of run memory at start ($0.02 at the default 2 GB), $0.005 per listing extracted, and a one-time $0.03 per run only when the AI vision fallback delivers listings. There is no separate actor-specific free tier, but Apify's platform-level free credits cover light starting usage. As a rough guide, 100 listings total is about $0.52 at the default memory. Check the actor's Store page for current pricing before a large run.
 
 ### Is scraping Egyptian real-estate listings legal?
 

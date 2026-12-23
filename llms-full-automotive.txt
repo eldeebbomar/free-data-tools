@@ -16,7 +16,7 @@ Source: https://datatooly.xyz/gulf-used-car-search/
 - Backing Apify actor: [gulf-used-car-scraper](https://apify.com/constructive_calm/gulf-used-car-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape used cars across DubiCars and Dubizzle UAE](https://apify.com/constructive_calm/gulf-used-car-scraper/examples/uae-cars-whole-market-both-platforms?fpr=v77kxu)
 - Another example on Apify: [Track Toyota Land Cruiser prices in the UAE](https://apify.com/constructive_calm/gulf-used-car-scraper/examples/uae-cars-toyota-land-cruiser-watch?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [How to Extract Dubai Used Car Listings Data from Gulf Marketplaces](https://datatooly.xyz/guides/dubai-used-car-listings-data/)
 
 Choose DubiCars or Dubizzle, a make and a model, and preview the UAE used-car listings the actor exports: price, year, mileage and GCC spec.
@@ -27,7 +27,7 @@ Choose DubiCars or Dubizzle, a make and a model, and preview the UAE used-car li
 - Output rows are normalized across DubiCars and Dubizzle Motors with consistent fields: make, model, year, price, currency (AED), mileageKm, fuelType, transmission, sellerType, isGccSpec, listingUrl and scrapedAt.
 - DubiCars returns rows on every run. Dubizzle Motors has richer specs but sits behind bot protection, so some runs return few or no Dubizzle rows; the run's status message says so.
 - Leave make and model empty to scan the whole market, or set them (e.g. Toyota / Land Cruiser) to pull a focused segment. Note: filtering by model requires a make to be set.
-- The backing actor is pay-per-event, not a subscription: $0.01 per row plus a start fee of $0.04 at the default 4 GB memory. Apify's free plan includes $5 of usage a month.
+- The backing actor is pay-per-event, not a subscription: $0.01 per row plus a start fee of $0.02 at the default 2 GB memory. Apify's free plan includes $5 of usage a month.
 - Use maxListingsPerPlatform to cap volume and cost; raise it for full-market sweeps, keep it low (e.g. 10) for quick samples.
 
 ## How to use it
@@ -63,7 +63,7 @@ Real output captured on December 22, 2026 from the gulf-used-car-scraper actor. 
 
 ## Key facts
 
-- The backing actor charges $0.01 per row, a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB), $0.01 per detected change and $0.05 per Dubizzle row read by AI Vision. (Source: [Gulf Used Car Scraper on Apify](https://apify.com/constructive_calm/gulf-used-car-scraper?fpr=v77kxu))
+- The backing actor charges $0.01 per row, a start fee of $0.01 per GB of run memory ($0.02 at the default 2 GB), $0.01 per detected change and $0.05 per Dubizzle row read by AI Vision. (Source: [Gulf Used Car Scraper on Apify](https://apify.com/constructive_calm/gulf-used-car-scraper?fpr=v77kxu))
 
 ## FAQ
 
@@ -81,7 +81,7 @@ No. This is a query builder. You assemble the configuration (platforms, make, mo
 
 ### Is it free to get Dubai used car data?
 
-The backing actor runs on Apify, which gives new accounts free platform credits to start, so you can test before committing spend. The actor itself charges $0.01 per row, a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB), $0.01 per detected change and $0.05 per Dubizzle row read by AI Vision. You control spend with maxListingsPerPlatform. Always check the current pricing on the actor's Apify Store page before a large run.
+The backing actor runs on Apify, which gives new accounts free platform credits to start, so you can test before committing spend. The actor itself charges $0.01 per row, a start fee of $0.01 per GB of run memory ($0.02 at the default 2 GB), $0.01 per detected change and $0.05 per Dubizzle row read by AI Vision. You control spend with maxListingsPerPlatform. Always check the current pricing on the actor's Apify Store page before a large run.
 
 ### How do I filter by make and model?
 

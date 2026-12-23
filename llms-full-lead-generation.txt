@@ -50,7 +50,7 @@ Source: https://datatooly.xyz/linkedin-profile-lookup/
 
 # Extract LinkedIn profiles — posts & articles
 
-> A LinkedIn profile scraper extracts public profile data (name, current employer, location, education, recent posts and articles) without logging in. This free tool builds a ready-to-run query and previews the exact JSON output shape; it does not fetch live results in your browser. Run the query on the backing Apify actor (LinkedIn Profile Pro), which is pay-as-you-go; your first 10 resolved profiles are free once per Apify account.
+> A LinkedIn profile scraper extracts public profile data (name, current employer, location, education, recent posts and articles) without logging in. This free tool builds a ready-to-run query and previews the exact JSON output shape; it does not fetch live results in your browser. Run the query on the backing Apify actor (LinkedIn Profile Pro), which is pay-as-you-go at $0.004 per resolved profile.
 
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Lead Generation](https://datatooly.xyz/category/lead-generation/)
@@ -58,7 +58,7 @@ Source: https://datatooly.xyz/linkedin-profile-lookup/
 - Backing Apify actor: [linkedin-profile-pro](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape a LinkedIn profile by URL (no login)](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-scrape-profile-by-url?fpr=v77kxu)
 - Another example on Apify: [Pull a profile's recent LinkedIn posts](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-recent-posts-for-outreach?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [How to Build a LinkedIn Profile Scraper: The Honest Technical Guide](https://datatooly.xyz/guides/build-linkedin-profile-scraper/)
 
 Paste public LinkedIn profile URLs and preview the records the actor extracts without logging in: name, headline, location, followers, work history and recent posts.
@@ -68,7 +68,7 @@ Paste public LinkedIn profile URLs and preview the records the actor extracts wi
 - This is a query builder: paste LinkedIn profile URLs or slugs, set options, and copy a ready-to-run config plus see a fixed example of the output shape — it does not return live data in the browser.
 - The backing actor (LinkedIn Profile Pro by constructive_calm) is cookie-free and login-free: it parses public JSON-LD embedded in profile pages, so no LinkedIn account or session cookie is needed.
 - Output includes the name, current employer, country, schools, follower count, up to ~10 recent posts and up to ~10 published articles. Headline and job titles are usually empty, because LinkedIn hides them from logged-out visitors.
-- Pricing is pay-as-you-go on Apify: $4.00 per 1,000 profiles resolved, and your first 10 resolved profiles are free once per Apify account (a lifetime allowance, not per run) (Apify also gives new accounts platform free credits to start).
+- Pricing is pay-as-you-go on Apify: $4.00 per 1,000 profiles resolved, charged from the first one (Apify also gives new accounts platform free credits to start).
 - Cookie-free architecture has limits: skills, certifications, per-reaction breakdowns, and comment-thread bodies are not available — that data only loads behind a login wall.
 - Public does not mean unrestricted: LinkedIn's Terms of Service and privacy laws such as GDPR still apply. Collect only public data you have a reason to use.
 
@@ -78,7 +78,7 @@ Paste public LinkedIn profile URLs and preview the records the actor extracts wi
 2. **Set your options** — Keep includeRecentPosts on to bundle each person's recent posts and articles at no extra charge, and set maxItems to cap how many profiles the run processes (the actor defaults to 500).
 3. **Preview the output shape** — Review the fixed example output to confirm the JSON fields you'll receive — name, current employer, country, education, posts and articles — so you know the shape before spending anything.
 4. **Copy the generated query** — Copy the ready-to-run input config that the builder produces. This is the exact JSON you'll paste into the backing Apify actor.
-5. **Run it live on the actor** — Open LinkedIn Profile Pro on Apify (by constructive_calm), paste the config, and run. Your first 10 resolved profiles are free once per Apify account, so validate results before scaling — then it's pay-as-you-go at $4.00 per 1,000 profiles resolved.
+5. **Run it live on the actor** — Open LinkedIn Profile Pro on Apify (by constructive_calm), paste the config, and run. It's pay-as-you-go at $4.00 per 1,000 profiles resolved, so validate results on a few profiles before scaling.
 
 ## Example output
 
@@ -103,7 +103,7 @@ Placeholder rows that show the field shape only; no real person's data is publis
 
 ## Key facts
 
-- The backing actor charges $4.00 per 1,000 profiles resolved ($0.004 per profile), and your first 10 resolved profiles are free once per Apify account (a lifetime allowance, not per run). (Source: [LinkedIn Profile Pro on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu))
+- The backing actor charges $4.00 per 1,000 profiles resolved ($0.004 per profile), starting with the first one. (Source: [LinkedIn Profile Pro on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu))
 - The actor extracts up to roughly 10 recent posts and up to roughly 10 published articles per public profile — the set exposed by the cookie-free page rather than a profile's full posting history. (Source: [LinkedIn Profile Pro on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu))
 - In hiQ Labs v. LinkedIn (April 2022), the Ninth Circuit upheld a preliminary injunction and said hiQ had raised serious questions about whether the Computer Fraud and Abuse Act applies to publicly accessible data. It was not a final ruling that scraping is legal. (Source: [Ninth Circuit opinion, 18 April 2022](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/18/17-16783.pdf))
 - The actor does not return skills, certifications or the text of comment threads, because the logged-out data it reads does not include them. (Source: [LinkedIn Profile Pro on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu))
@@ -128,7 +128,7 @@ No. The backing actor is cookie-free and login-free. It works by parsing the pub
 
 ### How much does the LinkedIn profile scraper cost?
 
-The backing Apify actor is pay-as-you-go: $4.00 per 1,000 profiles resolved ($0.004 per profile). Your first 10 resolved profiles are free once per Apify account (a lifetime allowance, not per run), and new Apify accounts also get platform free credits to start. Recent posts and articles are bundled into that per-profile charge with no extra per-post fee. You are not charged for invalid slugs, soft-blocks, empty responses, or duplicate inputs.
+The backing Apify actor is pay-as-you-go: $4.00 per 1,000 profiles resolved ($0.004 per profile). You are charged from the first resolved profile. New Apify accounts also get platform free credits to start. Recent posts and articles are bundled into that per-profile charge with no extra per-post fee. You are not charged for invalid slugs, soft-blocks, empty responses, or duplicate inputs.
 
 ### What data fields does it return?
 
@@ -475,7 +475,7 @@ Source: https://datatooly.xyz/guides/build-linkedin-profile-scraper/
 - URL: https://datatooly.xyz/guides/build-linkedin-profile-scraper/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Extract LinkedIn profiles — posts & articles](https://datatooly.xyz/linkedin-profile-lookup/)
 - Run this exact query on Apify: [Scrape a LinkedIn profile by URL (no login)](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-scrape-profile-by-url?fpr=v77kxu)
 - Another example on Apify: [Bulk-enrich a list of LinkedIn profiles](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-bulk-profile-enrichment-clay?fpr=v77kxu)
@@ -600,7 +600,7 @@ Treat "public + no login + respect the ToS posture + minimize footprint + know y
 
 If you want to see the exact shape of the data before writing any code, I built a free **[LinkedIn Profile Lookup query builder](https://datatooly.xyz/linkedin-profile-lookup/)**. Important: it is a *query builder*, not a live scraper — it assembles a ready-to-run input config and previews the JSON output shape (name, headline, work history, education, recent posts, articles) right in the page. It does **not** fetch live results in your browser. It is just the fastest way to design your query and know what fields you will get back.
 
-When you are ready to actually run extraction at scale, that config drops straight into the **[LinkedIn Profile Pro actor on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu)**, which implements the cookie-free JSON-LD approach described above (social-preview UA + datacenter proxy, with residential fallback). It returns the parsed profile plus up to roughly ten recent posts and articles per profile, and it is **free to start, then pay-as-you-go** — your first 10 resolved profiles are free once per Apify account for testing, and you are not charged for duplicates or invalid slugs.
+When you are ready to actually run extraction at scale, that config drops straight into the **[LinkedIn Profile Pro actor on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu)**, which implements the cookie-free JSON-LD approach described above (social-preview UA + datacenter proxy, with residential fallback). It returns the parsed profile plus up to roughly ten recent posts and articles per profile, and it is **pay-as-you-go** at $0.004 per resolved profile, and you are not charged for duplicates or invalid slugs.
 
 *Disclosure: I built both the query builder and the Apify actor linked above.*
 

@@ -29,7 +29,7 @@ Hub: https://datatooly.xyz/category/social-community/
 - [Search Reddit by keyword or subreddit — and export it clean](https://datatooly.xyz/reddit-search-builder/) (query builder): Build a Reddit keyword/subreddit search query free in your browser, preview the output, then export posts + comments to CSV/JSON. No API key, no login.
 - [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/) (query builder): Build a ready-to-run config to scrape Telegram channel posts, views, and reactions. Preview the output shape, then run it live on the Apify actor.
 - [Scrape Threads profiles, posts & hashtags](https://datatooly.xyz/threads-profile-search/) (query builder): Free Threads scraper query builder. Configure profile, posts & hashtag scrapes, preview the output shape, then run live on Apify. No login needed.
-- [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/) (query builder): Build a Threads keyword or hashtag search, then schedule monitoring for new matching posts. Cookie-free public-web config for the Apify actor. Free to start.
+- [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/) (query builder): Build a Threads keyword or hashtag search, then schedule monitoring for new matching posts. Cookie-free public-web config for the Apify actor.
 - [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/) (query builder): Scrape YouTube Shorts by channel, keyword, hashtag, or URL. Get view, like and comment counts, a viral score and engagement rate, with no API key or quota.
 
 ### Dev & Community
@@ -127,7 +127,7 @@ Hub: https://datatooly.xyz/category/finance-filings/
 Hub: https://datatooly.xyz/category/jobs-visas/
 
 - [Find H-1B & green-card visa sponsors + salary data](https://datatooly.xyz/visa-sponsor-finder/) (query builder): Free H-1B visa sponsor lookup query builder. Set a role + city, preview the output shape, then run it live on real DOL LCA & PERM sponsor data.
-- [What does a role pay? H-1B/PERM salary benchmarks](https://datatooly.xyz/salary-benchmark-lookup/) (query builder): Benchmark what a role pays using public DOL H-1B/PERM wage disclosure data — percentiles by city, state, or employer, or individual records. Free to start.
+- [What does a role pay? H-1B/PERM salary benchmarks](https://datatooly.xyz/salary-benchmark-lookup/) (query builder): Benchmark what a role pays using public DOL H-1B/PERM wage disclosure data — percentiles by city, state, or employer, or individual records.
 
 ## Guides
 

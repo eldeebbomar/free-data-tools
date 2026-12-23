@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/saudi-arabia-property-data/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [Saudi real-estate listings — search & export](https://datatooly.xyz/saudi-real-estate-search/)
 - Run this exact query on Apify: [Scrape Riyadh apartments for sale on Bayut.sa](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-bayut-riyadh-apartments-sale?fpr=v77kxu)
 - Another example on Apify: [Scrape Bayut, Wasalt and PropertyFinder.sa in one run (Aqar.fm part returns nothing)](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-all-platforms-saudi-sweep?fpr=v77kxu)
@@ -140,7 +140,7 @@ The shape of `data.props.pageProps` differs per portal — that path is the sing
 
 I build data tools, so two honest plugs. To sketch a query — pick the platform, the listing type, and preview the output field shape before you write any code — I made a free query-builder at **[datatooly.xyz/saudi-real-estate-search](https://datatooly.xyz/saudi-real-estate-search/)**. It's a builder, not a live in-browser scraper, so it won't return listings itself.
 
-When you want the data flowing, the **[Saudi Real Estate Scraper](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu)** on Apify handles the multi-portal fetch and the embedded-JSON parsing for you, and returns the REGA license number as its own field so you can run the dedup above — free to start, then pay-as-you-go.
+When you want the data flowing, the **[Saudi Real Estate Scraper](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu)** on Apify handles the multi-portal fetch and the embedded-JSON parsing for you, and returns the REGA license number as its own field so you can run the dedup above — pay-as-you-go.
 
 *Disclosure: I built both the query-builder and the Apify actor linked above.*
 

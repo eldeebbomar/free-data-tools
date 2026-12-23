@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/scrape-youtube-shorts-data/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-07-06
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Free tool: [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/)
 - Run this exact query on Apify: [Get data for a single YouTube Short URL](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-single-url?fpr=v77kxu)
 - Another example on Apify: [Scrape a YouTube channel's newest Shorts](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-channel-newest?fpr=v77kxu)
@@ -121,7 +121,7 @@ The first block of fields comes straight from YouTube's own data. The last two �
 
 If you want to see the exact input/output shape before running anything, there is a free **[query-builder tool](https://datatooly.xyz/youtube-shorts-search/)** where you paste your inputs and preview the resulting output schema in the browser. It does not fetch live results client-side — YouTube is not CORS-open, so no browser page can — it just helps you construct and understand the request.
 
-To run it for real against live data, the backing actor is **[youtube-shorts-scraper-pro](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu)** on Apify. It is free to start, then pay-as-you-go, and it handles the residential-proxy rotation and the JSON-walking so you do not inherit the breakage treadmill.
+To run it for real against live data, the backing actor is **[youtube-shorts-scraper-pro](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu)** on Apify. It is pay-as-you-go, and it handles the residential-proxy rotation and the JSON-walking so you do not inherit the breakage treadmill.
 
 However you go about it, keep it to **public data only** — public Shorts, public channel stats, public comments — and you have a clean, repeatable way to pull YouTube Shorts data with exact numbers instead of rounded guesses.
 

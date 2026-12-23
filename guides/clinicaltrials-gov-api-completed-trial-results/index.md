@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-results/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find completed trials with posted results](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-completed-trials-with-results?fpr=v77kxu)
 - Tags: api, python, healthcare, datascience
@@ -170,7 +170,7 @@ Use the free [ClinicalTrials.gov search tool](https://datatooly.xyz/clinical-tri
 
 ## At scale
 
-To track a sponsor's or an indication's trials over time, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. It returns `hasResults` and the completion dates for each trial. Its `monitor` mode re-checks the trials you list and emits a `trial_results_posted` change when results appear. The actor doesn't parse the outcome tables themselves; use the script above for that. It's free to start, then pay-as-you-go.
+To track a sponsor's or an indication's trials over time, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. It returns `hasResults` and the completion dates for each trial. Its `monitor` mode re-checks the trials you list and emits a `trial_results_posted` change when results appear. The actor doesn't parse the outcome tables themselves; use the script above for that. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. The API and the script above work without either.*
 

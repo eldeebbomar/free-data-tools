@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Get full trial details by NCT ID](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-full-trial-details-by-nct-id?fpr=v77kxu)
 - Tags: api, python, healthcare, datascience
@@ -179,7 +179,7 @@ The free [ClinicalTrials.gov search tool](https://datatooly.xyz/clinical-trials-
 
 ## At scale
 
-To look up hundreds of NCT numbers and join the trials with FDA approvals, device clearances, adverse events and recalls, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. Its `trial_details` mode takes a list of NCT IDs (`nctIds`) and returns one flat row per trial: status, phase, enrollment, primary and secondary endpoints, eligibility criteria, sponsors and locations. It exports JSON, CSV or Excel. It's free to start, then pay-as-you-go.
+To look up hundreds of NCT numbers and join the trials with FDA approvals, device clearances, adverse events and recalls, use the [Clinical Trials & FDA Pipeline actor](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu) on Apify. Its `trial_details` mode takes a list of NCT IDs (`nctIds`) and returns one flat row per trial: status, phase, enrollment, primary and secondary endpoints, eligibility criteria, sponsors and locations. It exports JSON, CSV or Excel. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. Everything above works with the public API alone.*
 

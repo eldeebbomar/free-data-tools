@@ -1,6 +1,6 @@
 # Extract Telegram public channel posts
 
-> To scrape a Telegram channel, point a scraper at its public web preview (t.me/s/<channel>), which renders recent posts as server-side HTML with no login or API key. This page is a query builder: enter channel handles and a post limit, preview the exact output shape, then run the config live on the backing Apify actor (free to start, then pay-as-you-go).
+> To scrape a Telegram channel, point a scraper at its public web preview (t.me/s/<channel>), which renders recent posts as server-side HTML with no login or API key. This page is a query builder: enter channel handles and a post limit, preview the exact output shape, then run the config live on the backing Apify actor (pay-as-you-go).
 
 - Type: Query builder (builds a ready-to-run query; the example output below is a fixed sample, not live results)
 - Category: [Social & Community](https://datatooly.xyz/category/social-community/)
@@ -8,7 +8,7 @@
 - Backing Apify actor: [telegram-intelligence-pro](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Snapshot public Telegram channels and their recent posts](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-channel-snapshot-news?fpr=v77kxu)
 - Another example on Apify: [Pull a channel's Telegram post history](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-posts-history-archive?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/)
 
 Enter public Telegram channel handles and a post limit, and preview the post records the actor extracts from t.me with no login: text, views, reactions and forwards.
@@ -19,7 +19,7 @@ Enter public Telegram channel handles and a post limit, and preview the post rec
 - Public channels expose a server-rendered preview at t.me/s/<channel> that includes post text, view counts, reactions, media URLs, and forwarded-from info with no login or API key.
 - The web preview only exposes a recent window of posts, not full channel history; extracting a channel's complete archive requires Telegram's official MTProto API (e.g. Telethon) and credentials.
 - Private channels and groups cannot be scraped this way because no authenticated session is used; the method works for public channels only.
-- The backing actor (telegram-intelligence-pro) charges $0.008 per non-empty post. The first 10 events of each snapshot, history or keyword-search run are free; new posts found in monitor mode are billed from the first one.
+- The backing actor (telegram-intelligence-pro) charges $0.008 per non-empty post and $0.005 per new post found in monitor mode, billed from the first one.
 - Four modes cover different jobs: channel_snapshot (recent posts), posts_history (deep paginated history), search_by_keyword, and monitor_channels (delta detection).
 
 ## How to use it
@@ -28,7 +28,7 @@ Enter public Telegram channel handles and a post limit, and preview the post rec
 2. **Set the post limit and field options** — Set maxPostsPerChannel to cap how many recent posts to pull per channel (default 50). Optionally toggle includeReactions and includeForwards to control which fields appear. For deeper history, switch mode to posts_history; for cross-channel scanning, use search_by_keyword.
 3. **Preview the output shape** — Review the fixed example output the builder renders: a channel record (handle, title, subscriber count, verified status, media counts) and post records (text, postId, postedAt, viewCount, reactions, mediaUrls, forwardedFromHandle). This confirms the exact fields you'll receive before spending anything.
 4. **Copy the generated config** — Copy the assembled JSON input the builder produces. This is a ready-to-run configuration for the backing actor; nothing is fetched live in your browser at this step.
-5. **Run it live on the Apify actor** — Open the telegram-intelligence-pro actor on Apify, paste the config as the input, and run it. The actor performs the real extraction against the public previews. It's free to start, then pay-as-you-go per non-empty post.
+5. **Run it live on the Apify actor** — Open the telegram-intelligence-pro actor on Apify, paste the config as the input, and run it. The actor performs the real extraction against the public previews. It's pay-as-you-go per non-empty post.
 
 ## Example output
 
@@ -56,7 +56,7 @@ Placeholder rows that show the field shape only; no real person's data is publis
 - Public Telegram channels currently expose a server-rendered web preview at t.me/s/<channel> that returns recent posts as HTML the actor can parse without a login or API key. (Source: [Telegram web preview (official channel)](https://t.me/s/telegram))
 - The preview pages backward through older posts with the ?before= parameter. (Source: [Telegram web preview, older posts](https://t.me/s/telegram?before=441))
 - Per-post fields available from the preview include text, view counts, reaction emoji counts, media URLs, and forwarded-from information. (Source: [Telegram Intelligence Pro on Apify](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu))
-- The backing actor charges $0.008 per non-empty post. The first 10 events of each snapshot, history or keyword-search run are free; new posts found in monitor mode are billed from the first one. (Source: [Telegram Intelligence Pro on Apify](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu))
+- The backing actor charges $0.008 per non-empty post and $0.005 per new post found in monitor mode, billed from the first one. (Source: [Telegram Intelligence Pro on Apify](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu))
 
 ## FAQ
 
@@ -90,7 +90,7 @@ Use monitor_channels mode. The actor stores a checkpoint of the last seen post p
 
 ### What does it cost to run the backing Telegram actor?
 
-The telegram-intelligence-pro actor is pay-per-event with no start fee: $0.008 per non-empty post, $0.005 per resolved channel, $0.01 per keyword match and $0.005 per new post in monitor mode. The first 10 events of each snapshot, history or keyword-search run are free. Monitor mode is not covered by the free events, but a channel's first monitor run only sets the baseline and costs nothing.
+The telegram-intelligence-pro actor is pay-per-event with no start fee: $0.008 per non-empty post, $0.005 per resolved channel, $0.01 per keyword match and $0.005 per new post in monitor mode. A channel's first monitor run only sets the baseline and costs nothing.
 
 ## Related tools
 

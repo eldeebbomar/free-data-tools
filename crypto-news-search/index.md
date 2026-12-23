@@ -8,7 +8,7 @@
 - Backing Apify actor: [crypto-news-scraper](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Get the latest crypto news from Cointelegraph](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-latest-crypto-news-feed?fpr=v77kxu)
 - Another example on Apify: [Scrape Bitcoin news articles with full text](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-bitcoin-news-full-text?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [Cointelegraph API: Get Crypto News as JSON Without a Key](https://datatooly.xyz/guides/cointelegraph-api-crypto-news-json/)
 
 Live token and pool charts: [Defined](https://www.defined.fi/tokens?ref=CUKLU) (referral link — the site earns a share of trading fees if you sign up; not financial advice).
@@ -21,7 +21,7 @@ Search Cointelegraph by keyword and language edition and preview the article rec
 - The backing crypto-news-scraper actor pulls from Cointelegraph's GraphQL API across 15 language codes (en, tr, de, es, fr, it, jp, kr, br, cn, ar, my, in, tw, ru); Malay (my) is currently unavailable, and the actor stops a Malay run with a clear message.
 - Four inputs drive a query: search_query (keyword, empty = latest), language, article_count (5-100,000), and fetch_full_text.
 - Each article returns title, summary (leadText), optional full body, author, category, ISO + human dates, cover image, badges, and optional view count.
-- The backing actor charges $6 per 1,000 articles saved plus a small start fee ($0.04 at the default 4 GB memory), and failed requests are not charged. Apify's free plan includes $5 of usage a month.
+- The backing actor charges $6 per 1,000 articles saved plus a small start fee ($0.01 at the default 1 GB memory), and failed requests are not charged. Apify's free plan includes $5 of usage a month.
 - Use scraped articles for internal research, sentiment analysis, and monitoring, not republishing, articles are copyrighted; review Cointelegraph's Terms first.
 
 ## How to use it
@@ -58,7 +58,7 @@ Real output captured on December 22, 2026 from the crypto-news-scraper actor. Yo
 
 - The backing actor scrapes Cointelegraph across 15 language codes (en, tr, de, es, fr, it, jp, kr, br, cn, ar, my, in, tw, ru); Malay (my) is currently unavailable, and the actor stops a Malay run with a clear message. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
 - article_count is configurable from a minimum of 5 to a maximum of 100,000, with a default of 10. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
-- Pricing is $6.00 per 1,000 articles saved, plus a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB). Failed requests are not charged. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
+- Pricing is $6.00 per 1,000 articles saved, plus a start fee of $0.01 per GB of run memory ($0.01 at the default 1 GB). Failed requests are not charged. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
 - Each article can return title, summary (leadText), optional full body, author, category, ISO + human-readable dates, cover image, badges, and optional view count. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
 - The actor queries Cointelegraph's GraphQL API directly rather than rendering pages in a browser. (Source: [Crypto News Scraper on Apify](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu))
 
@@ -70,7 +70,7 @@ No. This page is a query builder. You configure a keyword, language, and article
 
 ### Is the Cointelegraph scraper free?
 
-The query builder on this page is free to use. The backing Apify actor charges $6 per 1,000 articles saved plus a start fee of $0.01 per GB of run memory ($0.04 at the default 4 GB). Failed requests are not charged. Apify does not bundle a tool-specific free article allowance, but new Apify accounts receive platform-wide free credits you can put toward small test runs before scaling up to thousands of articles.
+The query builder on this page is free to use. The backing Apify actor charges $6 per 1,000 articles saved plus a start fee of $0.01 per GB of run memory ($0.01 at the default 1 GB). Failed requests are not charged. Apify does not bundle a tool-specific free article allowance, but new Apify accounts receive platform-wide free credits you can put toward small test runs before scaling up to thousands of articles.
 
 ### What languages does the Cointelegraph scraper support?
 

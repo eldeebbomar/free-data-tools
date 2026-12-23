@@ -8,7 +8,7 @@
 - Backing Apify actor: [shopify-store-intel](https://apify.com/constructive_calm/shopify-store-intel?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Export one Shopify store's product catalog (allbirds.com)](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-catalog-snapshot-single-store?fpr=v77kxu)
 - Another example on Apify: [Monitor competitor Shopify price changes](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-price-change-monitor?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [Shopify products.json Pagination: 250 Limit and the 25,000 Cap](https://datatooly.xyz/guides/shopify-products-json-pagination/)
 
 Enter a Shopify store domain and pull its live product catalog right in your browser — title, vendor, type, price, and stock status, straight from the store's public feed. Free, no login, no API key.
@@ -20,7 +20,7 @@ Enter a Shopify store domain and pull its live product catalog right in your bro
 - Each product carries id, title, handle, vendor, product_type, tags, images, options, and a variants array; price, available, sku, and compare_at_price live on each variant, not the product.
 - Not every store answers: some brands, such as Gymshark, return 403. The tool says so and suggests known-good demo stores.
 - The endpoint returns up to 250 products per page; paginate with ?limit=250&page=2 to read larger catalogs.
-- For WAF-blocked stores and continuous monitoring, the Shopify Store Intelligence Apify actor (free to start, then pay-as-you-go) falls back to sitemap + residential proxy server-side and adds price-change, stock-signal, and new-launch detection.
+- For WAF-blocked stores and continuous monitoring, the Shopify Store Intelligence Apify actor (pay-as-you-go) falls back to sitemap + residential proxy server-side and adds price-change, stock-signal, and new-launch detection.
 
 ## How it works
 
@@ -42,7 +42,7 @@ The Shopify Store Intelligence actor scans many stores at once and adds variant-
 2. **Let the tool fetch /products.json live in your browser** — Shopify serves /products.json with an open CORS header (Access-Control-Allow-Origin: *), so the fetch happens directly in your browser against the real store. Results are live, not a stored sample.
 3. **Read the real products, variants, and prices** — Review each product's title, vendor, product_type, and tags, then expand the variants array to see per-size or per-color price, compare_at_price, sku, and the available flag for stock status.
 4. **Handle a 403 (WAF-protected store)** — If the store sits behind a firewall, the fetch returns 403 and the tool says so plainly, offering known-good demo stores. To reach blocked brands, switch to the Apify actor, which uses a sitemap fallback and residential proxy server-side.
-5. **Scale to monitoring with the Apify actor** — For multi-store snapshots, full pagination beyond 250 products, and scheduled price_changes, new_launches, or stock_signals detection, run the Shopify Store Intelligence actor (free to start, then pay-as-you-go) and export to CSV, JSON, or API.
+5. **Scale to monitoring with the Apify actor** — For multi-store snapshots, full pagination beyond 250 products, and scheduled price_changes, new_launches, or stock_signals detection, run the Shopify Store Intelligence actor (pay-as-you-go) and export to CSV, JSON, or API.
 
 ## Ready-to-run actor input
 
@@ -89,11 +89,11 @@ The data — product names, prices, descriptions — is public information shown
 
 ### How do I monitor a competitor's Shopify prices and new launches?
 
-Snapshot the store's /products.json on a schedule and diff consecutive runs: a changed variant price is a price move, a new product id is a launch, and an available flag flipping to false is a stockout. The Shopify Store Intelligence Apify actor automates this with dedicated modes — price_changes (variant deltas), new_launches, and stock_signals — using KV-checkpointed change detection so each run compares against the last. It is free to start, then pay-as-you-go.
+Snapshot the store's /products.json on a schedule and diff consecutive runs: a changed variant price is a price move, a new product id is a launch, and an available flag flipping to false is a stockout. The Shopify Store Intelligence Apify actor automates this with dedicated modes — price_changes (variant deltas), new_launches, and stock_signals — using KV-checkpointed change detection so each run compares against the last. It is pay-as-you-go.
 
 ### What does the Shopify Store Intelligence actor add over the free tool?
 
-The free tool reads one open store's /products.json in your browser. The Apify actor (free to start, then pay-as-you-go) adds five modes — catalog_snapshot, new_launches, price_changes, stock_signals, and store_audit with AI niche classification — across multiple stores at once. It does a deep inventory probe, reaches WAF-blocked stores via sitemap plus residential proxy server-side, checkpoints changes between runs, and exports to CSV, JSON, or API.
+The free tool reads one open store's /products.json in your browser. The Apify actor (pay-as-you-go) adds five modes — catalog_snapshot, new_launches, price_changes, stock_signals, and store_audit with AI niche classification — across multiple stores at once. It does a deep inventory probe, reaches WAF-blocked stores via sitemap plus residential proxy server-side, checkpoints changes between runs, and exports to CSV, JSON, or API.
 
 ### Can I get the full catalog of a store with thousands of products?
 

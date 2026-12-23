@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-10-14
+- Updated: 2026-12-23
 - Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
 - Run this exact query on Apify: [Search Hacker News stories within a date range](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-date-ranged-research-corpus?fpr=v77kxu)
 - Another example on Apify: [Build a Hacker News digest above a points threshold](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-best-stories-digest?fpr=v77kxu)
@@ -171,7 +171,7 @@ The free [Hacker News search tool](https://datatooly.xyz/hacker-news-search/) ru
 
 ## At scale
 
-The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify takes the same filters as inputs: a keyword, a date range in Unix seconds (`dateFromUnix`, `dateToUnix`), minimum score and comments, and a domain filter. It returns flat rows you can export as JSON, CSV or Excel, optionally with comment trees and author karma, and it runs on a schedule. It's free to start, then pay-as-you-go.
+The [Hacker News Scraper actor](https://apify.com/constructive_calm/hacker-news-scraper?fpr=v77kxu) on Apify takes the same filters as inputs: a keyword, a date range in Unix seconds (`dateFromUnix`, `dateToUnix`), minimum score and comments, and a domain filter. It returns flat rows you can export as JSON, CSV or Excel, optionally with comment trees and author karma, and it runs on a schedule. It's pay-as-you-go.
 
 *Disclosure: I build the datatooly tool and the Apify actor. The scripts above use only the public API.*
 

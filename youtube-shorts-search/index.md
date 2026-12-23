@@ -8,7 +8,7 @@
 - Backing Apify actor: [youtube-shorts-scraper-pro](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape YouTube Shorts by keyword search](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-by-keyword?fpr=v77kxu)
 - Another example on Apify: [Find viral YouTube Shorts by view count](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-find-viral?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/)
 
 Enter channels, keywords, hashtags or Short URLs and preview the YouTube Shorts records the actor returns: views, likes, comments, viralScore and engagementRate.
@@ -20,7 +20,7 @@ Enter channels, keywords, hashtags or Short URLs and preview the YouTube Shorts 
 - Requires no API key, no OAuth, and no login, and is not subject to the official API's daily quota.
 - Adds two computed metrics calculated by the actor, not supplied by YouTube: viralScore (views ÷ channel subscribers) and engagementRate ((likes + comments) ÷ views).
 - An optional flag pulls comments (maxComments default 20). Video downloads are not possible at the moment: since December 2026 YouTube asks for a sign-in or bot check before it hands over the file.
-- Public data only, fetched through residential proxies; $2.50 per 1,000 Shorts with no start fee. Your first 10 Shorts or comments are free once per Apify account.
+- Public data only, fetched through residential proxies; $2.50 per 1,000 Shorts with no start fee.
 
 ## How to use it
 
@@ -94,7 +94,7 @@ Set maxResults per input (default 10), publishedAfter as either a date (YYYY-MM-
 
 ### What does it cost to run?
 
-$2.50 per 1,000 Shorts and $0.40 per 1,000 comments, with no start fee. Your first 10 Shorts or comments are free once per Apify account, not per run. The actor collects public data only.
+$2.50 per 1,000 Shorts and $0.40 per 1,000 comments, with no start fee. The actor collects public data only.
 
 ## Related tools
 

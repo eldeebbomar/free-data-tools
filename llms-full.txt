@@ -7,14 +7,14 @@
 - [Home, about and guides index](https://datatooly.xyz/llms-full-site.txt): 3 pages, 61 KB
 - [Hiring & Sales Signals](https://datatooly.xyz/llms-full-hiring-sales-signals.txt): 2 pages, 24 KB
 - [Patents & IP](https://datatooly.xyz/llms-full-patents-ip.txt): 2 pages, 22 KB
-- [Social & Community](https://datatooly.xyz/llms-full-social-community.txt): 11 pages, 114 KB
+- [Social & Community](https://datatooly.xyz/llms-full-social-community.txt): 11 pages, 113 KB
 - [Dev & Community](https://datatooly.xyz/llms-full-dev-community.txt): 6 pages, 73 KB
 - [App Intelligence](https://datatooly.xyz/llms-full-app-intelligence.txt): 2 pages, 20 KB
 - [Health & Pharma](https://datatooly.xyz/llms-full-health-pharma.txt): 9 pages, 107 KB
-- [E-commerce Intelligence](https://datatooly.xyz/llms-full-ecommerce-intelligence.txt): 24 pages, 389 KB
+- [E-commerce Intelligence](https://datatooly.xyz/llms-full-ecommerce-intelligence.txt): 24 pages, 388 KB
 - [News & Crypto](https://datatooly.xyz/llms-full-news-crypto.txt): 2 pages, 24 KB
 - [Real Estate](https://datatooly.xyz/llms-full-real-estate.txt): 5 pages, 46 KB
-- [Ads Intelligence](https://datatooly.xyz/llms-full-ads-intelligence.txt): 5 pages, 47 KB
+- [Ads Intelligence](https://datatooly.xyz/llms-full-ads-intelligence.txt): 5 pages, 46 KB
 - [Sports Analytics](https://datatooly.xyz/llms-full-sports-analytics.txt): 9 pages, 100 KB
 - [Automotive](https://datatooly.xyz/llms-full-automotive.txt): 2 pages, 21 KB
 - [Lead Generation](https://datatooly.xyz/llms-full-lead-generation.txt): 5 pages, 50 KB

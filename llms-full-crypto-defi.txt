@@ -16,7 +16,7 @@ Source: https://datatooly.xyz/mev-pair-scanner-tool/
 - Backing Apify actor: [mev-pair-scanner](https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scan a token's top DEX pools for MEV risk (Ethereum)](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-scan-token-top-pools-ethereum?fpr=v77kxu)
 - Another example on Apify: [Pre-trade MEV safety check on a known pool](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-23
 - Full guide: [How to Check a DEX Pool's Sandwich Attack Rate (Python + API)](https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/)
 - More guides: [How to Tell if a Token's Pool Is Getting Sandwiched Before You Swap](https://datatooly.xyz/guides/tell-if-token-pool-is-getting-sandwiched/)
 - More guides: [What Slippage Should I Set to Avoid Sandwich Attacks?](https://datatooly.xyz/guides/what-slippage-to-set-to-avoid-sandwich-attacks/)
@@ -40,7 +40,7 @@ Pick a chain and token or pool addresses and preview the per-pool MEV and sandwi
 2. **Set the chain and addresses** — Select a default_evm_chain (Ethereum by default) for bare 0x addresses, paste token addresses into tokens (or pool addresses into pairs). Solana base58 addresses auto-detect; use chain:address to override per row.
 3. **Set a result cap** — Set max_results to limit how many pools are scanned (the actor caps a run at 20 pairs). Fewer pairs means a lower pay-as-you-go cost when you run it.
 4. **Preview the output shape** — Review the fixed example output — sandwich_rate_24h, mev_risk_level, mev_to_total_fees_ratio_24h, the fees_24h breakdown, the per-row data_availability map, and safer_trading_windows_utc (which can be empty on persistently MEV-dominated pools) — so you know exactly which fields you'll get back.
-5. **Run it live on the actor** — Copy the generated query and run it on the backing Apify actor, which is free to start on your Apify platform credits and then pay-as-you-go. The actor fetches the live per-pair MEV data; the builder does not.
+5. **Run it live on the actor** — Copy the generated query and run it on the backing Apify actor, which is pay-as-you-go. The actor fetches the live per-pair MEV data; the builder does not.
 
 ## Example output
 
