@@ -1,6 +1,6 @@
 # Data Tooly — Crypto & DeFi
 
-> 4 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-23. Index of all parts: https://datatooly.xyz/llms-full.txt
+> 4 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-30. Index of all parts: https://datatooly.xyz/llms-full.txt
 
 ---
 
@@ -15,8 +15,7 @@ Source: https://datatooly.xyz/mev-pair-scanner-tool/
 - URL: https://datatooly.xyz/mev-pair-scanner-tool/
 - Backing Apify actor: [mev-pair-scanner](https://apify.com/constructive_calm/mev-pair-scanner?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scan a token's top DEX pools for MEV risk (Ethereum)](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-scan-token-top-pools-ethereum?fpr=v77kxu)
-- Another example on Apify: [Pre-trade MEV safety check on a known pool](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [How to Check a DEX Pool's Sandwich Attack Rate (Python + API)](https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/)
 - More guides: [How to Tell if a Token's Pool Is Getting Sandwiched Before You Swap](https://datatooly.xyz/guides/tell-if-token-pool-is-getting-sandwiched/)
 - More guides: [What Slippage Should I Set to Avoid Sandwich Attacks?](https://datatooly.xyz/guides/what-slippage-to-set-to-avoid-sandwich-attacks/)
@@ -53,6 +52,56 @@ Real output captured on December 12, 2026 from the mev-pair-scanner actor. Your 
 | PYUSD | USDS | UniswapV4 | low | 0.002688172043010753 |
 | WETH | USDC | UniswapV3 | low | 0.00036643459142543056 |
 | WETH | USDC | UniswapV3 | low | 0 |
+
+## Free: run this yourself
+
+GeckoTerminal has a public API that needs no key. The script reads the latest trades of each pool and counts wallets that bought and sold inside the same block, which is the usual footprint of a sandwich or arbitrage bot.
+
+Example values: the PEPE token on Ethereum. The form on the page fills in your own.
+
+curl:
+
+```bash
+curl "https://api.geckoterminal.com/api/v2/networks/eth/tokens/0x6982508145454ce325ddbe47a25d4ec3d2311933/pools"
+```
+
+Python (pip install requests):
+
+```python
+import time, requests
+
+def get(path):
+    for wait in (3, 15, 30, 60):   # the keyless API answers HTTP 429 when calls come quickly
+        time.sleep(wait)
+        r = requests.get("https://api.geckoterminal.com/api/v2/networks/eth" + path, timeout=30)
+        if r.status_code != 429:
+            break
+    r.raise_for_status()
+    return r.json()["data"]
+
+pools = []
+for token in ["0x6982508145454ce325ddbe47a25d4ec3d2311933"]:
+    for p in get(f"/tokens/{token}/pools")[:3]:   # the token's top pools
+        a = p["attributes"]
+        print(a["name"], a["address"], "24h volume $", a["volume_usd"]["h24"], "liquidity $", a["reserve_in_usd"])
+        pools.append(a["address"])
+
+total = 0
+for pool in pools:
+    trades = [t["attributes"] for t in get(f"/pools/{pool}/trades")]   # up to 300 recent trades
+    sides = {}
+    for t in trades:
+        sides.setdefault((t["block_number"], t["tx_from_address"]), set()).add(t["kind"])
+    # one wallet buying and selling inside one block is the usual footprint of a sandwich or arbitrage bot
+    bots = [k for k, v in sides.items() if len(v) == 2]
+    print(pool, len(trades), "trades,", len(bots), "same-block round trips", bots[:3])
+    total += len(trades)
+print(total, "trades checked")
+```
+
+What this does not do. This is a hint, not a measured sandwich rate: it sees at most 300 recent trades per pool and cannot tell a sandwich from other bot trades. The keyless API also answers HTTP 429 when calls come quickly, so the script waits between them.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 
@@ -121,7 +170,7 @@ Source: https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/
 - URL: https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Scan DEX pairs for MEV & sandwich risk](https://datatooly.xyz/mev-pair-scanner-tool/)
 - Run this exact query on Apify: [Pre-trade MEV safety check on a known pool](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu)
 - Another example on Apify: [Scan a token's top DEX pools for MEV risk (Ethereum)](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-scan-token-top-pools-ethereum?fpr=v77kxu)
@@ -141,7 +190,7 @@ Most "how to detect sandwich attacks" material has you rebuild the detector: pul
 - `feeRegimeClassification`: gas-dominated (gas >50% of fees), mev-dominated (tips >20%), or pool-fee-dominated
 - `totalFees` = `poolFees + baseFees + priorityFees + builderTips + l1DataFees`, all in USD
 
-Limits worth knowing: you need an API key. Codex's [pricing page](https://www.codex.io/pricing) lists a plan with 10,000 compute units a month at 5 requests per second, after a $1 one-time activation fee (checked 22 December 2026). Compute units depend on the operation and the data it returns. One 24-hour scan of one pool is one request. The key goes in the `Authorization` header as-is, with no `Bearer` prefix.
+Limits worth knowing: you need an API key. Codex's [pricing page](https://www.codex.io/pricing) lists a plan with 10,000 compute units a month at 5 requests per second, after a $1 one-time activation fee (checked 30 December 2026). Compute units depend on the operation and the data it returns. One 24-hour scan of one pool is one request. The key goes in the `Authorization` header as-is, with no `Bearer` prefix.
 
 ## Runnable Python
 

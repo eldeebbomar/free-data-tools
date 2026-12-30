@@ -280,6 +280,28 @@
     panel.innerHTML = highlightJSON(input);
   }
 
+  /* "Free: run this yourself" block: links and scripts for the original source, rebuilt from the form values.
+     assets/diy.js (loaded only on pages that have the block) builds and escapes the HTML. Nothing here is tracked. */
+  function renderDIY() {
+    var out = $("#diy-out");
+    if (!out || typeof DIY === "undefined") return;
+    var r = DIY.build(TOOL.id, buildInput());
+    out.innerHTML = r ? DIY.html(r) : '<p class="diy-ex">There is no free version for these exact values. Try a different value in the form above.</p>';
+  }
+  function wireDIY() {
+    var out = $("#diy-out");
+    if (!out) return;
+    renderDIY();
+    out.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-diy-copy]") : null;
+      if (!btn) return;
+      navigator.clipboard.writeText(btn.parentNode.querySelector("code").textContent).then(function () {
+        btn.classList.add("copied"); btn.textContent = "copied ✓";
+        setTimeout(function () { btn.classList.remove("copied"); btn.textContent = "copy"; }, 1600);
+      });
+    });
+  }
+
   function wireCopy() {
     var btn = $("#copy-json");
     if (!btn) return;
@@ -590,7 +612,9 @@
   function runConfigurator() {
     var status = $("#status"), out = $("#results");
     renderJSON();
-    status.innerHTML = '<span class="ok">✓ query ready — copy it below and paste into the actor for live results</span>';
+    status.innerHTML = $("#diy-out")
+      ? '<span class="ok">✓ query ready. <a href="#run-free">Run it yourself for free</a>, or copy the actor input further down</span>'
+      : '<span class="ok">✓ query ready — copy it below and paste into the actor for live results</span>';
     out.innerHTML = "";
     renderPartnerLinks(out);
     if (!TOOL || !TOOL.sampleUrl) return;
@@ -622,7 +646,8 @@
     if (!TOOL) return;
     wireCopy();
     renderJSON();
-    $all("[data-key]").forEach(function (i) { i.addEventListener("input", renderJSON); });
+    wireDIY();
+    $all("[data-key]").forEach(function (i) { i.addEventListener("input", function () { renderJSON(); renderDIY(); }); });
     var runBtn = $("#run");
     var RUNNERS = { "live-greenhouse": runGreenhouse, "live-hackernews": runHackerNews, "live-appstore": runAppStore, "live-clinicaltrials": runClinicalTrials, "live-shopify": runShopify };
     if (runBtn) runBtn.addEventListener("click", function () {

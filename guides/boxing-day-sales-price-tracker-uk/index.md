@@ -5,11 +5,13 @@
 - URL: https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, datascience
 
-Boxing Day 2026 is Saturday 26 December (the bank holiday moves to Monday 28 December). To track UK Boxing Day and January sales, record the items you want from Black Friday week onward, check them daily from about 20 December into mid-January through a UK connection, and compare each item's Boxing Day price with its own Black Friday price, in GBP.
+Boxing Day 2026 was Saturday 26 December (bank holiday Monday 28 December), and the January sales are still running: John Lewis says its sale ends on 31 January 2027. To track UK Boxing Day and January sales, record the items you want from Black Friday week onward, check them daily from about 20 December through January through a UK connection, and compare each item's Boxing Day price with its own Black Friday price, in GBP.
+
+*Last tested: December 30, 2026. Plain requests to five UK stores returned a price on one of them; both scripts ran on sample files (the snapshot script on apify-client 3.6.1 with saved rows), and the sale and bank-holiday dates were read at the source.*
 
 This guide covers the UK-specific parts: which retailers a scraper can reach, why the currency needs a UK exit, a real Black-Friday-versus-Boxing-Day comparison script, and the schedule. The [retail sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) has the rest of the season.
 
@@ -17,17 +19,18 @@ This guide covers the UK-specific parts: which retailers a scraper can reach, wh
 
 | Date | Event | Tracking step |
 |---|---|---|
-| ~20 Nov - Mon 30 Nov 2026 | Black Friday week to Cyber Monday (Black Friday is 27 November). Amazon UK's 2025 Black Friday Week ran 20 November to 1 December. | Take full snapshots. These are the prices Boxing Day has to beat. |
+| 19 - 30 Nov 2026 | Black Friday week to Cyber Monday (Black Friday was 27 November). [Amazon UK's event](https://www.aboutamazon.co.uk/news/retail/black-friday-everything-you-need-to-know) ran 19 to 30 November. | Take full snapshots. These are the prices Boxing Day has to beat. |
 | 1 - 19 Dec | Christmas shopping | Weekly snapshot is enough for sale items you don't need before Christmas. |
 | ~20 Dec | Start of daily checks | A daily schedule from here catches a sale whenever a retailer launches it, including online launches before the 26th. |
+| Thu 24 Dec | [John Lewis's winter sale](https://www.johnlewis.com/content/lifestyle/guide-to-winter-sale) opened online at 8am, two days before Boxing Day | This is why checks have to start before the 26th. |
 | Fri 25 Dec | Christmas Day | Keep the schedule running. |
 | Sat 26 Dec | Boxing Day | Compare with the Black Friday snapshot. |
 | Mon 28 Dec | Boxing Day substitute bank holiday | |
-| January | January sales, with further reductions at some retailers | Daily until you buy or the price returns. |
+| January 2027 | January sales. John Lewis says different departments join at different times during the month and the sale ends on 31 January | Daily until you buy or the price returns. |
 
 ## Which UK retailers can be tracked
 
-The scraper used below, [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu), lists every site it supports in its README. For the UK as of October 2026:
+The scraper used below, [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu), lists every site it supports in its README. From the README on 30 December 2026:
 
 | Status | UK retailers |
 |---|---|
@@ -36,6 +39,20 @@ The scraper used below, [E-commerce Product Scraper Pro](https://apify.com/const
 | Not supported | Argos, AO, Boots, Next, Smyths Toys, Superdrug, Co-op, Asda, Costco UK, eBay UK |
 
 Several big Boxing Day names are in the last row. They block automated access on every route the actor tested, so you'll need another way to watch them (their own wish lists or price alerts, or checking by hand). Some best-effort sites read only the first page of a listing or search (Sainsbury's, Ocado, Morrisons, Lidl, IKEA); for those, track product URLs.
+
+### What a plain request gets
+
+Without any scraping service, I requested one product page from each store on 30 December 2026 with Python `requests` and a browser User-Agent, from one home connection outside the UK:
+
+| Store | Result |
+|---|---|
+| Marks & Spencer | 200, price in the page's JSON-LD: £17.00, out of stock (£34.00 and in stock on 20 October) |
+| `amazon.co.uk` | 200, but a "Click the button below to continue shopping" page with no product on it |
+| John Lewis | No answer within 20 seconds |
+| Waitrose | No answer within 20 seconds |
+| Aldi UK | 403 |
+
+So M&S can be read with [a short JSON-LD script](https://datatooly.xyz/guides/scrape-product-prices-json-ld-python/), and the other four need a different route. A UK connection may do better; I didn't test one.
 
 ## Use a UK connection and check the currency
 
@@ -46,7 +63,7 @@ UK retailers can localise prices by visitor location. A scraper running in a US 
 
 ## Take a snapshot
 
-This takes one snapshot of two UK searches and one Amazon UK product, in GBP, and saves it to a JSON file. Install the client with `pip install apify-client`.
+This takes one snapshot of two UK searches and one Amazon UK product, in GBP, and saves it to a JSON file. Install the client with `pip install -U apify-client`, version 3 or later on Python 3.11+.
 
 ```python
 import json, os
@@ -67,8 +84,8 @@ run_input = {
 run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(
     run_input=run_input, max_total_charge_usd=Decimal("0.25"), logger=None
 )
-rows = client.dataset(run["defaultDatasetId"]).list_items(
-    fields="site,url,name,price,currency,originalPrice,inStock,scrapedAt"
+rows = client.dataset(run.default_dataset_id).list_items(
+    fields=["site", "url", "name", "price", "currency", "originalPrice", "inStock", "scrapedAt"]
 ).items
 with open("snapshot_today.json", "w", encoding="utf-8") as f:
     json.dump(rows, f, ensure_ascii=False, indent=1)
@@ -88,7 +105,7 @@ johnlewis 599.95 GBP None Sage Barista Express Impress Bean to Cup Coff
 
 `originalPrice` is the store's own was-price, filled only when the page shows one higher than the current price. Treat it as the retailer's claim; your Black Friday snapshot is the evidence.
 
-For the real season, save one file per run (for example `snapshot_2026-11-27.json` and `snapshot_2026-12-26.json`) and use product URLs for the items you care about, because search results reorder.
+For a real season, save one file per run (for example `snapshot_2026-11-27.json` and `snapshot_2026-12-26.json`) and use product URLs for the items you care about, because search results reorder.
 
 ## Compare Black Friday with Boxing Day
 
@@ -111,7 +128,7 @@ print(f"{len(before.keys() & after.keys())} products in both snapshots; "
       f"{len(after.keys() - before.keys())} new, {len(before.keys() - after.keys())} missing")
 ```
 
-Run as `python compare_snapshots.py snapshot_black_friday.json snapshot_boxing_day.json`. Boxing Day 2026 hasn't happened yet, so here it is on two real snapshots taken two days apart (18 and 20 October 2026). The earlier one was a larger run, which is why 35 of its products are "missing" from the small one:
+Run as `python compare_snapshots.py snapshot_black_friday.json snapshot_boxing_day.json`. I didn't record a full Boxing Day 2026 snapshot, so here it is on two real snapshots taken two days apart (18 and 20 October 2026). The earlier one was a larger run, which is why 35 of its products are "missing" from the small one:
 
 ```text
 site               before    after   change  name
@@ -132,9 +149,9 @@ Even over two quiet October days, the Amazon UK cable moved by 21%, which is why
 
 | Window | Cadence | Cron (UTC) | Input |
 |---|---|---|---|
-| ~20 Nov - 30 Nov | daily, full snapshot | `0 7 * * *` | product URLs, `proxyCountry: "GB"` |
+| 19 Nov - 30 Nov | daily, full snapshot | `0 7 * * *` | product URLs, `proxyCountry: "GB"` |
 | 1 Dec - 19 Dec | weekly | `0 7 * * 1` | same |
-| 20 Dec - mid-Jan | daily, `monitorMode: true`, `onlyChanges: true` | `0 7 * * *` | same URLs, so the comparison chain isn't reset |
+| 20 Dec - end of Jan | daily, `monitorMode: true`, `onlyChanges: true` | `0 7 * * *` | same URLs, so the comparison chain isn't reset |
 
 07:00 UTC is 07:00 in the UK in winter. Keep the same URL list for the whole season: the actor's monitor state is keyed by the exact set of input URLs, and changing one starts a fresh comparison. To be told when something drops, route `price-down` rows to email or Slack ([price drop alerts](https://datatooly.xyz/guides/price-drop-alerts-email-slack/)).
 
@@ -158,13 +175,13 @@ To set up the input without writing code, use the free [e-commerce price tracker
 
 *Disclosure: I built the Apify actor and this site. The comparison script works on exports from any tool.*
 
-Sources: [GOV.UK bank holidays](https://www.gov.uk/bank-holidays) (Boxing Day substitute day, 28 December 2026), [Amazon UK: Black Friday Week 2025](https://press.aboutamazon.com/uk/news/retail/2025/11/its-the-season-for-savings-amazons-black-friday-week-offers-deep-discounts-on-customer-favourite-brands-from-20-november-until-1-december), the actor's README (supported-sites matrix, residential traffic table, pricing), and live actor runs on 2026-10-18 and 2026-10-20.
+Sources: [GOV.UK bank holidays](https://www.gov.uk/bank-holidays) (substitute days for 2026 and 2027), [Amazon UK: Black Friday 2026](https://www.aboutamazon.co.uk/news/retail/black-friday-everything-you-need-to-know), [John Lewis: guide to the winter sale](https://www.johnlewis.com/content/lifestyle/guide-to-winter-sale), plain requests on 2026-12-30, the actor's README (supported-sites matrix, residential traffic table, pricing), and live actor runs on 2026-10-18 and 2026-10-20.
 
 ## Quick answers
 
 ### When is Boxing Day 2026?
 
-Saturday 26 December 2026. Because it falls on a weekend, the bank holiday is moved to Monday 28 December 2026 in England, Wales, Scotland and Northern Ireland.
+It was Saturday 26 December 2026, with the bank holiday moved to Monday 28 December in England, Wales, Scotland and Northern Ireland. In 2027 Boxing Day is a Sunday and the substitute bank holiday is Tuesday 28 December.
 
 ### Are Boxing Day sales better than Black Friday in the UK?
 
@@ -172,7 +189,7 @@ It depends on the item. Some lines are cheaper in the post-Christmas clearance a
 
 ### When do the January sales end in the UK?
 
-Each retailer sets its own end date, and some run well into January, sometimes with further reductions. Keep a daily check going until the item you want is either bought or back at full price.
+Each retailer sets its own end date. John Lewis says its 2026-27 winter sale ends on Sunday 31 January 2027. Keep a daily check going until the item you want is either bought or back at full price.
 
 ### Why does a UK product page show prices in dollars or euros?
 

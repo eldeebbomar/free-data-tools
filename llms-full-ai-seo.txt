@@ -1,6 +1,6 @@
 # Data Tooly — AI & SEO
 
-> 6 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-23. Index of all parts: https://datatooly.xyz/llms-full.txt
+> 6 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-30. Index of all parts: https://datatooly.xyz/llms-full.txt
 
 ---
 
@@ -15,8 +15,7 @@ Source: https://datatooly.xyz/llm-visibility-monitor-tool/
 - URL: https://datatooly.xyz/llm-visibility-monitor-tool/
 - Backing Apify actor: [llm-visibility-monitor](https://apify.com/constructive_calm/llm-visibility-monitor?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Audit a brand's visibility across AI answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-ai-visibility-audit?fpr=v77kxu)
-- Another example on Apify: [Compare AI share of voice against competitors](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-share-of-voice-vs-competitors?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Full guide: [Measure AI Share of Voice in Python: ChatGPT, Gemini, Perplexity](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/)
 - More guides: [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/)
 - More guides: [How to Check if ChatGPT Mentions Your Brand (Free)](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/)
@@ -136,13 +135,15 @@ Source: https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/
 - URL: https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
 - Run this exact query on Apify: [Compare AI share of voice against competitors](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-share-of-voice-vs-competitors?fpr=v77kxu)
 - Another example on Apify: [Track brand citations in Perplexity answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-perplexity-citation-tracking?fpr=v77kxu)
 - Tags: ai, seo, marketing, analytics
 
 AI share of voice is your share of the brand mentions in AI answers to a fixed set of buyer questions: answers naming you ÷ the sum of answers naming each tracked brand (you plus competitors). Measure it separately for ChatGPT, Perplexity and others, from repeated runs of unbranded prompts. Track citations of your domain as a second number.
+
+*Last tested: December 30, 2026. The scoring script ran on the sample log from the brand-check guide and printed the rates, intervals and shares; no AI assistant was queried.*
 
 This page covers the definition, the formulas, how big a sample you need before the number means anything, and a free scoring script that works on a hand-collected log. For the fully scripted version that calls the model APIs, see [Measure AI share of voice in Python](https://datatooly.xyz/guides/measure-ai-share-of-voice-python/).
 
@@ -323,13 +324,15 @@ Source: https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/
 - URL: https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
 - Run this exact query on Apify: [Track how ChatGPT (OpenAI) mentions your brand](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-chatgpt-brand-mentions?fpr=v77kxu)
 - Another example on Apify: [Audit a brand's visibility across AI answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-ai-visibility-audit?fpr=v77kxu)
 - Tags: ai, seo, marketing, chatgpt
 
 To check if ChatGPT mentions your brand for free, write 10–20 questions a buyer would ask without naming you. Ask each one in a new, unpersonalised chat, at least three times, and note every brand named, its position and the cited sites. The share of runs that name you is your mention rate. One answer proves nothing; the rate does.
+
+*Last tested: December 30, 2026. The scoring script ran on the sample log below; no AI assistant was queried.*
 
 This guide is the manual version of what visibility tools automate. It works in ChatGPT, Perplexity, Gemini, Claude or any other assistant, and it produces a log you can score with a short script, or in a spreadsheet.
 
@@ -506,13 +509,15 @@ Source: https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/
 - URL: https://datatooly.xyz/guides/how-ai-assistants-choose-brands-sources/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
 - Run this exact query on Apify: [Find which domains AI answers cite instead of your site](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-citation-gap-analysis?fpr=v77kxu)
 - Another example on Apify: [Audit a brand's visibility across AI answers](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-ai-visibility-audit?fpr=v77kxu)
 - Tags: ai, seo, marketing, python
 
 AI assistants answer from two places: what the model learned in training and, when they search the web, the pages the search returns, which they show as citations. Vendors document the crawlers and controls (robots.txt tokens, location, search settings) but not how they rank sources, so treat any "ranking factor" list as a guess unless it cites the vendor.
+
+*Last tested: December 30, 2026. The robots.txt script gave the same output as below, and OpenAI's crawler page still carries the OAI-SearchBot sentence quoted here.*
 
 This page sticks to what OpenAI, Perplexity, Anthropic and Google say in their own documentation, marks the places where the docs are silent, and gives you a script to check whether these assistants' crawlers may read your site.
 
@@ -873,13 +878,15 @@ Source: https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/
 - URL: https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
 - Run this exact query on Apify: [Track how AI describes your brand's sentiment](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-sentiment-tracking?fpr=v77kxu)
 - Another example on Apify: [Track how ChatGPT (OpenAI) mentions your brand](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-chatgpt-brand-mentions?fpr=v77kxu)
 - Tags: ai, seo, marketing, python
 
 To track AI brand mentions over time, run the same buyer questions in the same assistants with the same settings on a schedule (monthly by hand, weekly with a script). Log every brand and cited domain per answer and compare runs prompt by prompt. Record the model and whether web search ran, to separate real change from updates and noise.
+
+*Last tested: December 30, 2026. The comparison script reproduced the example output, and the four p-values in the table were recomputed.*
 
 The first check tells you where you stand. This guide is about the second and later checks: what to hold constant, what causes drift, and how to tell a real change from noise. The comparison script at the end runs on the same CSV log as the [free ChatGPT brand check](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/).
 

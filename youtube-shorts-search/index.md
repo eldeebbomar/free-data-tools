@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/youtube-shorts-search/
 - Backing Apify actor: [youtube-shorts-scraper-pro](https://apify.com/constructive_calm/youtube-shorts-scraper-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape YouTube Shorts by keyword search](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-by-keyword?fpr=v77kxu)
-- Another example on Apify: [Find viral YouTube Shorts by view count](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-find-viral?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [Scrape YouTube Shorts Data: Exact Views, Likes & Comments](https://datatooly.xyz/guides/scrape-youtube-shorts-data/)
 
 Enter channels, keywords, hashtags or Short URLs and preview the YouTube Shorts records the actor returns: views, likes, comments, viralScore and engagementRate.
@@ -41,6 +40,37 @@ Real output captured on December 22, 2026 from the youtube-shorts-scraper-pro ac
 | Can You Cut It Perfectly in Half? | MrBeast | 56094473 |  | 0.01445 |
 | Angry Birds in Real Life | MrBeast | 25735296 | 0.0484 | 0.01793 |
 | Can Arnold Schwarzenegger Guess the Weight? | MrBeast | 98795322 | 0.1857 | 0.02171 |
+
+## Free: run this yourself
+
+YouTube shows Shorts by channel, keyword or hashtag without an account. For a channel, the script reads YouTube's own feed, which gives exact view counts for its latest Shorts.
+
+- [Open the Shorts tab of @MrBeast](https://www.youtube.com/@MrBeast/shorts)
+
+Python (pip install requests):
+
+```python
+import re, requests
+import xml.etree.ElementTree as ET
+
+NS = {"a": "http://www.w3.org/2005/Atom", "m": "http://search.yahoo.com/mrss/"}
+total = 0
+for handle in ["MrBeast"]:
+    page = requests.get(f"https://www.youtube.com/@{handle}/shorts", timeout=30).text
+    channel_id = re.search(r'"externalId":"(UC[\w-]{22})"', page)[1]
+    # UUSH + the channel ID without its UC prefix is the playlist of that channel's Shorts
+    feed = requests.get("https://www.youtube.com/feeds/videos.xml", params={"playlist_id": "UUSH" + channel_id[2:]}, timeout=30)
+    feed.raise_for_status()
+    shorts = ET.fromstring(feed.content).findall("a:entry", NS)
+    for s in shorts:
+        print(s.find("a:published", NS).text[:10], s.find(".//m:statistics", NS).get("views"), "views |", s.find("a:title", NS).text, "|", s.find("a:link", NS).get("href"))
+    total += len(shorts)
+print(total, "Shorts")
+```
+
+What this does not do. The feed holds the newest 15 Shorts of a channel and has no equivalent for keywords or hashtags. It carries no comment counts. YouTube's robots.txt asks crawlers to stay off the feed address, so keep it to occasional personal use.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

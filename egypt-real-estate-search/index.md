@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/egypt-real-estate-search/
 - Backing Apify actor: [egypt-real-estate-scraper](https://apify.com/constructive_calm/egypt-real-estate-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape apartments for sale in Cairo (Property Finder, Dubizzle when it answers)](https://apify.com/constructive_calm/egypt-real-estate-scraper/examples/egy-re-all-platforms-cairo-sale?fpr=v77kxu)
-- Another example on Apify: [Compare price per sqm for New Cairo apartments](https://apify.com/constructive_calm/egypt-real-estate-scraper/examples/egy-re-investor-price-per-sqm-newcairo?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [Price per sqm by Compound in New Cairo: Compute It with Python](https://datatooly.xyz/guides/new-cairo-price-per-sqm-by-compound-python/)
 
 As of 22 December 2026: Aqarmap is retired, because its site forbids automated access, and Dubizzle often refuses requests from cloud servers. Property Finder is the source that delivers.
@@ -43,6 +42,40 @@ Real output captured on December 22, 2026 from the egypt-real-estate-scraper act
 | Al Masyaf Resale Chalet Lagoon View 2 Beds | 6200000 | North Coast | 110 | 2 |
 | garden apt. + 10yrs installment in luxury compound | 3550000 | Cairo | 109 | 2 |
 | Apartment for Sale in Noor City, 131 sqm, Model E | 6325950 | Cairo | 131 | 3 |
+
+## Free: run this yourself
+
+Property Finder Egypt shows these listings without an account, and its pages carry the listing data as JSON. The link opens your search there; the script prints price, size, bedrooms and location.
+
+- [Open these listings on Property Finder Egypt](https://www.propertyfinder.eg/en/buy/properties-for-sale.html)
+
+Python (pip install requests):
+
+```python
+import json, re, time, requests
+
+URL = "https://www.propertyfinder.eg/en/buy/properties-for-sale.html"
+PAGES = 5   # about 20 listings a page
+
+rows = []
+for page in range(1, PAGES + 1):
+    html = requests.get(URL, params={"page": page} if page > 1 else None, timeout=60).text
+    found = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if not found:
+        raise SystemExit("No listing data in the page: blocked, or the layout changed")
+    result = json.loads(found[1])["props"]["pageProps"]["searchResult"]
+    rows += [x["property"] for x in result["listings"] if x.get("listing_type") == "property"]
+    time.sleep(2)
+
+for p in rows:
+    price, size = p.get("price") or {}, p.get("size") or {}
+    print(price.get("value"), "EGP |", size.get("value"), "sqm |", p.get("bedrooms"), "bed |", (p.get("location") or {}).get("full_name"))
+print(len(rows), "listings of", result["meta"]["total_count"])
+```
+
+What this does not do. It covers Property Finder only and reads up to 5 pages, about 20 listings each. The site sometimes answers scripts with a bot check, and then the script stops and says so. It does not compare runs or remove duplicates.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

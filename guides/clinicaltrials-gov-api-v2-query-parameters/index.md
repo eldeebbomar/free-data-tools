@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-v2-query-parameters/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Filter trials by condition, phase and status (Phase 3, recruiting)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
 - Another example on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
@@ -13,7 +13,9 @@
 
 The ClinicalTrials.gov API v2 has one search endpoint, `https://clinicaltrials.gov/api/v2/studies`. You search with `query.*` parameters (`query.cond`, `query.term`, `query.intr`, `query.spons`), narrow with `filter.*` and `aggFilters`, choose output with `fields` and `format`, and page with `pageSize` and `pageToken`. There is no API key. There is also no `filter.phase`; use `filter.advanced=AREA[Phase]PHASE3`.
 
-This is a complete reference for the `/studies` endpoint, built from the [official OpenAPI spec](https://clinicaltrials.gov/data-api/api) (API version 2.0.5) and checked against the live API on 2026-10-14. Every count below comes from that day's data, so your numbers will drift as the registry grows.
+*Last tested: December 30, 2026. The Python and curl examples ran, the listed error cases still returned HTTP 400, and `type 2 diabetes` now matches 12,191 studies.*
+
+This is a complete reference for the `/studies` endpoint, built from the [official OpenAPI spec](https://clinicaltrials.gov/data-api/api) (API version 2.0.5) and the live API. The counts in the tables are from 2026-10-14, so your numbers will differ as the registry grows.
 
 ## Query parameters: what to search
 

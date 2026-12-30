@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/track-ai-brand-mentions-over-time/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Is your brand visible in ChatGPT & AI search?](https://datatooly.xyz/llm-visibility-monitor-tool/)
 - Run this exact query on Apify: [Track how AI describes your brand's sentiment](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-brand-sentiment-tracking?fpr=v77kxu)
 - Another example on Apify: [Track how ChatGPT (OpenAI) mentions your brand](https://apify.com/constructive_calm/llm-visibility-monitor/examples/llm-vis-chatgpt-brand-mentions?fpr=v77kxu)
 - Tags: ai, seo, marketing, python
 
 To track AI brand mentions over time, run the same buyer questions in the same assistants with the same settings on a schedule (monthly by hand, weekly with a script). Log every brand and cited domain per answer and compare runs prompt by prompt. Record the model and whether web search ran, to separate real change from updates and noise.
+
+*Last tested: December 30, 2026. The comparison script reproduced the example output, and the four p-values in the table were recomputed.*
 
 The first check tells you where you stand. This guide is about the second and later checks: what to hold constant, what causes drift, and how to tell a real change from noise. The comparison script at the end runs on the same CSV log as the [free ChatGPT brand check](https://datatooly.xyz/guides/check-if-chatgpt-mentions-your-brand/).
 

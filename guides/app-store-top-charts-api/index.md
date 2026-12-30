@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/app-store-top-charts-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-01
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [App Store Top Charts — live, any country, free](https://datatooly.xyz/app-store-top-charts/)
 - Run this exact query on Apify: [Track the US Top Free App Store chart](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-us-top-free-snapshot?fpr=v77kxu)
 - Another example on Apify: [Track all App Store charts across the EU G5 markets](https://apify.com/constructive_calm/app-store-rank-tracker/examples/appstore-europe-g5-all-charts?fpr=v77kxu)
@@ -13,17 +13,17 @@
 
 Apple's iTunes RSS feed is a free App Store top charts API: `https://itunes.apple.com/{cc}/rss/{chart}/limit={N}/json` returns the top free, paid or grossing apps for one country as JSON. It needs no key, returns at most 100 apps per chart, and sends `Access-Control-Allow-Origin: *`, so `fetch()` works from a browser.
 
+*Last tested: December 30, 2026. The US, UK and Japan feeds returned 200 with an open CORS header, `limit=200` gave 100 apps, and the code below was corrected because it returned no app URLs.*
+
 This post walks through exactly how the endpoint is shaped, what the JSON looks like, the limits you'll hit, and where it stops being usable from the browser. Everything here is verified against the live feed, with a runnable example you can paste into your console right now.
 
 | Part | Value | Notes |
 |---|---|---|
 | `{cc}` | Two-letter country code: `us`, `gb`, `jp`, `de` | One country per request |
 | `{chart}` | `topfreeapplications`, `toppaidapplications`, `topgrossingapplications` | Overall charts only |
-| `limit={N}` | 1 to 100 | Higher values still return at most 100; there is no pagination |
+| `limit={N}` | 1 to 100 | Higher values still return at most 100; there is no pagination. Some charts are shorter: the UK top paid chart returned 98 |
 | `feed.entry[]` | The ranked apps | Array position is the rank |
 | Auth | None | No key, no registration |
-
-Checked on 22 December 2026: the [US top free feed](https://itunes.apple.com/us/rss/topfreeapplications/limit=100/json) answered HTTP 200 with `Access-Control-Allow-Origin: *`, and `limit=200` returned 100 entries. The UK top paid chart returned 98 for `limit=100`, so don't assume a full 100.
 
 ## The endpoint
 
@@ -70,7 +70,9 @@ async function getTopCharts(country = "us", chart = "topfreeapplications", limit
     name: entry["im:name"].label,
     developer: entry["im:artist"].label,
     category: entry.category?.attributes?.label ?? null,
-    url: entry.link?.attributes?.href ?? null,
+    // `link` is an array when the app has a preview image, a single object otherwise.
+    url: [].concat(entry.link ?? [])
+      .find((l) => l.attributes?.rel === "alternate")?.attributes?.href ?? null,
   }));
 }
 
@@ -94,7 +96,7 @@ Each entry I pulled from the live feed contains these fields:
 - `im:name` — the app name (read `.label`)
 - `im:artist` — the developer/publisher (read `.label`; it may also carry a developer URL in `attributes.href`)
 - `category` — genre, with the human-readable name under `attributes.label` and the genre ID under `attributes.im:id`
-- `link` — the App Store URL under `attributes.href`
+- `link`: an array on the entries tested on 30 December 2026. The App Store URL is `attributes.href` of the item whose `attributes.rel` is `alternate`; another item points to a preview image. Older code that reads `link.attributes.href` directly gets `undefined`. The same URL is in `id.label`
 - `id` — the canonical app store id, including the numeric `im:id` attribute
 - `im:image` — usually three sizes of icon
 - `im:price` — formatted price plus an `amount`/`currency` attribute pair

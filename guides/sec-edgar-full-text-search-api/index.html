@@ -9,7 +9,7 @@
 <meta property="og:type" content="article"><meta property="og:site_name" content="Data Tooly"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="EDGAR Full-Text Search API: efts.sec.gov Parameters"><meta property="og:description" content="How efts.sec.gov/LATEST/search-index works: q syntax, forms, ciks, startdt/enddt, sort, paging with from, the JSON response and its traps. Tested Python code."><meta property="og:url" content="https://datatooly.xyz/guides/sec-edgar-full-text-search-api/">
 <meta property="og:image" content="https://datatooly.xyz/og/guide-sec-edgar-full-text-search-api.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="EDGAR Full-Text Search API: efts.sec.gov Parameters">
-<meta property="article:published_time" content="2026-10-14"><meta property="article:modified_time" content="2026-12-23"><meta property="article:author" content="https://datatooly.xyz/about/"><meta property="article:tag" content="api"><meta property="article:tag" content="python"><meta property="article:tag" content="finance"><meta property="article:tag" content="datascience">
+<meta property="article:published_time" content="2026-10-14"><meta property="article:modified_time" content="2026-12-30"><meta property="article:author" content="https://datatooly.xyz/about/"><meta property="article:tag" content="api"><meta property="article:tag" content="python"><meta property="article:tag" content="finance"><meta property="article:tag" content="datascience">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="EDGAR Full-Text Search API: efts.sec.gov Parameters"><meta name="twitter:description" content="How efts.sec.gov/LATEST/search-index works: q syntax, forms, ciks, startdt/enddt, sort, paging with from, the JSON response and its traps. Tested Python code."><meta name="twitter:image" content="https://datatooly.xyz/og/guide-sec-edgar-full-text-search-api.jpg"><meta name="twitter:image:alt" content="EDGAR Full-Text Search API: efts.sec.gov Parameters">
 <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -19,11 +19,12 @@
 <meta name="theme-color" content="#0E1411">
 <link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=606a7986">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://datatooly.xyz/#website","name":"Data Tooly","url":"https://datatooly.xyz/","description":"Free micro-tools for developers, analysts & researchers.","inLanguage":"en","publisher":{"@id":"https://datatooly.xyz/about/#person"}}</script>
+<link rel="stylesheet" href="../../assets/site.css?v=ab8e3c6c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://datatooly.xyz/#website","name":"Data Tooly","url":"https://datatooly.xyz/","description":"Free micro-tools for developers, analysts & researchers.","inLanguage":"en","publisher":{"@id":"https://datatooly.xyz/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://datatooly.xyz/#organization","name":"Data Tooly","url":"https://datatooly.xyz/","logo":{"@type":"ImageObject","url":"https://datatooly.xyz/icon-512.png","width":512,"height":512},"sameAs":["https://apify.com/constructive_calm","https://github.com/eldeebbomar","https://dev.to/odeeb"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://datatooly.xyz/about/#person","name":"Omar Eldeeb","url":"https://datatooly.xyz/about/","jobTitle":"Data engineer & Apify Store actor developer","sameAs":["https://apify.com/constructive_calm","https://github.com/eldeebbomar","https://dev.to/odeeb"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#article","headline":"EDGAR Full-Text Search API: efts.sec.gov Parameters","description":"How efts.sec.gov/LATEST/search-index works: q syntax, forms, ciks, startdt/enddt, sort, paging with from, the JSON response and its traps. Tested Python code.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"datePublished":"2026-10-14","dateModified":"2026-12-23","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-sec-edgar-full-text-search-api.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"api, python, finance, datascience","about":{"@type":"SoftwareApplication","name":"Search SEC EDGAR filings, financials & insider trades","url":"https://datatooly.xyz/sec-edgar-search/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#webpage","url":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/","name":"EDGAR Full-Text Search API: efts.sec.gov Parameters","description":"How efts.sec.gov/LATEST/search-index works: q syntax, forms, ciks, startdt/enddt, sort, paging with from, the JSON response and its traps. Tested Python code.","inLanguage":"en","isPartOf":{"@id":"https://datatooly.xyz/#website"},"author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"breadcrumb":{"@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#breadcrumb"},"dateModified":"2026-12-23","primaryImageOfPage":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-sec-edgar-full-text-search-api.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#article"},"datePublished":"2026-10-14"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#article","headline":"EDGAR Full-Text Search API: efts.sec.gov Parameters","description":"How efts.sec.gov/LATEST/search-index works: q syntax, forms, ciks, startdt/enddt, sort, paging with from, the JSON response and its traps. Tested Python code.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/#organization"},"datePublished":"2026-10-14","dateModified":"2026-12-30","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-sec-edgar-full-text-search-api.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"api, python, finance, datascience","about":{"@type":"SoftwareApplication","name":"Search SEC EDGAR filings, financials & insider trades","url":"https://datatooly.xyz/sec-edgar-search/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#webpage","url":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/","name":"EDGAR Full-Text Search API: efts.sec.gov Parameters","description":"How efts.sec.gov/LATEST/search-index works: q syntax, forms, ciks, startdt/enddt, sort, paging with from, the JSON response and its traps. Tested Python code.","inLanguage":"en","isPartOf":{"@id":"https://datatooly.xyz/#website"},"author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/#organization"},"breadcrumb":{"@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#breadcrumb"},"dateModified":"2026-12-30","primaryImageOfPage":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-sec-edgar-full-text-search-api.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#article"},"datePublished":"2026-10-14"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Tooly","item":"https://datatooly.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://datatooly.xyz/guides/"},{"@type":"ListItem","position":3,"name":"EDGAR Full-Text Search API: efts.sec.gov Parameters","item":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://datatooly.xyz/guides/sec-edgar-full-text-search-api/#quick-answers","mainEntity":[{"@type":"Question","name":"What are the efts.sec.gov LATEST search-index API parameters?","acceptedAnswer":{"@type":"Answer","text":"q (search text, quoted for a phrase), forms (comma-separated, upper case, e.g. 10-K,8-K), ciks (10-digit, zero-padded), startdt and enddt (yyyy-mm-dd), from (offset), sort (desc or asc by filing date), locationCodes and locationType=incorporated, and entityName. The page size is fixed at 100 and from stops at 9,900. Checked against the echoed query on 2026-10-14."}},{"@type":"Question","name":"Is there SEC EDGAR full text search API documentation?","acceptedAnswer":{"@type":"Answer","text":"The SEC documents the Full-Text Search page in its FAQ (sec.gov/edgar/search/efts-faq.html), including the query syntax, but it doesn't publish efts.sec.gov/LATEST/search-index as a documented API. The parameter behavior on this page comes from live tests and the query object each response echoes back. Treat it as an interface that can change without notice."}},{"@type":"Question","name":"How do I call efts.sec.gov from Python with requests?","acceptedAnswer":{"@type":"Answer","text":"requests.get('https://efts.sec.gov/LATEST/search-index', params={'q': '\"supply chain disruption\"', 'forms': '10-K', 'startdt': '2025-01-01', 'enddt': '2025-12-31'}, headers={'User-Agent': 'Your Name you@example.com'}). Without a declared User-Agent, python-requests' default got HTTP 403 on 2026-10-14. Read hits.total.value for the count and hits.hits[]._source for each document."}},{"@type":"Question","name":"How far back does EDGAR full-text search go?","acceptedAnswer":{"@type":"Answer","text":"The SEC's FAQ says Full-Text Search covers \"the full text of all EDGAR filings submitted electronically since 2001\", including attachments such as exhibits."}}]}</script>
 </head><body data-tool-id="sec-edgar-search"><header class="masthead"><div class="wrap bar">
@@ -37,7 +38,7 @@
 <span class="eyebrow">Guide · Finance &amp; Filings</span>
 <h1>EDGAR Full-Text Search API: efts.sec.gov Parameters</h1>
 <p class="lede">How efts.sec.gov/LATEST/search-index works: q syntax, forms, ciks, startdt/enddt, sort, paging with from, the JSON response and its traps. Tested Python code.</p>
-<p class="updated">Published <time datetime="2026-10-14">October 14, 2026</time> · Updated <time datetime="2026-12-23">December 23, 2026</time> · By <a href="../../about/">Omar Eldeeb</a></p>
+<p class="updated">Published <time datetime="2026-10-14">October 14, 2026</time> · Updated <time datetime="2026-12-30">December 30, 2026</time> · By <a href="../../about/">Omar Eldeeb</a></p>
 <p class="aff-line">Some links to Apify are <a href="../../about/#affiliate">affiliate links</a>.</p>
 </div></header>
 <div class="wrap-narrow">
@@ -47,7 +48,8 @@
 </div>
 <aside class="guide-cta" aria-label="Free tool"><span class="gcta-k">Free query builder</span><p class="gcta-t">Search SEC EDGAR filings, financials &amp; insider trades</p><p class="gcta-s">Build a ready-to-run SEC EDGAR API query for filings, XBRL financials &amp; insider trades by ticker, preview the output shape, then run it live on the actor.</p><a class="btn btn-primary" href="../../sec-edgar-search/">Build the query — free <span class="arr">→</span></a></aside>
 <div class="prose guide-body">
-<p>This page documents what each parameter actually does. Every response from the endpoint includes a <code>query</code> object, the Elasticsearch query it ran, so the table below comes from those echoes plus live tests on 2026-10-14. It is not from an official spec, because there isn&#39;t one.</p>
+<p><em>Last tested: December 30, 2026. The script ran end to end, and the parameter rules in the table held; some valid queries returned HTTP 500 on the first try, so the code now retries.</em></p>
+<p>This page documents what each parameter actually does. Every response from the endpoint includes a <code>query</code> object, the Elasticsearch query it ran, so the table below comes from those echoes plus live tests. It is not from an official spec, because there isn&#39;t one.</p>
 <h2 id="what-full-text-search-covers">What full-text search covers</h2>
 <p>From the SEC&#39;s <a href="https://www.sec.gov/edgar/search/efts-faq.html" target="_blank" rel="noopener">Full-Text Search FAQ</a>: it searches &quot;the full text of all EDGAR filings submitted electronically since 2001&quot;, and &quot;the full text of a filing includes all data in the filing itself as well as all attachments (such as exhibits)&quot;. Natural-language queries aren&#39;t supported.</p>
 <p>Each result is one <strong>document</strong>, not one filing. A 10-K and its exhibits are separate hits that share an accession number. In one page of 100 hits I found 99 distinct filings.</p>
@@ -183,6 +185,16 @@ import requests
 EFTS = &quot;https://efts.sec.gov/LATEST/search-index&quot;
 HEADERS = {&quot;User-Agent&quot;: &quot;Data Tooly research contact@example.com&quot;}  # use your own name + email
 
+def get_json(params, tries=5):
+    &quot;&quot;&quot;The endpoint sometimes answers HTTP 500 to a valid query, so retry 5xx with backoff.&quot;&quot;&quot;
+    for attempt in range(tries):
+        r = requests.get(EFTS, params=params, headers=HEADERS, timeout=60)
+        if r.status_code &lt; 500:
+            r.raise_for_status()                    # a 403 means the User-Agent is not accepted
+            return r.json()
+        time.sleep(2 ** attempt)
+    r.raise_for_status()
+
 def search(q, forms=None, ciks=None, start=None, end=None, max_hits=300):
     &quot;&quot;&quot;Yield full-text search hits, 100 per page, following `from`.&quot;&quot;&quot;
     params = {&quot;q&quot;: q}
@@ -194,9 +206,7 @@ def search(q, forms=None, ciks=None, start=None, end=None, max_hits=300):
         params.update(dateRange=&quot;custom&quot;, startdt=start, enddt=end)  # yyyy-mm-dd
     offset = 0
     while offset &lt; max_hits:
-        r = requests.get(EFTS, params={**params, &quot;from&quot;: offset}, headers=HEADERS, timeout=60)
-        r.raise_for_status()
-        hits = r.json()[&quot;hits&quot;][&quot;hits&quot;]
+        hits = get_json({**params, &quot;from&quot;: offset})[&quot;hits&quot;][&quot;hits&quot;]
         if not hits:
             return
         yield from hits
@@ -209,9 +219,9 @@ def doc_url(hit):
     cik = int(hit[&quot;_source&quot;][&quot;ciks&quot;][0])
     return f&quot;https://www.sec.gov/Archives/edgar/data/{cik}/{adsh.replace('-', '')}/{filename}&quot;
 
-first = requests.get(EFTS, headers=HEADERS, timeout=60, params={
+first = get_json({
     &quot;q&quot;: '&quot;supply chain disruption&quot;', &quot;forms&quot;: &quot;10-K&quot;,
-    &quot;dateRange&quot;: &quot;custom&quot;, &quot;startdt&quot;: &quot;2025-01-01&quot;, &quot;enddt&quot;: &quot;2025-12-31&quot;}).json()
+    &quot;dateRange&quot;: &quot;custom&quot;, &quot;startdt&quot;: &quot;2025-01-01&quot;, &quot;enddt&quot;: &quot;2025-12-31&quot;})
 print(&quot;total:&quot;, first[&quot;hits&quot;][&quot;total&quot;])
 print(&quot;forms:&quot;, [(b[&quot;key&quot;], b[&quot;doc_count&quot;]) for b in first[&quot;aggregations&quot;][&quot;form_filter&quot;][&quot;buckets&quot;]])
 print(&quot;top states:&quot;, [(b[&quot;key&quot;], b[&quot;doc_count&quot;]) for b in first[&quot;aggregations&quot;][&quot;biz_states_filter&quot;][&quot;buckets&quot;][:3]])
@@ -224,14 +234,15 @@ print(doc_url(hits[0]))
 
 apple = list(search(&quot;tariff&quot;, ciks=[320193]))
 print(&quot;Apple filings mentioning tariff:&quot;, len(apple), sorted({x[&quot;_source&quot;][&quot;form&quot;] for x in apple}))</code></pre></div>
-<p>Output on 2026-10-14:</p>
+<p><strong>Expect the odd HTTP 500.</strong> On 30 December 2026 some valid queries came back as HTTP 500 with <code>{&quot;message&quot;:&quot;Internal server error&quot;}</code> and worked when sent again. <code>get_json()</code> retries those; without it, a long export can stop halfway.</p>
+<p>Output on 2026-12-30:</p>
 <div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">total: {'value': 331, 'relation': 'eq'}
 forms: [('10-K', 331)]
 top states: [('CA', 68), ('NY', 28), ('TX', 26)]
 300 hits, 299 distinct filings
 ACRO BIOMEDICAL CO., LTD.  (CIK 0001622996) | 10-K 2025-07-24 | period 2024-12-31
 https://www.sec.gov/Archives/edgar/data/1622996/000164033425001300/acro_10k.htm
-Apple filings mentioning tariff: 12 ['10-K', '10-K405', '10-Q', '8-K', 'DEF 14A', 'PX14A6G', 'SC TO-I']</code></pre></div>
+Apple filings mentioning tariff: 14 ['10-K', '10-K405', '10-Q', '8-K', 'DEF 14A', 'PX14A6G', 'SC TO-I']</code></pre></div>
 <p>The document URL returned HTTP 200. The filing&#39;s index is at the same folder plus <code>{accession}-index.htm</code>, or <code>index.json</code> for a machine-readable listing.</p>
 <p>The same first query with curl:</p>
 <div class="code-block"><span class="code-lang">bash</span><pre><code class="language-bash">curl -s -A &quot;Data Tooly research contact@example.com&quot; \
@@ -302,5 +313,5 @@ Apple filings mentioning tariff: 12 ['10-K', '10-K405', '10-Q', '8-K', 'DEF 14A'
 <div><h2 class="foot-h">Popular tools</h2><a href="../../company-hiring-signals/">Company Hiring Signals</a><a href="../../hacker-news-search/">Search Hacker News by keyword</a><a href="../../app-store-top-charts/">App Store Top Charts</a><a href="../../sec-edgar-search/">Search SEC EDGAR filings, financials &amp; insider trades</a><a href="../../reddit-search-builder/">Search Reddit by keyword or subreddit</a><a href="../../shopify-store-products/">See any Shopify store's products</a><a href="../../#tools" class="foot-accent">Browse all 29 tools →</a></div>
 <div><h2 class="foot-h">More</h2><a href="../../guides/">Guides</a><a href="../../about/">About &amp; disclosures</a><a href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="sponsored nofollow noopener">All 29 actors on Apify →</a><a href="https://github.com/eldeebbomar" target="_blank" rel="noopener">GitHub</a></div>
 </div><div class="fine"><span>© Omar Eldeeb · Data Tooly</span><span class="mono">static site · no accounts · <a href="../../about/#privacy">Google Analytics</a></span></div></div></footer>
-<script src="../../assets/site.js?v=c1f6f420" defer></script>
+<script src="../../assets/site.js?v=00830614" defer></script>
 </body></html>

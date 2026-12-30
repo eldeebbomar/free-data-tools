@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/company-hiring-signals-job-board-apis/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-05-31
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Company Hiring Signals — read buying intent from job postings](https://datatooly.xyz/company-hiring-signals/)
 - Run this exact query on Apify: [Scrape all open jobs across Greenhouse, Lever and Ashby](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-scrape-greenhouse-lever-ashby-open-jobs?fpr=v77kxu)
 - Another example on Apify: [Generate B2B hiring-intent signals from a prospect list](https://apify.com/constructive_calm/ats-hiring-intent-scraper/examples/ats-hiring-intent-signals-prospect-list?fpr=v77kxu)
 - Tags: webdev, javascript, api, sales
 
 To read company hiring signals, fetch a company's open roles from its public job board API and count them by type. Greenhouse serves them at `https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs` with no API key; Lever, Ashby and SmartRecruiters have similar public endpoints. Changes in the role mix from week to week tell you more than one day's totals.
+
+*Last tested: December 30, 2026. All four job board endpoints returned 200 without a key and with `Access-Control-Allow-Origin: *`; the script counted 720 open roles at Stripe.*
 
 This article shows you how to do that, with a snippet that actually runs in a browser console.
 
@@ -21,8 +23,6 @@ This article shows you how to do that, with a snippet that actually runs in a br
 | Lever | `https://api.lever.co/v0/postings/{company}?mode=json` | Top-level array: `text`, `categories`, `createdAt`, `hostedUrl` | [Postings API](https://github.com/lever/postings-api) |
 | Ashby | `https://api.ashbyhq.com/posting-api/job-board/{name}` | `jobs[]`: `title`, `department`, `team`, `location`, `publishedAt`, `jobUrl` | [Job Postings API](https://developers.ashbyhq.com/docs/public-job-posting-api) |
 | SmartRecruiters | `https://api.smartrecruiters.com/v1/companies/{company}/postings` | `content[]`, with `offset`, `limit` and `totalFound` | [Posting API](https://developers.smartrecruiters.com/docs/posting-api) |
-
-Checked on 22 December 2026: all four endpoints answered HTTP 200 without a key and sent `Access-Control-Allow-Origin: *` (tested with the Stripe, Palantir, Ashby and SmartRecruiters boards; Stripe's listed 728 open roles).
 
 ## Why open roles encode strategy
 

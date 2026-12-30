@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/reddit-search-builder/
 - Backing Apify actor: [reddit-scraper-pro](https://apify.com/constructive_calm/reddit-scraper-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Search all of Reddit for a keyword](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-sitewide-keyword-search?fpr=v77kxu)
-- Another example on Apify: [Search for a keyword inside one subreddit](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-search-within-subreddit?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Full guide: [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/)
 
 Compose a precise Reddit query as a simple list of targets — a keyword, r/subreddit, r/subreddit keyword, u/user or any Reddit link, one per entry — with sort and time range, and see an example of the structured posts the actor returns: title, subreddit, score, comment count, author, URL. Free to set up; export at scale with the actor.

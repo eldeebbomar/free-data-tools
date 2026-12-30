@@ -6,7 +6,7 @@
 - Category: [E-commerce Intelligence](https://datatooly.xyz/category/ecommerce-intelligence/)
 - URL: https://datatooly.xyz/ecommerce-price-tracker/
 - Backing Apify actor: [ecommerce-product-scraper-pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Full guide: [Retail Sales Calendar 2026-2027: When to Track Prices](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/)
 - More guides: [Amazon Price History Without Keepa: Build Your Own](https://datatooly.xyz/guides/amazon-price-history-without-keepa/)
 - More guides: [Amazon Price Scraper: Prices by ASIN on Any Marketplace](https://datatooly.xyz/guides/amazon-price-scraper-asin/)
@@ -72,6 +72,56 @@ Real output captured on December 22, 2026 from the ecommerce-product-scraper-pro
 | Men's Dasher NZ - Blizzard (Blizzard Sole) | allbirds.com | 112 | USD | 140 | true |
 | Men's Dasher NZ - Natural Black (Natural Black Sole) | allbirds.com | 98 | USD | 140 | true |
 | Men's Dasher NZ - Dark Eucalyptus (Dark Eucalyptus Sole) | allbirds.com | 112 | USD | 140 | true |
+
+## Free: run this yourself
+
+Many shops publish the price in the page itself as schema.org markup. This script reads that markup from the product URLs you enter and prints the SKU, price, currency and stock status.
+
+Python (pip install requests):
+
+```python
+import json, re, requests
+
+URLS = [
+    "https://www.skullcandy.com/products/crusher-540-active",
+    "https://www.amazon.com/dp/B088NRLMPV",
+    "https://www.walmart.com/ip/Anker-322-Braided-USB-C-to-USB-C-Cable-6ft-A81F6H11-1-Black/2387232905",
+]
+
+def nodes(x):
+    if isinstance(x, list):
+        for y in x:
+            yield from nodes(y)
+    elif isinstance(x, dict):
+        yield x
+        for y in x.values():
+            yield from nodes(y)
+
+def offers(html):   # (product name, offer) pairs from the page's schema.org markup
+    for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S):
+        try:
+            data = json.loads(block)
+        except ValueError:
+            continue
+        for product in nodes(data):
+            for o in nodes(product.get("offers") or []):
+                if o.get("@type") == "Offer":
+                    yield product.get("name"), o
+
+total = 0
+for url in URLS:
+    r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+    found = [(name, o) for name, o in offers(r.text) if o.get("price")]
+    print(url, "HTTP", r.status_code, "offers:", len(found) or "none in the page (blocked, or no price markup)")
+    for name, o in found:
+        print("  ", name, "|", o.get("sku") or "", "|", o["price"], o.get("priceCurrency"), str(o.get("availability") or "").split("/")[-1])
+    total += len(found)
+print(total, "offers")
+```
+
+What this does not do. It only works where the shop puts the price in its markup and answers a plain script. When tested it worked on Shopify stores and IKEA, while Amazon and Walmart returned no price. It ignores category pages and keyword searches, and it keeps no history.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

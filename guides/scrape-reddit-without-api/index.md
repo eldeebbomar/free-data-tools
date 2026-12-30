@@ -1,144 +1,196 @@
 # How to Scrape Reddit Without the API (After the 2023 Price Changes)
 
-> A precise, honest guide to scraping Reddit without the API: what still works in 2026, the login-wall and 403/CORS traps, and old.reddit.com.
+> What still works for getting Reddit data without API credentials, tested December 30, 2026: a post archive and oEmbed, with Python. And what is now blocked.
 
 - URL: https://datatooly.xyz/guides/scrape-reddit-without-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-05-31
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Search Reddit by keyword or subreddit — and export it clean](https://datatooly.xyz/reddit-search-builder/)
 - Run this exact query on Apify: [Search all of Reddit for a keyword](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-sitewide-keyword-search?fpr=v77kxu)
 - Another example on Apify: [Scrape a subreddit's top posts of the week](https://apify.com/constructive_calm/reddit-scraper-pro/examples/reddit-scrape-subreddit-top-posts?fpr=v77kxu)
 - Tags: webscraping, python, api, datascience
 
-You can scrape Reddit without the API by parsing the server-rendered HTML at `old.reddit.com`, but since 2026 it redirects browser and custom bot user agents to a login page. The `.json` URLs on `www.reddit.com` return HTTP 403. At small volume, Reddit's official Data API (roughly 100 requests a minute with OAuth) is the simplest compliant route.
+You can still get Reddit data without API credentials, but not by scraping reddit.com. Listings, search, `.json` and RSS are now blocked or empty for scripts. Two routes answered without a key: PullPush, a third-party archive that ended in mid-October 2026 when I checked, and Reddit's oEmbed endpoint, one post at a time. For live data, use Reddit's official API.
 
-This article walks through what genuinely works in 2026, what *looks* like it works but doesn't, and the constraints you'll hit no matter which path you choose. The code paths you can verify yourself in a terminal; the rate limits, the ~250 search cap and the Pushshift/terms details are drawn from Reddit's docs and widely-reported community experience (links where it matters), and real-world enforcement is more erratic than any documented figure.
+*Last tested: December 30, 2026. Every route in the table below was requested from a home connection with no login, and the Python script returned 200 archived posts.*
 
-| Route | Result | Limit |
+## What works and what is blocked
+
+| Route | Result on 30 December 2026 | Use it for |
 |---|---|---|
-| `www.reddit.com/r/{sub}/.json` | HTTP 403 from servers, CORS-blocked in browsers | Not usable |
-| `old.reddit.com/r/{sub}/` | `302` to `/login/?reason=lor2` for browser and custom bot user agents | HTTP `429` when you go too fast |
-| Reddit search | Works where the page loads | About 250 results per query (observed) |
-| Official Data API | Works with a registered app | Roughly 100 requests a minute with OAuth; commercial use needs a separate agreement |
+| `api.pullpush.io` (third-party archive) | HTTP 200, full post and comment JSON | Past posts by subreddit, keyword or date |
+| `www.reddit.com/oembed?url=<post URL>` | HTTP 200, JSON with title and author | Checking one post you already know |
+| `old.reddit.com/r/{sub}/`, and its `.json`, `.rss` and `/search` | `302` to `/login/?reason=lor2` | Blocked |
+| `www.reddit.com/r/{sub}/`, `/search/`, a comments page | HTTP 200, but only a JavaScript check page with no posts | Blocked |
+| The same `www` pages in headless Chrome, logged out | A "Prove your humanity" page or an error page | Blocked |
+| `www.reddit.com/r/{sub}/.json` and `/search.json` | HTTP 403 | Blocked |
+| `www.reddit.com/r/{sub}/.rss` and `/search.rss` | HTTP 404 with an empty feed titled "Not Found", or HTTP 429 | Not usable |
+| `oauth.reddit.com` without a token | HTTP 403 | Needs the official API |
 
-Checked on 22 December 2026: `/r/programming/.json` returned HTTP 403, and `old.reddit.com/r/programming/` returned a `302` to `/login/?reason=lor2`, with both a browser and a custom user agent.
+The requests used an ordinary Chrome user agent. A script that names itself, such as `research-bot/1.0`, ended at the same login page on old Reddit.
 
-## The thing everyone tries first (and why it fails)
+Two of these are easy to misread. The `www` pages answer HTTP 200, so a scraper that only checks the status code will record "no posts found" when it was blocked. The feeds return valid XML with no entries, so a feed reader shows an empty subreddit instead of an error. Check for the data itself.
 
-The classic "no API" trick is appending `.json` to any Reddit URL:
+Most older tutorials teach the `.json` trick or parsing `old.reddit.com`, and so did earlier versions of this page. Neither works for a new reader today. I last saw old Reddit's listings load for some clients in November 2026, when search already returned 403.
 
-```
-https://www.reddit.com/r/programming/.json
-https://www.reddit.com/r/programming/comments/<id>/.json
-```
+## Route 1: past posts from the PullPush archive
 
-This is a real, undocumented JSON view of the page. The problem is *where* you call it from.
+PullPush is an archive of Reddit posts and comments run by a third party, not by Reddit. It needs no key. These calls worked:
 
-- **From a browser (client-side JS):** it's **CORS-blocked**. Reddit doesn't send `Access-Control-Allow-Origin` for these endpoints, so `fetch()` from your web app throws before you ever see data. No amount of header tweaking fixes CORS from the browser — it's enforced by the browser, not by your code.
-- **From a server:** `www.reddit.com/.../.json` returns **HTTP 403**. When I re-tested on 29 September 2026 it did so for every user agent I tried, from a residential connection as well as from datacenter IPs. Reddit tightened this after the API changes specifically to stop the "just hit `.json` from a Lambda" pattern.
+| Goal | Request |
+|---|---|
+| Newest archived posts in a subreddit | `/reddit/search/submission/?subreddit=programming&size=100` |
+| Posts matching a keyword | `/reddit/search/submission/?subreddit=python&q=beautifulsoup` |
+| Posts in a date range | `/reddit/search/submission/?subreddit=python&after=1735689600&before=1738368000` |
+| Comments | `/reddit/search/comment/?subreddit=python&size=5` |
 
-So the `www.reddit.com` `.json` approach dies in the two places people most want to use it: the browser and servers. It is not a foundation you want a pipeline on.
+`after` and `before` are Unix seconds, and results come newest first. To go further back, pass the oldest `created_utc` you have as the next `before`.
 
-## What actually works: old.reddit.com server-rendered HTML
-
-The long-standing no-API path is the **old Reddit interface**, `old.reddit.com`. Unlike the modern React SPA (which hydrates data client-side and is painful to parse), old Reddit ships **fully server-rendered HTML, cookie-free**. You request a page, you get the listing already in the markup.
-
-Two important nuances I want to be honest about:
-
-1. **The gate is the user agent, not the IP.** In 2026 `old.reddit.com` answers ordinary browser user agents, and custom bot user agents like the one below, with a `302` redirect to `/login/?reason=lor2`, from residential and datacenter IPs alike. When I tested on 29 September 2026, only link-preview crawler user agents (the bots that build link previews for chat and social apps) still received the public page.
-2. **Past that gate, datacenter IPs are fine.** In my actor's runs, subreddit listings, search, user pages and comment threads all load from datacenter IPs. The limit you actually hit is Reddit's rate limiting (HTTP `429`), so pace your requests and back off.
-
-Here's the classic minimal example that pulls the front page of a subreddit from old Reddit and extracts post titles and links. It uses `requests` + `BeautifulSoup`, with a real, descriptive User-Agent (Reddit reliably rejects the default `python-requests` UA). **Heads-up:** when I ran it on 29 September 2026 it stopped at the login check, because that descriptive UA is now redirected to the login page. The parsing logic is still correct for the page old Reddit serves to clients it lets through. I haven't rewritten it to pose as another company's crawler, because that contradicts the honest-User-Agent advice at the end of this post; if you need data today, use Reddit's official Data API or a managed scraper.
+This script does that paging, writes a CSV, and then asks Reddit's oEmbed endpoint whether the newest post is still there. It needs `requests`:
 
 ```python
+import csv
+import sys
+import time
+from datetime import datetime, timezone
+
 import requests
-from bs4 import BeautifulSoup
 
-HEADERS = {
-    # A real, descriptive UA. Reddit blocks the default python-requests UA.
-    "User-Agent": "research-bot/1.0 (contact: you@example.com)"
-}
+ARCHIVE = "https://api.pullpush.io/reddit/search/submission/"
+OEMBED = "https://www.reddit.com/oembed"
 
-def scrape_subreddit(subreddit: str):
-    url = f"https://old.reddit.com/r/{subreddit}/"
-    resp = requests.get(url, headers=HEADERS, timeout=20)
-    resp.raise_for_status()  # 403/429 will surface here
-    if "/login" in resp.url:
-        # Since 2026 old.reddit redirects most user agents to a login page.
-        raise RuntimeError(f"Redirected to Reddit's login wall: {resp.url}")
+def get_json(url, params, tries=4):
+    """GET with backoff. The archive is a free service and sometimes times out."""
+    for i in range(tries):
+        try:
+            r = requests.get(url, params=params, timeout=60)
+            if r.status_code == 200:
+                return r.json()
+            print(f"HTTP {r.status_code}, retrying", file=sys.stderr)
+        except (requests.RequestException, ValueError) as e:
+            print(f"{type(e).__name__}, retrying", file=sys.stderr)
+        time.sleep(5 * (i + 1))
+    raise RuntimeError(f"no answer from {url}")
 
-    soup = BeautifulSoup(resp.text, "html.parser")
-    posts = []
-    for thing in soup.select("div.thing[data-fullname]"):
-        title_el = thing.select_one("a.title")
-        if not title_el:
-            continue
-        posts.append({
-            "id": thing.get("data-fullname"),
-            "title": title_el.get_text(strip=True),
-            "permalink": thing.get("data-permalink"),
-            "score": thing.get("data-score"),
-            "author": thing.get("data-author"),
-            "subreddit": thing.get("data-subreddit"),
-        })
-    return posts
+def archived_posts(subreddit, query=None, limit=200):
+    """Newest archived posts first, walking back in time with `before`."""
+    rows, seen, before = [], set(), None
+    while len(rows) < limit:
+        params = {"subreddit": subreddit, "size": 100}
+        if query:
+            params["q"] = query
+        if before:
+            params["before"] = before
+        page = [p for p in get_json(ARCHIVE, params)["data"] if p["id"] not in seen]
+        if not page:
+            break
+        for p in page:
+            seen.add(p["id"])
+            rows.append({
+                "id": p["id"],
+                "created": datetime.fromtimestamp(int(p["created_utc"]), timezone.utc).isoformat(),
+                "title": p["title"],
+                "archived_score": p.get("score"),
+                "archived_comments": p.get("num_comments"),
+                "url": "https://www.reddit.com" + p["permalink"],
+            })
+        before = min(int(p["created_utc"]) for p in page)
+        time.sleep(2)
+    return rows[:limit]
+
+def live_title(url):
+    """Ask Reddit's own oEmbed endpoint about one post. None if it won't answer."""
+    r = requests.get(OEMBED, params={"url": url}, timeout=30)
+    return r.json().get("title") if r.status_code == 200 else None
 
 if __name__ == "__main__":
-    for p in scrape_subreddit("programming")[:5]:
-        print(p["score"], "-", p["title"])
+    sub = sys.argv[1] if len(sys.argv) > 1 else "programming"
+    posts = archived_posts(sub, sys.argv[2] if len(sys.argv) > 2 else None)
+    if not posts:
+        sys.exit("The archive returned no posts for that search.")
+    with open("reddit_posts.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=posts[0].keys())
+        w.writeheader()
+        w.writerows(posts)
+    print(f"{len(posts)} posts, {posts[-1]['created'][:10]} to {posts[0]['created'][:10]} -> reddit_posts.csv")
+    print("newest archived post:", posts[0]["title"])
+    print("live title on Reddit:", live_title(posts[0]["url"]))
 ```
 
-The `div.thing` element carries most of what you need as `data-*` attributes — `data-fullname` (the post ID like `t3_abc123`), `data-score`, `data-author`, `data-permalink`. That's why old Reddit is so pleasant: the structure is stable and the data is right there in attributes instead of buried in a hydration blob.
+Save it as `reddit_archive.py`. Output on 30 December 2026:
 
-### Pagination
-
-Old Reddit paginates with a `?count=25&after=<fullname>` query string. The "next" button's `href` gives you the URL directly:
-
-```python
-next_btn = soup.select_one("span.next-button a")
-next_url = next_btn["href"] if next_btn else None
+```text
+$ python reddit_archive.py programming
+200 posts, 2026-09-27 to 2026-10-13 -> reddit_posts.csv
+newest archived post: Built-in alternatives to pre-commit-hooks in prek and hk
+live title on Reddit: Built-in alternatives to pre-commit-hooks in prek and hk
 ```
 
-Follow that link to walk listings. Add a polite delay (1–2 seconds) between requests and reuse a `requests.Session` so connections are kept alive.
+With a keyword, `python reddit_archive.py python beautifulsoup` returned 200 posts dated from March 2021 to July 2026.
 
-## The hard limits you cannot engineer around
+### What the archive can't do
 
-Before you build anything ambitious, internalize these constraints. They're properties of Reddit, not of your scraper.
+- **It is not live.** The newest post it had for r/programming was from 13 October 2026, eleven weeks before I ran the script. The newest r/Python comment was from 10 October. Always print the newest date you got.
+- **Scores and comment counts are snapshots.** They show what the archive saw when it saved the post, not today's numbers. The newest posts I checked had a score of 1.
+- **It can be slow or fail.** One keyword search across all of Reddit timed out after 60 seconds. Searches limited to a subreddit worked. The script retries with a growing pause.
+- **It may keep things people deleted.** If an author has removed a post on Reddit, leave it out of your data too.
+- **It could stop.** It is a free service with no promise attached. A similar archive, Arctic Shift, answered HTTP 500 to every request I sent the same day.
 
-**Search caps at ~250 results (observed).** In practice Reddit's search — whether via the API or the HTML interface — appears to return roughly the top ~250 matches for a query and then stops, with no deep pagination past that. It's widely-observed behavior rather than an officially documented number, but it's consistent enough to plan around. If your use case is "give me every post ever mentioning X," search alone will not deliver it.
+## Route 2: check one post with oEmbed
 
-**Comment indexing is weak.** Reddit search indexes *post* titles and bodies far better than it indexes *comments*. A keyword that lives only in comment threads will frequently not surface in search at all. This trips up sentiment and brand-monitoring projects constantly.
+Reddit's oEmbed endpoint exists so that sites can embed posts. It takes a post URL and returns a small JSON object:
 
-**Pushshift is gone for you (probably).** Pushshift used to be the answer for historical, full-text, deep Reddit search. Since 2023 it has been **restricted to verified subreddit moderators**. Unless you're a mod with approved access, treat Pushshift as unavailable.
+```bash
+curl -s -G "https://www.reddit.com/oembed" \
+  --data-urlencode "url=https://www.reddit.com/r/programming/comments/1x4x5b4/builtin_alternatives_to_precommithooks_in_prek/"
+```
 
-**The official Data API is metered and commercial-use-restricted.** For completeness: the official route allows roughly **100 requests/minute with OAuth** (about **10/minute unauthenticated**), and [Reddit's Data API terms](https://redditinc.com/policies/data-api-terms) **restrict commercial use** without a separate licensing/paid agreement. So even if you go "official," you're capped and legally boxed in for anything revenue-adjacent.
+The useful fields are `title`, `author_name` and `html`, which is the embed code. There is no score, comment count or post text. A post that doesn't exist returned HTTP 404, and a subreddit URL returned HTTP 400, so you can't use it to list anything.
 
-Put together: there is no magic endpoint that gives you unlimited, deep, full-text Reddit history for free. Anyone who tells you otherwise is selling something or about to get blocked.
+## Route 3: the official API, for anything live
 
-## A sane workflow: build the query first, then export
+If you need new posts, current scores, search or full comment threads, Reddit's Data API is the supported route. It does need credentials, so it isn't "without the API", but it is the only live route I can point you to that Reddit itself supports.
 
-A mistake I see often is jumping straight to code, then discovering the query was wrong after burning a bunch of requests. Because search is capped at ~250 results and comment indexing is weak, **the precision of your query matters more than the speed of your scraper**.
+In outline, from Reddit's own documentation:
 
-So the workflow I'd recommend:
+1. Register an app to get a client ID and secret.
+2. Exchange them for an access token. The [OAuth2 guide](https://github.com/reddit-archive/reddit/wiki/OAuth2) covers the `client_credentials` grant, which suits a script that only reads. Tokens expire after one hour.
+3. Send requests to `https://oauth.reddit.com`, not `www.reddit.com`, with the token in the `Authorization` header.
+4. Page through listings with `after`. The [API reference](https://www.reddit.com/dev/api/) gives a maximum of 100 items per request.
 
-1. **Compose and preview the query before you fetch anything.** A free, no-signup helper for this is the [Reddit Search Builder](https://datatooly.xyz/reddit-search-builder/). It lets you assemble a precise Reddit query (subreddit filters, time windows, sort, exact-phrase syntax) and previews the result schema so you know exactly which fields you'll get back before committing to a run. Getting the query right up front is the single biggest lever given the 250-result ceiling.
+The [Data API Terms](https://redditinc.com/policies/data-api-terms) (last revised 20 July 2026) set conditions that matter before you build:
 
-2. **Run small to validate** the HTML parser against real markup, and confirm you are getting listings rather than the login redirect (selectors drift; verify before scaling).
+- Commercial use, and research above the rate limits, needs "a separate agreement with Reddit".
+- You must "not misrepresent or mask either the user agent or OAuth identity".
+- You may not keep data "beyond your approved use case".
 
-3. **Scale the export with proper IP rotation.** This is where a DIY scraper gets painful — you need a way past the login wall that fits your terms-of-use position, rotating IPs, retry/backoff on `403`/`429`, and dedup across pages. Maintaining that yourself is a real project.
+I didn't run this route, because it needs an account. Check the current rate limits and the approval process in Reddit's help pages before you plan around them. Those pages refused automated requests, so I haven't quoted figures from them.
 
-If you'd rather not run and maintain the proxy + retry + parsing stack, the [Reddit Scraper](https://apify.com/constructive_calm/reddit-scraper-pro?fpr=v77kxu) actor on Apify is the do-this-at-scale option I built around exactly the constraints above (disclosure: it's my actor). It takes **one list of targets** (keywords, `r/subreddit`, `r/subreddit keyword`, `u/user` or any Reddit link, each auto-detected), fetches comment threads for post links, has an `onlyNew` switch for scheduled monitoring, and handles **datacenter-first with residential fallback** so the easy routes stay cheap and the hard routes still work, with retry/backoff on `403`/`429` to keep success rates high. Pricing is **$0.0025 per post, billed from the first item**; Apify's free monthly credit covers a small test run on a real query. It reads the same public `old.reddit.com` pages described here, just with the IP rotation, backoff, and schema normalization already wired up.
+## What about permission?
 
-## A quick decision guide
+Reddit's [robots.txt](https://www.reddit.com/robots.txt) disallows every path for every user agent and points to its [Public Content Policy](https://support.reddithelp.com/hc/en-us/articles/26410290525844-Public-Content-Policy) for the rules on access and use. It also points researchers to [r/reddit4researchers](https://www.reddit.com/r/reddit4researchers/).
 
-- **Need a few subreddit or user listings, occasionally?** The parsing logic above is enough once you have page access. Since the 2026 login wall, the simplest compliant route at small volume is Reddit's official Data API.
-- **Need search results or comment trees at any volume?** Plan for Reddit's rate limits and accept the ~250-result search ceiling. Build your query carefully first.
-- **Need scale, reliability, or scheduled monitoring?** Either invest serious time in a rotating-proxy pipeline, or hand it to a managed actor and spend your time on the analysis instead of the plumbing.
+So a scraper that finds a way past the login page is working against a clear "no". I don't describe ways to do that here. Using an archive doesn't remove your duties either: posts were written by people, privacy law still applies, and an archive's copy doesn't give you a licence to republish.
 
-## One honest closing note
+## Which route should you pick?
 
-Whatever path you pick, respect the source. Reddit's terms prohibit unauthorized commercial use of its data, the official API is rate-limited for a reason, and aggressive scraping gets IPs and projects banned. Scrape conservatively, identify your bot honestly in the `User-Agent`, cache what you fetch so you don't re-hammer the same pages, and don't republish content in ways that violate users' or Reddit's rights. "Without the API" is a technical choice — it isn't a license to ignore the terms behind it. Build accordingly, and your pipeline will outlast the next round of changes.
+- **Past discussions about a topic, up to a few months ago:** the archive script above.
+- **Checking whether a post you know is still up:** oEmbed.
+- **New posts, monitoring, current scores or full threads:** the official API.
+- **A handful of posts, once:** open them in your browser and copy what you need.
+
+## Plan the query first
+
+The free [Reddit Search Builder](https://datatooly.xyz/reddit-search-builder/) helps you put together a search with a subreddit, a time window, a sort order and an exact phrase, and shows an example of the output fields. It builds the query and doesn't fetch live results.
+
+## If you'd rather not build it
+
+I also maintain a paid [Reddit Scraper](https://apify.com/constructive_calm/reddit-scraper-pro?fpr=v77kxu) on Apify. It takes a list of targets (keywords, `r/subreddit`, `r/subreddit keyword`, `u/user` or any Reddit link), can fetch comments, and has an `onlyNew` switch for scheduled runs. It costs $0.0025 per post, billed from the first item. It reads public Reddit pages rather than the official API, so the robots.txt and policy points above apply to it as well, and Reddit's blocking can affect it. I didn't run it for this test.
+
+*Disclosure: I built the search builder and the Apify actor. The script above works without either.*
+
+Sources: [Reddit Data API Terms](https://redditinc.com/policies/data-api-terms), [Reddit API reference](https://www.reddit.com/dev/api/), [Reddit OAuth2 guide](https://github.com/reddit-archive/reddit/wiki/OAuth2), [Reddit robots.txt](https://www.reddit.com/robots.txt), and live responses on 30 December 2026.
 
 ## Related guides
 

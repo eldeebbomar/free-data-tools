@@ -5,12 +5,14 @@
 - URL: https://datatooly.xyz/guides/new-cairo-price-per-sqm-by-compound-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Egypt real-estate listings — search & export](https://datatooly.xyz/egypt-real-estate-search/)
 - Run this exact query on Apify: [Compare price per sqm for New Cairo apartments](https://apify.com/constructive_calm/egypt-real-estate-scraper/examples/egy-re-investor-price-per-sqm-newcairo?fpr=v77kxu)
 - Tags: python, webscraping, realestate, pandas
 
-To get New Cairo price per square meter by compound, compute it from live listings instead of trusting a blog figure. Property Finder Egypt's search pages embed each listing's price, size, compound and completion status in `__NEXT_DATA__` JSON. Fetch a few pages, divide price by size, and take the median per compound, keeping ready and off-plan units separate.
+To get New Cairo price per square meter by compound, compute it from live listings instead of trusting a blog figure. Property Finder Egypt's search pages embed each listing's price, size, compound and completion status in `__NEXT_DATA__` JSON. Fetch a few pages with plain `requests`, divide price by size, and take the median per compound, keeping ready and off-plan units separate.
+
+*Last tested: December 30, 2026. A default `requests` call returned HTTP 200, and the script read 5 pages and 123 listings; sending a browser User-Agent from a script got a 202 challenge page, so don't set one.*
 
 Search for "New Cairo price per square meter" and you'll find developer and broker pages quoting ranges that disagree widely. They're usually not wrong so much as mixed: ready units with off-plan launches, cash prices with installment prices, prime compounds with side streets. When you compute the figure yourself, you control every one of those choices.
 
@@ -18,42 +20,41 @@ Search for "New Cairo price per square meter" and you'll find developer and brok
 
 Property Finder Egypt is a Next.js site. Its search pages ship the full result set as JSON inside `<script id="__NEXT_DATA__">`, which is how Next.js's Pages Router [serializes page data](https://nextjs.org/docs/messages/large-page-data), so one HTTP GET returns structured data. You don't need a headless browser. The listings are at `props.pageProps.searchResult.listings`, and the page metadata (`total_count`, `page`, `per_page`) is at `searchResult.meta`.
 
+Don't set a browser User-Agent. On 30 December 2026 a `requests` call with its default User-Agent got HTTP 200 and the full page. The same request sent from a script with a Chrome User-Agent got HTTP 202, an empty body and a header asking for a browser challenge.
+
 Location lives in the URL. The New Cairo apartments-for-sale page is:
 
 ```
 https://www.propertyfinder.eg/en/buy/cairo/apartments-for-sale-new-cairo-city.html
 ```
 
-When I fetched it on 29 September 2026, `meta.total_count` reported 28,312 listings. Pagination is a plain `?page=2`.
+When I fetched it on 30 December 2026, `meta.total_count` reported 26,441 listings. Pagination is a plain `?page=2`.
 
 Limits to keep in mind: these are **asking** prices, not transaction prices; the JSON shape is undocumented and changed at least once this year; and scraping at volume raises rate limits and terms-of-service questions. Throttle your requests and keep the page count modest.
 
 ## Runnable Python
 
-This script needs `requests` and `pandas`.
+This script needs `requests` and `pandas`, on Python 3.9 or later.
 
 ```python
 import json
 import re
 import time
-import requests
 import pandas as pd
+import requests
 
 BASE = "https://www.propertyfinder.eg/en/buy/cairo/apartments-for-sale-new-cairo-city.html"
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                  "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Accept-Language": "en-US,en;q=0.9",
-}
 NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__" type="application/json"[^>]*>(.*?)</script>', re.S)
 
 
 def fetch_page(page: int) -> list[dict]:
     url = BASE if page == 1 else f"{BASE}?page={page}"
-    html = requests.get(url, headers=HEADERS, timeout=30).text
-    m = NEXT_DATA.search(html)
+    # Keep requests' default User-Agent: a browser one got a 202 challenge page.
+    resp = requests.get(url, timeout=30)
+    resp.raise_for_status()
+    m = NEXT_DATA.search(resp.text)
     if not m:
-        raise RuntimeError(f"No __NEXT_DATA__ on page {page} (blocked or layout change)")
+        raise RuntimeError(f"No __NEXT_DATA__ on page {page} (HTTP {resp.status_code}: blocked or layout change)")
     result = json.loads(m.group(1))["props"]["pageProps"]["searchResult"]
     rows = []
     for item in result["listings"]:
@@ -78,9 +79,9 @@ def fetch_page(page: int) -> list[dict]:
 
 
 rows = []
-for page in range(1, 6):  # 5 pages is a demo; each page has ~20 organic listings
+for page in range(1, 6):  # 5 pages is a demo; each page has about 25 organic listings
     rows += fetch_page(page)
-    time.sleep(1.5)
+    time.sleep(3)
 
 df = pd.DataFrame(rows).drop_duplicates("id")
 df = df[df.price_egp.notna() & (df.size_sqm > 20)]
@@ -99,7 +100,7 @@ print(len(df), "listings;", df.compound.notna().sum(), "with a compound")
 print(by_compound.head(10).to_string())
 ```
 
-I ran it three times on 29 September 2026. Each run produced about 90 unique listings, of which roughly half were tagged to a named compound, and printed a table of compounds with a listing count and a median EGP per sqm. I'm not reproducing those figures here on purpose: five pages is a demo sample, not a market statistic. Raise the page count, run it on a schedule, and build your own history.
+I ran it on 30 December 2026. It took about 25 seconds, produced 123 unique listings, of which 62 were tagged to a named compound, and printed a table of compounds with a listing count and a median EGP per sqm. I'm not reproducing those figures here on purpose: five pages is a demo sample, not a market statistic. Raise the page count, run it on a schedule, and build your own history.
 
 The script deliberately leaves out agent names and phone numbers, even though the JSON contains them. Leave them out unless you have a lawful reason to process personal contact data.
 
@@ -121,8 +122,8 @@ The script deliberately leaves out agent names and phone numbers, even though th
 
 ## Pitfalls
 
-1. **Not everything in `listings` is a listing.** Each page mixes `property` items with `project`, `project_unit` and carousel entries. When I checked, about 20 of the 30 items per page were organic properties. Filter on `listing_type == "property"`.
-2. **Pages overlap.** Five pages of 20 gave me 100 rows but only 92 unique IDs, because ranking shifts while you paginate. Always dedupe on `id`.
+1. **Not everything in `listings` is a listing.** Each page mixes `property` items with `project`, `project_unit` and carousel entries. When I checked, 25 of the 30 items on the first page were organic properties. Filter on `listing_type == "property"`.
+2. **Pages overlap.** Ranking shifts while you paginate, so the same listing can show up twice; in September, five pages gave me 100 rows but only 92 unique IDs. Always dedupe on `id`.
 3. **"Compound" is often missing.** Listings pinned to a street or sub-district (`location.type` of `STREET`, `SUBDISTRICT` and so on) have no compound name. About half of my sample did. Don't fill the gap by guessing from the title.
 4. **Ready and off-plan are different markets.** Developer off-plan launches (`off_plan_primary`) are often sold on installment plans, and a price payable over years isn't comparable to a cash price for a finished resale unit. Group by `completion_status` (or at least ready vs off-plan) before comparing.
 5. **Types will trip up your casting.** `bedrooms` includes `"studio"`, so `int()` fails on it. Cast with care and map `studio` to 0 if you need a number.

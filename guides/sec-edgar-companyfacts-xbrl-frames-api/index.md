@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get a company's revenue, net income and EPS history (XBRL)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-xbrl-revenue-eps-history?fpr=v77kxu)
 - Another example on Apify: [Export normalized income statements for a stock](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-normalized-income-statement?fpr=v77kxu)
@@ -13,7 +13,9 @@
 
 The SEC's XBRL APIs on data.sec.gov return reported financials as JSON, free and with no API key. `companyfacts/CIK##########.json` gives every fact for one company. `companyconcept/CIK##########/us-gaap/{Tag}.json` gives one tag for one company. `frames/us-gaap/{Tag}/{Unit}/CY{Year}.json` gives one tag across all companies for one period. Pad the CIK to 10 digits and send a User-Agent.
 
-This page covers the three endpoints, the JSON they return, and the traps that silently give you wrong numbers. All code was run on 2026-10-14.
+*Last tested: December 30, 2026. The scripts ran on all three endpoints; Apple's file now also holds fiscal 2026 (net income $132,175,000,000, filed 2026-11-03), and the CY2024 net income frame covers 6,096 companies.*
+
+This page covers the three endpoints, the JSON they return, and the traps that silently give you wrong numbers. The counts and outputs are from 2026-10-14.
 
 ## The three endpoints
 

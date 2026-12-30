@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/hacker-news-firebase-api-vs-algolia/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
 - Run this exact query on Apify: [Scrape the Hacker News front page (top stories)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-top-front-page-stories?fpr=v77kxu)
 - Another example on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
@@ -13,7 +13,9 @@
 
 Use the official Firebase API (`https://hacker-news.firebaseio.com/v0/`) for the front-page ranking (`topstories`), live lists and exact item lookups. Use the Algolia API (`https://hn.algolia.com/api/v1/`) for anything you need to search or filter by keyword, author, points or date. Firebase has no search and returns IDs you fetch one by one. Algolia returns full records in one call.
 
-Both are free, need no key, and send `Access-Control-Allow-Origin: *`. I ran the same tasks through both on 2026-10-14. Here is how they differ.
+*Last tested: December 30, 2026. Both APIs answered without a key, and the newest item ID was the same in each.*
+
+Both are free, need no key, and can be called from a browser on any origin. I ran the same tasks through both; the counts below are from 2026-10-14. Here is how they differ.
 
 ## Side by side
 

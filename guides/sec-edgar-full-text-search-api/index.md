@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-full-text-search-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Full-text search: find 10-Ks that mention "artificial intelligence"](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-ai-10k?fpr=v77kxu)
 - Another example on Apify: [Full-text search within specific companies' filings](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-fulltext-search-within-companies?fpr=v77kxu)
@@ -13,7 +13,9 @@
 
 EDGAR full-text search has a JSON endpoint: `https://efts.sec.gov/LATEST/search-index?q=...`. Pass a phrase in `q`, filter with `forms`, `ciks` (10-digit) and `startdt`/`enddt`, and page with `from` in steps of 100. No API key is needed, but you must send a User-Agent naming you. The SEC doesn't document this endpoint as an API; it's the backend of its Full-Text Search page.
 
-This page documents what each parameter actually does. Every response from the endpoint includes a `query` object, the Elasticsearch query it ran, so the table below comes from those echoes plus live tests on 2026-10-14. It is not from an official spec, because there isn't one.
+*Last tested: December 30, 2026. The script ran end to end, and the parameter rules in the table held; some valid queries returned HTTP 500 on the first try, so the code now retries.*
+
+This page documents what each parameter actually does. Every response from the endpoint includes a `query` object, the Elasticsearch query it ran, so the table below comes from those echoes plus live tests. It is not from an official spec, because there isn't one.
 
 ## What full-text search covers
 
@@ -93,6 +95,16 @@ import requests
 EFTS = "https://efts.sec.gov/LATEST/search-index"
 HEADERS = {"User-Agent": "Data Tooly research contact@example.com"}  # use your own name + email
 
+def get_json(params, tries=5):
+    """The endpoint sometimes answers HTTP 500 to a valid query, so retry 5xx with backoff."""
+    for attempt in range(tries):
+        r = requests.get(EFTS, params=params, headers=HEADERS, timeout=60)
+        if r.status_code < 500:
+            r.raise_for_status()                    # a 403 means the User-Agent is not accepted
+            return r.json()
+        time.sleep(2 ** attempt)
+    r.raise_for_status()
+
 def search(q, forms=None, ciks=None, start=None, end=None, max_hits=300):
     """Yield full-text search hits, 100 per page, following `from`."""
     params = {"q": q}
@@ -104,9 +116,7 @@ def search(q, forms=None, ciks=None, start=None, end=None, max_hits=300):
         params.update(dateRange="custom", startdt=start, enddt=end)  # yyyy-mm-dd
     offset = 0
     while offset < max_hits:
-        r = requests.get(EFTS, params={**params, "from": offset}, headers=HEADERS, timeout=60)
-        r.raise_for_status()
-        hits = r.json()["hits"]["hits"]
+        hits = get_json({**params, "from": offset})["hits"]["hits"]
         if not hits:
             return
         yield from hits
@@ -119,9 +129,9 @@ def doc_url(hit):
     cik = int(hit["_source"]["ciks"][0])
     return f"https://www.sec.gov/Archives/edgar/data/{cik}/{adsh.replace('-', '')}/{filename}"
 
-first = requests.get(EFTS, headers=HEADERS, timeout=60, params={
+first = get_json({
     "q": '"supply chain disruption"', "forms": "10-K",
-    "dateRange": "custom", "startdt": "2025-01-01", "enddt": "2025-12-31"}).json()
+    "dateRange": "custom", "startdt": "2025-01-01", "enddt": "2025-12-31"})
 print("total:", first["hits"]["total"])
 print("forms:", [(b["key"], b["doc_count"]) for b in first["aggregations"]["form_filter"]["buckets"]])
 print("top states:", [(b["key"], b["doc_count"]) for b in first["aggregations"]["biz_states_filter"]["buckets"][:3]])
@@ -136,7 +146,9 @@ apple = list(search("tariff", ciks=[320193]))
 print("Apple filings mentioning tariff:", len(apple), sorted({x["_source"]["form"] for x in apple}))
 ```
 
-Output on 2026-10-14:
+**Expect the odd HTTP 500.** On 30 December 2026 some valid queries came back as HTTP 500 with `{"message":"Internal server error"}` and worked when sent again. `get_json()` retries those; without it, a long export can stop halfway.
+
+Output on 2026-12-30:
 
 ```text
 total: {'value': 331, 'relation': 'eq'}
@@ -145,7 +157,7 @@ top states: [('CA', 68), ('NY', 28), ('TX', 26)]
 300 hits, 299 distinct filings
 ACRO BIOMEDICAL CO., LTD.  (CIK 0001622996) | 10-K 2025-07-24 | period 2024-12-31
 https://www.sec.gov/Archives/edgar/data/1622996/000164033425001300/acro_10k.htm
-Apple filings mentioning tariff: 12 ['10-K', '10-K405', '10-Q', '8-K', 'DEF 14A', 'PX14A6G', 'SC TO-I']
+Apple filings mentioning tariff: 14 ['10-K', '10-K405', '10-Q', '8-K', 'DEF 14A', 'PX14A6G', 'SC TO-I']
 ```
 
 The document URL returned HTTP 200. The filing's index is at the same folder plus `{accession}-index.htm`, or `index.json` for a machine-readable listing.

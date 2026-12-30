@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, datascience
 
 To scrape product variants, read every variant of a product, not just the price on the page. Each variant (a size, color or pack size) has its own SKU, option values, price and stock. On Shopify, add `.js` to a product URL to get them as JSON. For Shopify, Walmart, Zalando, Target and other stores, an Apify actor returns them as a `variants[]` array on each product row.
 
-This guide shows both methods with real output from 2026-10-20, what a variant row contains, which sites give per-variant prices, and the traps that make variant data wrong without an error.
+*Last tested: December 30, 2026. The Shopify script returned all 4 current variants with price and stock on a live store; the actor script ran on apify-client 3.6.1 against saved sample rows, and its input fields match the live actor.*
+
+This guide shows both methods with real output (Shopify from 2026-12-30, the actor from 2026-10-20), what a variant row contains, which sites give per-variant prices, and the traps that make variant data wrong without an error.
 
 ## Why the product price isn't enough
 
@@ -46,17 +48,19 @@ for v in p["variants"]:
           f"was={v['compare_at_price'] and v['compare_at_price'] / 100}  available={v['available']}")
 ```
 
-Output on 2026-10-20:
+Output on 2026-12-30:
 
 ```text
-Crusher® 540 Active | options: ['Color'] | price_min 209.99 price_max 229.99
+Crusher® 540 Active | options: ['Color'] | price_min 99.99 price_max 229.99
+  44494413594681  S6EVW-T992  Coal                               99.99  was=209.99  available=True
+  44402118524985  S6EVW-T993  Concrete                           99.99  was=209.99  available=True
+  44402118393913  S6EVW-T005  Soft                               99.99  was=209.99  available=False
   50564609998905  S6EVW-U054  Skullcandy X Baker Skateboards    229.99  was=None  available=True
-  45146487652409  S6EVW-T013  Smoke                             209.99  was=None  available=True
-  45138862538809  S6EVW-T016  Forest                            209.99  was=None  available=True
-  44402118393913  S6EVW-T005  Soft                              209.99  was=None  available=True
-  44494413594681  S6EVW-T992  Coal                              209.99  was=None  available=True
-  44402118524985  S6EVW-T993  Concrete                          209.99  was=None  available=True
 ```
+
+On October 20 the same call returned six variants: every standard colour at $209.99 with no was-price, all available. Ten weeks later two colours (Smoke and Forest) are gone from the list, three cost $99.99 with a $209.99 was-price, one of those is sold out, and the special edition hasn't moved from $229.99. A scraper that stores one price per product would have missed all of that, or recorded it as a single confusing change.
+
+Go slowly. During the same check the store's normal product page answered 429 (too many requests) while the `.js` URL still worked, and after a few more requests `.js` returned 429 as well.
 
 Two details matter:
 
@@ -86,7 +90,7 @@ run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_i
 })
 
 rows = []
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     if p.get("recordType") != "product":
         continue
     variants = p.get("variants") or []
@@ -110,7 +114,7 @@ with open("variants.csv", "w", newline="", encoding="utf-8") as f:
 print(len(rows), "variant rows written to variants.csv")
 ```
 
-Output on 2026-10-20 (`pip install apify-client`, and `APIFY_TOKEN` set to your Apify API token):
+Output on 2026-10-20 (`pip install -U apify-client`, version 3 or later on Python 3.11+, and `APIFY_TOKEN` set to your Apify API token):
 
 ```text
 skullcandy.com: Crusher® 540 Active | page price 229.99 USD | 6 variants, price range 209.99-229.99, 0 sold out
@@ -166,7 +170,7 @@ Grocery sites in our runs (Waitrose, Aldi UK) returned no variants: each pack si
 
 ## Traps that give wrong variant data without an error
 
-1. **Reporting one price per product.** Store the range (min and max over variants) or a price per variant. "From $209.99" and "$229.99" are both true on the Skullcandy page above.
+1. **Reporting one price per product.** Store the range (min and max over variants) or a price per variant. "From $99.99" and "$229.99" are both true on the Skullcandy page above.
 2. **Reading `inStock` on the product as "every size is available".** The product flag is the selected variant's. The Columbia jacket said in stock with 207 of 271 combinations sold out.
 3. **Losing the currency.** Variant `currency` can be empty when the page omits it (always on Amazon). Fall back to the product's `currency`, as the script does. If prices come back in the wrong currency, set `proxyCountry` to the store's country.
 4. **Comparing variants by name.** "Black" on one store is "Jet Black" on another. Match on `gtin` when both sides have it, or on your own mapping of option values.
@@ -175,12 +179,12 @@ Grocery sites in our runs (Waitrose, Aldi UK) returned no variants: each pack si
 
 ## Holiday season: watch sizes, not just prices
 
-During Black Friday (Friday, November 27, 2026) and Cyber Monday (November 30), a "deal" can cover only some sizes or colors, and the popular ones can sell out first. Neither can be seen from the product-level price. Two settings help:
+During Black Friday (November 26 in 2027) and Cyber Monday (November 29), a "deal" can cover only some sizes or colors, and the popular ones can sell out first. Neither can be seen from the product-level price. Two settings help:
 
-- Schedule the same input daily from early November with `monitorMode: true`. A variant whose price, was-price or currency changes marks the product `changed` and lists it in `changedVariants`, so you can see a discount that applies to one color only.
+- Schedule the same input daily from mid-October with `monitorMode: true`. A variant whose price, was-price or currency changes marks the product `changed` and lists it in `changedVariants`, so you can see a discount that applies to one color only.
 - Track `inStock` per variant for the sizes you care about. The [back-in-stock alert guide](https://datatooly.xyz/guides/back-in-stock-alert-scraper/) turns that into a notification.
 
-The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists the 2026 and 2027 sale dates and how early to start a baseline for each.
+The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists the sale dates and how early to start a baseline for each.
 
 ## Cost
 
@@ -198,7 +202,7 @@ The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-pric
 
 *Disclosure: I built the actor and this site. The Shopify `.js` method above needs neither.*
 
-Sources: live responses from `skullcandy.com` (`.js` and `.json` endpoints) and an actor run on 2026-10-20; per-site variant counts from our own cloud test runs, 2026-10-17 to 2026-10-20.
+Sources: live responses from `skullcandy.com` (`.js` and `.json` endpoints) on 2026-10-20 and 2026-12-30, an actor run on 2026-10-20; per-site variant counts from our own cloud test runs, 2026-10-17 to 2026-10-20.
 
 ## Quick answers
 

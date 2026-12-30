@@ -5,16 +5,16 @@
 - URL: https://datatooly.xyz/guides/fpl-fixture-difficulty-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Get FPL captain and transfer picks with a 3-gameweek fixture lookahead](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-gameweek-captain-transfer-picks?fpr=v77kxu)
 - Tags: python, api, football, datascience
 
 FPL fixture difficulty ratings are in `https://fantasy.premierleague.com/api/fixtures/`: every fixture carries `team_h_difficulty` and `team_a_difficulty` on a 1–5 scale, where higher is harder. Use `fixtures/?future=1` for upcoming matches only, and map team IDs to names with `bootstrap-static/` → `teams`. No key is needed, but there's no CORS header, so call it from a script.
 
-Checked on 22 December 2026: [`fixtures/`](https://fantasy.premierleague.com/api/fixtures/) still carried both fields, and all 380 fixtures still matched the opponent-strength relationship described below.
+*Last tested: December 30, 2026. Both scripts ran, all 380 fixtures still matched the opponent-strength relationship, and the counts of 2s and 3s had changed since October.*
 
-Below: the fields, what the rating appears to be based on, and a Python script that prints every team's next five fixtures with difficulty, run on 2026-10-14 (2026/27 season, before gameweek 7).
+Below: the fields, what the rating appears to be based on, and a Python script that prints every team's next five fixtures with difficulty.
 
 ## Where the ratings are
 
@@ -126,8 +126,10 @@ print("ARS:", {k: ars[k] for k in ("strength", "strength_overall_home", "strengt
                                    "strength_attack_home", "strength_defence_away")})
 ```
 
+Output on 2026-12-30:
+
 ```text
-difficulty values: [(2, 171), (3, 380), (4, 171), (5, 38)]
+difficulty values: [(2, 209), (3, 342), (4, 171), (5, 38)]
 home side's difficulty == away team's strength_overall_home: 380 of 380
 away side's difficulty == home team's strength_overall_away: 380 of 380
 ARS: {'strength': None, 'strength_overall_home': 4, 'strength_overall_away': 5, 'strength_attack_home': 0, 'strength_defence_away': 0}
@@ -136,8 +138,8 @@ ARS: {'strength': None, 'strength_overall_home': 4, 'strength_overall_away': 5, 
 What that means:
 
 - **Each team has two ratings, and they describe the team as an opponent.** Arsenal's `strength_overall_home` is 4 and `strength_overall_away` is 5. Hosting Arsenal is rated 4; visiting Arsenal is rated 5. The field names read as if they described Arsenal's own home and away strength, but the fixtures say otherwise.
-- **The rating doesn't change with form within a fixture list.** It's a lookup per opponent and venue, so two teams playing the same opponent at the same venue get the same number. FPL may update the ratings during a season, so re-read `fixtures/` rather than caching it for months.
-- **This season uses 2 to 5.** No fixture was rated 1 on 2026-10-14.
+- **The rating doesn't change with form within a fixture list.** It's a lookup per opponent and venue, so two teams playing the same opponent at the same venue get the same number. FPL does update the ratings during a season: on 2026-10-14 the same script counted 171 twos and 380 threes, and by 2026-12-30 it was 209 and 342. Re-read `fixtures/` rather than caching it for months.
+- **This season uses 2 to 5.** No fixture was rated 1 on 2026-10-14 or 2026-12-30.
 - **Some team fields are empty.** `strength` was `null` and the `strength_attack_*` / `strength_defence_*` fields were 0 for every team, so build nothing on them this season.
 
 ## Pitfalls
@@ -174,7 +176,7 @@ In `https://fantasy.premierleague.com/api/fixtures/`. Each fixture has `team_h_d
 
 ### How is FPL fixture difficulty calculated?
 
-FPL doesn't publish a formula. In the 2026/27 data, every fixture's difficulty equalled the opponent's `strength_overall_home` (when you play at home) or `strength_overall_away` (when you play away) from `bootstrap-static/` → `teams`: 380 of 380 fixtures for both sides on 2026-10-14. So it's a fixed rating per opponent and venue, not a model of form.
+FPL doesn't publish a formula. In the 2026/27 data, every fixture's difficulty equalled the opponent's `strength_overall_home` (when you play at home) or `strength_overall_away` (when you play away) from `bootstrap-static/` → `teams`: 380 of 380 fixtures for both sides on 2026-10-14 and again on 2026-12-30. So it's a fixed rating per opponent and venue, not a model of form.
 
 ### How do I get only upcoming FPL fixtures?
 

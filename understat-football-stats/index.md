@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/understat-football-stats/
 - Backing Apify actor: [understat-football-analytics](https://apify.com/constructive_calm/understat-football-analytics?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Export Premier League 2024/25 player xG and xA (50 players)](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-player-xg-season?fpr=v77kxu)
-- Another example on Apify: [Export the EPL 2024/25 team xG table with PPDA and xPoints](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-team-table-xg-ppda?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [Understat xG Data Export: Site Offline, What Still Works](https://datatooly.xyz/guides/understat-xg-data-export/)
 
 understat.com has been offline since 3 November 2026. The actor does not need it: seasons 2014/15 to 2025/26 come from an archive of Understat's own figures, and 2026/27 is live data from a new provider with a different xG model.

@@ -1,6 +1,6 @@
 # Data Tooly — Health & Pharma
 
-> 9 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-23. Index of all parts: https://datatooly.xyz/llms-full.txt
+> 9 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-30. Index of all parts: https://datatooly.xyz/llms-full.txt
 
 ---
 
@@ -61,8 +61,7 @@ Source: https://datatooly.xyz/clinical-trials-search/
 - URL: https://datatooly.xyz/clinical-trials-search/
 - Backing Apify actor: [clinical-trials-fda-scraper](https://apify.com/constructive_calm/clinical-trials-fda-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Find Phase 3 recruiting trials for one condition (non-small cell lung cancer)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
-- Another example on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [ClinicalTrials.gov API v2 in Python: query.cond, Phase, CSV](https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/)
 - More guides: [Get Completed Clinical Trial Results with the API](https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-results/)
 - More guides: [ClinicalTrials.gov API: Look Up a Study by NCT Number](https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/)
@@ -182,8 +181,7 @@ Source: https://datatooly.xyz/peptide-market-intel-tool/
 - URL: https://datatooly.xyz/peptide-market-intel-tool/
 - Backing Apify actor: [peptide-market-intel](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Track GLP-1 (semaglutide, tirzepatide) demand and sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-glp1-sentiment-reddit-youtube-amazon?fpr=v77kxu)
-- Another example on Apify: [Monitor BPC-157 and TB-500 mentions](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-bpc157-tb500-healing-tracker?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [Track Peptide & GLP-1 Mentions on YouTube with Python (No API Key)](https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/)
 
 Pick sources and compound categories and preview the peptide and GLP-1 mentions the actor extracts from YouTube, Amazon and Reddit: compound, intent, sentiment and vendors.
@@ -217,6 +215,49 @@ Real output captured on December 22, 2026 from the peptide-market-intel actor. Y
 | BPC-157, TB-500 | youtube | experience-report | neutral | Marek Health |
 | semaglutide | amazon | other | neutral |  |
 | semaglutide | amazon | other | neutral |  |
+
+## Free: run this yourself
+
+YouTube search pages are public. The links open a search for each compound, and the script lists the title, view count and link of every video on the first results page.
+
+Example values: semaglutide, tirzepatide, BPC-157. The form on the page fills in your own.
+
+- [YouTube videos about semaglutide](https://www.youtube.com/results?search_query=semaglutide)
+- [YouTube videos about tirzepatide](https://www.youtube.com/results?search_query=tirzepatide)
+- [YouTube videos about BPC-157](https://www.youtube.com/results?search_query=BPC-157)
+
+Python (pip install requests):
+
+```python
+import json, re, time, requests
+
+def videos(x):
+    if isinstance(x, list):
+        for y in x:
+            yield from videos(y)
+    elif isinstance(x, dict):
+        if "videoRenderer" in x:
+            yield x["videoRenderer"]
+        for y in x.values():
+            yield from videos(y)
+
+total = 0
+for term in ["semaglutide", "tirzepatide", "BPC-157"]:
+    html = requests.get("https://www.youtube.com/results", params={"search_query": term},
+                        headers={"Accept-Language": "en"}, timeout=30).text
+    data = json.loads(re.search(r"ytInitialData = (\{.*?\});</script>", html, re.S)[1])
+    found = {v["videoId"]: v for v in videos(data)}
+    for vid, v in found.items():
+        title = "".join(r["text"] for r in v["title"]["runs"])
+        print(term, "|", title, "|", v.get("viewCountText", {}).get("simpleText"), "|", "https://www.youtube.com/watch?v=" + vid)
+    total += len(found)
+    time.sleep(2)
+print(total, "videos")
+```
+
+What this does not do. It covers YouTube only, the first page of results per compound, about 20 videos. It does not read Amazon or Reddit. YouTube's robots.txt asks crawlers to stay off search pages, so keep it to occasional personal use.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 
@@ -294,7 +335,7 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find Phase 3 recruiting trials for one condition (non-small cell lung cancer)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
 - Another example on Apify: [Find recruiting trials in one country (Germany)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-recruiting-trials-by-country-germany?fpr=v77kxu)
@@ -302,9 +343,9 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-export-csv-python/
 
 To export ClinicalTrials.gov search results to CSV, call `https://clinicaltrials.gov/api/v2/studies?format=csv`. No API key is needed. In CSV mode the cursor for the next page comes back in the `x-next-page-token` **response header**, not in the body. Only the first page includes a header row. Filter phases with `filter.advanced=AREA[Phase]PHASE3`, because `filter.phase` does not exist and the API rejects it with HTTP 400.
 
-Most tutorials cover the JSON flavour of the v2 API and stop there. This guide covers the CSV path end to end and the three details that break naive scripts. Every URL, header and error message below was checked against the live API on 2026-09-29.
+*Last tested: December 30, 2026. The script exported 722 studies as 722 rows, the paging header came back as described, and `filter.phase` still returned HTTP 400.*
 
-Checked on 22 December 2026: a CSV request returned HTTP 200 with the `x-next-page-token` and `x-total-count` headers, and `filter.phase=PHASE3` still returned HTTP 400.
+Most tutorials cover the JSON flavour of the v2 API and stop there. This guide covers the CSV path end to end and the three details that break naive scripts. The example output is from 2026-09-29.
 
 ## The source and what it gives you
 
@@ -501,14 +542,16 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-resu
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-results/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find completed trials with posted results](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-completed-trials-with-results?fpr=v77kxu)
 - Tags: api, python, healthcare, datascience
 
 To find results of completed clinical trials, search ClinicalTrials.gov for completed studies that have posted results. With the free v2 API that's `https://clinicaltrials.gov/api/v2/studies?aggFilters=results:with,status:com`. Then fetch a study with `fields=ResultsSection` to get its outcome measures, statistical analyses, participant flow and adverse events as JSON. No API key is needed.
 
-This guide shows how to find those trials, what the results JSON looks like, and how to read it in Python. Everything was run against the live API on 2026-10-14.
+*Last tested: December 30, 2026. Both scripts ran; the API now reports 68,122 completed studies with posted results out of 618,020 registered.*
+
+This guide shows how to find those trials, what the results JSON looks like, and how to read it in Python. The counts and outputs are from 2026-10-14.
 
 ## How many trials have posted results
 
@@ -706,14 +749,16 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Get full trial details by NCT ID](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-full-trial-details-by-nct-id?fpr=v77kxu)
 - Tags: api, python, healthcare, datascience
 
-To look up a clinical trial by NCT number, call `https://clinicaltrials.gov/api/v2/studies/{nctId}`, for example `/api/v2/studies/NCT04437511`. It returns the full record as JSON, with no API key and no signup. Add `fields=` to return only what you need. An unknown NCT number returns HTTP 404, and a malformed one returns HTTP 400.
+To look up a clinical trial by NCT number, call `https://clinicaltrials.gov/api/v2/studies/{nctId}`, for example `/api/v2/studies/NCT04437511`. It returns the full record as JSON, with no API key and no signup. Add `fields=` to return only what you need. An unknown NCT number returns HTTP 404, and an ID without the `NCT` prefix returns HTTP 400.
 
-This page covers the single-study endpoint of the ClinicalTrials.gov v2 API: the NCT number format, the response, the errors, aliases, and how to fetch many trials at once. Everything below was run against the live API on 2026-10-14 (API version 2.0.5).
+*Last tested: December 30, 2026. The scripts ran, and seven good and bad ID formats returned the statuses in the table.*
+
+This page covers the single-study endpoint of the ClinicalTrials.gov v2 API: the NCT number format, the response, the errors, aliases, and how to fetch many trials at once. The outputs are from 2026-10-14 (API version 2.0.5).
 
 ## The NCT number format
 
@@ -726,9 +771,13 @@ What the endpoint accepts, as tested:
 | `NCT04437511` | HTTP 200, the study |
 | `nct04437511` (lowercase) | HTTP 200, the same study |
 | `NCT4437511` (leading zero dropped) | HTTP 200, `nctId` comes back as `NCT04437511` |
+| `NCT123` (too short) | HTTP 200, but for a different study: `nctId` comes back as `NCT00000123` |
+| `NCT044375111` (nine digits) | HTTP 404, `NCT number NCT044375111 not found` |
 | `NCT99999999` (well-formed, doesn't exist) | HTTP 404, text body `NCT number NCT99999999 not found` |
 | `04437511` (no `NCT` prefix) | HTTP 400, text body `` Parameter `nctId` has incorrect format `` |
 | `NCT00009113` (an old alias) | HTTP 301 redirect to `NCT00010647` |
+
+Short numbers are padded with zeros, so a truncated ID can return HTTP 200 for the wrong trial. Check that IDs match `^NCT\d{8}$` before you send them.
 
 Error bodies are `text/plain`, not JSON, so check the status code before you call `.json()`.
 
@@ -894,7 +943,7 @@ Call `https://clinicaltrials.gov/api/v2/studies/NCT04437511` (swap in your NCT n
 
 ### What is the clinicaltrials.gov API endpoint for a single study (api/v2/studies/{nctId})?
 
-`GET https://clinicaltrials.gov/api/v2/studies/{nctId}`. It accepts `format` (json, csv, json.zip, fhir.json, ris), `fields` and `markupFormat`. An unknown NCT number returns HTTP 404 with `NCT number ... not found`; a malformed one returns HTTP 400 with the text: Parameter nctId has incorrect format. Checked live on 2026-10-14.
+`GET https://clinicaltrials.gov/api/v2/studies/{nctId}`. It accepts `format` (json, csv, json.zip, fhir.json, ris), `fields` and `markupFormat`. An unknown NCT number returns HTTP 404 with `NCT number ... not found`; an ID without the `NCT` prefix returns HTTP 400 with the text: Parameter nctId has incorrect format. A short number such as `NCT123` is padded with zeros instead of being rejected.
 
 ### What is a ClinicalTrials.gov identifier (NCT number)?
 
@@ -924,7 +973,7 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-v2-query-parameters/
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-v2-query-parameters/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Filter trials by condition, phase and status (Phase 3, recruiting)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-nsclc-phase3-recruiting-trials?fpr=v77kxu)
 - Another example on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
@@ -932,7 +981,9 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-api-v2-query-parameters/
 
 The ClinicalTrials.gov API v2 has one search endpoint, `https://clinicaltrials.gov/api/v2/studies`. You search with `query.*` parameters (`query.cond`, `query.term`, `query.intr`, `query.spons`), narrow with `filter.*` and `aggFilters`, choose output with `fields` and `format`, and page with `pageSize` and `pageToken`. There is no API key. There is also no `filter.phase`; use `filter.advanced=AREA[Phase]PHASE3`.
 
-This is a complete reference for the `/studies` endpoint, built from the [official OpenAPI spec](https://clinicaltrials.gov/data-api/api) (API version 2.0.5) and checked against the live API on 2026-10-14. Every count below comes from that day's data, so your numbers will drift as the registry grows.
+*Last tested: December 30, 2026. The Python and curl examples ran, the listed error cases still returned HTTP 400, and `type 2 diabetes` now matches 12,191 studies.*
+
+This is a complete reference for the `/studies` endpoint, built from the [official OpenAPI spec](https://clinicaltrials.gov/data-api/api) (API version 2.0.5) and the live API. The counts in the tables are from 2026-10-14, so your numbers will differ as the registry grows.
 
 ## Query parameters: what to search
 
@@ -1157,7 +1208,7 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-classic-api-v2-migration
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-classic-api-v2-migration/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find every clinical trial for one drug (semaglutide)](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-trials-by-drug-intervention-semaglutide?fpr=v77kxu)
 - Another example on Apify: [Get full trial details by NCT ID](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-full-trial-details-by-nct-id?fpr=v77kxu)
@@ -1165,7 +1216,9 @@ Source: https://datatooly.xyz/guides/clinicaltrials-gov-classic-api-v2-migration
 
 The classic ClinicalTrials.gov API (`/api/query/full_studies`, `/api/query/study_fields`, `/api/info/...`) was retired on June 25, 2024, and those URLs now return HTTP 404. Move to API v2 at `https://clinicaltrials.gov/api/v2/studies`. Put your classic `expr` into `query.term`, replace `min_rnk`/`max_rnk` with `pageSize` and `pageToken`, and use `format=json` or `csv`. For XML in the old shape, NLM runs `/api/legacy/` endpoints.
 
-This guide maps every classic endpoint and parameter to its v2 replacement. It's based on NLM's official [API Migration Guide](https://clinicaltrials.gov/data-api/about-api/api-migration), and every URL was checked live on 2026-10-14.
+*Last tested: December 30, 2026. The classic paths still returned HTTP 404 or redirected, and `heart attack` matched 14,079 studies on both the legacy endpoint and v2, with the same top three when v2 is sorted by relevance.*
+
+This guide maps every classic endpoint and parameter to its v2 replacement. It's based on NLM's official [API Migration Guide](https://clinicaltrials.gov/data-api/about-api/api-migration), and on live requests.
 
 ## What happened to the classic API
 
@@ -1348,13 +1401,15 @@ Source: https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/
 - URL: https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Peptide & GLP-1 market intelligence](https://datatooly.xyz/peptide-market-intel-tool/)
 - Run this exact query on Apify: [Scrape YouTube peptide videos with sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-youtube-mentions-sentiment-scraper?fpr=v77kxu)
 - Another example on Apify: [Track GLP-1 (semaglutide, tirzepatide) demand and sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-glp1-sentiment-reddit-youtube-amazon?fpr=v77kxu)
 - Tags: python, webscraping, youtube, datascience
 
 You can track YouTube mentions of semaglutide, tirzepatide or BPC-157 without an API key. Fetch the search results page, parse the `ytInitialData` JSON embedded in the HTML, and match titles and snippets against an alias list that maps brands (Ozempic, Wegovy, Mounjaro, Zepbound) to the generic compound. Dedupe by video ID and log the counts daily.
+
+*Last tested: December 30, 2026. The script ran without a key and matched 52 unique videos across the three searches.*
 
 This is market-research plumbing: it measures what people publish about these compounds. It says nothing about safety, efficacy or use, and nothing here is medical advice.
 

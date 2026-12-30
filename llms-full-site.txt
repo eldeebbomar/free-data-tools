@@ -1,6 +1,6 @@
 # Data Tooly — Home, about and guides index
 
-> 3 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-23. Index of all parts: https://datatooly.xyz/llms-full.txt
+> 3 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-30. Index of all parts: https://datatooly.xyz/llms-full.txt
 
 ---
 
@@ -14,7 +14,7 @@ Source: https://datatooly.xyz/
 
 - URL: https://datatooly.xyz/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 
 ## Tools by category
 
@@ -181,7 +181,7 @@ Hub: https://datatooly.xyz/category/jobs-visas/
 - [How to Check a DEX Pool's Sandwich Attack Rate (Python + API)](https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/): Measure how often a Uniswap, Raydium or Aerodrome pool gets sandwiched: pull per-hour sandwichRate and MEV fee data from Codex getBars in Python.
 - [Track Peptide & GLP-1 Mentions on YouTube with Python (No API Key)](https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/): Count YouTube videos mentioning semaglutide, tirzepatide or BPC-157 without an API key: parse ytInitialData, map brand names to compounds, export to CSV.
 - [Price Drop Alerts to Slack or Email with a Scraper](https://datatooly.xyz/guides/price-drop-alerts-email-slack/): Get price drop alerts in Slack or email: a scheduled change-only scrape, Apify's Slack and Gmail integrations, and a tested webhook handler with a threshold.
-- [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/): A precise, honest guide to scraping Reddit without the API: what still works in 2026, the login-wall and 403/CORS traps, and old.reddit.com.
+- [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/): What still works for getting Reddit data without API credentials, tested December 30, 2026: a post archive and oEmbed, with Python. And what is now blocked.
 - [Scrape Monthly vs Annual SaaS Prices From Pricing-Page JSON-LD](https://datatooly.xyz/guides/scrape-saas-pricing-monthly-annual-json-ld/): Get both sides of a SaaS pricing page's monthly/annual toggle without a browser: read schema.org Offer JSON-LD in Python, then diff it on a schedule.
 - [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/): A practical guide to querying H-1B salary data by employer and role, using the authoritative DOL OFLC LCA disclosure files with runnable Python.
 - [How to Extract Saudi Arabia Property Data from 4 Listing Portals](https://datatooly.xyz/guides/saudi-arabia-property-data/): A practical guide to collecting Saudi Arabia property data from the major portals, including the REGA license trick that dedupes listings across platforms.
@@ -196,7 +196,7 @@ Hub: https://datatooly.xyz/category/jobs-visas/
 - [SEC EDGAR API: Submissions JSON and Ticker to CIK](https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/): Yes, EDGAR has a free API with no key: map a ticker to a CIK with company_tickers.json, then list every filing from data.sec.gov/submissions. Tested Python.
 - [Shopify products.json Pagination: 250 Limit and the 25,000 Cap](https://datatooly.xyz/guides/shopify-products-json-pagination/): Paginate any Shopify store's public /products.json: limit=250, page numbers, the empty-page stop signal, and the HTTP 400 you hit at 25,000 products.
 - [Fake Black Friday Deals: Check the Real Discount](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/): Are Black Friday deals real? Compare the sale price with your own 30-day median and 90-day low, not the was price. Research findings and a Python checker.
-- [Apify E-commerce Scraping Tool Alternative: Same Input](https://datatooly.xyz/guides/switch-from-apify-ecommerce-scraping-tool/): An alternative to Apify's E-commerce Scraping Tool that takes the same input JSON: what stays, what's added, how sites and pricing differ, and a checklist.
+- [Apify E-commerce Scraping Tool Alternative: Same Input](https://datatooly.xyz/guides/switch-from-apify-ecommerce-scraping-tool/): An alternative to Apify's E-commerce Scraping Tool that takes almost the same input JSON: what stays, what's new, how sites and pricing differ, and a checklist.
 - [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/): A verified, runnable guide to scraping public Telegram channels without login, an API key or a phone number, using the t.me/s/ preview and plain HTTP.
 - [How to Tell if a Token's Pool Is Getting Sandwiched Before You Swap](https://datatooly.xyz/guides/tell-if-token-pool-is-getting-sandwiched/): Before you swap, check whether a DEX pool is being sandwiched: read its trade feed, check its 24h sandwich rate and MEV fee share, then route your trade.
 - [When Do Black Friday Prices Drop? The 2026 Timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/): When do Black Friday prices drop? 2025's timeline from mid-November events to Cyber Monday, the 2026 calendar, and a script to find each item's low day.
@@ -268,7 +268,7 @@ Source: https://datatooly.xyz/about/
 > Who builds Data Tooly, how its live tools and query builders differ, where the data comes from, plus the affiliate disclosure and privacy note.
 
 - URL: https://datatooly.xyz/about/
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 
 ## Who builds it
 
@@ -286,7 +286,7 @@ Data Tooly is a static collection of 29 free, no-login data tools grouped into 1
 Every tool is exactly one of two kinds, and the page says which:
 - **Live tool** (5 today): genuinely fetches real data in your browser. This is only possible when the source's public API allows cross-origin browser requests and needs no header a browser cannot send.
 
-- **Query builder** (24 today): assembles a ready-to-run query and, where a sample is available, shows a fixed, bundled one that is labelled as example output: real rows captured on a stated date, or placeholder rows that only show the field shape. A builder never presents a static sample as results for what you typed.
+- **Query builder** (24 today): assembles a ready-to-run query and, where a sample is available, shows a fixed, bundled one that is labelled as example output: real rows captured on a stated date, or placeholder rows that only show the field shape. A builder never presents a static sample as results for what you typed. On 17 of them a “Free: run this yourself” block also turns the form into a link or a short script for the original source, with no Apify account.
 
 When in doubt a tool is a builder. A source is only marked live after its browser access has been tested.
 
@@ -299,6 +299,19 @@ The live tools call public sources directly from your browser — there is no se
 - [See any Shopify store's products](https://datatooly.xyz/shopify-store-products/) — reads each Shopify store's public /products.json endpoint directly from your browser.
 
 The example tables on query-builder pages are fixed samples bundled with the site to show the output shape of the matching actor; each table says what its rows are. The actors themselves run on Apify and collect **public** data only; respect each source's terms when you use them.
+
+## How these pages are tested
+
+A **“Last tested”** date means something specific was run on that day. The date is not refreshed on its own, and nothing here is checked daily.
+- **Tool pages.** Every link and script in a “Free: run this yourself” block is run against the original source with at least two sets of form values. The block and its date are only published if every one of those runs returned real rows. Links that need a browser are opened in Chrome without logging in. Sources that show nothing without a login, or that blocked the test, get no block.
+
+- **Guides.** A guide's “Last tested” line says what was run on that date. If only part of the code was run, or it was run on saved sample rows instead of the live source, the line says so. A guide without that line has not had a dated re-test.
+
+- **Example tables.** Tables captioned “Real output” hold rows captured from a run of the matching actor, with the capture date in the caption. Tools that return data about people show placeholder rows instead, and the caption says that too.
+
+- **Offline or restricted sources.** When a source goes down or starts blocking access and that is confirmed, the page gets a dated notice.
+
+Sources change without warning, so a page can be wrong between tests. To report an error, open an issue in the [site's GitHub repository](https://github.com/eldeebbomar/free-data-tools/issues) and say which page and which step failed.
 
 ## Affiliate disclosure
 
@@ -322,7 +335,7 @@ Source: https://datatooly.xyz/guides/
 > 70 practical, code-first guides to public data sources: which official APIs exist, what they block, and how to get the data out as JSON or CSV.
 
 - URL: https://datatooly.xyz/guides/
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 
 ## Guides
 
@@ -343,7 +356,7 @@ Source: https://datatooly.xyz/guides/
 - [Scrape Product Reviews from Walmart, Target and Amazon](https://datatooly.xyz/guides/scrape-product-reviews-walmart-target-amazon/) (2026-10-20): Scrape product reviews from Walmart, Target, Amazon and Shopify stores: inputs, sort order, real review fields, site limits and a Python complaint summary.
 - [Scrape Product Variants: Sizes, Colors and Price per SKU](https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/) (2026-10-20): How to scrape product variants (size, color, pack) with each variant's SKU, price and stock: the Shopify .js endpoint, a Python API run, and the traps.
 - [Fake Black Friday Deals: Check the Real Discount](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/) (2026-10-20): Are Black Friday deals real? Compare the sale price with your own 30-day median and 90-day low, not the was price. Research findings and a Python checker.
-- [Apify E-commerce Scraping Tool Alternative: Same Input](https://datatooly.xyz/guides/switch-from-apify-ecommerce-scraping-tool/) (2026-10-20): An alternative to Apify's E-commerce Scraping Tool that takes the same input JSON: what stays, what's added, how sites and pricing differ, and a checklist.
+- [Apify E-commerce Scraping Tool Alternative: Same Input](https://datatooly.xyz/guides/switch-from-apify-ecommerce-scraping-tool/) (2026-10-20): An alternative to Apify's E-commerce Scraping Tool that takes almost the same input JSON: what stays, what's new, how sites and pricing differ, and a checklist.
 - [When Do Black Friday Prices Drop? The 2026 Timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/) (2026-10-20): When do Black Friday prices drop? 2025's timeline from mid-November events to Cyber Monday, the 2026 calendar, and a script to find each item's low day.
 - [Walmart and Target Price Scraper: Search and Product Pages](https://datatooly.xyz/guides/walmart-target-price-scraper/) (2026-10-20): Scrape Walmart and Target prices from search, category and product pages: real output, GTIN matching between the two, the was-price, stock, cost and caveats.
 - [AI Share of Voice: Measure It in ChatGPT and Perplexity](https://datatooly.xyz/guides/ai-share-of-voice-chatgpt-perplexity/) (2026-10-14): What AI share of voice means, the formula, mentions vs citations, how many answers you need, and a free script to score your ChatGPT and Perplexity runs.
@@ -395,4 +408,4 @@ Source: https://datatooly.xyz/guides/
 - [The Hacker News Search API: Free, No-Key, and Surprisingly Powerful](https://datatooly.xyz/guides/hacker-news-search-api/) (2026-06-01): A practical guide to the free, no-key Hacker News search API (hn.algolia.com): tags, numeric filters, relevance vs. date sorting, and runnable code.
 - [Read Company Hiring Signals From Public Job Board APIs (with code)](https://datatooly.xyz/guides/company-hiring-signals-job-board-apis/) (2026-05-31): Open job postings leak strategy. Learn to read company hiring signals from the public, no-auth Greenhouse API with a runnable JS classifier.
 - [How to Export Google Patents to CSV (Honest Guide to Every Real Path)](https://datatooly.xyz/guides/export-google-patents-to-csv/) (2026-05-31): A precise, no-hype guide to exporting Google Patents search results to CSV — the built-in 1,000-row cap, the BigQuery bulk path, and why browser scraping fails.
-- [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/) (2026-05-31): A precise, honest guide to scraping Reddit without the API: what still works in 2026, the login-wall and 403/CORS traps, and old.reddit.com.
+- [How to Scrape Reddit Without the API (After the 2023 Price Changes)](https://datatooly.xyz/guides/scrape-reddit-without-api/) (2026-05-31): What still works for getting Reddit data without API credentials, tested December 30, 2026: a post archive and oEmbed, with Python. And what is now blocked.

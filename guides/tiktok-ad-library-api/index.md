@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/tiktok-ad-library-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search TikTok Top Ads (Creative Center)](https://datatooly.xyz/tiktok-ad-library-search/)
 - Run this exact query on Apify: [Find top TikTok ads in Germany, France and Spain](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-europe-germany-france-spain?fpr=v77kxu)
 - Another example on Apify: [Find top travel and hotel TikTok ads in the US and UK](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-travel-hotel-creatives?fpr=v77kxu)
 - Tags: api, marketing, webdev, tiktok
 
 As of December 2026, TikTok's public EU Ad Library (library.tiktok.com) answers scripted searches with a human CAPTCHA instead of ads: HTTP 200, an empty body and a `bdturing-verify` header. The official API is open only to approved, non-commercial researchers.
+
+*Last tested: December 30, 2026. The library search below still returned HTTP 200 with an empty body and the CAPTCHA headers; Creative Center data was not re-tested.*
 
 So if you are building something commercial, there is currently no working TikTok ad library API for you. This guide explains what the library covers, who can get official access, how the public endpoint behaves now, and which TikTok ad source you can still export: Creative Center Top Ads.
 
@@ -45,7 +47,7 @@ That has stopped working. Since December 2026, logged-out search and ad-detail r
 
 ## How to recognise the CAPTCHA response
 
-The response is easy to misread, because the status code is 200. This is the search request that used to work. I re-ran it on 22 December 2026 and it returned zero bytes:
+The response is easy to misread, because the status code is 200. This is the search request that used to work. I re-ran it on 30 December 2026 and it returned zero bytes:
 
 ```js
 const end = Math.floor(Date.now() / 1000);

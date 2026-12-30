@@ -5,14 +5,16 @@
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-nct-number-lookup/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Get full trial details by NCT ID](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-full-trial-details-by-nct-id?fpr=v77kxu)
 - Tags: api, python, healthcare, datascience
 
-To look up a clinical trial by NCT number, call `https://clinicaltrials.gov/api/v2/studies/{nctId}`, for example `/api/v2/studies/NCT04437511`. It returns the full record as JSON, with no API key and no signup. Add `fields=` to return only what you need. An unknown NCT number returns HTTP 404, and a malformed one returns HTTP 400.
+To look up a clinical trial by NCT number, call `https://clinicaltrials.gov/api/v2/studies/{nctId}`, for example `/api/v2/studies/NCT04437511`. It returns the full record as JSON, with no API key and no signup. Add `fields=` to return only what you need. An unknown NCT number returns HTTP 404, and an ID without the `NCT` prefix returns HTTP 400.
 
-This page covers the single-study endpoint of the ClinicalTrials.gov v2 API: the NCT number format, the response, the errors, aliases, and how to fetch many trials at once. Everything below was run against the live API on 2026-10-14 (API version 2.0.5).
+*Last tested: December 30, 2026. The scripts ran, and seven good and bad ID formats returned the statuses in the table.*
+
+This page covers the single-study endpoint of the ClinicalTrials.gov v2 API: the NCT number format, the response, the errors, aliases, and how to fetch many trials at once. The outputs are from 2026-10-14 (API version 2.0.5).
 
 ## The NCT number format
 
@@ -25,9 +27,13 @@ What the endpoint accepts, as tested:
 | `NCT04437511` | HTTP 200, the study |
 | `nct04437511` (lowercase) | HTTP 200, the same study |
 | `NCT4437511` (leading zero dropped) | HTTP 200, `nctId` comes back as `NCT04437511` |
+| `NCT123` (too short) | HTTP 200, but for a different study: `nctId` comes back as `NCT00000123` |
+| `NCT044375111` (nine digits) | HTTP 404, `NCT number NCT044375111 not found` |
 | `NCT99999999` (well-formed, doesn't exist) | HTTP 404, text body `NCT number NCT99999999 not found` |
 | `04437511` (no `NCT` prefix) | HTTP 400, text body `` Parameter `nctId` has incorrect format `` |
 | `NCT00009113` (an old alias) | HTTP 301 redirect to `NCT00010647` |
+
+Short numbers are padded with zeros, so a truncated ID can return HTTP 200 for the wrong trial. Check that IDs match `^NCT\d{8}$` before you send them.
 
 Error bodies are `text/plain`, not JSON, so check the status code before you call `.json()`.
 
@@ -193,7 +199,7 @@ Call `https://clinicaltrials.gov/api/v2/studies/NCT04437511` (swap in your NCT n
 
 ### What is the clinicaltrials.gov API endpoint for a single study (api/v2/studies/{nctId})?
 
-`GET https://clinicaltrials.gov/api/v2/studies/{nctId}`. It accepts `format` (json, csv, json.zip, fhir.json, ris), `fields` and `markupFormat`. An unknown NCT number returns HTTP 404 with `NCT number ... not found`; a malformed one returns HTTP 400 with the text: Parameter nctId has incorrect format. Checked live on 2026-10-14.
+`GET https://clinicaltrials.gov/api/v2/studies/{nctId}`. It accepts `format` (json, csv, json.zip, fhir.json, ris), `fields` and `markupFormat`. An unknown NCT number returns HTTP 404 with `NCT number ... not found`; an ID without the `NCT` prefix returns HTTP 400 with the text: Parameter nctId has incorrect format. A short number such as `NCT123` is padded with zeros instead of being rejected.
 
 ### What is a ClinicalTrials.gov identifier (NCT number)?
 

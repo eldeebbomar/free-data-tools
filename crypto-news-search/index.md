@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/crypto-news-search/
 - Backing Apify actor: [crypto-news-scraper](https://apify.com/constructive_calm/crypto-news-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Get the latest crypto news from Cointelegraph](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-latest-crypto-news-feed?fpr=v77kxu)
-- Another example on Apify: [Scrape Bitcoin news articles with full text](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-bitcoin-news-full-text?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [Cointelegraph API: Get Crypto News as JSON Without a Key](https://datatooly.xyz/guides/cointelegraph-api-crypto-news-json/)
 
 Live token and pool charts: [Defined](https://www.defined.fi/tokens?ref=CUKLU) (referral link — the site earns a share of trading fees if you sign up; not financial advice).
@@ -43,6 +42,44 @@ Real output captured on December 22, 2026 from the crypto-news-scraper actor. Yo
 | https://cointelegraph.com/news/stacks-quantum-resistant-bitcoin-transactions-q1-2027 | Stacks moves up post-quantum upgrade target to Q1 2027 | 324 |
 | https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc | South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin | 798 |
 | https://cointelegraph.com/news/eclipse-wind-down-two-years-mainnet-launch | Eclipse announces wind-down 2 years after mainnet launch | 523 |
+
+## Free: run this yourself
+
+The RSS feed gives you the latest articles in any feed reader. The script searches Cointelegraph by keyword, through the same endpoint its own website uses, and needs no key.
+
+Example values: bitcoin etf. The form on the page fills in your own.
+
+- [Latest articles as an RSS feed (en)](https://cointelegraph.com/rss)
+
+Python (pip install requests):
+
+```python
+import requests
+
+SEARCH, LANG, LIMIT = "bitcoin etf", "en", 50
+QUERY = """query($lang: String!, $term: String!, $offset: Int!) {
+  locale(short: $lang) { postsSearch(offset: $offset, length: 20, query: $term) {
+    hasMorePosts data { url views postTranslate { title published } } } } }"""
+
+rows, offset = [], 0
+while len(rows) < LIMIT:
+    r = requests.post("https://conpletus.cointelegraph.com/v1/", timeout=30, json={
+        "query": QUERY, "variables": {"lang": LANG, "term": SEARCH, "offset": offset}})
+    r.raise_for_status()
+    page = r.json()["data"]["locale"]["postsSearch"]
+    rows += [p for p in page["data"] if p.get("postTranslate")]
+    if not page["data"] or not page["hasMorePosts"]:
+        break
+    offset += 20
+
+for p in rows[:LIMIT]:
+    print(p["postTranslate"]["published"][:10], p["views"], p["postTranslate"]["title"], "https://cointelegraph.com" + p["url"])
+print(len(rows[:LIMIT]), "articles")
+```
+
+What this does not do. The RSS feed holds 30 items and cannot be searched. The search endpoint is undocumented, so it can change without notice, and it does not accept calls from other websites, which is why the script runs on your computer and not on this page. The script returns titles and links, not the article text.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/peptide-market-intel-tool/
 - Backing Apify actor: [peptide-market-intel](https://apify.com/constructive_calm/peptide-market-intel?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Track GLP-1 (semaglutide, tirzepatide) demand and sentiment](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-glp1-sentiment-reddit-youtube-amazon?fpr=v77kxu)
-- Another example on Apify: [Monitor BPC-157 and TB-500 mentions](https://apify.com/constructive_calm/peptide-market-intel/examples/peptide-bpc157-tb500-healing-tracker?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [Track Peptide & GLP-1 Mentions on YouTube with Python (No API Key)](https://datatooly.xyz/guides/track-peptide-glp1-mentions-youtube-python/)
 
 Pick sources and compound categories and preview the peptide and GLP-1 mentions the actor extracts from YouTube, Amazon and Reddit: compound, intent, sentiment and vendors.
@@ -42,6 +41,49 @@ Real output captured on December 22, 2026 from the peptide-market-intel actor. Y
 | BPC-157, TB-500 | youtube | experience-report | neutral | Marek Health |
 | semaglutide | amazon | other | neutral |  |
 | semaglutide | amazon | other | neutral |  |
+
+## Free: run this yourself
+
+YouTube search pages are public. The links open a search for each compound, and the script lists the title, view count and link of every video on the first results page.
+
+Example values: semaglutide, tirzepatide, BPC-157. The form on the page fills in your own.
+
+- [YouTube videos about semaglutide](https://www.youtube.com/results?search_query=semaglutide)
+- [YouTube videos about tirzepatide](https://www.youtube.com/results?search_query=tirzepatide)
+- [YouTube videos about BPC-157](https://www.youtube.com/results?search_query=BPC-157)
+
+Python (pip install requests):
+
+```python
+import json, re, time, requests
+
+def videos(x):
+    if isinstance(x, list):
+        for y in x:
+            yield from videos(y)
+    elif isinstance(x, dict):
+        if "videoRenderer" in x:
+            yield x["videoRenderer"]
+        for y in x.values():
+            yield from videos(y)
+
+total = 0
+for term in ["semaglutide", "tirzepatide", "BPC-157"]:
+    html = requests.get("https://www.youtube.com/results", params={"search_query": term},
+                        headers={"Accept-Language": "en"}, timeout=30).text
+    data = json.loads(re.search(r"ytInitialData = (\{.*?\});</script>", html, re.S)[1])
+    found = {v["videoId"]: v for v in videos(data)}
+    for vid, v in found.items():
+        title = "".join(r["text"] for r in v["title"]["runs"])
+        print(term, "|", title, "|", v.get("viewCountText", {}).get("simpleText"), "|", "https://www.youtube.com/watch?v=" + vid)
+    total += len(found)
+    time.sleep(2)
+print(total, "videos")
+```
+
+What this does not do. It covers YouTube only, the first page of results per compound, about 20 videos. It does not read Amazon or Reddit. YouTube's robots.txt asks crawlers to stay off search pages, so keep it to occasional personal use.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

@@ -5,11 +5,13 @@
 - URL: https://datatooly.xyz/guides/black-friday-price-tracker/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, datascience
 
-A Black Friday price tracker is a list of product URLs that a scraper checks on a schedule, saving every price it sees. For Black Friday 2026 (Friday, November 27), start the daily baseline by late October, check more often from mid-November, and every few hours from Thanksgiving to Cyber Monday (November 30). Turn on monitor mode so each run flags `price-down`, `price-up` and stock changes.
+A Black Friday price tracker is a list of product URLs that a scraper checks on a schedule, saving every price it sees. Start the daily baseline by late October, check more often from mid-November, and every few hours from Thanksgiving to Cyber Monday. In 2026 Black Friday was November 27 and Cyber Monday November 30; in 2027 they are November 26 and 29. Turn on monitor mode so each run flags `price-down`, `price-up` and stock changes.
+
+*Last tested: December 30, 2026. Both scripts ran without errors on apify-client 3.6.1 against saved sample rows (not a new live run), input fields and prices match the live actor, and the retailer dates were read on the retailers' own pages.*
 
 This guide builds that tracker for the US retailers people watch most, with real input and output from runs on 2026-10-20. It uses [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu), an Apify actor I built, but the plan (what to watch, when to start, how often to check) applies to any tool.
 
@@ -86,17 +88,17 @@ run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_i
 })
 
 # 1. Products that are new or changed since the previous run of this exact list
-for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+for row in client.dataset(run.default_dataset_id).iterate_items():
     print(f'{row["changeType"]:<14}{row["site"]:<11}{row["price"]:>8} {row["currency"]}  '
           f'was={row["originalPrice"]}  previous={row["previousPrice"]}  {row["name"][:40]}')
 
 # 2. Inputs that did not deliver (delisted, blocked, unsupported): one status row each
-status_id = run["storageIds"]["datasets"]["status"]
+status_id = run.storage_ids.datasets.status
 for s in client.dataset(status_id).iterate_items():
     if s["outcome"] != "ok":
         print("CHECK", s["outcome"], s["errorDescription"], s["inputUrl"])
 
-summary = client.key_value_store(run["defaultKeyValueStoreId"]).get_record("OUTPUT")["value"]
+summary = client.key_value_store(run.default_key_value_store_id).get_record("OUTPUT")["value"]
 print(summary["statusMessage"])
 ```
 
@@ -112,21 +114,31 @@ CHECK not-found The page does not exist (http-404). https://www.target.com/p/app
 
 Run the three-product list again and nothing is printed except `0/3 product(s) delivered, 3 unchanged (not output).` The run was billed one start event and three "product checked" events.
 
-Two fields matter most for Black Friday. `price` is the price the page shows, as a number. `originalPrice` is the "was" price, only when the page shows one higher than `price`. It's the retailer's claim, not a price history, so don't read `was=49.99` as proof the item ever sold at $49.99. That check is what the baseline is for, and the [fake Black Friday discounts guide](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/) does it with code.
+Two fields matter most for Black Friday. `price` is the price the page shows, as a number. `originalPrice` is the "was" price, only when the page shows one higher than `price`. It's the retailer's claim, not a price history, so don't read `was=49.99` as proof the item ever sold at $49.99.
+
+The seller matters too. The LEGO Classic brick box above was $21.42 on Walmart on October 20. On December 30, 2026 I loaded the same Walmart page again: $46.45, no was-price, and the seller named on the page was a marketplace seller, not Walmart. Keep the `seller` column in your history, or a change of seller looks like a price rise. Checking a was-price is what the baseline is for, and the [fake Black Friday discounts guide](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/) does it with code.
 
 ## Step 4: schedule the season
 
 Save the input as a task in the Apify Console, then add schedules. Apify schedules take cron expressions and a timezone, and daylight-saving shifts are handled. With the timezone set to `America/New_York`:
 
-| Window (2026) | Why | Cron | Runs |
-|---|---|---|---|
-| Oct 21 – Dec 7, daily 07:00 | Baseline, then the post-season rebound | `0 7 * * *` | 48 |
-| Nov 13 – Nov 24, extra 19:00 run | Early "Black Friday" events. In 2025 Walmart's first event started Nov 14 and Amazon's Black Friday Week Nov 20 | `0 19 13-24 11 *` | 12 |
-| Nov 25 – Nov 30, every 3 hours | Thanksgiving week through Cyber Monday | `0 */3 25-30 11 *` | 48 |
+| Window (2026) | Same window in 2027 | Why | Cron for 2026 | Cron for 2027 | Runs |
+|---|---|---|---|---|---|
+| Oct 21 – Dec 7, daily 07:00 | Oct 20 – Dec 6 | Baseline, then the post-season rebound | `0 7 * * *` | `0 7 * * *` | 48 |
+| Nov 13 – Nov 24, extra 19:00 run | Nov 12 – Nov 23 | Early "Black Friday" events. In 2026 Walmart's first event started Nov 12, Amazon's Black Friday Week Nov 19 and Target's event Nov 22 | `0 19 13-24 11 *` | `0 19 12-23 11 *` | 12 |
+| Nov 25 – Nov 30, every 3 hours | Nov 24 – Nov 29 | Thanksgiving week through Cyber Monday | `0 */3 25-30 11 *` | `0 */3 24-29 11 *` | 48 |
 
-The run counts were checked with a cron parser in that timezone. The hours never collide, which matters: two runs of the same list at the same minute would both compare against the same previous run. Delete the schedules after December 7, or they'll keep running.
+The 2026 run counts were checked with a cron parser in that timezone, and the 2027 windows have the same number of days. The hours never collide, which matters: two runs of the same list at the same minute would both compare against the same previous run. Delete the schedules when the season ends, or they'll keep running.
 
-2026 deal dates aren't announced yet. In 2025, Walmart published its Black Friday event dates on October 27, so expect announcements from late October and adjust the middle row when they arrive. The [Thanksgiving to Cyber Monday timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/) covers what happened on each day in 2025.
+The 2027 deal dates aren't announced. These were the [Walmart](https://corporate.walmart.com/news/2026/10/walmart-unwraps-three-major-holiday-shopping-events), [Amazon](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq) and [Target](https://corporate.target.com/press/release/2026/11/target-announces-black-friday-deals-and-giveaways-to-help-families-save-big-on-gifts-they-ll-love-to) dates in 2026:
+
+| Retailer | Black Friday events in 2026 |
+|---|---|
+| Walmart | Nov 12 – 15, then Nov 23 – 29 (in stores from Nov 27), then Cyber Monday Nov 30 – Dec 2 |
+| Amazon US | Black Friday Week, Nov 19 – 30 |
+| Target | Nov 22 – 29 |
+
+Walmart's first event opened a day before the second row of my 2026 schedule started, so adjust that row when retailers publish their dates, usually from October. The [Thanksgiving to Cyber Monday timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/) compares 2025 and 2026 day by day.
 
 ## What it costs
 
@@ -166,7 +178,7 @@ with open("price_history.csv", "w", newline="", encoding="utf-8") as f:
     out.writeheader()
     n = 0
     for run in runs:
-        for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+        for row in client.dataset(run.default_dataset_id).iterate_items():
             if row.get("recordType") == "product":
                 out.writerow(row)
                 n += 1
@@ -189,13 +201,13 @@ For the whole retail calendar beyond Black Friday week, see the [holiday sales c
 
 *Disclosure: I built the actor and this site. The plan above (watchlist, early baseline, schedule) works with any scraper or a spreadsheet.*
 
-Sources: [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (supported sites, pricing table), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu), [Walmart 2025 Black Friday Deals events announcement](https://corporate.walmart.com/news/2025/10/27/walmart-announces-2025-black-friday-deals-events-wrapped-in-the-magic-of-whoknewville), [Amazon: When is Black Friday 2025](https://www.aboutamazon.com/news/retail/when-is-black-friday-2025).
+Sources: [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (supported sites, pricing table), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu), [Walmart: 2026 holiday events](https://corporate.walmart.com/news/2026/10/walmart-unwraps-three-major-holiday-shopping-events), [Amazon: Black Friday FAQ (2026)](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq), [Target: Black Friday 2026](https://corporate.target.com/press/release/2026/11/target-announces-black-friday-deals-and-giveaways-to-help-families-save-big-on-gifts-they-ll-love-to).
 
 ## Quick answers
 
 ### When should I start tracking prices before Black Friday?
 
-At least 30 days before, so by late October for Black Friday on November 27, 2026. You need a month of ordinary prices to judge a sale price against, and several big retailers started Black Friday-branded deals in mid-November in 2025.
+At least 30 days before, so by late October. Black Friday was November 27 in 2026 and is November 26 in 2027. You need a month of ordinary prices to judge a sale price against, and Walmart, Amazon and Target all opened Black Friday-branded events between November 12 and 22 in 2026.
 
 ### Can I track Black Friday prices on Best Buy, Home Depot or Costco?
 
@@ -207,7 +219,7 @@ It reads the page a signed-out shopper sees. Member-only prices, such as Prime-e
 
 ### How much does a Black Friday price tracker cost to run on Apify?
 
-It's pay per event. A 25-product watchlist checked daily from October 21 to December 7 (48 runs) costs between $1.68 and $6.00 at the FREE-tier prices and $0.48 to $1.20 at GOLD, depending on how many prices change. Apify's free plan includes $5 of usage every month.
+It's pay per event. A 25-product watchlist checked daily for 48 days (October 21 to December 7 in 2026) costs between $1.68 and $6.00 at the FREE-tier prices and $0.48 to $1.20 at GOLD, depending on how many prices change. Apify's free plan includes $5 of usage every month.
 
 ## Related guides
 

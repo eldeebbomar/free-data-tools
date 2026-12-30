@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/amazon-price-scraper-asin/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: amazon, python, webscraping, ecommerce
 
 An Amazon price scraper by ASIN loads `https://www.amazon.<marketplace>/dp/<ASIN>` for each product and returns the price, currency, was-price, stock, seller and rating as fields. Load each marketplace from its own country, or Amazon may hide the price behind a "cannot be dispatched" message. Outside amazon.com, expect some pages to need residential proxies.
 
-This guide shows a Python script that prices one ASIN on three marketplaces through an Apify actor, the fields in a real row, what non-US marketplaces cost, and three traps: ASINs that differ by country, delivery-location blocks, and Prime-only prices. All output is from runs on 2026-10-20.
+*Last tested: December 30, 2026. Six Amazon pages were requested without a scraper (one returned a price, in the wrong currency); the actor script ran on apify-client 3.6.1 against saved sample rows, and its input fields and prices match the live actor.*
+
+This guide shows a Python script that prices one ASIN on three marketplaces through an Apify actor, the fields in a real row, what non-US marketplaces cost, and three traps: ASINs that differ by country, delivery-location blocks, and Prime-only prices. The actor output is from runs on 2026-10-20.
 
 ## The URL pattern and the marketplaces
 
@@ -22,6 +24,20 @@ An ASIN is Amazon's [10-character product id](https://sell.amazon.com/blog/what-
 - `https://www.amazon.de/dp/B0DXDTX47W`
 
 The [E-commerce Product Scraper Pro actor](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) accepts 24 Amazon storefronts. Its supported-sites table lists **amazon.com** and **amazon.de** as supported, and the other 22 (including `amazon.co.uk`, `amazon.ca`, `amazon.fr`, `amazon.it`, `amazon.com.mx` and `amazon.com.br`) as best-effort. In the actor's latest cloud tests before release, amazon.de delivered 84 % and amazon.co.uk 95 % of deliverable products. Amazon sometimes serves empty pages or captchas, so expect some variation from run to run.
+
+### What a plain request returns
+
+I also tried the pattern without any scraping service on December 30, 2026: Python `requests`, a browser User-Agent, one home connection outside the US, UK and Germany.
+
+| URL | What came back |
+|---|---|
+| `amazon.com/dp/B0DXDTX47W` | 200. The page's canonical link pointed to B0DBTV5QF5, and it said the item "cannot be shipped to your selected delivery location", with no price |
+| `amazon.com/dp/B088NRLMPV` | 200, with a price in my local currency, not US dollars |
+| `amazon.com/dp/B07CMS5Q6P` | 200, no main price found |
+| `amazon.co.uk/dp/B0DXDTX47W` | 200, but a 4 KB "Click the button below to continue shopping" page with no product |
+| `amazon.de/dp/B0DXDTX47W` and `/dp/B088NRLMPV` | the same kind of check page |
+
+Every one of those answers has status 200, so checking the status code isn't enough. Check that the page has a product title, and read the currency with the price.
 
 ## Python: one ASIN, three marketplaces
 
@@ -38,17 +54,17 @@ run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_i
     "maxProductResults": len(ASINS) * len(MARKETS),
 })
 
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     asin = (p.get("additionalProperties") or {}).get("asin") or p.get("sku")
     print(f"{p['site']:<10} {asin}  {p['price']} {p['currency']}  was {p['originalPrice']}  "
           f"{p['availability']}  seller={p['seller']}  {p['rating']}* ({p['reviewCount']})  via {p['tierUsed']}")
 
 # One status row per input: blocked, not-found, or delivered with a note (e.g. "cannot deliver")
-for s in client.dataset(run["storageIds"]["datasets"]["status"]).iterate_items():
+for s in client.dataset(run.storage_ids.datasets.status).iterate_items():
     print(f"{s['site']:<10} {s['outcome']:<9} {s['errorDescription'] or ''}")
 ```
 
-Output on 2026-10-20 (`pip install apify-client`, `APIFY_TOKEN` set to your Apify API token):
+Output on 2026-10-20 (`pip install -U apify-client`, version 3 or later on Python 3.11+, `APIFY_TOKEN` set to your Apify API token):
 
 ```text
 amazon-us  B0DBTV5QF5  9.99 USD  was None  InStock  seller=AnkerDirect  4.7* (6781)  via datacenter
@@ -152,7 +168,7 @@ A scraper that doesn't sign in sees the signed-out page. That has consequences:
 
 ## Holiday season: start the baseline before the sale
 
-For Black Friday (Friday, November 27, 2026) and Cyber Monday (November 30), the useful question is whether a deal is below the price the product actually sold at in the weeks before, not below its `originalPrice`. Schedule the same ASIN list daily on Apify from early November with `monitorMode: true`. Each row then gets `previousPrice`, `priceChange` and a `changeType` such as `price-down`. With `onlyChanges: true`, unchanged products aren't written and are billed at the lower "product checked" price ($0.0012 FREE, $0.0002 GOLD). The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists the 2026–2027 dates, and [Amazon price history without Keepa](https://datatooly.xyz/guides/amazon-price-history-without-keepa/) shows how to keep and chart the history.
+For Black Friday (November 26 in 2027) and Cyber Monday (November 29), the useful question is whether a deal is below the price the product actually sold at in the weeks before, not below its `originalPrice`. Schedule the same ASIN list daily on Apify from mid-October with `monitorMode: true`. Each row then gets `previousPrice`, `priceChange` and a `changeType` such as `price-down`. With `onlyChanges: true`, unchanged products aren't written and are billed at the lower "product checked" price ($0.0012 FREE, $0.0002 GOLD). The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists the 2026–2027 dates, and [Amazon price history without Keepa](https://datatooly.xyz/guides/amazon-price-history-without-keepa/) shows how to keep and chart the history.
 
 ## Related guides
 
@@ -165,7 +181,7 @@ The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-pric
 
 *Disclosure: I built the actor and this site.*
 
-Sources: actor runs on 2026-10-20 (the output above), the actor's README (supported-sites table, residential traffic measurements, pricing table and worked examples), and our cloud test runs from October 2026.
+Sources: plain requests on 2026-12-30, actor runs on 2026-10-20 (the output above), the actor's README (supported-sites table, residential traffic measurements, pricing table and worked examples), and our cloud test runs from October 2026.
 
 ## Quick answers
 

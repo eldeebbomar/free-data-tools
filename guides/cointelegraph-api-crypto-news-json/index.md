@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/cointelegraph-api-crypto-news-json/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Search & export Cointelegraph crypto news](https://datatooly.xyz/crypto-news-search/)
 - Run this exact query on Apify: [Get the latest crypto news from Cointelegraph](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-latest-crypto-news-feed?fpr=v77kxu)
 - Another example on Apify: [Scrape Bitcoin news articles with full text](https://apify.com/constructive_calm/crypto-news-scraper/examples/ct-bitcoin-news-full-text?fpr=v77kxu)
@@ -13,9 +13,9 @@
 
 Cointelegraph doesn't publish a documented news API. Its website, though, loads articles from a GraphQL endpoint at `https://conpletus.cointelegraph.com/v1/` that answers plain POST requests with no key. One query gives you the latest articles or keyword search results as JSON: title, publish time, lead text, category and view count. Full article bodies need a second query per article, by slug. For just the headlines, `https://cointelegraph.com/rss` is simpler.
 
-This guide shows both routes with code that ran against the live endpoints on 2026-09-29. It also covers the quirks that trip people up: the empty `bodyText`, the CORS lock, and a language code that doesn't mean what it looks like.
+*Last tested: December 30, 2026. Both scripts ran without a key, all 14 language codes returned articles, and the three RSS feeds returned 30 items each.*
 
-Checked on 22 December 2026: the GraphQL endpoint returned the latest articles without a key, and the RSS feed answered HTTP 200.
+This guide shows both routes with runnable code. It also covers the quirks that trip people up: the empty `bodyText`, the CORS lock, and a language code that doesn't mean what it looks like.
 
 ## Two free sources, and when to use each
 
@@ -193,7 +193,7 @@ Save it as `latest.mjs` and run `node latest.mjs`. Each article prints with a bo
 - **It's an internal endpoint.** Cointelegraph doesn't document `conpletus` or promise it'll stay stable. Check for `errors` in every response, and alert when a page comes back empty, not only when the request fails.
 - **Browsers are blocked by CORS.** The endpoint answers with `access-control-allow-origin: https://cointelegraph.com`, so a `fetch()` from any other site fails in the browser. It works from a server, a script or a notebook. That's why the free tool below builds the query instead of running it in your browser.
 - **Empty `bodyText` in lists.** As shown above, you need the extra `post(slug)` call for the full text. Budget one request per article.
-- **Paging.** `offset` and `length` work as you'd expect. `length` values up to 200 were accepted, and an offset of 20,000 still returned articles (from September 2024). Stop when `hasMorePosts` is false or a page comes back empty. Deduplicate by `id` in case a new article shifts the offsets while you page.
+- **Paging.** `offset` and `length` work as you'd expect. `length` values up to 200 were accepted, and an offset of 20,000 still returned articles (from December 2024). Stop when `hasMorePosts` is false or a page comes back empty. Deduplicate by `id` in case a new article shifts the offsets while you page.
 - **Language codes aren't all what they look like.** `ar` resolves to `cointelegraph.com.ar`, which looks like an Argentinian domain but serves the Arabic edition (Arabic titles, `lang="ar"`). `jp` resolves to `cointelegraph.jp`. `my` returns no data. To check what a code maps to, query `locale(short: "xx") { language { domain short } }`, and build absolute URLs from that domain, not from `cointelegraph.com`.
 - **`publishedHumanFormat` is null.** Format `published` yourself.
 - **Copyright.** Articles are copyrighted. Use the data for research, monitoring and analysis, not for republishing full text, and read Cointelegraph's terms before you scrape at volume.
@@ -228,11 +228,11 @@ Not from your own site. CORS only allows the `https://cointelegraph.com` origin.
 
 ### How far back can I go?
 
-Offsets deep into the archive work. An offset of 20,000 on the English edition returned articles from September 2024. Page with `offset` and `length` until `hasMorePosts` is false.
+Offsets deep into the archive work. An offset of 20,000 on the English edition returned articles from December 2024. Page with `offset` and `length` until `hasMorePosts` is false.
 
 ### Which language codes work?
 
-These 14 codes all returned articles on 2026-09-29: `en`, `tr`, `de`, `es`, `fr`, `it`, `jp`, `kr`, `br`, `cn`, `ar`, `in`, `tw` and `ru`. `ar` is the Arabic edition, served from `cointelegraph.com.ar` despite the Argentinian-looking domain, and `my` returned no data. Query `language { domain }` to confirm a mapping.
+These 14 codes all returned articles on 2026-12-30: `en`, `tr`, `de`, `es`, `fr`, `it`, `jp`, `kr`, `br`, `cn`, `ar`, `in`, `tw` and `ru`. `ar` is the Arabic edition, served from `cointelegraph.com.ar` despite the Argentinian-looking domain, and `my` returned no data. Query `language { domain }` to confirm a mapping.
 
 Live token and pool charts: [Defined](https://www.defined.fi/tokens?ref=CUKLU) (referral link — the site earns a share of trading fees if you sign up; not financial advice).
 

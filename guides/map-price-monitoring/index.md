@@ -5,17 +5,19 @@
 - URL: https://datatooly.xyz/guides/map-price-monitoring/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, pricing
 
 MAP monitoring means listing every seller that advertises your products, comparing each advertised price with your minimum advertised price, and logging every price below it with the seller, the time and a link. Collect sellers per product from Google Shopping's seller list and from retailer pages, filter out used and refurbished offers, and run it daily so you have dated evidence, not screenshots from memory.
 
+*Last tested: December 30, 2026. The flagging script ran on apify-client 3.6.1 against saved sample rows and flagged only the new, non-exempt offer below MAP; the legal quotes were re-read at the linked sources.*
+
 This guide does that with the Google Shopping "Sellers" mode and retailer URLs of [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu), using real seller data for the Sony WH-1000XM5 collected on 2026-10-18 and 2026-10-20. It isn't legal advice.
 
 ## What MAP is (and isn't)
 
-A minimum advertised price (MAP) policy is a brand's rule about the lowest price its resellers may advertise for a product. This guide uses the US context. The US Federal Trade Commission's guide on [manufacturer-imposed requirements](https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/dealings-supply-chain/manufacturer-imposed-requirements) describes the typical form from a dealer's point of view, where a dealer "can't participate if I advertise a price that is below the supplier's minimum advertised price", and says "the law allows a manufacturer considerable leeway in setting the terms for advertising that it helps to pay for". The same page notes the FTC challenged MAP policies of five large music distributors that it found unreasonable in reach. Policies differ, so what counts as "advertised" and what happens after a violation comes from your own policy, and its legal side is a question for your lawyer.
+A minimum advertised price (MAP) policy is a brand's rule about the lowest price its resellers may advertise for a product. This guide uses the US context. As the law firm Foley & Lardner puts it, under a MAP policy "a manufacturer dictates the lowest price at which its products can be advertised publicly by authorized resellers", and MAP policies "do not set or control the final sale price" ([Foley, August 2025](https://www.foley.com/insights/publications/2025/08/minimum-advertised-price-policies-what-manufacturers-need-to-know/)). There are limits. In 2000 the US Federal Trade Commission announced settlements with the five largest music distributors, whose MAP terms covered "all media advertisements, even in advertisements funded solely by the retailers" and in-store signs; the proposed orders required them to drop their MAP programs for seven years ([Federal Register, 17 May 2000](https://www.govinfo.gov/content/pkg/FR-2000-05-17/pdf/00-12380.pdf)). Policies differ, so what counts as "advertised" and what happens after a violation comes from your own policy, and its legal side is a question for your lawyer.
 
 For monitoring, three practical points follow:
 
@@ -84,7 +86,7 @@ Run on 2026-10-20, it returned the Amazon listing at $199.99 and three Walmart m
 This reads a Sellers-mode run, skips used/refurbished offers and exempt merchants, flags prices below MAP, and appends every flag to a CSV evidence log:
 
 ```python
-"""Flag sellers advertising below your MAP in a Google Shopping "Sellers" run. pip install apify-client"""
+"""Flag sellers advertising below your MAP in a Google Shopping "Sellers" run. pip install -U apify-client (version 3)"""
 import csv
 import os
 import sys
@@ -158,7 +160,7 @@ In Sellers mode each product costs one extra Google request, so cost grows with 
 
 ## During Black Friday and the holiday season
 
-MAP pressure peaks when everyone discounts. Some brands also suspend or relax MAP for a set window, a "MAP holiday". For example, board-game publisher Iello suspended its MAP for Black Friday weekend in 2017, letting retailers "advertise games at prices below 20% off MSRP" ([ICv2](https://icv2.com/articles/news/view/38996/iello-suspends-map-policy)). If your policy has such a window, put its dates and temporary floor into the check instead of flagging authorised promotions. For the busiest window, add a second schedule to the same task such as `0 */3 20-30 11 *`, every three hours from 20 to 30 November 2026 (88 runs in `America/New_York`; at the run size above, 88 × $0.0446 = $3.92 on FREE or 88 × $0.0262 = $2.31 on GOLD per keyword). Black Friday is Friday 27 November and Cyber Monday 30 November 2026. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) has every event's window, and [comparing Black Friday prices across stores](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/) uses the same Google Shopping data from the shopper's side.
+MAP pressure peaks when everyone discounts. Some brands also suspend or relax MAP for a set window, a "MAP holiday". For example, board-game publisher Iello suspended its MAP for Black Friday weekend in 2017, letting retailers "advertise games at prices below 20% off MSRP" ([ICv2](https://icv2.com/articles/news/view/38996/iello-suspends-map-policy)). If your policy has such a window, put its dates and temporary floor into the check instead of flagging authorised promotions. For the busiest window, add a second schedule to the same task such as `0 */3 19-29 11 *`, every three hours from 19 to 29 November 2027 (88 runs; at the run size above, 88 × $0.0446 = $3.92 on FREE or 88 × $0.0262 = $2.31 on GOLD per keyword). Black Friday is Friday 26 November and Cyber Monday 29 November in 2027. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) has every event's window, and [comparing Black Friday prices across stores](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/) uses the same Google Shopping data from the shopper's side.
 
 ## Limits
 
@@ -170,7 +172,7 @@ Related: [competitor price monitoring](https://datatooly.xyz/guides/competitor-p
 
 *Disclosure: I built the actor and this site. The flagging and evidence logic works with seller data from any source.*
 
-Sources: [FTC: Manufacturer-imposed requirements](https://www.ftc.gov/advice-guidance/competition-guidance/guide-antitrust-laws/dealings-supply-chain/manufacturer-imposed-requirements), [ICv2: Iello suspends MAP policy (2017)](https://icv2.com/articles/news/view/38996/iello-suspends-map-policy), [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (Sellers mode, pricing, supported sites, limitations), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu), and actor runs on 2026-10-18 and 2026-10-20.
+Sources: [Federal Register, 17 May 2000: FTC analysis of the music distributors' MAP settlements](https://www.govinfo.gov/content/pkg/FR-2000-05-17/pdf/00-12380.pdf), [Foley & Lardner: Minimum Advertised Price Policies (2025)](https://www.foley.com/insights/publications/2025/08/minimum-advertised-price-policies-what-manufacturers-need-to-know/), [ICv2: Iello suspends MAP policy (2017)](https://icv2.com/articles/news/view/38996/iello-suspends-map-policy), [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (Sellers mode, pricing, supported sites, limitations), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu), and actor runs on 2026-10-18 and 2026-10-20.
 
 ## Quick answers
 

@@ -5,11 +5,13 @@
 - URL: https://datatooly.xyz/guides/back-in-stock-alert-scraper/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, automation
 
 A back-in-stock alert is a scheduled check of product pages that compares each item's stock flag, and each size's or colour's, with the last check, and alerts when one flips from out of stock to in stock. Read `inStock` (true, false or unknown) per product and per variant, ignore unknowns, run hourly, and alert on the flip.
+
+*Last tested: December 30, 2026. Both scripts ran on apify-client 3.6.1 against saved sample rows and each reported the one real restock in them; Skullcandy's live variant stock was compared with October.*
 
 This guide builds that with [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) on Apify, using real rows from test runs on 17-20 October 2026, including one real size restock on Zalando.
 
@@ -43,6 +45,19 @@ Across 10,645 product rows from our October test runs, `inStock` was `true` 8,34
   ]
 }
 ```
+
+The same thing on a Shopify store, read from the public product JSON (`/products/crusher-540-active.js` on `skullcandy.com`):
+
+| Colour | October 20, 2026 | December 30, 2026 |
+|---|---|---|
+| Coal | in stock, $209.99 | in stock, $99.99 |
+| Concrete | in stock, $209.99 | in stock, $99.99 |
+| Soft | in stock, $209.99 | **out of stock**, $99.99 |
+| Smoke | in stock, $209.99 | no longer listed |
+| Forest | in stock, $209.99 | no longer listed |
+| Skullcandy X Baker | in stock, $229.99 | in stock, $229.99 |
+
+Two colours weren't marked out of stock; they were gone from the list. A restock check has to handle a variant that disappears, not only one whose flag changes.
 
 Most "back in stock" demand is like this: one colour or size, not the product. So watch the variants.
 
@@ -89,7 +104,7 @@ On the monitor run `heds8zid9ccytKKhQ` (2026-10-20) it printed `2 changed rows, 
 If you already scrape without monitor mode, compare two runs' datasets. This keys every product and every variant by product URL plus SKU:
 
 ```python
-"""Back-in-stock alerts: product level and size/colour level. pip install apify-client"""
+"""Back-in-stock alerts: product level and size/colour level. pip install -U apify-client (version 3)"""
 import os
 import sys
 
@@ -166,7 +181,7 @@ Cron for the two cadences in an [Apify schedule](https://docs.apify.com/platform
 
 ## During Black Friday and the holiday season
 
-Doorbusters and limited bundles sell out and come back in waves during Black Friday week, and gift sizes and colours go out of stock in December. For that window, add a temporary second schedule to the same task, for example `*/15 * 26-30 11 *`: every 15 minutes from Thanksgiving (Thursday 26 November 2026) to Cyber Monday (30 November), 480 runs in `America/New_York`. Use it only for a short list: 20 unchanged products cost 20 × $0.0002 + $0.005 = $0.009 per run on GOLD, or $4.32 for the 480 runs ($13.92 on FREE). Delete it afterwards. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists each event's window, and the [Christmas price tracker](https://datatooly.xyz/guides/christmas-price-tracker/) covers the December gift season.
+Doorbusters and limited bundles sell out and come back in waves during Black Friday week, and gift sizes and colours go out of stock in December. For that window, add a temporary second schedule to the same task, for example `*/15 * 25-29 11 *`: every 15 minutes from Thanksgiving (Thursday 25 November 2027) to Cyber Monday (29 November), 480 runs. Use it only for a short list: 20 unchanged products cost 20 × $0.0002 + $0.005 = $0.009 per run on GOLD, or $4.32 for the 480 runs ($13.92 on FREE). Delete it afterwards. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists each event's window, and the [Christmas price tracker](https://datatooly.xyz/guides/christmas-price-tracker/) covers the December gift season.
 
 ## Limits
 
@@ -178,7 +193,7 @@ Related: [scraping product variants](https://datatooly.xyz/guides/scrape-product
 
 *Disclosure: I built the actor and this site. The diff logic (known out to known in, per variant) works with any scraper's output.*
 
-Sources: [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (output fields, monitor mode, pricing, supported sites), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu), [Apify pricing](https://apify.com/pricing?fpr=v77kxu), and actor runs on 17-20 October 2026.
+Sources: [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (output fields, monitor mode, pricing, supported sites), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu), [Apify pricing](https://apify.com/pricing?fpr=v77kxu), actor runs on 17-20 October 2026, and Skullcandy's product JSON on 20 October and 30 December 2026.
 
 ## Quick answers
 

@@ -5,35 +5,45 @@
 - URL: https://datatooly.xyz/guides/cyber-monday-deal-tracker/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, automation
 
-Cyber Monday 2026 is Monday, November 30. To track its prices, check your product list every hour from Sunday evening (in 2025, Walmart+ members got Cyber Monday deals from 7 p.m. ET on Sunday) until Tuesday morning, with monitor mode on so each run reports only what changed. Then compare each item's Cyber Monday low with its Black Friday price. Hourly checks cost about three times as much as checks every three hours.
+Cyber Monday 2026 was Monday, November 30, and the next one is November 29, 2027. To track its prices, check your product list every hour from Sunday evening until Tuesday morning, with monitor mode on so each run reports only what changed. Then compare each item's Cyber Monday low with its Black Friday price. Hourly checks cost about three times as much as checks every three hours.
+
+*Last tested: December 30, 2026. The hourly script reproduced the output below, the comparison script ran on apify-client 3.6.1 against saved sample rows, and the 2025 and 2026 figures were read on Adobe, Walmart and Amazon pages.*
 
 This guide covers what's different about Cyber Monday, a schedule and its cost worked out from the actor's price table, and two scripts: one compares Black Friday with Cyber Monday for the same items, the other lists every change by hour. The setup (watchlist, input, export) is in the [Black Friday price tracker guide](https://datatooly.xyz/guides/black-friday-price-tracker/); this page assumes it.
 
 ## What's different about Cyber Monday
 
-Cyber Monday is an online event, and in 2025 it was the biggest one. Adobe Analytics reported $14.25 billion of US online spending on Cyber Monday 2025, up 7.1% on 2024, and called it "the biggest online shopping day of all time". It counts Cyber Week as the five days from Thanksgiving to Cyber Monday, which brought in $44.2 billion online ([Adobe, Dec 2, 2025](https://news.adobe.com/news/2025/12/adobe-cyber-monday-hits-record)).
+Cyber Monday is mainly an online event, and it is the biggest one. Adobe Analytics reported $15.6 billion of US online spending on Cyber Monday 2026, up 9.5% on 2025, and $48.6 billion for Cyber Week, the five days from Thanksgiving to Cyber Monday ([Adobe, Dec 2026](https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record)). The year before it was $14.25 billion and $44.2 billion ([Adobe, Dec 2025](https://news.adobe.com/news/2025/12/adobe-cyber-monday-hits-record)).
 
-Things from 2025 that matter for a tracker:
+| | Cyber Monday 2025 | Cyber Monday 2026 |
+|---|---|---|
+| Date | Dec 1 | Nov 30 |
+| US online spending (Adobe) | $14.25 billion | $15.6 billion |
+| Peak, 8–10 p.m. (Adobe) | $16 million a minute | about $17.5 million a minute |
+| Biggest electronics discount of the season (Adobe) | 31% | 32% |
+| Walmart's event | Dec 1, Walmart+ from 7 p.m. ET Sunday | [Nov 30 – Dec 2, from 12:01 a.m. ET Monday](https://corporate.walmart.com/news/2026/10/walmart-unwraps-three-major-holiday-shopping-events) |
+
+Things from 2025 that still matter for a tracker:
 
 | What happened in 2025 | Source | What it means for tracking |
 |---|---|---|
 | Walmart's Cyber Monday (Dec 1) was online only, with Walmart+ early access from 7 p.m. ET on Sunday, Nov 30 | [Walmart](https://corporate.walmart.com/news/2025/10/27/walmart-announces-2025-black-friday-deals-events-wrapped-in-the-magic-of-whoknewville) | Start checking Sunday evening, not Monday morning |
 | Target ran a "Cyber Monday Event" Nov 30 – Dec 1, online only | [Target, Nov 20, 2025](https://corporate.target.com/press/release/2025/11/target-transforms-black-friday-into-an-experience-with-deep-deals,-exclusive-launches-and-surprise-g) | Sunday counts here too |
-| Amazon's Black Friday Week ran from Nov 20 through Dec 1 | [Amazon](https://www.aboutamazon.com/news/retail/when-is-black-friday-2025) | Many Amazon prices were already low before Monday, so compare with Black Friday |
+| Amazon's Black Friday Week ran from Nov 20 through Dec 1 (Nov 19 to 30 in 2026) | [Amazon 2025](https://web.archive.org/web/20251129103015/https://www.aboutamazon.com/news/retail/when-is-black-friday-2025), [Amazon 2026](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq) | Many Amazon prices were already low before Monday, so compare with Black Friday |
 | Spending peaked 8–10 p.m., at $16 million a minute | [Adobe](https://news.adobe.com/news/2025/12/adobe-cyber-monday-hits-record) | Stock-outs are most likely in the evening |
 | Adobe: "After Cyber Week, discounts will come down from their peaks" | [Adobe](https://news.adobe.com/news/2025/12/adobe-cyber-monday-hits-record) | Keep a daily check for a week to see prices go back up |
 
-None of the 2026 dates or hours are announced yet. Treat the table as last year's pattern and update your schedule when retailers publish theirs.
+The hours moved between the two years: Walmart's 2025 event started on Sunday evening for members, the 2026 one just after midnight and lasted three days. So take the start time from the retailer's announcement each year. For 2027 nothing is announced.
 
 Member-only prices are a blind spot: the tracker sees what a signed-out shopper sees, so Walmart+ early-access or Prime-exclusive prices may not show up until they're open to everyone.
 
 ## Hourly or every three hours: the cost
 
-Using an Apify schedule with the timezone set to `America/New_York`, the Sunday 6 p.m. to Tuesday 6 a.m. window is three cron entries:
+Using an Apify schedule with the timezone set to `America/New_York`, the Sunday 6 p.m. to Tuesday 6 a.m. window is three cron entries. These are for 2026; for 2027, use days 28 and 29 of November and `30 11` for the Tuesday:
 
 | Cadence | Cron entries | Runs |
 |---|---|---|
@@ -100,7 +110,7 @@ print(f"{len(bf.keys() & cm.keys())} products in both runs; "
       f"{len(bf.keys() - cm.keys())} only in the first, {len(cm.keys() - bf.keys())} only in the second")
 ```
 
-Usage: `python bf_vs_cm.py <black-friday-run-id> <cyber-monday-run-id>`. There's no Black Friday 2026 data yet, so here it is on two real October runs. The first was a 15-product keyword search on 2026-10-18; the second, a three-product watchlist on 2026-10-20. One Amazon product was in both:
+Usage: `python bf_vs_cm.py <black-friday-run-id> <cyber-monday-run-id>`. I didn't record a Black Friday 2026 run, so here it is on two real October runs. The first was a 15-product keyword search on 2026-10-18; the second, a three-product watchlist on 2026-10-20. One Amazon product was in both:
 
 ```text
    29.49 (2026-10-18)     29.99 (2026-10-20)    +0.50 USD  cheaper: Black Friday https://www.amazon.com/dp/B07CMS5Q6P
@@ -120,6 +130,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo   # Windows: pip install tzdata
 
 ET = ZoneInfo("America/New_York")
+# Cyber Monday 2026; for 2027 use datetime(2027, 11, 28, 18, ...) and datetime(2027, 12, 1, 6, ...)
 WINDOW = (datetime(2026, 11, 29, 18, tzinfo=ET), datetime(2026, 12, 2, 6, tzinfo=ET))
 
 for r in sorted(csv.DictReader(open(sys.argv[1], encoding="utf-8")), key=lambda r: r["scrapedAt"]):
@@ -144,21 +155,21 @@ Tue 03:04 ET  price-up         69.00 -> 79.00    in stock: True   Air Fryer
 
 ## After Cyber Monday
 
-Leave the daily check running for a week. If a product's price goes back up on Tuesday or Wednesday, its Cyber Monday price was a real low. If it doesn't, the "deal" was the new normal. The [Thanksgiving to Cyber Monday price timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/) has a script that finds the day each product hit its season low, and the [fake discounts guide](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/) compares the sale price with the pre-season median. To get changes as messages instead of CSVs, see [price drop alerts by email and Slack](https://datatooly.xyz/guides/price-drop-alerts-email-slack/). For the rest of the retail year, the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists each event, and the free [e-commerce price tracker](https://datatooly.xyz/ecommerce-price-tracker/) page builds the input.
+Leave the daily check running for a week. In 2026 Adobe expected deals to linger after Cyber Week "but dip considerably", with December discounts peaking at 10% to 15% ([Adobe](https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record)). If a product's price goes back up on Tuesday or Wednesday, its Cyber Monday price was a real low. If it doesn't, the "deal" was the new normal. The [Thanksgiving to Cyber Monday price timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/) has a script that finds the day each product hit its season low, and the [fake discounts guide](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/) compares the sale price with the pre-season median. To get changes as messages instead of CSVs, see [price drop alerts by email and Slack](https://datatooly.xyz/guides/price-drop-alerts-email-slack/). For the rest of the retail year, the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists each event, and the free [e-commerce price tracker](https://datatooly.xyz/ecommerce-price-tracker/) page builds the input.
 
 *Disclosure: I built the [actor](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) and this site. The schedule and the scripts work with any scraper that writes these columns.*
 
-Sources: [Adobe: Cyber Monday hits record $14.25 billion (Dec 2, 2025)](https://news.adobe.com/news/2025/12/adobe-cyber-monday-hits-record), [Walmart 2025 Black Friday Deals events](https://corporate.walmart.com/news/2025/10/27/walmart-announces-2025-black-friday-deals-events-wrapped-in-the-magic-of-whoknewville), [Target press release, Nov 20, 2025](https://corporate.target.com/press/release/2025/11/target-transforms-black-friday-into-an-experience-with-deep-deals,-exclusive-launches-and-surprise-g), [Amazon: When is Black Friday 2025](https://www.aboutamazon.com/news/retail/when-is-black-friday-2025), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu).
+Sources: [Adobe: Cyber Monday 2026](https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record), [Walmart 2026 holiday events](https://corporate.walmart.com/news/2026/10/walmart-unwraps-three-major-holiday-shopping-events), [Amazon: Black Friday FAQ (2026)](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq), [Adobe: Cyber Monday hits record $14.25 billion (Dec 2, 2025)](https://news.adobe.com/news/2025/12/adobe-cyber-monday-hits-record), [Walmart 2025 Black Friday Deals events](https://corporate.walmart.com/news/2025/10/27/walmart-announces-2025-black-friday-deals-events-wrapped-in-the-magic-of-whoknewville), [Target press release, Nov 20, 2025](https://corporate.target.com/press/release/2025/11/target-transforms-black-friday-into-an-experience-with-deep-deals,-exclusive-launches-and-surprise-g), [Amazon: When is Black Friday 2025 (archived copy)](https://web.archive.org/web/20251129103015/https://www.aboutamazon.com/news/retail/when-is-black-friday-2025), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu).
 
 ## Quick answers
 
 ### When is Cyber Monday 2026?
 
-Monday, November 30, 2026, the Monday after Thanksgiving (November 26) and Black Friday (November 27). Retailers' Cyber Monday deal hours for 2026 aren't announced yet; in 2025 Walmart opened Cyber Monday early access for Walmart+ members at 7 p.m. ET on the Sunday.
+It was Monday, November 30, 2026, the Monday after Thanksgiving. In 2027 it is Monday, November 29. In 2026 Walmart's Cyber Monday event opened at 12:01 a.m. ET on the Monday and ran to December 2.
 
 ### Is Cyber Monday cheaper than Black Friday?
 
-It depends on the item, which is why you compare both prices for the same product. Adobe reported Cyber Monday 2025 as the biggest online shopping day on record, with electronics discounts peaking at 31% off listed price, but that's an aggregate, not a rule for any one product.
+It depends on the item, which is why you compare both prices for the same product. Adobe reported Cyber Monday 2026 as the biggest US online shopping day on record, with electronics discounts peaking at 32% off listed price over the season, but that's an aggregate, not a rule for any one product.
 
 ### How often should a Cyber Monday price tracker check?
 
@@ -166,7 +177,7 @@ Hourly catches short deals and stock-outs; every three hours costs about a third
 
 ### Do Cyber Monday deals start on Sunday?
 
-Some did in 2025. Walmart+ members got Cyber Monday deals from 7 p.m. ET on Sunday, November 30, 2025, and Target's Cyber Monday event ran November 30 to December 1, 2025. Check each retailer's 2026 announcement.
+Some did in 2025: Walmart+ members got Cyber Monday deals from 7 p.m. ET on Sunday, November 30, 2025, and Target's Cyber Monday event ran November 30 to December 1. In 2026 Walmart's event opened at 12:01 a.m. ET on the Monday itself. Check each retailer's announcement for the year.
 
 ## Related guides
 

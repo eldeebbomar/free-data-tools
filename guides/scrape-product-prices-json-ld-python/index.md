@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/scrape-product-prices-json-ld-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: python, webscraping, ecommerce, json
 
 To scrape product prices with Python, fetch the page with `requests`, parse every `<script type="application/ld+json">` tag with `json.loads`, find the schema.org `Product` nodes, and read `offers`: `price`, `priceCurrency` and `availability`. Handle the real-world shapes: `@graph` arrays, lists of offers, `AggregateOffer` (`lowPrice`/`highPrice`), prices inside `priceSpecification`, and `ProductGroup` variants.
 
-Below is a script that handles all of these, its output on live stores on 2026-10-20, the stores where the same approach returned nothing that day, and how [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) handles the cases plain JSON-LD can't.
+*Last tested: December 30, 2026. The JSON-LD script returned a price on 3 of the 5 store pages it read in October (the other two answered 429) and on 3 of 13 pages overall; the AggregateOffer test printed the output below.*
+
+Below is a script that handles all of these, its output on live stores on 2026-10-20, a re-run on 2026-12-30 that shows how quickly results change, the stores where the approach returned nothing, and how [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) handles the cases plain JSON-LD can't.
 
 ## Why JSON-LD
 
@@ -200,6 +202,20 @@ https://www.skullcandy.com/products/crusher-540-active
 
 Five stores, five shapes, one parser. Nalgene's variant offers carry no `availability`, so it prints `None`. That is "unknown", not "out of stock".
 
+### The same five URLs ten weeks later
+
+I ran the unchanged script again on December 30, 2026, from the same kind of home connection:
+
+| Store | October 20 | December 30 |
+|---|---|---|
+| IKEA US | $79.00, `InStock` | $79.00, `InStock` |
+| Marks & Spencer | £34.00, `InStock` | £17.00, `OutOfStock` |
+| Nalgene | 3 offers at $18.99, no availability | 3 offers at $18.99, no availability |
+| Death Wish Coffee (Shopify) | 200, 8 offers | **429**, no data |
+| Skullcandy (Shopify) | 200, 6 offers | **429**, no data |
+
+The parser still worked on every page it received. What changed was access: both Shopify stores answered 429 with a `retry-after` of 60 seconds, and again after I waited that minute. Skullcandy's product JSON (the product URL plus `.js`) did load in the same session with the full variant list, so on Shopify try [the `.js` endpoint](https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/) before you parse HTML. In a scheduled script, treat 429 as "no reading today", never as a price change.
+
 ### Testing the AggregateOffer branch
 
 None of the pages I tried on 2026-10-20 used `AggregateOffer`, so the branch is tested on a small inline document shaped like schema.org's definition, together with a broken tag:
@@ -243,11 +259,13 @@ https://www.zalando.de/puma-club-ii-era-unisex-sneaker-low-whiteblackvapor-gray-
   HTTP 403, 0 offer(s) in JSON-LD
 ```
 
+On December 30 the results were the same: Target, Amazon and Walmart returned 200 with no offers in JSON-LD, Sephora and Zalando 403, and John Lewis and Waitrose timed out. Aldi UK, which I added, returned 403. Across all 13 pages, 3 gave a price.
+
 Each failure is a different problem:
 
 1. **The data is in the app's state, not JSON-LD.** Target's and Walmart's product pages returned HTTP 200 with the product title, but no Product JSON-LD in what `requests` received. Both pages contained a `__NEXT_DATA__` script (Target also `__TGT_DATA__`): the page is built from a JavaScript state object. You'd parse that object per site, or render the page.
 2. **The store doesn't use JSON-LD for the price.** Amazon's page returned 200 with the price in its HTML (`a-price` elements), not in JSON-LD. That needs site-specific parsing.
-3. **Bot protection.** Sephora and Zalando answered 403; John Lewis and Waitrose didn't answer at all within 20 seconds (`ReadTimeout`) in earlier tries. A different User-Agent doesn't fix this; it needs other network routes or a real browser, and respect for the site's terms.
+3. **Bot protection.** Sephora and Zalando answered 403; John Lewis and Waitrose didn't answer at all within 20 seconds (`ReadTimeout`) on both dates. A different User-Agent doesn't fix this; it needs other network routes or a real browser, and respect for the site's terms.
 4. **Variants.** Some pages describe only the selected variant. Nalgene and Death Wish publish every variant; other stores don't, and then sizes and colours need the store's own product data.
 5. **Pagination and discovery.** JSON-LD describes one product page. To cover a category you need its product links first, through page parameters, "load more" APIs or the store's search, and a rule for when you've seen everything.
 
@@ -256,8 +274,9 @@ Each failure is a different problem:
 The actor starts with the same structured data and adds what the script lacks: per-site adapters (Shopify and WooCommerce product APIs, Walmart's page data, Amazon's HTML), a route ladder that moves from datacenter to a crawler User-Agent, residential proxies or a browser only when a page is blocked, variants as `variants[]`, pagination up to 200 pages per listing where the site supports it, and one status row per input explaining any failure. The README's [supported-sites matrix](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) says what works where; Sephora product pages are best-effort through a browser, and eBay, Best Buy, Home Depot, Costco and Etsy are unsupported.
 
 ```python
-"""Same pages through the Apify actor. pip install apify-client"""
+"""Same pages through the Apify actor. pip install -U apify-client (version 3)"""
 import os
+from decimal import Decimal
 
 from apify_client import ApifyClient
 
@@ -272,9 +291,9 @@ run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(
         ],
         "maxProductResults": 4,
     },
-    max_total_charge_usd=0.10,          # hard cap on what this run may cost
+    max_total_charge_usd=Decimal("0.10"),  # hard cap on what this run may cost
 )
-for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+for row in client.dataset(run.default_dataset_id).iterate_items():
     print(f"{row['site']:<16} {row['price']:>7} {row['currency']}  inStock={row['inStock']}"
           f"  variants={row['variantCount']:<2} tier={row['tierUsed']:<11} from={'+'.join(row['dataSources'])}")
 ```
@@ -294,13 +313,13 @@ Cost: the actor is pay per event, and these four products are one start plus fou
 
 ## During Black Friday and the holiday season
 
-The script is enough to start a baseline for a handful of stores that serve JSON-LD: run it once a day from cron or Task Scheduler and append the rows to a CSV, beginning now, about five weeks before Black Friday (Friday 27 November 2026). In the sale window, prices change several times a day, so increase the frequency for the few products you care about and keep the daily readings for medians. Compare the sale price with your own 30-day median, not with the store's "was" price: [how to spot fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/) shows the method, and the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists when each event's baseline should start.
+The script is enough to start a baseline for a handful of stores that serve JSON-LD: run it once a day from cron or Task Scheduler and append the rows to a CSV, beginning at least a month before the sale you care about (Black Friday is Friday 26 November in 2027). In the sale window, prices change several times a day, so increase the frequency for the few products you care about and keep the daily readings for medians. Compare the sale price with your own 30-day median, not with the store's "was" price: [how to spot fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/) shows the method, and the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) lists when each event's baseline should start.
 
 Related: [scraping product variants](https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/), [Shopify products.json pagination](https://datatooly.xyz/guides/shopify-products-json-pagination/), [competitor price monitoring](https://datatooly.xyz/guides/competitor-price-monitoring-scraper/), and the [e-commerce price tracker query builder](https://datatooly.xyz/ecommerce-price-tracker/). Respect each site's terms and robots rules, and keep request rates low.
 
 *Disclosure: I built the actor and this site. The JSON-LD script above works on its own, without either.*
 
-Sources: [schema.org Offer](https://schema.org/Offer), [schema.org AggregateOffer](https://schema.org/AggregateOffer), [schema.org ProductGroup](https://schema.org/ProductGroup), [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (supported sites, pricing), and live requests to the listed product pages on 2026-10-20.
+Sources: [schema.org Offer](https://schema.org/Offer), [schema.org AggregateOffer](https://schema.org/AggregateOffer), [schema.org ProductGroup](https://schema.org/ProductGroup), [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (supported sites, pricing), and live requests to the listed product pages on 2026-10-20 and 2026-12-30.
 
 ## Quick answers
 

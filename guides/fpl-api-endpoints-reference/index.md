@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/fpl-api-endpoints-reference/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Download per-gameweek FPL player data for a season](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-historical-per-gameweek-archive?fpr=v77kxu)
 - Another example on Apify: [Build an FPL manager season dashboard](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-manager-season-dashboard?fpr=v77kxu)
@@ -13,9 +13,9 @@
 
 The Fantasy Premier League API is a free, keyless JSON API at `https://fantasy.premierleague.com/api/`. Its main endpoints are `bootstrap-static/` (all players, teams and gameweeks), `fixtures/`, `element-summary/{player_id}/`, `event/{gw}/live/`, `entry/{manager_id}/` with `/history/`, `/event/{gw}/picks/` and `/transfers/`, and `leagues-classic/{league_id}/standings/`. It has no official documentation and no CORS header.
 
-The Premier League doesn't document this API, so this reference comes from live responses. I called every endpoint below on 2026-10-14, during the 2026/27 season, between gameweek 6 (finished) and gameweek 7 (deadline 2026-10-17 10:00 UTC). Each returned HTTP 200 unless marked otherwise.
+*Last tested: December 30, 2026. The checker script got HTTP 200 from all 15 public endpoints it lists and 403 from `my-team/` without a login.*
 
-Checked on 22 December 2026: [`bootstrap-static/`](https://fantasy.premierleague.com/api/bootstrap-static/), `fixtures/`, `event-status/`, `element-summary/101/`, `event/7/live/`, `entry/1/`, `entry/1/history/` and `leagues-classic/314/standings/` still returned HTTP 200 without a key, and none sent an `Access-Control-Allow-Origin` header.
+The Premier League doesn't document this API, so this reference comes from live responses. I called every endpoint below on 2026-10-14, during the 2026/27 season, between gameweek 6 (finished) and gameweek 7 (deadline 2026-10-17 10:00 UTC). Each returned HTTP 200 unless marked otherwise, and the sizes and counts below are from that day.
 
 ## The endpoints at a glance
 
@@ -115,7 +115,7 @@ Output on 2026-10-14:
 
 ### `bootstrap-static/`
 
-Top-level keys: `events`, `game_settings`, `game_config`, `phases`, `teams`, `total_players`, `element_stats`, `element_types`, `elements`, `chips`. On 2026-10-14 it held 667 players, 20 teams, 38 gameweeks and `total_players: 11085989`.
+Top-level keys: `events`, `game_settings`, `game_config`, `phases`, `teams`, `total_players`, `element_stats`, `element_types`, `elements`, `chips`, and since then also `contests`. On 2026-10-14 it held 667 players, 20 teams, 38 gameweeks and `total_players: 11085989`.
 
 | Array | Key fields |
 |---|---|

@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/saudi-real-estate-search/
 - Backing Apify actor: [saudi-real-estate-scraper](https://apify.com/constructive_calm/saudi-real-estate-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape Riyadh apartments for sale on Bayut.sa](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-bayut-riyadh-apartments-sale?fpr=v77kxu)
-- Another example on Apify: [Scrape Bayut, Wasalt and PropertyFinder.sa in one run (Aqar.fm part returns nothing)](https://apify.com/constructive_calm/saudi-real-estate-scraper/examples/ksa-re-all-platforms-saudi-sweep?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [How to Extract Saudi Arabia Property Data from 4 Listing Portals](https://datatooly.xyz/guides/saudi-arabia-property-data/)
 
 As of 22 December 2026: Aqar.fm has refused requests from cloud servers since December 2026, so the actor returns no Aqar.fm listings. Bayut.sa, Wasalt and PropertyFinder.sa are the sources to use.

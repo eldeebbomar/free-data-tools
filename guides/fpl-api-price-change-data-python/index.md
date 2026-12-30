@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/fpl-api-price-change-data-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Predict tonight's FPL price risers and fallers](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-price-change-risers-fallers-tonight?fpr=v77kxu)
 - Another example on Apify: [Track high-confidence FPL price rises only](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-high-confidence-price-rises?fpr=v77kxu)
 - Tags: python, api, football, datascience
 
 Since 2026/27, the free Fantasy Premier League API includes its own price-change predictions. Each player in `bootstrap-static` carries `price_change_percent` (progress toward a rise or fall) and `price_change_projections` (projected progress at the next three updates, with a -5 to +5 likelihood). No API key is needed. A projection past ±100 means FPL expects a price move at the next update.
+
+*Last tested: December 30, 2026. The script ran and listed two projected fallers and no risers.*
 
 Most FPL price-change tutorials still teach the old approach: estimate a player's "net transfer rate" and compare it to thresholds the community reverse-engineered. You no longer have to guess. The numbers the official Price Change Predictor page shows come from the same JSON feed you can already fetch.
 
@@ -24,8 +26,6 @@ Everything is in one request: [`https://fantasy.premierleague.com/api/bootstrap-
 - `price_change_projections`
 - `price_change_locked_until`
 - `price_change_calibrating`
-
-Checked on 22 December 2026: all 686 players in the response carried these five fields.
 
 Know the limits before you build on it:
 

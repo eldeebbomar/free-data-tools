@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/linkedin-x-ray-search-recently-updated-profiles/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Find LinkedIn profiles by job title and location](https://datatooly.xyz/linkedin-people-search/)
 - Run this exact query on Apify: [Find people who recently changed jobs or updated their profile](https://apify.com/constructive_calm/linkedin-people-finder/examples/find-people-who-recently-updated-profiles?fpr=v77kxu)
 - Another example on Apify: [Find people on LinkedIn by job title and location](https://apify.com/constructive_calm/linkedin-people-finder/examples/find-candidates-by-job-title-and-location?fpr=v77kxu)
 - Tags: linkedin, recruiting, python, career
 
 To run a LinkedIn X-ray search for recently updated profiles, add Google's time filter to a `site:linkedin.com/in` query: pick **Tools → Past week** or append `&tbs=qdr:w` to the URL (`qdr:m` for past month). Only profiles Google has re-indexed in that window come back. A profile often gets re-crawled after it changes, so this works as a rough job-change signal. Dedupe by profile slug to see only new people each week.
+
+*Last tested: December 30, 2026. The script produced the queries and dedupe results shown; a plain HTTP request to the Google URL returned a page with no profile links, so open the links in a browser.*
 
 That's the core technique. Below is how to build the queries so they stay precise, a small script that generates them and dedupes what you collect, and a clear list of what this public route can't see.
 

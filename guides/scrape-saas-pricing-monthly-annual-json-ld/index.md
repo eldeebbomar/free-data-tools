@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/scrape-saas-pricing-monthly-annual-json-ld/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Track SaaS pricing & plan changes](https://datatooly.xyz/saas-pricing-tracker-tool/)
 - Run this exact query on Apify: [Scrape a competitor's SaaS pricing page](https://apify.com/constructive_calm/saas-pricing-tracker/examples/saas-pricing-track-competitor-pricing-pages?fpr=v77kxu)
 - Another example on Apify: [Fast static SaaS pricing scrape](https://apify.com/constructive_calm/saas-pricing-tracker/examples/saas-pricing-fast-static-pricing-scrape?fpr=v77kxu)
 - Tags: python, webscraping, saas, json
 
 To scrape both the monthly and the annual price from a SaaS pricing page without clicking the billing toggle, check the page's JSON-LD first. Many pricing pages embed schema.org `Offer` objects whose `priceSpecification` lists one `UnitPriceSpecification` per billing period: `unitCode: "MON"` or `"ANN"`, or `billingDuration: "P1M"` or `"P1Y"`. One plain HTTP request gets you both numbers.
+
+*Last tested: December 30, 2026. The extractor found the same number of offers on all four pages in the table, and the diff script ran twice with no changes to report.*
 
 When the JSON-LD is missing, or names the plans without prices, the numbers are rendered client-side and you need a browser. This guide covers the fast path, a working extractor, a diff for change alerts, and the traps in how vendors mark prices up.
 
@@ -23,7 +25,7 @@ Structured data sidesteps both. It's there for Google's rich results, so it tend
 
 ## What real pages expose
 
-I fetched a handful of well-known pricing pages with a plain HTTP client on 29 September 2026 and ran the extractor below on each:
+I fetched a handful of well-known pricing pages with a plain HTTP client and ran the extractor below on each:
 
 | Page | JSON-LD offers | What you get |
 |---|---|---|

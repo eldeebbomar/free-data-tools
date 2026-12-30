@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/shopify-products-json-pagination/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [See any Shopify store's products — live, free, no app](https://datatooly.xyz/shopify-store-products/)
 - Run this exact query on Apify: [Export one Shopify store's product catalog (allbirds.com)](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-catalog-snapshot-single-store?fpr=v77kxu)
 - Another example on Apify: [Scrape competitor Shopify catalogs side by side](https://apify.com/constructive_calm/shopify-store-intel/examples/shopify-multi-store-competitor-catalog?fpr=v77kxu)
@@ -13,7 +13,9 @@
 
 To paginate a Shopify store's public `/products.json`, request `?limit=250&page=1`, then `page=2`, and so on until the response is `{"products":[]}`. 250 is the most products you can get per page. Asking for more is silently clamped to 250, and leaving `limit` out gives you 30. Pagination also stops at 25,000 products: once `page × limit` goes past 25,000, the store returns HTTP 400 `"Page * Limit exceeds the 25000 limit."`
 
-That's the whole answer. The rest of this guide shows a runnable export script and what each response looks like. It also covers why the advice you'll find elsewhere often mixes this up with Shopify's authenticated Admin API. Every behavior below was tested on live stores on 2026-09-29.
+*Last tested: December 30, 2026. `limit=500` returned 250 products on one store with an open CORS header; other stores then answered HTTP 429, so the default of 30 and the 25,000 cap were not re-tested today.*
+
+That's the whole answer. The rest of this guide shows a runnable export script and what each response looks like. It also covers why the advice you'll find elsewhere often mixes this up with Shopify's authenticated Admin API. The behaviors below were measured on live stores on 2026-09-29 and, where marked, on 22 December 2026.
 
 Checked on 22 December 2026: on `www.allbirds.com`, `limit=500` returned 250 products, no `limit` returned 30, and `limit=250&page=101` returned HTTP 400 with the 25,000 message.
 
@@ -57,12 +59,15 @@ LIMIT = 250          # the maximum; larger values are silently clamped to 250
 OFFSET_CAP = 25_000  # page * limit may not exceed this
 
 def fetch_all_products(domain, base_path="/products.json"):
-    products, page = [], 1
+    products, page, waits = [], 1, 0
     while page * LIMIT <= OFFSET_CAP:
         url = f"https://{domain}{base_path}?limit={LIMIT}&page={page}"
         r = requests.get(url, headers=HEADERS, timeout=30)
         if r.status_code == 429:
-            time.sleep(10)                      # throttled: wait and retry the same page
+            waits += 1
+            if waits > 5:
+                sys.exit(f"{url} -> still HTTP 429 after 5 waits: try again later")
+            time.sleep(int(r.headers.get("Retry-After") or 60))  # throttled: wait, then retry the same page
             continue
         if r.status_code in (401, 403, 404):
             sys.exit(f"{url} -> HTTP {r.status_code}: endpoint closed, password-protected or bot-blocked")
@@ -71,6 +76,7 @@ def fetch_all_products(domain, base_path="/products.json"):
         if not batch:                           # an empty page is the only end signal
             break
         products.extend(batch)
+        waits = 0
         page += 1
         time.sleep(1)                           # be polite
     else:
@@ -141,7 +147,7 @@ Treat `inventory_quantity` as a bonus field when it's present. It won't always b
 
 ### Blocked stores, 403s and throttling
 
-Some stores sit behind a WAF or CDN rule that returns 403 to non-browser clients. Password-protected stores and non-Shopify sites fail as well. Some sites also serve HTML instead of JSON, so check the content type before you parse. If a store starts answering 429, slow down. The script waits and retries the same page.
+Some stores sit behind a WAF or CDN rule that returns 403 to non-browser clients. Password-protected stores and non-Shopify sites fail as well. Some sites also serve HTML instead of JSON, so check the content type before you parse. If a store starts answering 429, slow down. On 30 December 2026, from one home connection, seven of eight stores I tried answered HTTP 429 with the body `local_rate_limited`, and the eighth did the same on its second request. The header said `Retry-After: 60`, but allbirds.com still refused requests sent 70 seconds apart. My guess is that the limit follows your IP address rather than the store. The script honours `Retry-After`, retries the same page up to five times, and then stops with a clear message.
 
 ### CORS
 

@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/threads-keyword-monitor/
 - Backing Apify actor: [threads-search-monitor](https://apify.com/constructive_calm/threads-search-monitor?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
-- Another example on Apify: [Monitor Threads keywords for new posts](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-monitor-keywords-schedule?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [threads_keyword_search: App Review, 2,200 Limit, Workaround](https://datatooly.xyz/guides/threads-keyword-search-without-app-review/)
 
 Enter keywords or hashtags and preview the matching public Threads posts the actor finds (author, text, likes, replies and the query that matched), or schedule it as a monitor.
@@ -42,6 +41,18 @@ Placeholder rows that show the field shape only; no real person's data is publis
 | example-handle-3 | Example post text 3 | 100 | 10 | example keyword |
 | example-handle-4 | Example post text 4 | 100 | 10 | example keyword |
 | example-handle-5 | Example post text 5 | 100 | 10 | example keyword |
+
+## Free: run this yourself
+
+Threads search opens without an account. The link runs your search there, sorted the way you chose.
+
+Example values: "web scraping". The form on the page fills in your own.
+
+- [Open Threads top posts for "web scraping"](https://www.threads.com/search?q=web%20scraping&serp_type=default)
+
+What this does not do. You read the posts on screen. Threads shows a sign-up pop-up you can close with Esc, then a short list (5 to 29 posts when tested) before it asks you to log in. There is no export and nothing tells you which posts are new.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

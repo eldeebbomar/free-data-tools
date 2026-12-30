@@ -4,7 +4,7 @@
 
 - URL: https://datatooly.xyz/category/jobs-visas/
 - Tools: 2 (0 live, 2 query builders)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 
 ## Tools
 

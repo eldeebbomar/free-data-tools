@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/threads-profile-search/
 - Backing Apify actor: [threads-scraper](https://apify.com/constructive_calm/threads-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape recent Threads posts from a list of users](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-user-posts?fpr=v77kxu)
-- Another example on Apify: [Scrape Threads profile data, bio and follower counts](https://apify.com/constructive_calm/threads-scraper/examples/threads-scrape-profile-data?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [How to Build a Threads Scraper for Meta Profiles and Posts](https://datatooly.xyz/guides/build-threads-scraper-profiles-posts/)
 
 Enter Threads usernames and preview the public profile records the actor extracts without a login: bio, follower count, verification and links.
@@ -41,6 +40,32 @@ Placeholder rows that show the field shape only; no real person's data is publis
 | example-handle-3 | Example Person 3 | 100 | false | Example bio text |
 | example-handle-4 | Example Person 4 | 100 | false | Example bio text |
 | example-handle-5 | Example Person 5 | 100 | false | Example bio text |
+
+## Free: run this yourself
+
+Public Threads profiles open without an account. The link shows the recent posts; the script prints the follower count, thread count and bio.
+
+Example values: @nasa. The form on the page fills in your own.
+
+- [Open @nasa on Threads](https://www.threads.com/@nasa)
+
+Python (pip install requests):
+
+```python
+import html, re, requests
+
+count = 0
+for name in ["nasa"]:
+    page = requests.get(f"https://www.threads.com/@{name}", timeout=30).text
+    found = re.search(r'og:description" content="([^"]*)', page)
+    print(name, "|", html.unescape(found[1]) if found else "not found")   # followers, thread count, bio
+    count += bool(found)
+print(count, "profiles")
+```
+
+What this does not do. Threads shows a sign-up pop-up you can close with Esc, and only the newest posts (4 to 22 when tested) before it asks you to log in. The script does not return posts, because a plain request gets a page without them.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

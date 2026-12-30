@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/salary-benchmark-lookup/
 - Backing Apify actor: [salarybench-iq](https://apify.com/constructive_calm/salarybench-iq?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Benchmark US H-1B software engineer salaries](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-h1b-software-engineer-benchmark?fpr=v77kxu)
-- Another example on Apify: [Benchmark product manager salaries in New York City](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-product-manager-nyc?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [How to Build an H-1B Salary Database by Employer (with Python)](https://datatooly.xyz/guides/h1b-salary-database-by-employer/)
 
 Enter a role and location and preview the salary percentiles SalaryBench IQ computes from public H-1B and PERM wage filings, P10 to P90 per role and city.
@@ -39,6 +38,52 @@ Real output captured on December 12, 2026 from the salarybench-iq actor. Your re
 | --- | --- | --- | --- | --- |
 | software engineer | San Francisco | CA | 221187 | 596 |
 | software engineer | South San Francisco | CA | 190400 | 13 |
+
+## Free: run this yourself
+
+The US Department of Labor publishes the wage offered on every H-1B labor condition application as a free Excel file. This script downloads the newest quarter once and works out the figures for the role you entered.
+
+- [DOL page with every disclosure file](https://www.dol.gov/agencies/eta/foreign-labor/performance)
+
+Python (pip install openpyxl):
+
+```python
+import csv, os, statistics, urllib.request
+from collections import Counter
+from openpyxl import load_workbook
+
+FILE = "LCA_Disclosure_Data_FY2026_Q4.xlsx"   # newer files: https://www.dol.gov/agencies/eta/foreign-labor/performance
+ROLE, CITY = "software engineer", ""   # "" means any
+STATE, EMPLOYER = "", ""   # state as two letters, such as "TX"
+PER_YEAR = {"Year": 1, "Month": 12, "Bi-Weekly": 26, "Week": 52, "Hour": 2080}
+
+if not os.path.exists(FILE):   # about 80 MB, downloaded once
+    urllib.request.urlretrieve("https://www.dol.gov/media/" + FILE, FILE)
+
+table = load_workbook(FILE, read_only=True).worksheets[0].iter_rows(values_only=True)
+col = {name: n for n, name in enumerate(next(table))}
+rows = []
+for line in table:   # reading the file takes a minute or two
+    get = lambda name: str(line[col[name]] or "").strip()
+    if get("CASE_STATUS") != "Certified" or get("VISA_CLASS") != "H-1B":
+        continue
+    if ROLE.lower() not in (get("JOB_TITLE") + " | " + get("SOC_TITLE")).lower() or EMPLOYER.lower() not in get("EMPLOYER_NAME").lower():
+        continue
+    if (CITY and get("WORKSITE_CITY").lower() != CITY.lower()) or (STATE and get("WORKSITE_STATE").lower() != STATE.lower()):
+        continue
+    wage = float(line[col["WAGE_RATE_OF_PAY_FROM"]] or 0) * PER_YEAR.get(get("WAGE_UNIT_OF_PAY"), 0)
+    rows.append((get("EMPLOYER_NAME"), get("JOB_TITLE"), get("WORKSITE_CITY"), get("WORKSITE_STATE"), round(wage)))
+
+wages = sorted(r[4] for r in rows if r[4])
+if len(wages) > 1:
+    p25, median, p75 = statistics.quantiles(wages, n=4)
+    print("yearly wage offered: 25th percentile", round(p25), "median", round(median), "75th percentile", round(p75))
+print(len(rows), "certified H-1B filings")
+```
+
+What this does not do. It reads one quarter of H-1B filings at a time and takes a minute or two per search. Wages are what the employer offered on the form, not a payslip, and job titles are matched as plain text.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

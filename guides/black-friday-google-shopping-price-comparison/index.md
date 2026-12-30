@@ -5,11 +5,13 @@
 - URL: https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, google
 
 To compare Black Friday prices across stores, search the exact model on Google Shopping for your country and read every seller's offer for that product: price, condition (new, refurbished or used), delivery and any was-price. Drop refurbished, used and bundle listings first, or the cheapest row is usually not the item you want. To do this for many products, scrape it per keyword and sort.
+
+*Last tested: December 30, 2026. Both scripts ran without errors on apify-client 3.6.1 against saved sample rows, and the input fields, modes and prices match the live actor; the Google results below are from October 2026, not from Black Friday.*
 
 Google Shopping is the one place where Best Buy, Lowe's, Newegg and independent sellers appear next to Walmart and Target. This guide shows what that view returns, using real runs of [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu)'s Google Shopping mode on 2026-10-18 and 2026-10-20, and the traps in comparing those rows.
 
@@ -90,7 +92,7 @@ run_input = {
 run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_input=run_input)
 
 offers = []
-for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+for row in client.dataset(run.default_dataset_id).iterate_items():
     if row.get("recordType") != "search-result":
         continue
     for s in row["sellers"]:
@@ -115,7 +117,7 @@ print(len(offers), "offers,", len(offers) - len(new_only), "refurbished/used dro
       len(incomplete), "product(s) with an incomplete seller list")
 ```
 
-Output on 2026-10-20 (run `MBIjWDijo2XqByL8G`; `pip install apify-client`, `APIFY_TOKEN` set):
+Output on 2026-10-20 (run `MBIjWDijo2XqByL8G`; `pip install -U apify-client`, version 3 or later on Python 3.11+, `APIFY_TOKEN` set):
 
 ```text
   228.00  Best Buy                 was=None  Free delivery by Thu  [Sony WH-1000XM5 Wireless Noise Canceli]
@@ -150,7 +152,7 @@ run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_i
     "maxSearchEngineProducts": 10,
 })
 
-rows = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+rows = list(client.dataset(run.default_dataset_id).iterate_items())
 for r in sorted(rows, key=lambda r: r["price"] or 1e9):
     print(f'{r["price"]:>8.2f}  {str(r["merchant"])[:22]:<22} was={r["originalPrice"]}  '
           f'badge={r["badge"]}  condition={r["condition"]}  {r["title"][:40]}')
@@ -197,7 +199,7 @@ The $0.005 is the per-run start fee. Several keywords in one run share it: put u
 7. **Confirm on the store's page** through the offer link before you buy. Google's offer data can lag a store's live price, especially on Black Friday when prices change several times a day.
 8. **Check `sellersComplete`** in Sellers mode. A `false` row carries only the results-card offer, so don't call its store the cheapest without a complete list.
 
-For Black Friday week, run the same keywords every few hours from Thanksgiving to Cyber Monday; the [Cyber Monday deal tracker guide](https://datatooly.xyz/guides/cyber-monday-deal-tracker/) works out schedule costs. For tracking competitors' prices all year, see [competitor price monitoring](https://datatooly.xyz/guides/competitor-price-monitoring-scraper/), and for the whole sales calendar, the [holiday sales calendar and price tracking guide](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/). The free [e-commerce price tracker](https://datatooly.xyz/ecommerce-price-tracker/) page builds input for store pages.
+For Black Friday week (November 22 to 29 in 2027), run the same keywords every few hours from Thanksgiving to Cyber Monday; the [Cyber Monday deal tracker guide](https://datatooly.xyz/guides/cyber-monday-deal-tracker/) works out schedule costs. For tracking competitors' prices all year, see [competitor price monitoring](https://datatooly.xyz/guides/competitor-price-monitoring-scraper/), and for the whole sales calendar, the [holiday sales calendar and price tracking guide](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/). The free [e-commerce price tracker](https://datatooly.xyz/ecommerce-price-tracker/) page builds input for store pages.
 
 *Disclosure: I built the actor and this site. The comparison checklist works the same if you read Google Shopping by hand.*
 

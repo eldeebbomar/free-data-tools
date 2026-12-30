@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-rate-limit-user-agent/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Another example on Apify: [Run a daily change-detection filing monitor](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-incremental-daily-monitor?fpr=v77kxu)
@@ -13,7 +13,9 @@
 
 SEC EDGAR's fair-access rules are short. Send a `User-Agent` with your name or company and a contact email, such as `Acme Research admin@acme.com`, and stay at or under 10 requests per second in total across all your machines. No User-Agent, or a library default, gets HTTP 403. Go over the rate and your IP can be limited until it stays under it for 10 minutes.
 
-The [SEC EDGAR API in Python guide](https://datatooly.xyz/guides/sec-edgar-api-python-guide/) gives the short version. This page goes further: the exact wording of each rule, what the server actually does (tested on 2026-10-14), and a client that follows the rules.
+*Last tested: December 30, 2026. Each User-Agent in the table gave the status shown, and the client was corrected because `www.sec.gov` words its undeclared-tool block differently.*
+
+The [SEC EDGAR API in Python guide](https://datatooly.xyz/guides/sec-edgar-api-python-guide/) gives the short version. This page goes further: the exact wording of each rule, what the server actually does, and a client that follows the rules.
 
 ## The rules, in the SEC's words
 
@@ -39,7 +41,7 @@ Three details matter in practice:
 
 The SEC also says it doesn't "offer technical support for developing or debugging scripted downloading processes", and that the policy "may change".
 
-## What the server did on 2026-10-14
+## What the server did on 2026-12-30
 
 Each User-Agent below was sent to `https://data.sec.gov/submissions/CIK0000789019.json`, with a one-second pause between requests:
 
@@ -54,13 +56,13 @@ Each User-Agent below was sent to `https://data.sec.gov/submissions/CIK000078901
 | `Jane Doe jane@example.com` | 200 |
 | `Data Tooly research contact@example.com` | 200 |
 
-curl's default also got 403 from `efts.sec.gov` and from `www.sec.gov` (`/files/company_tickers.json` and an Archives document).
+curl's default also got 403 from `efts.sec.gov` and from `www.sec.gov` (`/files/company_tickers.json` and an Archives document). The `www.sec.gov` 403 looks different, as shown below.
 
 What this shows: the automatic 403 catches **missing and default library** User-Agents. It didn't check whether an email was present. A 200 doesn't make a request compliant, though. The policy asks for company-specific information and a contact, and the SEC can manage traffic it can't identify. Send `Name or Company contact@yourdomain` and you meet the rule as written.
 
 ### The 403 page
 
-The 403 body is an HTML page, not JSON. Its key lines:
+The 403 body is an HTML page, not JSON. The key lines of the one from `data.sec.gov`:
 
 > Your Request Originates from an Undeclared Automated Tool
 >
@@ -69,6 +71,8 @@ The 403 body is an HTML page, not JSON. Its key lines:
 > Please declare your traffic by updating your user agent to include company specific information.
 
 The page also includes a `Reference ID`. If you think you've been blocked by mistake, the SEC points you to opendata@sec.gov.
+
+On `www.sec.gov` the same mistake produced a different page. On 30 December 2026, a single request for `/files/company_tickers.json` with curl's default User-Agent got HTTP 403 and a page titled "Request Rate Threshold Exceeded". That title suggests you were too fast, but with a declared User-Agent the same URL returned 200. So on a 403 from `www.sec.gov`, check the User-Agent before you assume a rate limit.
 
 ## A client that follows the rules
 
@@ -99,8 +103,10 @@ class SecClient:
         for attempt in range(retries + 1):
             self._wait_turn()
             r = self.s.get(url, timeout=60, **kw)
-            if r.status_code == 403 and "Undeclared Automated Tool" in r.text:
-                # Retrying won't help: fix the User-Agent.
+            undeclared = "@" not in self.s.headers["User-Agent"]  # no contact email
+            if r.status_code == 403 and (undeclared or "Undeclared Automated Tool" in r.text):
+                # Retrying won't help: fix the User-Agent. www.sec.gov titles this same
+                # block "Request Rate Threshold Exceeded", so the page text isn't enough.
                 raise RuntimeError("SEC blocked the request as an undeclared automated tool")
             if r.status_code in (403, 429, 503) and attempt < retries:
                 wait = float(r.headers.get("Retry-After", 0)) or min(60 * 2 ** attempt, 600)
@@ -121,13 +127,15 @@ print(f"20 requests in {elapsed:.1f}s = {20 / elapsed:.1f} req/s")
 
 # What a missing or default User-Agent gets.
 bad = SecClient("python-requests/2.32.3")
-try:
-    bad.get("https://data.sec.gov/submissions/CIK0000320193.json")
-except RuntimeError as e:
-    print("blocked:", e)
+for url in ("https://data.sec.gov/submissions/CIK0000320193.json",
+            "https://www.sec.gov/files/company_tickers.json"):
+    try:
+        bad.get(url)
+    except RuntimeError as e:
+        print("blocked:", e)
 ```
 
-Output on 2026-10-14:
+Output on 2026-12-30:
 
 ```text
 20 requests in 3.3s = 6.0 req/s
@@ -136,7 +144,7 @@ blocked: SEC blocked the request as an undeclared automated tool
 
 Design notes:
 
-- **Pace below 10, not at 10.** At 8 per second you have room for clock jitter and a second script you forgot was running. The measured 6 per second is lower because each request also waits for the network; the limiter only sets a ceiling.
+- **Pace below 10, not at 10.** At 8 per second you have room for clock jitter and a second script you forgot was running. The measured rate is lower because each request also waits for the network; the limiter only sets a ceiling.
 - **One limiter for the whole job.** The lock makes threads share one pace. For several processes or machines, divide the budget between them, because the SEC counts your total.
 - **Don't retry the undeclared-tool 403.** Every retry is another undeclared request. Fix the header instead.
 - **Back off for minutes, not seconds, on other errors.** The SEC doesn't document which status code a rate-limited client gets, and I didn't trigger the limit to find out. The client therefore backs off on 403, 429 and 503, from 1 minute up to 10, which fits the "below the threshold for 10 minutes" rule.

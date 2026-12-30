@@ -5,17 +5,27 @@
 - URL: https://datatooly.xyz/guides/spot-fake-black-friday-discounts/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, datascience, shopping
 
-To spot a fake Black Friday deal, ignore the "was" price and compare the sale price with what the item actually cost before the sale: the median of your own daily price checks over the last 30 days, and the lowest price in the last 90. If the sale price isn't below both, the discount is mostly marketing. That needs price history, so start recording now.
+To spot a fake Black Friday deal, ignore the "was" price and compare the sale price with what the item actually cost before the sale: the median of your own daily price checks over the last 30 days, and the lowest price in the last 90. If the sale price isn't below both, the discount is mostly marketing. That needs price history, so start recording at least 30 days before the sale.
+
+*Last tested: December 30, 2026. The checker reproduced the sample output below, two live products were re-read and compared with their October prices, and the Which?, Amazon and 16 CFR 233.1 quotes were checked at the source.*
 
 This guide shows what research has found about Black Friday "was" prices, defines the three numbers to compare, and gives a Python script that turns daily price snapshots into a verdict per product.
 
 ## What the research found
 
-The most detailed public studies come from Which?, the UK consumer group. Its press release of 26 November 2024 analysed 227 deals on popular products from eight big home and tech retailers during the Black Friday fortnight of 2023 (20 November to 1 December), using price histories from an independent pricing provider. It found:
+The most detailed public studies come from Which?, the UK consumer group. The newest one, published on 24 November 2026, used more than 250,000 daily prices on 756 home, tech and health products at eight retailers and covered the four weeks around Black Friday 2025 (14 November to 12 December), plus six months either side. It found:
+
+- **22%** of offers hit their lowest price during those four weeks.
+- **44%** only matched a price that was already available at another time.
+- The share at their lowest price ranged from 6% (Richer Sounds) to 33% (Very); Amazon was at 27%.
+
+([Which?: Only one in five deals on Black Friday at lowest price of the year](https://www.which.co.uk/policy-and-insight/article/only-one-in-five-deals-on-black-friday-at-lowest-price-of-the-year-which-finds-aap579s1D2Je).)
+
+An earlier Which? press release, of 26 November 2024, analysed 227 deals on popular products from eight big home and tech retailers during the Black Friday fortnight of 2023 (20 November to 1 December), using price histories from an independent pricing provider. It found:
 
 - **92%** of the deals were the same price or cheaper at other times of the year.
 - For six in 10 deals, the higher "was" price had been in place less than half of the time.
@@ -23,7 +33,7 @@ The most detailed public studies come from Which?, the UK consumer group. Its pr
 
 ([Which?: Nine in 10 Black Friday deals cheaper or same price at other times of the year](https://www.which.co.uk/policy-and-insight/article/nine-in-10-black-friday-deals-cheaper-or-same-price-at-other-times-of-the-year-which-finds-a4Z2J3u5lTI2).)
 
-These are UK retailers and UK rules, and the study measured one year. I haven't found a US study with the same method, so treat it as a warning about how "was" prices work rather than a US statistic.
+These are UK retailers and UK rules, and each study measured one season. I haven't found a US study with the same method, so treat it as a warning about how "was" prices work rather than a US statistic.
 
 ## What a "was" price actually is
 
@@ -42,7 +52,18 @@ In the US, the FTC's Guides Against Deceptive Pricing (16 CFR 233.1) say a forme
 
 On 2026-10-18 the actor's Google Shopping mode returned a Best Buy offer for the Sony WH-1000XM5 at $254.99, with a was-price of $398 and a "35% OFF" badge. The same row carried Google's own price insight for that product: "Typically $199–$300". In the same run, Sony's own listing showed a was-price of $400. On 2026-10-20 the same Best Buy listing was $269.99, still against $398, now "32% OFF".
 
-The $398 is close to the manufacturer's list price, not to anything the product typically sold for that month. That's the gap this guide measures. The [Google Shopping comparison guide](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/) shows how to get those rows.
+The $398 is close to Sony's own $400 was-price, not to the range Google gave as typical. That's the gap this guide measures. The [Google Shopping comparison guide](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/) shows how to get those rows.
+
+### Two was-prices, ten weeks apart
+
+On December 30, 2026 I re-read two products I had recorded on October 20 (one from the store's product JSON, one from its page) and compared the was-price each one shows with the price I had written down myself:
+
+| Product | October 20, 2026 | December 30, 2026 | What the record says |
+|---|---|---|---|
+| Skullcandy Crusher 540 Active, Coal | $209.99, no was-price | $99.99, was $209.99 | The was-price matches the October price, so the 52% cut is real against that reading |
+| LEGO Botanicals Daisies 11508 at Walmart | $9.89, was $14.99 | $9.89, was $14.99 | Same price and same was-price ten weeks later, so the 34% "discount" is just the current price |
+
+Two readings are not a full history, and the price may have moved in between. But one dated reading was already enough to tell these two apart, and the was-price alone was not.
 
 ## Three numbers to compare
 
@@ -58,7 +79,7 @@ Use the median rather than the mean, because one short flash sale would drag a m
 
 ## Collect the history
 
-You need one price per product per day from at least 30 days before the sale. For Black Friday on November 27, 2026, that means starting by October 28. The [Black Friday price tracker guide](https://datatooly.xyz/guides/black-friday-price-tracker/) sets up a daily scheduled run and exports every run to `price_history.csv` with these columns:
+You need one price per product per day from at least 30 days before the sale. For Black Friday on November 26, 2027, that means starting by October 27. The [Black Friday price tracker guide](https://datatooly.xyz/guides/black-friday-price-tracker/) sets up a daily scheduled run and exports every run to `price_history.csv` with these columns:
 
 ```text
 scrapedAt,site,url,name,price,originalPrice,currency,inStock,seller,changeType,previousPrice
@@ -128,7 +149,7 @@ for url, snaps in rows.items():
     print(f"{snaps[0]['name'][:15]:<16}{sale:>8.2f}{(was or 0):>8.2f}{claimed:>8.0f}%{med30:>9.2f}{min90:>9.2f}{real:>6.0f}%  {verdict}")
 ```
 
-Run it as `python real_discount.py price_history.csv 2026-11-27`. To show all three outcomes, here it is on a small made-up history (the products and prices are invented, the file format is the real export format):
+Run it as `python real_discount.py price_history.csv 2026-11-27`, with your own sale day as the last argument. To show all three outcomes, here it is on a small made-up history (the products and prices are invented, the file format is the real export format):
 
 ```text
 scrapedAt,site,url,name,price,originalPrice,currency,inStock,seller,changeType,previousPrice
@@ -167,19 +188,19 @@ The thresholds (a 15-point gap between claimed and real, 10% for a real discount
 
 ## When you don't have history
 
-If you only start looking on the day, two quick checks help. On Amazon, the "Was" price is, by Amazon's definition, already a 90-day median of what customers paid, so it's a more meaningful anchor than a bare List Price. On Google Shopping, the product page can show a typical price range, and the actor's Products and Sellers modes return it as `priceInsight`. Neither replaces your own history: they're someone else's summary of it.
+If you only start looking on the day, two quick checks help. On Amazon, the "Was" price is, by Amazon's definition, already a 90-day median of what customers paid, so it's a more meaningful anchor than a bare List Price. Amazon also says its shopping assistant, Alexa for Shopping, can show up to 365 days of price history on product pages ([Amazon, 2026](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq)). On Google Shopping, the product page can show a typical price range, and the actor's Products and Sellers modes return it as `priceInsight`. Neither replaces your own history: they're someone else's summary of it.
 
 For tracking Amazon prices over long periods, see [Amazon price history without Keepa](https://datatooly.xyz/guides/amazon-price-history-without-keepa/). For when prices usually fall across the season, see the [Thanksgiving to Cyber Monday price timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/), and for the full year of sales, the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/). The free [e-commerce price tracker](https://datatooly.xyz/ecommerce-price-tracker/) page builds the tracking input.
 
 *Disclosure: I built the actor and this site. The checker works on any CSV with these columns, whatever collected it.*
 
-Sources: [Which?, 26 Nov 2024](https://www.which.co.uk/policy-and-insight/article/nine-in-10-black-friday-deals-cheaper-or-same-price-at-other-times-of-the-year-which-finds-a4Z2J3u5lTI2), [Amazon: How Amazon offers genuine deals to customers](https://www.aboutamazon.com/news/retail/how-amazon-offers-genuine-deals-to-customers), [16 CFR 233.1 (Cornell LII)](https://www.law.cornell.edu/cfr/text/16/233.1), [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu).
+Sources: [Which?, 24 Nov 2026](https://www.which.co.uk/policy-and-insight/article/only-one-in-five-deals-on-black-friday-at-lowest-price-of-the-year-which-finds-aap579s1D2Je), [Which?, 26 Nov 2024](https://www.which.co.uk/policy-and-insight/article/nine-in-10-black-friday-deals-cheaper-or-same-price-at-other-times-of-the-year-which-finds-a4Z2J3u5lTI2), [Amazon: How Amazon offers genuine deals to customers](https://www.aboutamazon.com/news/retail/how-amazon-offers-genuine-deals-to-customers), [16 CFR 233.1 (Cornell LII)](https://www.law.cornell.edu/cfr/text/16/233.1), [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu).
 
 ## Quick answers
 
 ### Are Black Friday deals real?
 
-Some are, many aren't as big as they look. Which? (UK) checked 227 Black Friday deals from 2023 and found 92% were the same price or cheaper at other times of the year. The only reliable test is the item's own recent price history.
+Some are, many aren't as big as they look. Which? (UK) followed 756 products and found that only 22% of offers hit their lowest price of the year in the four weeks around Black Friday 2025. The only reliable test is the item's own recent price history.
 
 ### What does the was price on Amazon mean?
 
@@ -187,7 +208,7 @@ Amazon says its "Typical" or "Was" price is the median price paid on Amazon in t
 
 ### How many days of price history do I need to judge a Black Friday deal?
 
-At least 30 days for a median, and 90 days to catch a price that was raised a few weeks before the sale. For Black Friday on November 27, 2026, a 30-day baseline has to start by October 28.
+At least 30 days for a median, and 90 days to catch a price that was raised a few weeks before the sale. For Black Friday on November 26, 2027, a 30-day baseline has to start by October 27.
 
 ### Is it illegal to show a fake was price in the US?
 

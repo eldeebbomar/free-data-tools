@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/scrape-telegram-channel-without-login/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Extract Telegram public channel posts](https://datatooly.xyz/telegram-channel-search/)
 - Run this exact query on Apify: [Pull a channel's Telegram post history](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-posts-history-archive?fpr=v77kxu)
 - Another example on Apify: [Snapshot public Telegram channels and their recent posts](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-channel-snapshot-news?fpr=v77kxu)
 - Tags: python, webscraping, api, osint
 
 To scrape a public Telegram channel without login, fetch `https://t.me/s/<channel>`. It is a server-rendered HTML preview with the latest posts (roughly 16–20), including text, timestamp and view count, and it needs no API key, bot token or phone number. Add `?before=<message_id>` for older posts. Private channels and all groups are out of reach.
+
+*Last tested: December 30, 2026. The script read 20 posts from a public channel, and `?before=300` returned posts 279 to 299.*
 
 Let me show you exactly how it works, give you a runnable script, and be honest about where this approach hits a wall.
 
@@ -23,8 +25,6 @@ Let me show you exactly how it works, give you a runnable script, and be honest 
 | Timestamp (ISO 8601) | `datetime` on `.tgme_widget_message_date time` |
 | Views | `.tgme_widget_message_views`, for example `12.4K` |
 | Older posts | `?before=<message_id>` on the URL |
-
-Checked on 22 December 2026: [`t.me/s/telegram`](https://t.me/s/telegram) returned 20 posts to a plain HTTP request, and `?before=300` returned posts 279 to 299.
 
 ## The trick: t.me/s/&lt;channel&gt;
 

@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/threads-keyword-search-without-app-review/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Monitor Threads by keyword or hashtag](https://datatooly.xyz/threads-keyword-monitor/)
 - Run this exact query on Apify: [Search Threads posts by keyword](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-search-keyword-posts-2?fpr=v77kxu)
 - Another example on Apify: [Search Threads within a date range](https://apify.com/constructive_calm/threads-search-monitor/examples/threads-date-window-search?fpr=v77kxu)
@@ -13,11 +13,13 @@
 
 Without app review, Meta's Threads `keyword_search` endpoint only searches posts owned by the authenticated user. Public posts become searchable only after Meta approves your app for the `threads_keyword_search` permission. To monitor public keywords before (or instead of) that approval, read the public search page at `threads.com/search?q=…` and dedupe posts by their `code` between runs.
 
+*Last tested: December 30, 2026. The script gathered 46 posts for one keyword without a login, and a second run reported 0 new; it now uses a normal headless Chrome because plain HTTP requests returned no posts.*
+
 That is the whole trick. The rest of this guide covers what the official endpoint gives you once approved, how the public page ships its data, a monitoring script that only prints new posts, and where the public route stops.
 
 ## Why your keyword search only returns your own posts
 
-The official endpoint is `GET /keyword_search` on the Threads Graph API. Per [Meta's documentation](https://developers.facebook.com/documentation/threads/keyword-search) (checked on 29 September 2026, and again on 22 December 2026):
+The official endpoint is `GET /keyword_search` on the Threads Graph API. Per [Meta's documentation](https://developers.facebook.com/documentation/threads/keyword-search) (checked on 30 December 2026):
 
 - It needs two permissions: `threads_basic` and `threads_keyword_search`.
 - Until your app is approved for `threads_keyword_search`, "the search will be performed only on posts owned by the authenticated user." That is why a fresh app returns your own posts and nothing else.
@@ -36,7 +38,7 @@ Threads has three public URLs that matter for keyword monitoring:
 | `https://www.threads.com/search?q=<term>&serp_type=recent` | Newest-first results for the same keyword |
 | `https://www.threads.com/tag/<name>` | A topic tag's feed (Threads' version of a hashtag) |
 
-Meta serves these pages with the post data embedded as JSON inside `<script type="application/json">` blocks when the request identifies as a link-preview crawler (`facebookexternalhit/1.1`, the user agent Facebook itself uses when unfurling links). A normal browser user agent gets a thin app shell instead, because the browser is expected to fetch the data with JavaScript afterwards.
+In a real browser, these pages end up with the post data embedded as JSON inside `<script type="application/json">` blocks, without a login. A plain HTTP request is not enough: with an ordinary browser user agent, `requests` or `curl` gets a thin app shell with no posts. So the script below lets Chrome open the page and reads the rendered HTML. On 30 December 2026 the default search view for "web scraping" held 27 posts that way.
 
 The JSON is nested inside Meta's module envelope, and the exact path moves around between releases. So don't hard-code a path. Walk every block recursively and pick out anything that looks like a post: an object with a string `code`, a `caption`, a string `pk`, and either `taken_at` or `like_count`.
 
@@ -47,15 +49,29 @@ Two properties of these pages shape everything below:
 
 ## Runnable Python: print only new posts per keyword
 
-This script fetches both views for each term, merges them, and compares the result with a local state file. It keeps each post's `code` plus a "high-water mark" timestamp, and prints only posts it hasn't returned before. Run it on a cron and you have a keyword monitor.
+This script opens both views for each term in headless Chrome, with an empty profile and Chrome's own user agent, merges them, and compares the result with a local state file. It keeps each post's `code` plus a "high-water mark" timestamp, and prints only posts it hasn't returned before. Run it on a cron and you have a keyword monitor.
 
 ```python
-import json, re, sys, time, pathlib, requests
+import json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 from urllib.parse import quote
 
-UA = "facebookexternalhit/1.1"   # Meta server-renders embedded JSON for link-preview crawlers
 SCRIPT_RE = re.compile(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', re.S)
 STATE = pathlib.Path("threads_seen.json")
+
+# Path to Chrome or Chromium. Set the CHROME environment variable if it isn't on your PATH.
+CHROME = os.environ.get("CHROME") or next(
+    filter(None, map(shutil.which, ("google-chrome", "chromium", "chrome"))), None)
+
+def load_page(url):
+    """Open a public page in headless Chrome, logged out, and return the rendered HTML."""
+    if not CHROME:
+        sys.exit("Chrome not found: set the CHROME environment variable to its path")
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:   # empty profile, no cookies
+        out = subprocess.run(
+            [CHROME, "--headless=new", "--disable-gpu", f"--user-data-dir={profile}",
+             "--virtual-time-budget=20000", "--dump-dom", url],
+            capture_output=True, timeout=120)
+    return out.stdout.decode("utf-8", errors="replace")
 
 def walk(node, posts, depth=0):
     """Collect post nodes: code + caption + pk + (taken_at or like_count)."""
@@ -74,24 +90,18 @@ def walk(node, posts, depth=0):
         for v in node.values():
             walk(v, posts, depth + 1)
 
-def fetch_view(term, view, attempts=3):
+def fetch_view(term, view, attempts=2):
     url = f"https://www.threads.com/search?q={quote(term)}&serp_type={view}"
     for i in range(attempts):
-        try:
-            r = requests.get(url, timeout=25, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
-            r.raise_for_status()
-            posts = {}
-            for block in SCRIPT_RE.findall(r.text):
-                try:
-                    walk(json.loads(block), posts)
-                except ValueError:
-                    continue
-            if posts:
-                return list(posts.values())
-            # 200 with zero posts: a login gate, a data-less shell, or a real "no results".
-        except requests.RequestException:
-            pass
-        time.sleep(2 * (i + 1))
+        posts = {}
+        for block in SCRIPT_RE.findall(load_page(url)):
+            try:
+                walk(json.loads(block), posts)
+            except ValueError:
+                continue
+        if posts:
+            return list(posts.values())
+        time.sleep(5 * (i + 1))     # zero posts: a login gate, an empty shell, or a real "no results"
     return []
 
 def to_row(p, term):
@@ -135,10 +145,13 @@ if __name__ == "__main__":
         print(json.dumps(row, ensure_ascii=False))
 ```
 
+It needs only the Python standard library (3.10 or later) and an installed Chrome or Chromium:
+
 ```bash
-pip install requests
 python threads_monitor.py "web scraping" "n8n"
 ```
+
+If Chrome isn't on your PATH, set `CHROME` to its full path first. On 30 December 2026 the first run for "web scraping" printed `46 gathered, 46 new`, and a second run right after it printed `46 gathered, 0 new`.
 
 The first run for a term prints everything currently visible. That's your baseline. After that, a post has to clear two gates to print: its `code` has never been seen, and it's newer than the last timestamp recorded for that term. The code check stops repeats. The timestamp check stops a post from coming back after its code ages out of the capped list.
 
@@ -163,7 +176,8 @@ The post URL is built as `https://www.threads.com/@<username>/post/<code>`. Use 
 
 ## Pitfalls
 
-- **A 200 with zero posts is ambiguous.** Meta sometimes answers a crawler request with a full-size page that has the data blocks stripped, or with a "Threads · Log in" gate. This varies by IP and by moment. It's why the script retries and logs "0 gathered" instead of treating the term as dead. From the connection I wrote this on, every request came back as the data-less shell, so the script above ran cleanly but returned nothing. That was the IP, not the method: the same approach run on Apify's cloud through its proxies on the same day returned 10 posts for "web scraping". Output from a clean IP is what the field table documents. If you're on a hot IP, try from another egress before concluding a term has no posts.
+- **Zero posts is ambiguous.** Threads can answer with a "Threads · Log in" gate or an empty shell instead of results, and this can vary by connection and by moment. That's why the script retries and logs "0 gathered" instead of treating the term as dead. Don't record it as "nobody posted about this".
+- **It's slow.** Each view is a full browser page load, so a run over many terms takes minutes. That is also a polite pace.
 - **Coverage is a sample, not an archive.** With no cursor, one term yields a few dozen posts at most, even when thousands exist. Widen coverage by monitoring related terms and by running more often, not by trying to page backwards.
 - **Busy terms rotate.** For a high-volume keyword, consecutive fetches can surface different slices. Early runs will look "new-heavy" until the seen-set fills.
 - **Tags are separate.** Topic tags live at `/tag/<name>`. Searching `q=%23name` gives an overlapping but different sample, so fetch both if a tag matters.

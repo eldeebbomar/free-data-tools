@@ -1,25 +1,25 @@
 # Data Tooly — full text by category
 
-> The full markdown text of https://datatooly.xyz, split into one file per category. Generated 2026-12-23. Short overview with a link to every page: https://datatooly.xyz/llms.txt
+> The full markdown text of https://datatooly.xyz, split into one file per category. Generated 2026-12-30. Short overview with a link to every page: https://datatooly.xyz/llms.txt
 
 ## Files
 
-- [Home, about and guides index](https://datatooly.xyz/llms-full-site.txt): 3 pages, 61 KB
+- [Home, about and guides index](https://datatooly.xyz/llms-full-site.txt): 3 pages, 62 KB
 - [Hiring & Sales Signals](https://datatooly.xyz/llms-full-hiring-sales-signals.txt): 2 pages, 24 KB
-- [Patents & IP](https://datatooly.xyz/llms-full-patents-ip.txt): 2 pages, 22 KB
-- [Social & Community](https://datatooly.xyz/llms-full-social-community.txt): 11 pages, 113 KB
+- [Patents & IP](https://datatooly.xyz/llms-full-patents-ip.txt): 2 pages, 23 KB
+- [Social & Community](https://datatooly.xyz/llms-full-social-community.txt): 11 pages, 121 KB
 - [Dev & Community](https://datatooly.xyz/llms-full-dev-community.txt): 6 pages, 73 KB
 - [App Intelligence](https://datatooly.xyz/llms-full-app-intelligence.txt): 2 pages, 20 KB
-- [Health & Pharma](https://datatooly.xyz/llms-full-health-pharma.txt): 9 pages, 107 KB
-- [E-commerce Intelligence](https://datatooly.xyz/llms-full-ecommerce-intelligence.txt): 24 pages, 388 KB
-- [News & Crypto](https://datatooly.xyz/llms-full-news-crypto.txt): 2 pages, 24 KB
-- [Real Estate](https://datatooly.xyz/llms-full-real-estate.txt): 5 pages, 46 KB
-- [Ads Intelligence](https://datatooly.xyz/llms-full-ads-intelligence.txt): 5 pages, 46 KB
-- [Sports Analytics](https://datatooly.xyz/llms-full-sports-analytics.txt): 9 pages, 100 KB
+- [Health & Pharma](https://datatooly.xyz/llms-full-health-pharma.txt): 9 pages, 109 KB
+- [E-commerce Intelligence](https://datatooly.xyz/llms-full-ecommerce-intelligence.txt): 24 pages, 418 KB
+- [News & Crypto](https://datatooly.xyz/llms-full-news-crypto.txt): 2 pages, 25 KB
+- [Real Estate](https://datatooly.xyz/llms-full-real-estate.txt): 5 pages, 52 KB
+- [Ads Intelligence](https://datatooly.xyz/llms-full-ads-intelligence.txt): 5 pages, 48 KB
+- [Sports Analytics](https://datatooly.xyz/llms-full-sports-analytics.txt): 9 pages, 101 KB
 - [Automotive](https://datatooly.xyz/llms-full-automotive.txt): 2 pages, 21 KB
 - [Lead Generation](https://datatooly.xyz/llms-full-lead-generation.txt): 5 pages, 50 KB
 - [AI & SEO](https://datatooly.xyz/llms-full-ai-seo.txt): 6 pages, 78 KB
-- [Crypto & DeFi](https://datatooly.xyz/llms-full-crypto-defi.txt): 4 pages, 46 KB
-- [SaaS & SEO](https://datatooly.xyz/llms-full-saas-seo.txt): 2 pages, 23 KB
-- [Finance & Filings](https://datatooly.xyz/llms-full-finance-filings.txt): 6 pages, 78 KB
-- [Jobs & Visas](https://datatooly.xyz/llms-full-jobs-visas.txt): 5 pages, 48 KB
+- [Crypto & DeFi](https://datatooly.xyz/llms-full-crypto-defi.txt): 4 pages, 48 KB
+- [SaaS & SEO](https://datatooly.xyz/llms-full-saas-seo.txt): 2 pages, 25 KB
+- [Finance & Filings](https://datatooly.xyz/llms-full-finance-filings.txt): 6 pages, 81 KB
+- [Jobs & Visas](https://datatooly.xyz/llms-full-jobs-visas.txt): 5 pages, 53 KB

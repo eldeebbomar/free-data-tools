@@ -5,15 +5,17 @@
 - URL: https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Find H-1B & green-card visa sponsors + salary data](https://datatooly.xyz/visa-sponsor-finder/)
 - Run this exact query on Apify: [Find PERM green card sponsors for software engineers](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/perm-green-card-sponsors-software-engineer?fpr=v77kxu)
 - Another example on Apify: [Find PERM green card sponsors for data engineers](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/perm-green-card-sponsors-data-engineer?fpr=v77kxu)
 - Tags: python, datascience, career, immigration
 
-To find green card (PERM) sponsors by city, download the Department of Labor's free PERM disclosure file and filter it in pandas. Keep `CASE_STATUS` values starting with "Certified", match `PRIMARY_WORKSITE_CITY` and `PRIMARY_WORKSITE_STATE`, optionally narrow by `PWD_SOC_CODE`, then count cases per `EMP_BUSINESS_NAME`. The current file is about 156 MB of XLSX. There's no API key and no signup, and the whole analysis is about 40 lines of Python.
+To find green card (PERM) sponsors by city, download the Department of Labor's free PERM disclosure file and filter it in pandas. Keep `CASE_STATUS` values starting with "Certified", match `PRIMARY_WORKSITE_CITY` and `PRIMARY_WORKSITE_STATE`, optionally narrow by `PWD_SOC_CODE`, then count cases per `EMP_BUSINESS_NAME`. The current file is about 107 MB of XLSX. There's no API key and no signup, and the whole analysis is about 40 lines of Python.
 
-Sponsor sites like h1bgrader and visasponsorhub build their lists from these same public files. This guide shows how to query the files yourself: where the file lives now (the link moved in FY2026), which columns matter in the new PERM form, and the data-quality traps that skew a naive count. Every figure below comes from running the code on 2026-09-29.
+*Last tested: December 30, 2026. The script ran on the new FY2026 Q4 file, and the figures below were updated from it; the download code changed because dol.gov now refuses browser-style User-Agents.*
+
+Sponsor sites like h1bgrader and visasponsorhub build their lists from these same public files. This guide shows how to query the files yourself: where the file lives now (the link moved in FY2026), which columns matter in the new PERM form, and the data-quality traps that skew a naive count. Every figure below comes from running the code on the full-year FY2026 file on 2026-12-30.
 
 ## The source: OFLC disclosure files
 
@@ -23,18 +25,16 @@ The DOL's Office of Foreign Labor Certification (OFLC) publishes case-level disc
 https://www.dol.gov/agencies/eta/foreign-labor/performance
 ```
 
-Checked on 22 December 2026: the page now also lists `PERM_Disclosure_Data_FY2026_Q4.xlsx`. The figures in this guide come from the Q3 file.
-
 A few points you need to know before you start:
 
 - **It's a bulk file, not an API.** PERM has one `.xlsx` per fiscal year, and the current year's file is replaced each quarter with a cumulative year-to-date version. The H-1B LCA data is different: the page lists four quarterly files for fiscal 2026.
-- **The FY2026 files moved.** Older files are linked under `/sites/dolgov/files/ETA/oflc/pdfs/...`. The FY2026 disclosure files are linked from the same page under `https://www.dol.gov/media/`, for example `https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q3.xlsx`. A scraper that only matches the old path pattern will quietly miss the newest data.
-- **It's big.** `PERM_Disclosure_Data_FY2026_Q3.xlsx` is 156,267,808 bytes: one sheet, 137 columns, 112,550 cases. Its decision dates run from 2025-10-01 to 2026-06-30, which is fiscal 2026 through Q3.
+- **The FY2026 files moved.** Older files are linked under `/sites/dolgov/files/ETA/oflc/pdfs/...`. The FY2026 disclosure files are linked from the same page under `https://www.dol.gov/media/`, for example `https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q4.xlsx`. A scraper that only matches the old path pattern will quietly miss the newest data.
+- **It's big.** `PERM_Disclosure_Data_FY2026_Q4.xlsx` is 106,517,035 bytes: one sheet, 140 columns, 171,079 cases. Its decision dates run from 2025-10-01 to 2026-09-30, which is all of fiscal 2026.
 - **PERM is the first step, not the green card.** A certified PERM case is the DOL's labor certification. The employer still has to file with USCIS afterwards. A certification is solid evidence that an employer sponsors a role. It isn't proof that anyone received a green card.
 
 ## The columns that matter
 
-The file has 137 columns. For sponsor discovery you need about ten:
+The file has 140 columns. For sponsor discovery you need about ten:
 
 | Column | Meaning |
 |---|---|
@@ -48,7 +48,7 @@ The file has 137 columns. For sponsor discovery you need about ten:
 | `JOB_OPP_WAGE_PER` | `Year`, `Hour`, `Month`, `Bi-Weekly`, `Week` |
 | `PRIMARY_WORKSITE_CITY` / `PRIMARY_WORKSITE_STATE` | Where the job is |
 
-These are the names used by the current PERM form. I confirmed them in the FY2025 Q4 and FY2026 Q3 files. Older files, and the H-1B LCA files, use different column names, so check the Record Layout PDF published next to each file before you reuse code across years.
+These are the names used by the current PERM form. I confirmed them in the FY2025 Q4, FY2026 Q3 and FY2026 Q4 files. Older files, and the H-1B LCA files, use different column names, so check the Record Layout PDF published next to each file before you reuse code across years.
 
 The file also contains names, phone numbers and emails of employer contacts and attorneys. You don't need any of that to rank employers, so the code below never loads those columns.
 
@@ -61,9 +61,9 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-URL = "https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q3.xlsx"
-XLSX = Path("PERM_Disclosure_Data_FY2026_Q3.xlsx")
-CACHE = Path("perm_fy2026_q3.pkl")
+URL = "https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q4.xlsx"
+XLSX = Path("PERM_Disclosure_Data_FY2026_Q4.xlsx")
+CACHE = Path("perm_fy2026_q4.pkl")
 
 # Employer, job and worksite columns only. The file also contains names, phone
 # numbers and emails of contact people and attorneys; don't load what you don't need.
@@ -79,8 +79,8 @@ def load():
     if CACHE.exists():
         return pd.read_pickle(CACHE)
     if not XLSX.exists():
-        headers = {"User-Agent": "Mozilla/5.0 (compatible; perm-research/1.0)"}
-        with requests.get(URL, headers=headers, stream=True, timeout=120) as r:
+        # Keep requests' default User-Agent: dol.gov refused browser-style ones with a 403.
+        with requests.get(URL, stream=True, timeout=120) as r:
             r.raise_for_status()
             with open(XLSX, "wb") as f:
                 for chunk in r.iter_content(1 << 20):
@@ -114,44 +114,44 @@ if __name__ == "__main__":
     print(green_card_sponsors("Austin", "TX", soc_prefix="15-").to_string())
 ```
 
-Output from the FY2026 Q3 file:
+Output from the FY2026 Q4 file (first five rows of ten):
 
 ```
-112,550 PERM cases; status breakdown:
-Certified              87741
-Certified - Expired    16287
-Withdrawn               4643
-Denied                  3879
+171,079 PERM cases; status breakdown:
+Certified              102509
+Certified - Expired     56768
+Withdrawn                6187
+Denied                   5615
 
-                                certified  median_annual_wage       top_occupation
+                                certified  median_annual_wage                 top_occupation
 EMPLOYER
-Oracle America, Inc.                  165           139464.00  Software Developers
-Charles Schwab & Company, Inc.         62           155104.50  Software Developers
-PayPal, Inc.                           23           148902.83  Software Developers
-Deloitte Consulting LLP                21           109000.00  Software Developers
-Advanced Micro Devices, Inc.           20           137200.50  Software Developers
+Oracle America, Inc.                  245            139464.0            Software Developers
+Charles Schwab & Company, Inc.        101            155709.0            Software Developers
+Tesla, Inc.                            36            158192.0            Software Developers
+Amazon.com Services LLC                35            130400.0  Information Security Analysts
+PayPal, Inc.                           25            145000.0            Software Developers
 ...
 ```
 
-The first run took a few minutes on my machine, almost all of it `read_excel`. Once the pickle cache exists, the rerun finishes in about a second. Change the city, state and SOC prefix to ask a new question: `"29-"` for healthcare practitioners, `"13-2011"` for accountants, or `""` for all occupations.
+The first run took about four minutes on my machine, after the download, almost all of it `read_excel`. Once the pickle cache exists, the rerun finishes in about a second. Change the city, state and SOC prefix to ask a new question: `"29-"` for healthcare practitioners, `"13-2011"` for accountants, or `""` for all occupations.
 
 ## Traps that skew the counts
 
 ### Employer names are dirty
 
-`Charles Schwab & Company, Inc.` shows up twice in the raw data, once with a trailing space, which splits its count into 47 and 15. Stripping and collapsing whitespace brings the number of distinct employer strings in this file down from 31,753 to 30,228. Legal-entity variants such as "Inc." versus "Inc" or subsidiaries remain separate. For serious work, add your own alias map.
+`Charles Schwab & Company, Inc.` shows up twice in the raw data, once with a trailing space, which splits its count into 86 and 15. Stripping and collapsing whitespace brings the number of distinct employer strings in this file down from 45,500 to 44,963. Legal-entity variants such as "Inc." versus "Inc" or subsidiaries remain separate. For serious work, add your own alias map.
 
 ### City casing and blanks
 
-Worksite cities come in mixed case (`New York`, `EL SEGUNDO`). Uppercase them before matching. 4,388 cases in this file have no `PRIMARY_WORKSITE_CITY` at all, so a city filter will never match them.
+Worksite cities come in mixed case (`New York`, `EL SEGUNDO`). Uppercase them before matching. 5,894 cases in this file have no `PRIMARY_WORKSITE_CITY` at all, so a city filter will never match them.
 
 ### Wages come in five units
 
-About 7.8% of cases state an hourly wage. If you take a median of `JOB_OPP_WAGE_FROM` without annualizing (hour × 2080, week × 52 and so on), those rows drag it down badly.
+About 7.4% of cases state an hourly wage. If you take a median of `JOB_OPP_WAGE_FROM` without annualizing (hour × 2080, week × 52 and so on), those rows drag it down badly.
 
 ### Excel damages some codes
 
-In the raw workbook, one `PWD_SOC_CODE` cell is stored as a date (`9033-11-01`) and 54 are blank. Without `dtype={"PWD_SOC_CODE": str}`, pandas returns a mixed-type column, and saving it to Parquet fails with `ArrowTypeError`. Read codes as strings and `fillna("")` before calling `.str.startswith`.
+In the FY2026 Q3 workbook, one `PWD_SOC_CODE` cell was stored as a date (`9033-11-01`). The Q4 file has no such cell, but 97 are blank. When a date slips in, without `dtype={"PWD_SOC_CODE": str}`, pandas returns a mixed-type column, and saving it to Parquet can fail with `ArrowTypeError`. Read codes as strings and `fillna("")` before calling `.str.startswith`.
 
 ### Status is not a yes/no
 
@@ -159,7 +159,7 @@ In the raw workbook, one `PWD_SOC_CODE` cell is stored as a date (`9033-11-01`) 
 
 ### Downloads can be refused
 
-The file downloaded fine for me with a plain client. Some environments report 403 from dol.gov for bare HTTP clients, so if you hit one, send a normal browser-style `User-Agent`. Cache the file locally. Re-downloading 156 MB every time you run the script is slow for you and wasteful for the DOL.
+The usual advice for a 403, sending a browser-style `User-Agent`, did the opposite here. On 30 December 2026 dol.gov returned 200 to the default User-Agents of `python-requests` and `curl`, and 403 to a full Chrome User-Agent, to `Mozilla/5.0 (compatible; perm-research/1.0)` and to `perm-research/1.0`. If you get a 403, remove your custom header first. Cache the file locally. Re-downloading 107 MB every time you run the script is slow for you and wasteful for the DOL.
 
 ## Do it without code
 
@@ -175,7 +175,7 @@ One file and one city is a notebook job. Repeating it across fiscal years and pr
 
 ### Where do I download PERM disclosure data?
 
-From the OFLC Performance Data page at `dol.gov/agencies/eta/foreign-labor/performance`. The current file is `https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q3.xlsx`. Earlier years are linked from the same page.
+From the OFLC Performance Data page at `dol.gov/agencies/eta/foreign-labor/performance`. The current file is `https://www.dol.gov/media/PERM_Disclosure_Data_FY2026_Q4.xlsx`. Earlier years are linked from the same page.
 
 ### Is there a PERM API?
 
@@ -183,7 +183,7 @@ No. The DOL publishes bulk `.xlsx` files, not a query API. You download the file
 
 ### How often is PERM data updated?
 
-The OFLC posts disclosure data by fiscal quarter, and the current year's file is cumulative. The FY2026 Q3 file covers decisions from 2025-10-01 through 2026-06-30.
+The OFLC posts disclosure data by fiscal quarter, and the current year's file is cumulative. The FY2026 Q4 file covers decisions from 2025-10-01 through 2026-09-30.
 
 ### Does a certified PERM case mean the worker got a green card?
 

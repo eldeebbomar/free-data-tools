@@ -5,11 +5,13 @@
 - URL: https://datatooly.xyz/guides/competitor-price-monitoring-scraper/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, pricing
 
 Competitor price monitoring means checking the same competitor product pages on a schedule and recording every price and stock change. Build a watchlist of product URLs (or category pages), run a scraper daily, have it compare each product with the previous run, and keep only the rows that changed. Match products across stores by GTIN. At Apify's GOLD tier, re-checking an unchanged product costs $0.0002.
+
+*Last tested: December 30, 2026. The GTIN matcher ran on apify-client 3.6.1 against saved sample rows and matched the 12-digit and 13-digit codes; both inputs, the change fields and the prices match the live actor.*
 
 This guide sets that up with [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) on Apify, using real output from runs on 2026-10-18 and 2026-10-20. The method (watchlist, schedule, diff, match) works with any scraper.
 
@@ -81,7 +83,7 @@ I baselined Skullcandy's headphones collection on 2026-10-18 and re-ran the same
 }
 ```
 
-The other changed row went the opposite way: Crusher ANC 2 moved from $169.99 to $239.99 (`price-up`, +41.18%), a sale ending. `originalPrice` appearing or disappearing is how you tell a promotion starting from a list-price change. The three unchanged products appear only in the Status dataset, with the reason:
+The other changed row went the opposite way: Crusher ANC 2 moved from $169.99 to $239.99 (`price-up`, +41.18%), a sale ending. (Prices keep moving: on December 30, 2026 another Skullcandy headphone, the Crusher 540 Active, was $99.99 in most colours, down from $209.99 on October 20.) `originalPrice` appearing or disappearing is how you tell a promotion starting from a list-price change. The three unchanged products appear only in the Status dataset, with the reason:
 
 ```text
 "changeType": "unchanged", "previousPrice": 229.99,
@@ -95,7 +97,7 @@ Competitor monitoring gets useful when you can line up the same item at several 
 GTINs are the reliable key, with one trap: the same barcode comes back in different lengths. On 2026-10-18 Target gave `0673419422000` and Walmart gave `673419422000` for the same LEGO set. A plain string comparison misses that match. Pad both to 14 digits:
 
 ```python
-"""Match the same product across stores by GTIN and compare prices. pip install apify-client"""
+"""Match the same product across stores by GTIN and compare prices. pip install -U apify-client (version 3)"""
 import os
 import re
 from collections import defaultdict
@@ -177,7 +179,7 @@ Add listing-page fees if you watch categories. Sites reached through residential
 
 ## During Black Friday and the holiday season
 
-Your monitor is most valuable when your baseline already exists. If you start now (late October), you'll have about four weeks of prices before Black Friday on Friday 27 November 2026, which is what you need to tell a real cut from a raised-then-lowered price. In the sale window, add a second, temporary schedule on the same task instead of editing the daily one, for example `0 */3 20-30 11 *` (every three hours, 20 to 30 November; 88 runs in `America/New_York`). Delete it in December. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) has the baseline start for each event, and [comparing Black Friday prices across stores](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/) covers the cross-retailer view through Google Shopping.
+Your monitor is most valuable when your baseline already exists. Start by late October and you'll have about four weeks of prices before Black Friday (Friday 26 November in 2027), which is what you need to tell a real cut from a raised-then-lowered price. In the sale window, add a second, temporary schedule on the same task instead of editing the daily one, for example `0 */3 19-29 11 *` (every three hours, 19 to 29 November 2027, ending on Cyber Monday; 88 runs). Delete it in December. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) has the baseline start for each event, and [comparing Black Friday prices across stores](https://datatooly.xyz/guides/black-friday-google-shopping-price-comparison/) covers the cross-retailer view through Google Shopping.
 
 ## Limits worth knowing
 

@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/visa-sponsor-finder/
 - Backing Apify actor: [visa-sponsor-tracker](https://apify.com/constructive_calm/visa-sponsor-tracker?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Find H-1B software engineer sponsors in California](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/h1b-software-engineer-sponsors-california?fpr=v77kxu)
-- Another example on Apify: [Find PERM green card sponsors for software engineers](https://apify.com/constructive_calm/visa-sponsor-tracker/examples/perm-green-card-sponsors-software-engineer?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Full guide: [PERM Disclosure Data FY2026 in Python: Green Card Sponsors](https://datatooly.xyz/guides/perm-disclosure-data-python-green-card-sponsors/)
 
 Enter a role and city and preview the H-1B and green-card sponsors the actor ranks from U.S. Department of Labor disclosure data: filings, approval rate and median salary per employer.
@@ -41,6 +40,52 @@ Real output captured on December 12, 2026 from the visa-sponsor-tracker actor. Y
 | STRIPE, LLC | Product Manager | 3 | 100 | 178600 |
 | STRIPE, LLC | Data Scientist | 2 | 100 | 208950 |
 | STRIPE, LLC | Financial Data Analyst | 2 | 100 | 114550 |
+
+## Free: run this yourself
+
+The US Department of Labor publishes every H-1B labor condition application as a free Excel file. This script downloads the newest quarter once and filters it with the values you entered.
+
+Example values: software engineer in Seattle. The form on the page fills in your own.
+
+- [DOL page with every disclosure file](https://www.dol.gov/agencies/eta/foreign-labor/performance)
+
+Python (pip install openpyxl):
+
+```python
+import csv, os, statistics, urllib.request
+from collections import Counter
+from openpyxl import load_workbook
+
+FILE = "LCA_Disclosure_Data_FY2026_Q4.xlsx"   # newer files: https://www.dol.gov/agencies/eta/foreign-labor/performance
+ROLE, CITY = "software engineer", "Seattle"   # "" means any
+STATE, EMPLOYER = "", ""   # state as two letters, such as "TX"
+PER_YEAR = {"Year": 1, "Month": 12, "Bi-Weekly": 26, "Week": 52, "Hour": 2080}
+
+if not os.path.exists(FILE):   # about 80 MB, downloaded once
+    urllib.request.urlretrieve("https://www.dol.gov/media/" + FILE, FILE)
+
+table = load_workbook(FILE, read_only=True).worksheets[0].iter_rows(values_only=True)
+col = {name: n for n, name in enumerate(next(table))}
+rows = []
+for line in table:   # reading the file takes a minute or two
+    get = lambda name: str(line[col[name]] or "").strip()
+    if get("CASE_STATUS") != "Certified" or get("VISA_CLASS") != "H-1B":
+        continue
+    if ROLE.lower() not in (get("JOB_TITLE") + " | " + get("SOC_TITLE")).lower() or EMPLOYER.lower() not in get("EMPLOYER_NAME").lower():
+        continue
+    if (CITY and get("WORKSITE_CITY").lower() != CITY.lower()) or (STATE and get("WORKSITE_STATE").lower() != STATE.lower()):
+        continue
+    wage = float(line[col["WAGE_RATE_OF_PAY_FROM"]] or 0) * PER_YEAR.get(get("WAGE_UNIT_OF_PAY"), 0)
+    rows.append((get("EMPLOYER_NAME"), get("JOB_TITLE"), get("WORKSITE_CITY"), get("WORKSITE_STATE"), round(wage)))
+
+for employer, n in Counter(r[0] for r in rows).most_common(25):
+    print(n, employer)
+print(len(rows), "certified H-1B filings")
+```
+
+What this does not do. It reads one quarter of H-1B filings at a time and takes a minute or two per search. Green-card (PERM) cases are in a separate file on the same page. There is no search service at the source, only these files.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

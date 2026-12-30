@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/export-google-patents-to-csv/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-05-31
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Search Google Patents by company, inventor, or keyword — the structured way](https://datatooly.xyz/google-patents-search-builder/)
 - Run this exact query on Apify: [Bulk-export basic patent metadata](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-cheap-basic-bulk-metadata-export?fpr=v77kxu)
 - Another example on Apify: [Search AI patents by keyword across US and EU offices](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-ai-patents-keyword-search-us-ep?fpr=v77kxu)
 - Tags: python, api, datascience, tutorial
 
 Google Patents can export search results to CSV with its built-in Download (CSV) link, but only the top 1,000 results. For more, query the `patents-public-data.patents.publications` table in BigQuery, which needs SQL and a Google Cloud project; the first 1 TiB of query data each month is free. Google Patents has no public REST API.
+
+*Last tested: December 30, 2026. The search page loaded with its Download (CSV) link and a "Top 1000 results" label; the BigQuery script needs a Google Cloud project and was not run.*
 
 Let me start with the single most important thing, because it shapes every decision below:
 

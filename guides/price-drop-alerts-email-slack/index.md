@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/price-drop-alerts-email-slack/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, slack, webscraping
 
 To get price drop alerts, run a scraper on a schedule in change-only mode, then notify on the finished run. On Apify: schedule [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) with `monitorMode` and `onlyChanges`, and either add the built-in Slack or Gmail integration (no code, every run) or a webhook to a small handler that posts only drops above your threshold.
 
-This page covers both, with a webhook handler I tested end-to-end on 2026-10-20 against a real run that contained a real price drop.
+*Last tested: December 30, 2026. The webhook handler was run locally against a mock Slack endpoint: two identical webhook calls produced one message, with small drops and changed-identity rows left out.*
+
+This page covers both, with a webhook handler tested against a real run (2026-10-20) that contained a real price drop.
 
 ## Step 1: a run that only outputs changes
 
@@ -148,7 +150,9 @@ MOCK SLACK RECEIVED: {
 }
 ```
 
-One alert, sent once. The `price-up` row in the same run was correctly ignored. Leave `SLACK_WEBHOOK_URL` unset and the handler prints the payload instead, which is the easiest way to try it. To deploy, put it behind HTTPS on any small server or serverless function and paste that URL into the webhook's request URL.
+On December 30, 2026 I ran the same check again with four sample rows: a 20% drop, a 2% drop, a restock and an `identity-changed` row. Two identical webhook POSTs produced one Slack message with two alerts, the 20% drop and the restock.
+
+In the October run above: one alert, sent once. The `price-up` row in the same run was correctly ignored. Leave `SLACK_WEBHOOK_URL` unset and the handler prints the payload instead, which is the easiest way to try it. To deploy, put it behind HTTPS on any small server or serverless function and paste that URL into the webhook's request URL.
 
 ### Email instead of Slack
 
@@ -168,7 +172,7 @@ The test run above: 1 start + 1 listing page ($0.0004 FREE / $0.00021 GOLD) + 2 
 
 ## During Black Friday and the holiday season
 
-Two things change in the sale window. You'll want faster checks, and you'll get far more alerts. A temporary schedule `0 * 23-30 11 *` runs hourly from Monday 23 November to Monday 30 November 2026 (Cyber Monday): 192 runs in `America/New_York`. For 200 unchanged products that is 192 × $0.245 = $47.04 on FREE or 192 × $0.045 = $8.64 on GOLD, before change rows. Raise `MIN_DROP_PCT` to 15-20% for that week, or the channel turns into a feed, and remember a "drop" is measured against your stored previous price, not the retailer's "was" price. Start the baseline in October so that comparison means something. Timing by retailer is in the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/), and [how to spot fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/) covers the baseline maths.
+Two things change in the sale window. You'll want faster checks, and you'll get far more alerts. A temporary schedule `0 * 22-29 11 *` runs hourly from Monday 22 November to Monday 29 November 2027 (Cyber Monday): 192 runs. For 200 unchanged products that is 192 × $0.245 = $47.04 on FREE or 192 × $0.045 = $8.64 on GOLD, before change rows. Raise `MIN_DROP_PCT` to 15-20% for that week, or the channel turns into a feed, and remember a "drop" is measured against your stored previous price, not the retailer's "was" price. Start the baseline in October so that comparison means something. Timing by retailer is in the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/), and [how to spot fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/) covers the baseline maths.
 
 Related: [competitor price monitoring](https://datatooly.xyz/guides/competitor-price-monitoring-scraper/) (watchlists and GTIN matching), [back-in-stock alerts](https://datatooly.xyz/guides/back-in-stock-alert-scraper/), and the [e-commerce price tracker query builder](https://datatooly.xyz/ecommerce-price-tracker/), which assembles the monitor input for you.
 

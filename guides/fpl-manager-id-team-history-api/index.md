@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/fpl-manager-id-team-history-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Build an FPL manager season dashboard](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-manager-season-dashboard?fpr=v77kxu)
 - Another example on Apify: [Compare your FPL team to your mini-league rivals](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-mini-league-you-vs-the-field?fpr=v77kxu)
@@ -13,9 +13,9 @@
 
 Your FPL manager ID is the number after `/entry/` in the address bar when you open the Points tab on the Fantasy Premier League website, for example `/entry/1234567/event/6`. With it, `https://fantasy.premierleague.com/api/entry/{id}/history/` returns your points, rank, bank and team value for every gameweek, the chips you've used and your past seasons. No login or key is needed.
 
-This guide shows where the ID is, how to find someone else's, and a Python script that pulls a whole season's history, run against the live API on 2026-10-14 (2026/27 season, after gameweek 6).
+*Last tested: December 30, 2026. Both scripts ran without a login, and manager ID 1's history now covers 18 gameweeks.*
 
-Checked on 22 December 2026: [`entry/1/history/`](https://fantasy.premierleague.com/api/entry/1/history/) and the Overall league standings still returned HTTP 200 without a login.
+This guide shows where the ID is, how to find someone else's, and a Python script that pulls a whole season's history, with example output from 2026-10-14 (2026/27 season, after gameweek 6).
 
 ## Where to find the ID
 

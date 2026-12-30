@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/search-hacker-news-by-date-range-points/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
 - Run this exact query on Apify: [Search Hacker News stories within a date range](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-date-ranged-research-corpus?fpr=v77kxu)
 - Another example on Apify: [Build a Hacker News digest above a points threshold](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-best-stories-digest?fpr=v77kxu)
@@ -13,7 +13,9 @@
 
 To search Hacker News by date, call `https://hn.algolia.com/api/v1/search_by_date` with `numericFilters=created_at_i>=START,created_at_i<END` in Unix seconds. To filter by score, add `points>100` to the same parameter, comma-separated. Use `/search` instead when you want the highest-scoring stories first. No API key is needed. One query returns at most 1,000 hits, so split long ranges.
 
-Every example below ran against the live API on 2026-10-14. For the full parameter list, see the [HN Algolia API reference](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/).
+*Last tested: December 30, 2026. The Python, JavaScript and curl examples ran; the one-week split returned 7,010 stories.*
+
+The outputs below are from 2026-10-14. For the full parameter list, see the [HN Algolia API reference](https://datatooly.xyz/guides/hacker-news-algolia-api-reference/).
 
 ## The filters you need
 
@@ -53,7 +55,7 @@ curl -s "https://hn.algolia.com/api/v1/search?tags=story&numericFilters=created_
 
 ## The last 7 days, in JavaScript
 
-The API sends `Access-Control-Allow-Origin: *`, so this works in a browser as well as in Node 18+.
+The API allows cross-origin requests, so this works in a browser as well as in Node 18+.
 
 ```js
 // Stories from the last 7 days with 300+ points, highest first.

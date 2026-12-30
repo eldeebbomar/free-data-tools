@@ -5,21 +5,25 @@
 - URL: https://datatooly.xyz/guides/christmas-price-tracker/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, javascript, webscraping
 
-To buy Christmas gifts at the lowest price, track each gift's price from early November, compare every new price with that gift's own season low and 30-day median, and buy when it's within about 5% of the low or the shipping cut-off is a few days away. In 2026, USPS recommends shipping by 17-19 December for delivery by Christmas.
+To buy Christmas gifts at the lowest price, track each gift's price from early November, compare every new price with that gift's own season low and 30-day median, and buy when it's within about 5% of the low or the shipping cut-off is a few days away. In 2026, USPS recommended shipping by 17-19 December for delivery by Christmas; look up the new dates each autumn.
+
+*Last tested: December 30, 2026. The buy-or-wait script reproduced the output below, the USPS and Adobe figures were read at the source, and the input fields and prices match the live actor. The Node snippet was not re-run.*
 
 The rest of this page covers the December-specific part of holiday price tracking: the dates that matter in the US and UK, why a gift watchlist works better than deal pages, a script that turns your snapshots into "buy now" or "wait", and a schedule. For the full season calendar, see the [retail sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/).
 
-## The Christmas timeline for 2026
+## The Christmas timeline, with the 2026 dates
+
+The 2026 season is over. The table is the pattern to reuse: the fixed dates for 2027 are Black Friday on 26 November, Cyber Monday on 29 November and Christmas Day on a Saturday.
 
 | Date | What happens | What it means for tracking |
 |---|---|---|
 | 1 November | Start of the useful baseline | Weekly snapshots from here give you 3-4 pre-Black Friday prices per gift. |
-| 20-30 November (typically) | Black Friday week through Cyber Monday (27 and 30 November 2026) | Often a season low. Record it; it's the price later deals have to beat. See the [Black Friday price tracker](https://datatooly.xyz/guides/black-friday-price-tracker/). |
-| Mon 14 December | Green Monday (second Monday of December) | A US retail term (from eBay) for one of the last strong online shopping days before shipping cut-offs. |
+| 19-30 November | Amazon's Black Friday Week through Cyber Monday (27 and 30 November 2026) | Often a season low. Record it; it's the price later deals have to beat. See the [Black Friday price tracker](https://datatooly.xyz/guides/black-friday-price-tracker/). |
+| Mon 14 December | Green Monday (the last Monday with at least 10 days before Christmas, in comScore's definition) | A US retail term, coined at eBay's Shopping.com in 2007, for a strong online shopping day before the shipping cut-offs. |
 | Thu 17 - Sat 19 December | USPS recommended send-by dates (contiguous US, 2026): Ground Advantage and First-Class Mail 17 Dec, Priority Mail 18 Dec, Priority Mail Express 19 Dec | After these dates, an online "deal" may not arrive in time. Your buy-or-wait logic should switch to "buy" before them. |
 | Sat 19 December | Super Saturday (last Saturday before Christmas) | The last weekend before Christmas; online prices still worth a check. |
 | Fri 25 December | Christmas Day | Stop daily checks for gifts. Keep tracking anything you plan to buy in the sales. |
@@ -32,10 +36,14 @@ Retailers publish their own Christmas delivery cut-offs, which can differ from t
 Deal pages and "top 50 gifts" lists change every day, so you can't compare them over time. A watchlist is a fixed set of product URLs you check on a schedule. It gives you three things a deal page can't:
 
 1. **A price history per gift**, so you know whether today's "20% off" is lower than what it cost two weeks ago.
-2. **Stock-outs.** Popular toys and gadgets can sell out in December. If a gift flips to out-of-stock at one store, you see it the same day and can buy elsewhere.
+2. **Stock-outs.** Popular toys and gadgets can sell out in December. If a gift flips to out-of-stock at one store, you see it the same day and can buy elsewhere. A real example: a Marks & Spencer Fair Isle jumper was £34 and in stock on 20 October 2026; on 30 December the same page said £17 and out of stock.
 3. **A comparison across stores.** The same LEGO set at Target and Walmart is two URLs in the same list.
 
 Keep the watchlist to the products you'd actually buy, plus one or two alternatives for each gift in case the first choice sells out.
+
+## What December discounts looked like in 2026
+
+Adobe's figures for US online retail put the deepest discounts in Black Friday and Cyber Monday week, not in December: electronics peaked at 32% off list price, toys at 28% and clothing at 25%. For the rest of December it expected discounts to peak at 10% to 15% ([Adobe, December 2026](https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record)). Those are averages across stores. They're a reason to have your baseline ready before Black Friday week, not a rule for any one gift.
 
 ## Capture snapshots of the watchlist
 
@@ -142,8 +150,8 @@ Tune the two thresholds to your own patience: 5% and 3 days are starting points.
 
 | Window | Cadence | Cron (UTC) | Mode |
 |---|---|---|---|
-| 1 Nov - 19 Nov | weekly | `0 7 * * 1` | full snapshot (`onlyChanges: false`) |
-| 20 Nov - 30 Nov | daily (hourly if you're also hunting Black Friday drops) | `0 7 * * *` | full snapshot |
+| 1 Nov - 18 Nov | weekly | `0 7 * * 1` | full snapshot (`onlyChanges: false`) |
+| 19 Nov - 30 Nov | daily (hourly if you're also hunting Black Friday drops) | `0 7 * * *` | full snapshot |
 | 1 Dec - 19 Dec | daily | `0 7 * * *` | `onlyChanges: true`, alert on `price-down` and `out-of-stock` |
 | 20 Dec - 24 Dec | daily, local delivery and click-and-collect only | `0 7 * * *` | as above |
 | 26 Dec onward | daily for anything you'll buy in the sales | `0 7 * * *` | see the [Boxing Day guide](https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/) |
@@ -177,7 +185,7 @@ If you'd rather not write code, the free [e-commerce price tracker query builder
 
 *Disclosure: I built the Apify actor and this site. The buy-or-wait script works on prices from any source.*
 
-Sources: [USPS: 2026 holiday shipping dates](https://www.usps.com/holiday/holiday-shipping-dates.htm), [GOV.UK bank holidays](https://www.gov.uk/bank-holidays), [Wikipedia: Green Monday](https://en.wikipedia.org/wiki/Green_Monday), the actor's README (supported sites, monitor mode, pricing table), and a live actor run on 2026-10-20.
+Sources: [Adobe: Cyber Monday 2026](https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record), [Amazon: Black Friday FAQ (2026)](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq), [USPS: 2026 holiday shipping dates](https://www.usps.com/holiday/holiday-shipping-dates.htm), [GOV.UK bank holidays](https://www.gov.uk/bank-holidays), [Wikipedia: Green Monday](https://en.wikipedia.org/wiki/Green_Monday), the actor's README (supported sites, monitor mode, pricing table), and a live actor run on 2026-10-20.
 
 ## Quick answers
 
@@ -185,9 +193,9 @@ Sources: [USPS: 2026 holiday shipping dates](https://www.usps.com/holiday/holida
 
 There is no single day for every product. Black Friday week is the obvious candidate, but some items drop again in December and others sell out. Record each gift's price weekly from November, then buy when it is within a few percent of its own season low or when the shipping cut-off is close.
 
-### What is the last day to ship Christmas presents in the US in 2026?
+### What was the last day to ship Christmas presents in the US in 2026?
 
-USPS recommends sending by Thursday 17 December 2026 for Ground Advantage and First-Class Mail, Friday 18 December for Priority Mail and Saturday 19 December for Priority Mail Express, for delivery in the contiguous US before 25 December. These are recommendations, not guarantees.
+USPS recommended sending by Thursday 17 December 2026 for Ground Advantage and First-Class Mail, Friday 18 December for Priority Mail and Saturday 19 December for Priority Mail Express, for delivery in the contiguous US before 25 December. These are recommendations, not guarantees. Check the USPS page again in autumn for the 2027 dates.
 
 ### Do prices go down right before Christmas?
 

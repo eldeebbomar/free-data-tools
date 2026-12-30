@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/h1b-salary-database-by-employer/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [What does a role pay? H-1B/PERM salary benchmarks](https://datatooly.xyz/salary-benchmark-lookup/)
 - Run this exact query on Apify: [Export raw H-1B salary filings for one company](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-raw-h1b-filings-by-company?fpr=v77kxu)
 - Another example on Apify: [Benchmark Google software engineer salaries](https://apify.com/constructive_calm/salarybench-iq/examples/salarybench-google-engineer-pay?fpr=v77kxu)
@@ -13,7 +13,7 @@
 
 There is no official H-1B salary API. Sites that list H-1B salaries by employer republish the US Department of Labor's LCA disclosure data, which is free to download as Excel files from the OFLC performance page. Keep rows where `CASE_STATUS` is `Certified`, convert `WAGE_RATE_OF_PAY_FROM` to an annual figure, then filter by `EMPLOYER_NAME`.
 
-Checked on 22 December 2026: the [OFLC performance page](https://www.dol.gov/agencies/eta/foreign-labor/performance) lists four LCA files for fiscal 2026, Q1 to Q4; the newest is `LCA_Disclosure_Data_FY2026_Q4.xlsx`.
+*Last tested: December 30, 2026. The first script ran on the FY2026 Q1 file; the performance page lists four LCA files for fiscal 2026, the newest being Q4.*
 
 ## Where the data actually comes from
 
@@ -47,7 +47,7 @@ Column names have drifted slightly over the years (older files used names like `
 
 ## Querying it in Python
 
-Here's a complete, runnable example. Download a quarterly LCA disclosure `.xlsx` from the OFLC page first (they're large — tens to over a hundred MB, hundreds of thousands of rows), then point this at it. It filters to certified cases, normalizes everything to an annual wage, and lets you query by employer and SOC role.
+Here's a complete, runnable example. Download a quarterly LCA disclosure `.xlsx` from the [OFLC page](https://www.dol.gov/agencies/eta/foreign-labor/performance) first (they're large — tens to over a hundred MB, up to hundreds of thousands of rows), then point this at it. If you download with a script, keep the default User-Agent: on 30 December 2026 dol.gov returned 200 to plain `curl` and `python-requests`, and 403 to a browser-style User-Agent. It filters to certified cases, normalizes everything to an annual wage, and lets you query by employer and SOC role.
 
 ```python
 import pandas as pd
@@ -98,6 +98,20 @@ print(f"{len(res)} matching certified applications")
 print(res["annual_wage"].describe()[["count", "mean", "min", "max"]].round(0))
 print("Median:", round(res["annual_wage"].median()))
 ```
+
+With the FY2026 Q1 file (82,477 cases decided from October to December 2025) it printed this on 30 December 2026:
+
+```text
+6 matching certified applications
+count         6.0
+mean     189665.0
+min      174015.0
+max      213512.0
+Name: annual_wage, dtype: float64
+Median: 187574
+```
+
+Six rows is a small sample, which is why the next section joins several files.
 
 A few practical notes:
 

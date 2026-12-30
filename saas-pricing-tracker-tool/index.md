@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/saas-pricing-tracker-tool/
 - Backing Apify actor: [saas-pricing-tracker](https://apify.com/constructive_calm/saas-pricing-tracker?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape a competitor's SaaS pricing page](https://apify.com/constructive_calm/saas-pricing-tracker/examples/saas-pricing-track-competitor-pricing-pages?fpr=v77kxu)
-- Another example on Apify: [Monitor competitor pricing changes monthly](https://apify.com/constructive_calm/saas-pricing-tracker/examples/saas-pricing-monitor-competitor-price-changes?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Full guide: [Scrape Monthly vs Annual SaaS Prices From Pricing-Page JSON-LD](https://datatooly.xyz/guides/scrape-saas-pricing-monthly-annual-json-ld/)
 
 Paste competitors' homepage or pricing URLs and preview the structured pricing data the actor extracts: plans, prices, free-tier and enterprise flags, ready to re-run for change alerts.
@@ -38,6 +37,64 @@ Real output captured on December 22, 2026 from the saas-pricing-tracker actor. Y
 | --- | --- | --- | --- | --- |
 | Slack | 4 | true | true | USD |
 | Notion | 4 | true | true | USD |
+
+## Free: run this yourself
+
+Some SaaS companies publish their plans in the page as schema.org markup. This script reads it, saves the prices to a file, and prints what changed the next time you run it.
+
+Example values: monday.com and calendly.com. The form on the page fills in your own.
+
+Python (pip install requests):
+
+```python
+import json, os, re, requests
+
+URLS = ["https://monday.com/pricing", "https://calendly.com/pricing"]
+
+def nodes(x):
+    if isinstance(x, list):
+        for y in x:
+            yield from nodes(y)
+    elif isinstance(x, dict):
+        yield x
+        for y in x.values():
+            yield from nodes(y)
+
+def offers(html):   # (product name, offer) pairs from the page's schema.org markup
+    for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S):
+        try:
+            data = json.loads(block)
+        except ValueError:
+            continue
+        for product in nodes(data):
+            for o in nodes(product.get("offers") or []):
+                if o.get("@type") == "Offer":
+                    yield product.get("name"), o
+
+now = {}
+for url in URLS:
+    html = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30).text
+    rows = []
+    for product, o in offers(html):
+        specs = o.get("priceSpecification") or []
+        for s in [o] + (specs if isinstance(specs, list) else [specs]):
+            if s.get("price") is not None:
+                rows.append([str(product), str(o.get("name")), str(s["price"]), str(s.get("priceCurrency")), str(s.get("unitCode") or s.get("billingDuration") or "")])
+    now[url] = sorted(rows)
+    print(url, len(rows), "prices", rows)
+
+# run it again another day: anything that changed since the last run is printed
+old = json.load(open("pricing.json")) if os.path.exists("pricing.json") else {}
+for url, rows in now.items():
+    if url in old and old[url] != rows:
+        print("CHANGED", url, "gone:", [r for r in old[url] if r not in rows], "new:", [r for r in rows if r not in old[url]])
+json.dump(now, open("pricing.json", "w"))
+print(sum(len(r) for r in now.values()), "prices saved to pricing.json")
+```
+
+What this does not do. Many pricing pages have no such markup. When tested, monday.com and calendly.com worked, while Slack, Notion, Ahrefs and HubSpot listed no offers. Those need a person or a tool that reads the visible page.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

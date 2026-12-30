@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/tiktok-ad-library-search/
 - Backing Apify actor: [tiktok-ad-library-pro](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Find top TikTok ads in Germany, France and Spain](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-europe-germany-france-spain?fpr=v77kxu)
-- Another example on Apify: [Find top US TikTok lead-generation ads](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-lead-generation-campaigns?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [TikTok Ad Library API: Who Gets Access and What Still Works](https://datatooly.xyz/guides/tiktok-ad-library-api/)
 
 As of 22 December 2026: TikTok has put a human verification challenge in front of its EU Ad Library since December 2026, so the actor's EU Ad Library mode returns no ads. Creative Center, used on this page, is not affected.
@@ -44,6 +43,16 @@ Real output captured on December 22, 2026 from the tiktok-ad-library-pro actor. 
 | Meet Our Newest Sales Host Millsy! | Bob Mills Furniture | US | 0.19 | 100 | https://www.bobmillsfurniture.com/current-promotions |
 | Neptune — Go from sofa to bed with ease. One sofa, twice the comfort. |  | US | 0.19 | 327 | https://www.cozey.com/en-us/shop/seating/sofas |
 | Make your house look like the pros this year with the Christmas Light Pro pack. @Stephen - DIY knows how the pros do it because he has done many houses as a pro |  | US | 0.08 | 817 | https://www.christmaslightcontractorsusa.com/products/c9-100ft-12in-spacing-roof-pro-pack |
+
+## Free: run this yourself
+
+TikTok's Creative Center shows its Top Ads without an account. The link opens it with your country and time window; you can change the ranking on the page.
+
+- [Open Top Ads for US, last 30 days](https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=US)
+
+What this does not do. You browse the ads on screen: there is no export, and TikTok asks you to log in to see more than the first ads.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

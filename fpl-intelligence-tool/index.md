@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/fpl-intelligence-tool/
 - Backing Apify actor: [fpl-intelligence](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Get FPL gameweek captain, transfer and differential picks](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-gameweek-captain-transfer-picks?fpr=v77kxu)
-- Another example on Apify: [Predict tonight's FPL price risers and fallers](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-price-change-risers-fallers-tonight?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Full guide: [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/)
 - More guides: [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
 - More guides: [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
@@ -46,6 +45,36 @@ Real output captured on December 22, 2026 from the fpl-intelligence actor. Your 
 | Barnes | captain_pick | 3 | 69.3 | good_form, set_piece_taker, home_advantage, high_ep_next, current_dreamteam |
 | Calvert-Lewin | captain_pick | 4 | 63.4 | good_form, set_piece_taker, xgi_leader, high_ep_next |
 | Groß | captain_pick | 5 | 58.9 | set_piece_taker, easy_fixture, current_dreamteam |
+
+## Free: run this yourself
+
+The Fantasy Premier League API is open: no key and no login for public data. These commands ask it directly for the mode you picked.
+
+curl:
+
+```bash
+curl -o fpl.json "https://fantasy.premierleague.com/api/bootstrap-static/"
+```
+
+Python (pip install requests):
+
+```python
+import requests
+
+API = "https://fantasy.premierleague.com/api/"
+data = requests.get(API + "bootstrap-static/", timeout=30).json()
+teams = {t["id"]: t["short_name"] for t in data["teams"]}
+# ep_next is FPL's own expected points for the next gameweek
+players = [p for p in data["elements"] if p["status"] == "a"]
+players.sort(key=lambda p: float(p["ep_next"] or 0), reverse=True)
+for p in players[:20]:
+    print(p["web_name"], teams[p["team"]], p["now_cost"] / 10, "expected:", p["ep_next"], "form:", p["form"], "owned %:", p["selected_by_percent"])
+print(len(players), "available players")
+```
+
+What this does not do. The API does not allow calls from other websites, so the script runs on your computer and not on this page. It lists FPL's own numbers and simple sums of them; it does not pick a team for you.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

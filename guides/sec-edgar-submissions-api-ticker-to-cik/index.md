@@ -5,14 +5,16 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-submissions-api-ticker-to-cik/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Tags: api, python, finance, datascience
 
 Yes, EDGAR has an API, and it's free with no API key. Map a ticker to a CIK with `https://www.sec.gov/files/company_tickers.json`, then fetch `https://data.sec.gov/submissions/CIK##########.json`, with the CIK zero-padded to 10 digits, to get the company's details and full filing history. The one requirement is a User-Agent header with your name and email.
 
-This page covers the two building blocks every EDGAR project starts with: ticker-to-CIK and the submissions API. The code was run on 2026-10-14.
+*Last tested: December 30, 2026. The scripts ran, both ticker files and the bulk ZIPs returned 200, and the ticker file now has 10,304 tickers for 7,930 CIKs.*
+
+This page covers the two building blocks every EDGAR project starts with: ticker-to-CIK and the submissions API. The example output is from 2026-10-14.
 
 ## The SEC's APIs at a glance
 

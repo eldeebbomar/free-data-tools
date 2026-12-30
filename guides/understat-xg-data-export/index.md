@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/understat-xg-data-export/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/)
 - Run this exact query on Apify: [Export Premier League 2024/25 player xG and xA (50 players)](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-player-xg-season?fpr=v77kxu)
 - Another example on Apify: [Export EPL 2024/25 shots with xG and coordinates (first 500)](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-season-shots-heatmap?fpr=v77kxu)
@@ -13,7 +13,7 @@
 
 You can't export xG data from understat.com today: the site has been offline since 3 November 2026. Understat's own figures for 2014/15 to 2025/26 still exist in an archive. The Apify actor described below exports them. Understat never had an official public API, and the inline-JSON method in this guide is historical.
 
-## Status of Understat, 22 December 2026
+## Status of Understat, 30 December 2026
 
 | Check | Result |
 |---|---|

@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/sec-edgar-api-python-guide/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search SEC EDGAR filings, financials & insider trades](https://datatooly.xyz/sec-edgar-search/)
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
 - Another example on Apify: [Get a company's revenue, net income and EPS history (XBRL)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-xbrl-revenue-eps-history?fpr=v77kxu)
 - Tags: api, python, finance, datascience
 
 The SEC EDGAR API is free and needs no API key, but every request must send a `User-Agent` that names you and gives a contact email; without one it returns HTTP 403. The limit is 10 requests per second. Company data is JSON on `https://data.sec.gov`, keyed by a CIK zero-padded to 10 digits.
+
+*Last tested: December 30, 2026. All six endpoints returned 200 with a declared User-Agent, curl's default got 403, a CIK without zero-padding got 404, and the script printed Apple's annual figures.*
 
 | Data | Endpoint |
 |---|---|
@@ -21,8 +23,6 @@ The SEC EDGAR API is free and needs no API key, but every request must send a `U
 | All XBRL facts for a company | `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` |
 | One concept across all companies | `https://data.sec.gov/api/xbrl/frames/us-gaap/{concept}/{unit}/{period}.json` |
 | Full-text search, filings since 2001 | `https://efts.sec.gov/LATEST/search-index?q=...` |
-
-Checked on 22 December 2026: all six endpoints returned HTTP 200 with a declared `User-Agent`. The four I repeated with a bare `curl/8.0` one returned 403, and a CIK without zero-padding returned 404.
 
 ## What "the SEC EDGAR API" actually is
 

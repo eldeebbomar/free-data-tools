@@ -3,7 +3,7 @@
 > Who builds Data Tooly, how its live tools and query builders differ, where the data comes from, plus the affiliate disclosure and privacy note.
 
 - URL: https://datatooly.xyz/about/
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 
 ## Who builds it
 
@@ -21,7 +21,7 @@ Data Tooly is a static collection of 29 free, no-login data tools grouped into 1
 Every tool is exactly one of two kinds, and the page says which:
 - **Live tool** (5 today): genuinely fetches real data in your browser. This is only possible when the source's public API allows cross-origin browser requests and needs no header a browser cannot send.
 
-- **Query builder** (24 today): assembles a ready-to-run query and, where a sample is available, shows a fixed, bundled one that is labelled as example output: real rows captured on a stated date, or placeholder rows that only show the field shape. A builder never presents a static sample as results for what you typed.
+- **Query builder** (24 today): assembles a ready-to-run query and, where a sample is available, shows a fixed, bundled one that is labelled as example output: real rows captured on a stated date, or placeholder rows that only show the field shape. A builder never presents a static sample as results for what you typed. On 17 of them a “Free: run this yourself” block also turns the form into a link or a short script for the original source, with no Apify account.
 
 When in doubt a tool is a builder. A source is only marked live after its browser access has been tested.
 
@@ -34,6 +34,19 @@ The live tools call public sources directly from your browser — there is no se
 - [See any Shopify store's products](https://datatooly.xyz/shopify-store-products/) — reads each Shopify store's public /products.json endpoint directly from your browser.
 
 The example tables on query-builder pages are fixed samples bundled with the site to show the output shape of the matching actor; each table says what its rows are. The actors themselves run on Apify and collect **public** data only; respect each source's terms when you use them.
+
+## How these pages are tested
+
+A **“Last tested”** date means something specific was run on that day. The date is not refreshed on its own, and nothing here is checked daily.
+- **Tool pages.** Every link and script in a “Free: run this yourself” block is run against the original source with at least two sets of form values. The block and its date are only published if every one of those runs returned real rows. Links that need a browser are opened in Chrome without logging in. Sources that show nothing without a login, or that blocked the test, get no block.
+
+- **Guides.** A guide's “Last tested” line says what was run on that date. If only part of the code was run, or it was run on saved sample rows instead of the live source, the line says so. A guide without that line has not had a dated re-test.
+
+- **Example tables.** Tables captioned “Real output” hold rows captured from a run of the matching actor, with the capture date in the caption. Tools that return data about people show placeholder rows instead, and the caption says that too.
+
+- **Offline or restricted sources.** When a source goes down or starts blocking access and that is confirmed, the page gets a dated notice.
+
+Sources change without warning, so a page can be wrong between tests. To report an error, open an issue in the [site's GitHub repository](https://github.com/eldeebbomar/free-data-tools/issues) and say which page and which step failed.
 
 ## Affiliate disclosure
 

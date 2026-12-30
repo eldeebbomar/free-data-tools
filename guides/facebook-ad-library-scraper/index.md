@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/facebook-ad-library-scraper/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Facebook Ad Library Scraper — search & export competitor ads](https://datatooly.xyz/facebook-ad-library-search/)
 - Run this exact query on Apify: [Scrape Facebook Ad Library ads by keyword](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-ads-by-keyword?fpr=v77kxu)
 - Another example on Apify: [Get all active ads from one Facebook Page](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-page-active-ads?fpr=v77kxu)
 - Tags: webdev, api, marketing, datascience
 
 There are two ways to get Facebook Ad Library data. Meta's official Ad Library API (`graph.facebook.com/v25.0/ads_archive`) needs a verified identity and an access token, and outside the EU it returns only ads about social issues, elections or politics. For commercial ads elsewhere, you have to read the public library at `facebook.com/ads/library`.
+
+*Last tested: December 30, 2026. The public library loaded search results in a logged-out browser, a plain HTTP request got a 403 challenge page, and the API endpoint rejected a dummy token; the API script needs your own token and was not run.*
 
 This post walks through what's real: where the data lives, exactly what the official API will and won't give you, what the data shape looks like, and what it actually takes to extract commercial ads at scale.
 
@@ -84,7 +86,7 @@ When people search for a "facebook ad library scraper," they almost always mean 
 
 What you run into, in roughly the order you'll hit it:
 
-- **It's a JavaScript application.** The ads aren't in the initial HTML. A plain `requests.get()` returns a shell. You either drive a real browser engine (Playwright/Puppeteer) that executes JS and lets the results render, or replay the page's own internal data requests from an HTTP client, which is what my actor does.
+- **It's a JavaScript application.** The ads aren't in the initial HTML. On 30 December 2026 a plain HTTP request got HTTP 403 with a 481-byte challenge page instead of results. You either drive a real browser engine (Playwright/Puppeteer) that executes JS and lets the results render, or replay the page's own internal data requests from an HTTP client, which is what my actor does.
 - **Fingerprint and handshake checks.** Meta inspects the TLS handshake, the HTTP/2 settings frame, and the browser fingerprint *before* serving content. A default headless Chromium can get flagged on the very first navigation, and an HTTP client gets an anti-bot challenge page instead of results. A browser-grade TLS client such as `got-scraping` gets through once it solves that challenge and carries the resulting cookies.
 - **IP reputation and rate limiting.** Requests from datacenter IPs or repetitive patterns get throttled or blocked quickly. Rotate IPs, and keep residential proxies as a fallback for requests that get challenged.
 - **Shifting selectors.** Meta restructures the layout and renames element classes regularly, so brittle CSS selectors break without warning. Extraction logic has to be defensive.

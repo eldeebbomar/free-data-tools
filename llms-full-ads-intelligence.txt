@@ -1,6 +1,6 @@
 # Data Tooly — Ads Intelligence
 
-> 5 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-23. Index of all parts: https://datatooly.xyz/llms-full.txt
+> 5 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-30. Index of all parts: https://datatooly.xyz/llms-full.txt
 
 ---
 
@@ -12,7 +12,7 @@ Source: https://datatooly.xyz/category/ads-intelligence/
 
 - URL: https://datatooly.xyz/category/ads-intelligence/
 - Tools: 2 (0 live, 2 query builders)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 
 ## Tools
 
@@ -57,8 +57,7 @@ Source: https://datatooly.xyz/facebook-ad-library-search/
 - URL: https://datatooly.xyz/facebook-ad-library-search/
 - Backing Apify actor: [facebook-ad-library-pro](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape Facebook Ad Library ads by keyword](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-ads-by-keyword?fpr=v77kxu)
-- Another example on Apify: [Track a competitor's Facebook ads](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/track-competitor-facebook-ads?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Full guide: [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/)
 
 Search Meta's public Ad Library by keyword, advertiser and country, then preview the ad records the actor exports: advertiser page, ad copy, platforms and start date.
@@ -91,6 +90,18 @@ Real output captured on December 22, 2026 from the facebook-ad-library-pro actor
 | Depop | Free Depop Shipping just dropped. Go find something you love. | FACEBOOK, INSTAGRAM, MESSENGER | 1779433200 | true |
 | King County Metro Transit | Skip the parking stress. Ride Trailhead Direct to Mt. Si and Issaquah Alps this summer. | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, WHATSAPP, THREADS | 1782198000 | false |
 | Intersport Elverys | Shop our best offers online NOW and get FREE standard delivery on orders over €70! 🔥 | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, MESSENGER | 1728457200 | false |
+
+## Free: run this yourself
+
+The Meta Ad Library is public and needs no login for this. The link opens it with your keyword, country and status already filled in.
+
+Example values: running shoes. The form on the page fills in your own.
+
+- [Open ads matching "running shoes" in the Meta Ad Library](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=running%20shoes&search_type=keyword_unordered&media_type=all)
+
+What this does not do. You read the ads on screen: the page has no export button for commercial ads, and Meta refuses plain scripts (HTTP 403 when tested), so there is no command to copy here.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 
@@ -172,8 +183,7 @@ Source: https://datatooly.xyz/tiktok-ad-library-search/
 - URL: https://datatooly.xyz/tiktok-ad-library-search/
 - Backing Apify actor: [tiktok-ad-library-pro](https://apify.com/constructive_calm/tiktok-ad-library-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Find top TikTok ads in Germany, France and Spain](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-europe-germany-france-spain?fpr=v77kxu)
-- Another example on Apify: [Find top US TikTok lead-generation ads](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-lead-generation-campaigns?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [TikTok Ad Library API: Who Gets Access and What Still Works](https://datatooly.xyz/guides/tiktok-ad-library-api/)
 
 As of 22 December 2026: TikTok has put a human verification challenge in front of its EU Ad Library since December 2026, so the actor's EU Ad Library mode returns no ads. Creative Center, used on this page, is not affected.
@@ -209,6 +219,16 @@ Real output captured on December 22, 2026 from the tiktok-ad-library-pro actor. 
 | Meet Our Newest Sales Host Millsy! | Bob Mills Furniture | US | 0.19 | 100 | https://www.bobmillsfurniture.com/current-promotions |
 | Neptune — Go from sofa to bed with ease. One sofa, twice the comfort. |  | US | 0.19 | 327 | https://www.cozey.com/en-us/shop/seating/sofas |
 | Make your house look like the pros this year with the Christmas Light Pro pack. @Stephen - DIY knows how the pros do it because he has done many houses as a pro |  | US | 0.08 | 817 | https://www.christmaslightcontractorsusa.com/products/c9-100ft-12in-spacing-roof-pro-pack |
+
+## Free: run this yourself
+
+TikTok's Creative Center shows its Top Ads without an account. The link opens it with your country and time window; you can change the ranking on the page.
+
+- [Open Top Ads for US, last 30 days](https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=US)
+
+What this does not do. You browse the ads on screen: there is no export, and TikTok asks you to log in to see more than the first ads.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 
@@ -292,13 +312,15 @@ Source: https://datatooly.xyz/guides/facebook-ad-library-scraper/
 - URL: https://datatooly.xyz/guides/facebook-ad-library-scraper/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Facebook Ad Library Scraper — search & export competitor ads](https://datatooly.xyz/facebook-ad-library-search/)
 - Run this exact query on Apify: [Scrape Facebook Ad Library ads by keyword](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-ads-by-keyword?fpr=v77kxu)
 - Another example on Apify: [Get all active ads from one Facebook Page](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-page-active-ads?fpr=v77kxu)
 - Tags: webdev, api, marketing, datascience
 
 There are two ways to get Facebook Ad Library data. Meta's official Ad Library API (`graph.facebook.com/v25.0/ads_archive`) needs a verified identity and an access token, and outside the EU it returns only ads about social issues, elections or politics. For commercial ads elsewhere, you have to read the public library at `facebook.com/ads/library`.
+
+*Last tested: December 30, 2026. The public library loaded search results in a logged-out browser, a plain HTTP request got a 403 challenge page, and the API endpoint rejected a dummy token; the API script needs your own token and was not run.*
 
 This post walks through what's real: where the data lives, exactly what the official API will and won't give you, what the data shape looks like, and what it actually takes to extract commercial ads at scale.
 
@@ -371,7 +393,7 @@ When people search for a "facebook ad library scraper," they almost always mean 
 
 What you run into, in roughly the order you'll hit it:
 
-- **It's a JavaScript application.** The ads aren't in the initial HTML. A plain `requests.get()` returns a shell. You either drive a real browser engine (Playwright/Puppeteer) that executes JS and lets the results render, or replay the page's own internal data requests from an HTTP client, which is what my actor does.
+- **It's a JavaScript application.** The ads aren't in the initial HTML. On 30 December 2026 a plain HTTP request got HTTP 403 with a 481-byte challenge page instead of results. You either drive a real browser engine (Playwright/Puppeteer) that executes JS and lets the results render, or replay the page's own internal data requests from an HTTP client, which is what my actor does.
 - **Fingerprint and handshake checks.** Meta inspects the TLS handshake, the HTTP/2 settings frame, and the browser fingerprint *before* serving content. A default headless Chromium can get flagged on the very first navigation, and an HTTP client gets an anti-bot challenge page instead of results. A browser-grade TLS client such as `got-scraping` gets through once it solves that challenge and carries the resulting cookies.
 - **IP reputation and rate limiting.** Requests from datacenter IPs or repetitive patterns get throttled or blocked quickly. Rotate IPs, and keep residential proxies as a fallback for requests that get challenged.
 - **Shifting selectors.** Meta restructures the layout and renames element classes regularly, so brittle CSS selectors break without warning. Extraction logic has to be defensive.
@@ -437,13 +459,15 @@ Source: https://datatooly.xyz/guides/tiktok-ad-library-api/
 - URL: https://datatooly.xyz/guides/tiktok-ad-library-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search TikTok Top Ads (Creative Center)](https://datatooly.xyz/tiktok-ad-library-search/)
 - Run this exact query on Apify: [Find top TikTok ads in Germany, France and Spain](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-europe-germany-france-spain?fpr=v77kxu)
 - Another example on Apify: [Find top travel and hotel TikTok ads in the US and UK](https://apify.com/constructive_calm/tiktok-ad-library-pro/examples/tiktok-ads-travel-hotel-creatives?fpr=v77kxu)
 - Tags: api, marketing, webdev, tiktok
 
 As of December 2026, TikTok's public EU Ad Library (library.tiktok.com) answers scripted searches with a human CAPTCHA instead of ads: HTTP 200, an empty body and a `bdturing-verify` header. The official API is open only to approved, non-commercial researchers.
+
+*Last tested: December 30, 2026. The library search below still returned HTTP 200 with an empty body and the CAPTCHA headers; Creative Center data was not re-tested.*
 
 So if you are building something commercial, there is currently no working TikTok ad library API for you. This guide explains what the library covers, who can get official access, how the public endpoint behaves now, and which TikTok ad source you can still export: Creative Center Top Ads.
 
@@ -477,7 +501,7 @@ That has stopped working. Since December 2026, logged-out search and ad-detail r
 
 ## How to recognise the CAPTCHA response
 
-The response is easy to misread, because the status code is 200. This is the search request that used to work. I re-ran it on 22 December 2026 and it returned zero bytes:
+The response is easy to misread, because the status code is 200. This is the search request that used to work. I re-ran it on 30 December 2026 and it returned zero bytes:
 
 ```js
 const end = Math.floor(Date.now() / 1000);

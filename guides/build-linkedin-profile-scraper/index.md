@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/build-linkedin-profile-scraper/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-13
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Extract LinkedIn profiles — posts & articles](https://datatooly.xyz/linkedin-profile-lookup/)
 - Run this exact query on Apify: [Scrape a LinkedIn profile by URL (no login)](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-scrape-profile-by-url?fpr=v77kxu)
 - Another example on Apify: [Bulk-enrich a list of LinkedIn profiles](https://apify.com/constructive_calm/linkedin-profile-pro/examples/linkedin-bulk-profile-enrichment-clay?fpr=v77kxu)
@@ -13,13 +13,15 @@
 
 LinkedIn has no open API for reading other people's profiles. To build a LinkedIn profile scraper, request the public profile page without logging in and parse its JSON-LD: a `<script type="application/ld+json">` block with a schema.org `Person`, sometimes nested in a `ProfilePage`. LinkedIn's user agreement prohibits scraping, so check the legal position first.
 
+*Last tested: December 30, 2026. One public profile returned 200 to a normal browser user agent with no login, and the code below read the `Person` object from it.*
+
 This article is the honest version. I will show you where public profile data genuinely lives, a correct code pattern for reading it, and the legal nuance you need to understand before you point any automation at LinkedIn. No fabricated benchmarks, no "100% undetectable" nonsense.
 
 | JSON-LD key | What it holds |
 |---|---|
 | `@type` | `Person`, or `ProfilePage` with the person under `mainEntity` |
 | `name` | Full name |
-| `jobTitle`, `description` | Headline; use whichever is present |
+| `jobTitle`, `description` | Headline; use whichever is present. `jobTitle` can be a list |
 | `image` | A URL string, or an object with `contentUrl` |
 | `sameAs` | Linked profile URLs |
 
@@ -38,7 +40,7 @@ So if your goal is "read public profile pages at scale for research or enrichmen
 
 ## What a public LinkedIn profile actually exposes
 
-Open a LinkedIn profile in an incognito window — no login — and you will see a public version of the page. That HTML is rendered for search engines and social-preview crawlers, and like most modern sites built for SEO, it embeds **structured data** using [schema.org](https://schema.org/ProfilePage) vocabulary in JSON-LD format.
+Open a LinkedIn profile in an incognito window — no login — and you will see a public version of the page. That HTML is what search engines read, and like most modern sites built for SEO, it embeds **structured data** using [schema.org](https://schema.org/ProfilePage) vocabulary in JSON-LD format.
 
 Concretely, public profile pages carry a `<script type="application/ld+json">` block describing a `Person` (often nested inside a `ProfilePage` via its `mainEntity` property). Google has recommended JSON-LD for [profile-page structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page) since 2017, and LinkedIn populates it, likely because it wants those rich search results.
 
@@ -103,13 +105,17 @@ Two things to notice. First, the function tolerates **both** the bare-`Person` s
 
 What this snippet does **not** show is fetching. That is intentional, because *how* you request the page is where both the engineering and the law get interesting.
 
-## The fetching problem (and the trick that helps)
+## The fetching problem
 
-A plain `fetch()` from a datacenter IP with a generic user agent usually gets you an interstitial or a login wall, not the public HTML. The page you see in incognito is served to *recognized crawlers*.
+On 30 December 2026 I requested one well-known public profile from a home connection with an ordinary Chrome user agent and no cookies. LinkedIn returned HTTP 200 and about 507 KB of HTML with one JSON-LD block, a `@graph` list that included the `Person` object, recent posts and articles. The function above read the name, job titles, image and profile URL from it.
 
-The pragmatic approach is to identify your client as one of the social-preview bots LinkedIn already whitelists for link unfurling — for example the `facebookexternalhit/1.1` user agent — and route the request through a proxy so you are not firing thousands of calls from one address. That combination tends to return the SSR HTML with the JSON-LD intact, **cookie-free** (no logged-in session, no fake accounts). That is exactly the technique the actor I mention at the end uses: social-preview UA plus a datacenter proxy, parse the JSON-LD, then augment with a few DOM-extracted engagement counts for recent posts.
+That is one profile and one connection, so don't read it as a guarantee. What to plan for:
 
-The reason this is worth doing carefully rather than aggressively brings us to the part nobody should skip.
+- **Some requests get a login page instead.** Treat a page without a `Person` object as "blocked or not public", never as "this person has no data".
+- **Not every profile is public.** Members can switch off or trim their public page.
+- **Volume changes the answer.** One request from a home connection says nothing about thousands from a server. Keep the rate low and stop when you start getting login pages.
+
+Why this is worth doing carefully rather than aggressively brings us to the part nobody should skip.
 
 ## The legal reality: hiQ v. LinkedIn
 
@@ -130,7 +136,7 @@ Treat "public + no login + respect the ToS posture + minimize footprint + know y
 
 If you want to see the exact shape of the data before writing any code, I built a free **[LinkedIn Profile Lookup query builder](https://datatooly.xyz/linkedin-profile-lookup/)**. Important: it is a *query builder*, not a live scraper — it assembles a ready-to-run input config and previews the JSON output shape (name, headline, work history, education, recent posts, articles) right in the page. It does **not** fetch live results in your browser. It is just the fastest way to design your query and know what fields you will get back.
 
-When you are ready to actually run extraction at scale, that config drops straight into the **[LinkedIn Profile Pro actor on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu)**, which implements the cookie-free JSON-LD approach described above (social-preview UA + datacenter proxy, with residential fallback). It returns the parsed profile plus up to roughly ten recent posts and articles per profile, and it is **pay-as-you-go** at $0.004 per resolved profile, and you are not charged for duplicates or invalid slugs.
+When you are ready to actually run extraction at scale, that config drops straight into the **[LinkedIn Profile Pro actor on Apify](https://apify.com/constructive_calm/linkedin-profile-pro?fpr=v77kxu)**, which reads the same public JSON-LD without a login. It returns the parsed profile plus up to roughly ten recent posts and articles per profile, and it is **pay-as-you-go** at $0.004 per resolved profile, and you are not charged for duplicates or invalid slugs.
 
 *Disclosure: I built both the query builder and the Apify actor linked above.*
 

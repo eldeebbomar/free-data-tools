@@ -1,6 +1,6 @@
 # Data Tooly — Sports Analytics
 
-> 9 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-23. Index of all parts: https://datatooly.xyz/llms-full.txt
+> 9 pages of https://datatooly.xyz as markdown, concatenated. Generated 2026-12-30. Index of all parts: https://datatooly.xyz/llms-full.txt
 
 ---
 
@@ -12,7 +12,7 @@ Source: https://datatooly.xyz/category/sports-analytics/
 
 - URL: https://datatooly.xyz/category/sports-analytics/
 - Tools: 2 (0 live, 2 query builders)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 
 ## Tools
 
@@ -61,8 +61,7 @@ Source: https://datatooly.xyz/fpl-intelligence-tool/
 - URL: https://datatooly.xyz/fpl-intelligence-tool/
 - Backing Apify actor: [fpl-intelligence](https://apify.com/constructive_calm/fpl-intelligence?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Get FPL gameweek captain, transfer and differential picks](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-gameweek-captain-transfer-picks?fpr=v77kxu)
-- Another example on Apify: [Predict tonight's FPL price risers and fallers](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-price-change-risers-fallers-tonight?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Full guide: [FPL API Price Change Data in Python: The Official 2026/27 Fields](https://datatooly.xyz/guides/fpl-api-price-change-data-python/)
 - More guides: [FPL API Endpoints: Complete Reference for 2026/27](https://datatooly.xyz/guides/fpl-api-endpoints-reference/)
 - More guides: [FPL Fixture Difficulty (FDR) from the API in Python](https://datatooly.xyz/guides/fpl-fixture-difficulty-api/)
@@ -100,6 +99,36 @@ Real output captured on December 22, 2026 from the fpl-intelligence actor. Your 
 | Barnes | captain_pick | 3 | 69.3 | good_form, set_piece_taker, home_advantage, high_ep_next, current_dreamteam |
 | Calvert-Lewin | captain_pick | 4 | 63.4 | good_form, set_piece_taker, xgi_leader, high_ep_next |
 | Groß | captain_pick | 5 | 58.9 | set_piece_taker, easy_fixture, current_dreamteam |
+
+## Free: run this yourself
+
+The Fantasy Premier League API is open: no key and no login for public data. These commands ask it directly for the mode you picked.
+
+curl:
+
+```bash
+curl -o fpl.json "https://fantasy.premierleague.com/api/bootstrap-static/"
+```
+
+Python (pip install requests):
+
+```python
+import requests
+
+API = "https://fantasy.premierleague.com/api/"
+data = requests.get(API + "bootstrap-static/", timeout=30).json()
+teams = {t["id"]: t["short_name"] for t in data["teams"]}
+# ep_next is FPL's own expected points for the next gameweek
+players = [p for p in data["elements"] if p["status"] == "a"]
+players.sort(key=lambda p: float(p["ep_next"] or 0), reverse=True)
+for p in players[:20]:
+    print(p["web_name"], teams[p["team"]], p["now_cost"] / 10, "expected:", p["ep_next"], "form:", p["form"], "owned %:", p["selected_by_percent"])
+print(len(players), "available players")
+```
+
+What this does not do. The API does not allow calls from other websites, so the script runs on your computer and not on this page. It lists FPL's own numbers and simple sums of them; it does not pick a team for you.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 
@@ -180,8 +209,7 @@ Source: https://datatooly.xyz/understat-football-stats/
 - URL: https://datatooly.xyz/understat-football-stats/
 - Backing Apify actor: [understat-football-analytics](https://apify.com/constructive_calm/understat-football-analytics?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Export Premier League 2024/25 player xG and xA (50 players)](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-player-xg-season?fpr=v77kxu)
-- Another example on Apify: [Export the EPL 2024/25 team xG table with PPDA and xPoints](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-team-table-xg-ppda?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [Understat xG Data Export: Site Offline, What Still Works](https://datatooly.xyz/guides/understat-xg-data-export/)
 
 understat.com has been offline since 3 November 2026. The actor does not need it: seasons 2014/15 to 2025/26 come from an archive of Understat's own figures, and 2026/27 is live data from a new provider with a different xG model.
@@ -302,7 +330,7 @@ Source: https://datatooly.xyz/guides/fpl-api-endpoints-reference/
 - URL: https://datatooly.xyz/guides/fpl-api-endpoints-reference/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Download per-gameweek FPL player data for a season](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-historical-per-gameweek-archive?fpr=v77kxu)
 - Another example on Apify: [Build an FPL manager season dashboard](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-manager-season-dashboard?fpr=v77kxu)
@@ -310,9 +338,9 @@ Source: https://datatooly.xyz/guides/fpl-api-endpoints-reference/
 
 The Fantasy Premier League API is a free, keyless JSON API at `https://fantasy.premierleague.com/api/`. Its main endpoints are `bootstrap-static/` (all players, teams and gameweeks), `fixtures/`, `element-summary/{player_id}/`, `event/{gw}/live/`, `entry/{manager_id}/` with `/history/`, `/event/{gw}/picks/` and `/transfers/`, and `leagues-classic/{league_id}/standings/`. It has no official documentation and no CORS header.
 
-The Premier League doesn't document this API, so this reference comes from live responses. I called every endpoint below on 2026-10-14, during the 2026/27 season, between gameweek 6 (finished) and gameweek 7 (deadline 2026-10-17 10:00 UTC). Each returned HTTP 200 unless marked otherwise.
+*Last tested: December 30, 2026. The checker script got HTTP 200 from all 15 public endpoints it lists and 403 from `my-team/` without a login.*
 
-Checked on 22 December 2026: [`bootstrap-static/`](https://fantasy.premierleague.com/api/bootstrap-static/), `fixtures/`, `event-status/`, `element-summary/101/`, `event/7/live/`, `entry/1/`, `entry/1/history/` and `leagues-classic/314/standings/` still returned HTTP 200 without a key, and none sent an `Access-Control-Allow-Origin` header.
+The Premier League doesn't document this API, so this reference comes from live responses. I called every endpoint below on 2026-10-14, during the 2026/27 season, between gameweek 6 (finished) and gameweek 7 (deadline 2026-10-17 10:00 UTC). Each returned HTTP 200 unless marked otherwise, and the sizes and counts below are from that day.
 
 ## The endpoints at a glance
 
@@ -412,7 +440,7 @@ Output on 2026-10-14:
 
 ### `bootstrap-static/`
 
-Top-level keys: `events`, `game_settings`, `game_config`, `phases`, `teams`, `total_players`, `element_stats`, `element_types`, `elements`, `chips`. On 2026-10-14 it held 667 players, 20 teams, 38 gameweeks and `total_players: 11085989`.
+Top-level keys: `events`, `game_settings`, `game_config`, `phases`, `teams`, `total_players`, `element_stats`, `element_types`, `elements`, `chips`, and since then also `contests`. On 2026-10-14 it held 667 players, 20 teams, 38 gameweeks and `total_players: 11085989`.
 
 | Array | Key fields |
 |---|---|
@@ -534,16 +562,16 @@ Source: https://datatooly.xyz/guides/fpl-fixture-difficulty-api/
 - URL: https://datatooly.xyz/guides/fpl-fixture-difficulty-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Get FPL captain and transfer picks with a 3-gameweek fixture lookahead](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-gameweek-captain-transfer-picks?fpr=v77kxu)
 - Tags: python, api, football, datascience
 
 FPL fixture difficulty ratings are in `https://fantasy.premierleague.com/api/fixtures/`: every fixture carries `team_h_difficulty` and `team_a_difficulty` on a 1–5 scale, where higher is harder. Use `fixtures/?future=1` for upcoming matches only, and map team IDs to names with `bootstrap-static/` → `teams`. No key is needed, but there's no CORS header, so call it from a script.
 
-Checked on 22 December 2026: [`fixtures/`](https://fantasy.premierleague.com/api/fixtures/) still carried both fields, and all 380 fixtures still matched the opponent-strength relationship described below.
+*Last tested: December 30, 2026. Both scripts ran, all 380 fixtures still matched the opponent-strength relationship, and the counts of 2s and 3s had changed since October.*
 
-Below: the fields, what the rating appears to be based on, and a Python script that prints every team's next five fixtures with difficulty, run on 2026-10-14 (2026/27 season, before gameweek 7).
+Below: the fields, what the rating appears to be based on, and a Python script that prints every team's next five fixtures with difficulty.
 
 ## Where the ratings are
 
@@ -655,8 +683,10 @@ print("ARS:", {k: ars[k] for k in ("strength", "strength_overall_home", "strengt
                                    "strength_attack_home", "strength_defence_away")})
 ```
 
+Output on 2026-12-30:
+
 ```text
-difficulty values: [(2, 171), (3, 380), (4, 171), (5, 38)]
+difficulty values: [(2, 209), (3, 342), (4, 171), (5, 38)]
 home side's difficulty == away team's strength_overall_home: 380 of 380
 away side's difficulty == home team's strength_overall_away: 380 of 380
 ARS: {'strength': None, 'strength_overall_home': 4, 'strength_overall_away': 5, 'strength_attack_home': 0, 'strength_defence_away': 0}
@@ -665,8 +695,8 @@ ARS: {'strength': None, 'strength_overall_home': 4, 'strength_overall_away': 5, 
 What that means:
 
 - **Each team has two ratings, and they describe the team as an opponent.** Arsenal's `strength_overall_home` is 4 and `strength_overall_away` is 5. Hosting Arsenal is rated 4; visiting Arsenal is rated 5. The field names read as if they described Arsenal's own home and away strength, but the fixtures say otherwise.
-- **The rating doesn't change with form within a fixture list.** It's a lookup per opponent and venue, so two teams playing the same opponent at the same venue get the same number. FPL may update the ratings during a season, so re-read `fixtures/` rather than caching it for months.
-- **This season uses 2 to 5.** No fixture was rated 1 on 2026-10-14.
+- **The rating doesn't change with form within a fixture list.** It's a lookup per opponent and venue, so two teams playing the same opponent at the same venue get the same number. FPL does update the ratings during a season: on 2026-10-14 the same script counted 171 twos and 380 threes, and by 2026-12-30 it was 209 and 342. Re-read `fixtures/` rather than caching it for months.
+- **This season uses 2 to 5.** No fixture was rated 1 on 2026-10-14 or 2026-12-30.
 - **Some team fields are empty.** `strength` was `null` and the `strength_attack_*` / `strength_defence_*` fields were 0 for every team, so build nothing on them this season.
 
 ## Pitfalls
@@ -703,7 +733,7 @@ In `https://fantasy.premierleague.com/api/fixtures/`. Each fixture has `team_h_d
 
 ### How is FPL fixture difficulty calculated?
 
-FPL doesn't publish a formula. In the 2026/27 data, every fixture's difficulty equalled the opponent's `strength_overall_home` (when you play at home) or `strength_overall_away` (when you play away) from `bootstrap-static/` → `teams`: 380 of 380 fixtures for both sides on 2026-10-14. So it's a fixed rating per opponent and venue, not a model of form.
+FPL doesn't publish a formula. In the 2026/27 data, every fixture's difficulty equalled the opponent's `strength_overall_home` (when you play at home) or `strength_overall_away` (when you play away) from `bootstrap-static/` → `teams`: 380 of 380 fixtures for both sides on 2026-10-14 and again on 2026-12-30. So it's a fixed rating per opponent and venue, not a model of form.
 
 ### How do I get only upcoming FPL fixtures?
 
@@ -729,13 +759,15 @@ Source: https://datatooly.xyz/guides/fpl-api-price-change-data-python/
 - URL: https://datatooly.xyz/guides/fpl-api-price-change-data-python/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Predict tonight's FPL price risers and fallers](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-price-change-risers-fallers-tonight?fpr=v77kxu)
 - Another example on Apify: [Track high-confidence FPL price rises only](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-high-confidence-price-rises?fpr=v77kxu)
 - Tags: python, api, football, datascience
 
 Since 2026/27, the free Fantasy Premier League API includes its own price-change predictions. Each player in `bootstrap-static` carries `price_change_percent` (progress toward a rise or fall) and `price_change_projections` (projected progress at the next three updates, with a -5 to +5 likelihood). No API key is needed. A projection past ±100 means FPL expects a price move at the next update.
+
+*Last tested: December 30, 2026. The script ran and listed two projected fallers and no risers.*
 
 Most FPL price-change tutorials still teach the old approach: estimate a player's "net transfer rate" and compare it to thresholds the community reverse-engineered. You no longer have to guess. The numbers the official Price Change Predictor page shows come from the same JSON feed you can already fetch.
 
@@ -748,8 +780,6 @@ Everything is in one request: [`https://fantasy.premierleague.com/api/bootstrap-
 - `price_change_projections`
 - `price_change_locked_until`
 - `price_change_calibrating`
-
-Checked on 22 December 2026: all 686 players in the response carried these five fields.
 
 Know the limits before you build on it:
 
@@ -905,13 +935,15 @@ Source: https://datatooly.xyz/guides/fpl-live-gameweek-points-api/
 - URL: https://datatooly.xyz/guides/fpl-live-gameweek-points-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Get a live FPL gameweek points snapshot](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-live-gameweek-points-snapshot?fpr=v77kxu)
 - Another example on Apify: [Poll live FPL points throughout a gameweek](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-live-tracker-poll-during-gameweek?fpr=v77kxu)
 - Tags: python, api, football, datascience
 
 A Fantasy Premier League team's gameweek score is each picked player's `total_points` from `https://fantasy.premierleague.com/api/event/{gw}/live/`, multiplied by the pick's `multiplier` from `entry/{manager_id}/event/{gw}/picks/`, summed, minus `event_transfers_cost`. Multipliers are 0 for the bench, 1 for starters, 2 for the captain and 3 for a triple captain. Auto-subs and vice-captaincy change them.
+
+*Last tested: December 30, 2026. The script matched FPL's own points for three manager and gameweek pairs.*
 
 The Python below rebuilds the score from those two endpoints, including automatic substitutions and the captain falling back to the vice-captain. I checked it against FPL's own numbers for 300 team-gameweeks on 2026-10-14 (gameweeks 4 to 6 of 2026/27, 100 managers from four depths of the Overall league): all 300 matched, including 91 automatic substitutions.
 
@@ -1168,7 +1200,7 @@ Source: https://datatooly.xyz/guides/fpl-manager-id-team-history-api/
 - URL: https://datatooly.xyz/guides/fpl-manager-id-team-history-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Fantasy Premier League data & picks](https://datatooly.xyz/fpl-intelligence-tool/)
 - Run this exact query on Apify: [Build an FPL manager season dashboard](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-manager-season-dashboard?fpr=v77kxu)
 - Another example on Apify: [Compare your FPL team to your mini-league rivals](https://apify.com/constructive_calm/fpl-intelligence/examples/fpl-mini-league-you-vs-the-field?fpr=v77kxu)
@@ -1176,9 +1208,9 @@ Source: https://datatooly.xyz/guides/fpl-manager-id-team-history-api/
 
 Your FPL manager ID is the number after `/entry/` in the address bar when you open the Points tab on the Fantasy Premier League website, for example `/entry/1234567/event/6`. With it, `https://fantasy.premierleague.com/api/entry/{id}/history/` returns your points, rank, bank and team value for every gameweek, the chips you've used and your past seasons. No login or key is needed.
 
-This guide shows where the ID is, how to find someone else's, and a Python script that pulls a whole season's history, run against the live API on 2026-10-14 (2026/27 season, after gameweek 6).
+*Last tested: December 30, 2026. Both scripts ran without a login, and manager ID 1's history now covers 18 gameweeks.*
 
-Checked on 22 December 2026: [`entry/1/history/`](https://fantasy.premierleague.com/api/entry/1/history/) and the Overall league standings still returned HTTP 200 without a login.
+This guide shows where the ID is, how to find someone else's, and a Python script that pulls a whole season's history, with example output from 2026-10-14 (2026/27 season, after gameweek 6).
 
 ## Where to find the ID
 
@@ -1383,7 +1415,7 @@ Source: https://datatooly.xyz/guides/understat-xg-data-export/
 - URL: https://datatooly.xyz/guides/understat-xg-data-export/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-30
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Understat xG football analytics](https://datatooly.xyz/understat-football-stats/)
 - Run this exact query on Apify: [Export Premier League 2024/25 player xG and xA (50 players)](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-player-xg-season?fpr=v77kxu)
 - Another example on Apify: [Export EPL 2024/25 shots with xG and coordinates (first 500)](https://apify.com/constructive_calm/understat-football-analytics/examples/understat-epl-season-shots-heatmap?fpr=v77kxu)
@@ -1391,7 +1423,7 @@ Source: https://datatooly.xyz/guides/understat-xg-data-export/
 
 You can't export xG data from understat.com today: the site has been offline since 3 November 2026. Understat's own figures for 2014/15 to 2025/26 still exist in an archive. The Apify actor described below exports them. Understat never had an official public API, and the inline-JSON method in this guide is historical.
 
-## Status of Understat, 22 December 2026
+## Status of Understat, 30 December 2026
 
 | Check | Result |
 |---|---|

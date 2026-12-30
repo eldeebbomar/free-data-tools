@@ -5,7 +5,7 @@
 - URL: https://datatooly.xyz/guides/check-dex-pool-sandwich-attack-rate/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-09-29
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [Scan DEX pairs for MEV & sandwich risk](https://datatooly.xyz/mev-pair-scanner-tool/)
 - Run this exact query on Apify: [Pre-trade MEV safety check on a known pool](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-pre-trade-pool-safety-check?fpr=v77kxu)
 - Another example on Apify: [Scan a token's top DEX pools for MEV risk (Ethereum)](https://apify.com/constructive_calm/mev-pair-scanner/examples/mev-scan-token-top-pools-ethereum?fpr=v77kxu)
@@ -25,7 +25,7 @@ Most "how to detect sandwich attacks" material has you rebuild the detector: pul
 - `feeRegimeClassification`: gas-dominated (gas >50% of fees), mev-dominated (tips >20%), or pool-fee-dominated
 - `totalFees` = `poolFees + baseFees + priorityFees + builderTips + l1DataFees`, all in USD
 
-Limits worth knowing: you need an API key. Codex's [pricing page](https://www.codex.io/pricing) lists a plan with 10,000 compute units a month at 5 requests per second, after a $1 one-time activation fee (checked 22 December 2026). Compute units depend on the operation and the data it returns. One 24-hour scan of one pool is one request. The key goes in the `Authorization` header as-is, with no `Bearer` prefix.
+Limits worth knowing: you need an API key. Codex's [pricing page](https://www.codex.io/pricing) lists a plan with 10,000 compute units a month at 5 requests per second, after a $1 one-time activation fee (checked 30 December 2026). Compute units depend on the operation and the data it returns. One 24-hour scan of one pool is one request. The key goes in the `Authorization` header as-is, with no `Bearer` prefix.
 
 ## Runnable Python
 

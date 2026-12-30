@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/facebook-ad-library-search/
 - Backing Apify actor: [facebook-ad-library-pro](https://apify.com/constructive_calm/facebook-ad-library-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Scrape Facebook Ad Library ads by keyword](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/facebook-ads-by-keyword?fpr=v77kxu)
-- Another example on Apify: [Track a competitor's Facebook ads](https://apify.com/constructive_calm/facebook-ad-library-pro/examples/track-competitor-facebook-ads?fpr=v77kxu)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Full guide: [Facebook Ad Library Scraper: API Limits and the Real Approach](https://datatooly.xyz/guides/facebook-ad-library-scraper/)
 
 Search Meta's public Ad Library by keyword, advertiser and country, then preview the ad records the actor exports: advertiser page, ad copy, platforms and start date.
@@ -41,6 +40,18 @@ Real output captured on December 22, 2026 from the facebook-ad-library-pro actor
 | Depop | Free Depop Shipping just dropped. Go find something you love. | FACEBOOK, INSTAGRAM, MESSENGER | 1779433200 | true |
 | King County Metro Transit | Skip the parking stress. Ride Trailhead Direct to Mt. Si and Issaquah Alps this summer. | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, WHATSAPP, THREADS | 1782198000 | false |
 | Intersport Elverys | Shop our best offers online NOW and get FREE standard delivery on orders over €70! 🔥 | FACEBOOK, INSTAGRAM, AUDIENCE_NETWORK, MESSENGER | 1728457200 | false |
+
+## Free: run this yourself
+
+The Meta Ad Library is public and needs no login for this. The link opens it with your keyword, country and status already filled in.
+
+Example values: running shoes. The form on the page fills in your own.
+
+- [Open ads matching "running shoes" in the Meta Ad Library](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=running%20shoes&search_type=keyword_unordered&media_type=all)
+
+What this does not do. You read the ads on screen: the page has no export button for commercial ads, and Meta refuses plain scripts (HTTP 403 when tested), so there is no command to copy here.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

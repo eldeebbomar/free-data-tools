@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/hacker-news-search-api/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-06-01
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search Hacker News by keyword — live, with points and comments](https://datatooly.xyz/hacker-news-search/)
 - Run this exact query on Apify: [Search Hacker News stories for a keyword ("Claude", 50+ points, newest first)](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-keyword-brand-monitor-search?fpr=v77kxu)
 - Another example on Apify: [Search Hacker News stories within a date range](https://apify.com/constructive_calm/hacker-news-scraper/examples/hn-date-ranged-research-corpus?fpr=v77kxu)
 - Tags: api, javascript, webdev, datascience
 
 The Hacker News search API is Algolia's free endpoint at `https://hn.algolia.com/api/v1/`. It needs no API key. Use `/search` for relevance order or `/search_by_date` for newest first, and filter with `tags` and `numericFilters`. You can page through about 1,000 results per query, and the limit is 10,000 requests per hour per IP.
+
+*Last tested: December 30, 2026. The search examples and the item example ran without a key, and paging past 1,000 hits returned none.*
 
 This post walks through how it actually works, with code you can paste and run right now. Everything below is verified against the live endpoint, not copied from stale docs.
 
@@ -23,9 +25,7 @@ This post walks through how it actually works, with code you can paste and run r
 | `tags` | Item type or author; comma = AND, parentheses = OR | `tags=(story,poll),author_pg` |
 | `numericFilters` | Filter on `points`, `num_comments`, `created_at_i` | `numericFilters=points>100,num_comments>20` |
 | `page`, `hitsPerPage` | Zero-indexed page, up to 1,000 hits per page | `page=0&hitsPerPage=100` |
-| `/items/{id}` | One item with its nested comments | `/items/42000000` |
-
-Checked on 22 December 2026: both search endpoints answered without a key, `hitsPerPage=1000` returned 1,000 hits, and paging past the first 1,000 returned none. The 10,000-per-hour limit is stated on the [HN Search API page](https://hn.algolia.com/api).
+| `/items/{id}` | One item with its nested comments | `/items/8863` |
 
 ## Two endpoints: relevance vs. recency
 
@@ -134,7 +134,7 @@ Neither limit is a problem for normal use, but both shape how you architect a la
 The search index returns flat hits. To get the full nested comment tree for any item, use the items endpoint:
 
 ```bash
-curl "https://hn.algolia.com/api/v1/items/42000000"
+curl "https://hn.algolia.com/api/v1/items/8863"
 ```
 
 This returns the post and a recursive `children` array of comments — perfect for the monthly **"Who is hiring?"** thread, which typically carries ~400–900 job-posting comments. Grab the thread's `objectID`, hit `/items/:id`, and walk `children` to pull every job comment in one shot.

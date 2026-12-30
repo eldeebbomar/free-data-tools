@@ -5,14 +5,16 @@
 - URL: https://datatooly.xyz/guides/clinicaltrials-gov-api-completed-trial-results/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-14
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [Search ClinicalTrials.gov live — by condition, drug, or phase](https://datatooly.xyz/clinical-trials-search/)
 - Run this exact query on Apify: [Find completed trials with posted results](https://apify.com/constructive_calm/clinical-trials-fda-scraper/examples/ctfda-completed-trials-with-results?fpr=v77kxu)
 - Tags: api, python, healthcare, datascience
 
 To find results of completed clinical trials, search ClinicalTrials.gov for completed studies that have posted results. With the free v2 API that's `https://clinicaltrials.gov/api/v2/studies?aggFilters=results:with,status:com`. Then fetch a study with `fields=ResultsSection` to get its outcome measures, statistical analyses, participant flow and adverse events as JSON. No API key is needed.
 
-This guide shows how to find those trials, what the results JSON looks like, and how to read it in Python. Everything was run against the live API on 2026-10-14.
+*Last tested: December 30, 2026. Both scripts ran; the API now reports 68,122 completed studies with posted results out of 618,020 registered.*
+
+This guide shows how to find those trials, what the results JSON looks like, and how to read it in Python. The counts and outputs are from 2026-10-14.
 
 ## How many trials have posted results
 

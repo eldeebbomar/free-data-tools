@@ -5,11 +5,13 @@
 - URL: https://datatooly.xyz/guides/grocery-price-tracker-scraper/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: python, webscraping, datascience, ecommerce
 
 A grocery price tracker is a fixed basket of product pages, scraped on a schedule, with each product's price converted to a unit price (per litre or kg) and the basket's total compared with a base date as an index (base = 100). Keep the basket fixed, compare only products priced on both dates, and record when a product disappears.
+
+*Last tested: December 30, 2026. The basket script ran twice on apify-client 3.6.1 against saved sample rows and kept the basket total right on the second run; four grocers were also requested without a scraper, and the ONS figures are from the November 2026 bulletin.*
 
 This guide builds one in Python on Waitrose and Aldi UK product pages, through an Apify actor, and shows its real output. It also lists which grocers the actor can reach, where unit prices come from, and how a home-made basket relates to official food inflation figures.
 
@@ -33,6 +35,15 @@ From the [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ec
 | Meijer (`meijer.com`) | best-effort | Datacenter | product URLs only |
 
 Asda, Co-op, Albertsons, Costco and BJ's are listed as **unsupported**: they block automated visitors on every route the actor tested, so their inputs get a status row and aren't fetched. Instacart is covered in the actor's food-delivery section, through category and product URLs.
+
+Those are the actor's routes. A plain script gets less. On December 30, 2026 I requested pages from four of these grocers with Python `requests` and a browser User-Agent, from one home connection outside the UK and US:
+
+| Grocer | Result |
+|---|---|
+| Walmart | 200, with prices in the page's `__NEXT_DATA__` JSON. A gallon of Great Value whole milk was $3.72 in search results ($3.48 on October 20) |
+| Target | 200, but no price in the HTML |
+| Waitrose | No answer within 20 seconds |
+| Aldi UK | 403 |
 
 For a tracker, product URLs beat searches. A search's results change from day to day, while a fixed list of product pages gives you the same basket every time.
 
@@ -69,7 +80,7 @@ run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_i
 })
 today = date.today().isoformat()
 new_rows = []
-for p in client.dataset(run["defaultDatasetId"]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     size = pack_size(p["name"])
     new_rows.append({"date": today, "url": p["inputUrl"], "name": p["name"], "price": p["price"],
                      "currency": p["currency"], "in_stock": p["inStock"], "size": size,
@@ -84,7 +95,8 @@ with open(history, "a", newline="", encoding="utf-8") as f:
     w.writerows(new_rows)
 
 # Basket cost per date, over the items priced on every date, and an index (first date = 100)
-rows = list(csv.DictReader(open(history, encoding="utf-8")))
+# If the script ran twice on one day, keep only that day's last reading per product
+rows = list({(r["date"], r["url"]): r for r in csv.DictReader(open(history, encoding="utf-8"))}.values())
 qty = dict(BASKET)
 dates = sorted({r["date"] for r in rows})
 common = set.intersection(*({r["url"] for r in rows if r["date"] == d and r["price"]} for d in dates))
@@ -97,7 +109,7 @@ for r in new_rows:
     print(f"  £{r['price']:.2f}  {r['size'] or '?'} l  £{r['unit_price'] or 0:.2f}/l  {r['name']}")
 ```
 
-`basket_prices.csv` already held the same five products from an actor run on 2026-10-17. Output on 2026-10-20 (`pip install apify-client`, `APIFY_TOKEN` set):
+`basket_prices.csv` already held the same five products from an actor run on 2026-10-17. Output on 2026-10-20 (`pip install -U apify-client`, version 3 or later on Python 3.11+, `APIFY_TOKEN` set):
 
 ```text
 2026-10-17  basket £8.40  index 100.0  (5 items)
@@ -133,13 +145,13 @@ Name parsing has limits. Aldi names often omit the size ("Whole Milk 3.6% Fat"),
 
 ## How your basket relates to official food inflation
 
-Official figures measure a much broader basket with fixed weights. In the UK, the ONS [Consumer price inflation bulletin for August 2026](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/august2026) (released 16 September 2026) says: "The 12-month inflation rate for food and non-alcoholic beverages was 1.3% in August 2026, unchanged from July." The headline CPI rate was 3.1%. The September 2026 bulletin is due on 21 October 2026.
+Official figures measure a much broader basket with fixed weights. In the UK, the ONS [Consumer price inflation bulletin for November 2026](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026) (released 16 December 2026) says: "The 12-month inflation rate for food and non-alcoholic beverages was 1.5% in November 2026, up from 0.9% in October". The headline CPI rate was 3.6%. The next bulletin is due on 20 January 2027.
 
 Your basket won't match that number, and it shouldn't. It covers fewer products, one or two stores, and your quantities. Its value is that it's yours: it shows what your shop costs, which store is cheaper per litre or kilo, and when a price moved, days before any monthly statistic.
 
 ## Holiday season: start the Christmas basket in November
 
-Christmas food shopping concentrates spending into a few weeks. Seasonal products (turkeys, puddings, party food) appear only for the season, so they can't have a long history. Add them to a separate basket as soon as they're listed and scrape it daily, so you have a few weeks of prices before the last shopping week. Keep the everyday basket running alongside it to see whether the season moves staples too. The [Christmas price tracker](https://datatooly.xyz/guides/christmas-price-tracker/) covers gift prices, and the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) has the 2026–2027 dates, including Boxing Day.
+Christmas food shopping concentrates spending into a few weeks. Seasonal products (turkeys, puddings, party food) appear only for the season, so they can't have a long history. Add them to a separate basket as soon as they're listed and scrape it daily, so you have a few weeks of prices before the last shopping week. Keep the everyday basket running alongside it to see whether the season moves staples too. The [Christmas price tracker](https://datatooly.xyz/guides/christmas-price-tracker/) covers gift prices, and the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) has the dates, including Boxing Day.
 
 ## What it costs
 
@@ -163,7 +175,7 @@ The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-pric
 
 *Disclosure: I built the actor and this site.*
 
-Sources: [ONS, Consumer price inflation, UK: August 2026](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/august2026) (checked 2026-10-20), actor runs on 2026-10-17 and 2026-10-20, and the actor's README (supported-sites table and pricing).
+Sources: [ONS, Consumer price inflation, UK: November 2026](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026), plain requests on 2026-12-30, actor runs on 2026-10-17 and 2026-10-20, and the actor's README (supported-sites table and pricing).
 
 ## Quick answers
 
@@ -181,7 +193,7 @@ Use the unit price the store prints when the scraper captures it (Walmart pages 
 
 ### What is UK food inflation right now?
 
-The ONS reported that food and non-alcoholic beverages inflation was 1.3% in the 12 months to August 2026, unchanged from July (bulletin released 16 September 2026). The September 2026 figures are due on 21 October 2026, so check the ONS bulletin for the latest month.
+The ONS reported that food and non-alcoholic beverages inflation was 1.5% in the 12 months to November 2026, up from 0.9% in October (bulletin released 16 December 2026). The next bulletin is due on 20 January 2027, so check the ONS site for the latest month.
 
 ## Related guides
 

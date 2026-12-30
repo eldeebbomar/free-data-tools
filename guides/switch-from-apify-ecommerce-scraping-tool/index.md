@@ -1,23 +1,35 @@
 # Apify E-commerce Scraping Tool Alternative: Same Input
 
-> An alternative to Apify's E-commerce Scraping Tool that takes the same input JSON: what stays, what's added, how sites and pricing differ, and a checklist.
+> An alternative to Apify's E-commerce Scraping Tool that takes almost the same input JSON: what stays, what's new, how sites and pricing differ, and a checklist.
 
 - URL: https://datatooly.xyz/guides/switch-from-apify-ecommerce-scraping-tool/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-10-20
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, webscraping, python, api
 
-E-commerce Product Scraper Pro is an alternative to Apify's E-commerce Scraping Tool that takes the same input: all 38 field names, types and options, so your input JSON runs after you change the actor ID. It adds monitor mode, per-input caps, variants and a proxy-country option. It supports fewer sites, and its pricing differs: cheaper per product, more expensive on residential and browser pages.
+E-commerce Product Scraper Pro is an alternative to Apify's E-commerce Scraping Tool that takes almost the same input: 38 of the tool's 40 current fields, with the same names and types, so most input JSON runs after you change the actor ID and remove what isn't supported. It adds monitor mode, per-input caps, variants and a proxy-country option. It supports fewer sites, and its pricing differs: cheaper per product, more expensive on residential and browser pages.
 
-I built E-commerce Product Scraper Pro. This page tries to give a fair account of when switching makes sense and when it doesn't. Facts about the E-commerce Scraping Tool come from its Store page, its input schema and its public pricing record, all checked on 2026-10-20. Apify maintains it, and its public actor record on the Apify API showed 848 users in the last 30 days.
+*Last tested: December 30, 2026. Both live input schemas and price lists were compared field by field through the Apify API; the comparison script ran on apify-client 3.6.1 against a saved sample row.*
+
+I built E-commerce Product Scraper Pro. This page tries to give a fair account of when switching makes sense and when it doesn't. Facts about the E-commerce Scraping Tool come from its Store page, its input schema and its public pricing record, all checked on 2026-12-30. Apify maintains it, and its public actor record on the Apify API showed 685 users in the last 30 days.
 
 ## What stays the same
 
-**The input.** Every field of the E-commerce Scraping Tool's input schema exists in the alternative with the same name, type and options: `detailsUrls`, `listingUrls`, `keyword`, `marketplaces`, `scrapeMode`, the AI summary fields, the review, seller and influencer sections, the Google Shopping ("search engine") section and the food-delivery section. The internal `disableFallbacks` flag is accepted and ignored.
+**Most of the input.** These fields of the E-commerce Scraping Tool's input schema exist in the alternative with the same name and type: `detailsUrls`, `listingUrls`, `keyword`, `marketplaces`, `scrapeMode`, the AI summary fields, the review, seller and influencer sections, the Google Shopping ("search engine") section and the food-delivery section. The internal `disableFallbacks` flag is accepted and ignored.
 
-We checked this against the E-commerce Scraping Tool's current build (0.0.120, published 2026-10-20): all 38 of its input keys and every option value of its select fields (251 `marketplaces`, 226 `marketplacesReviews`, 239 `countryCode` values and the rest) are in the alternative's input schema. That includes `www.walmart.com.mx` and `www.bodegaaurrera.com.mx`, the two Mexican values in `marketplaces` and `marketplacesReviews`. Walmart Mexico is a supported site on the alternative (datacenter, prices in MXN); Bodega Aurrera is best-effort.
+I compared the two live input schemas on 30 December 2026 (the E-commerce Scraping Tool's build 0.0.185 against the alternative's 0.1.35):
+
+| | E-commerce Scraping Tool | Also in the alternative | Missing there |
+|---|---|---|---|
+| Input fields | 40 | 38 | `deduplicateProducts` (saves each product once per run), `healthcheck` (internal) |
+| `marketplaces` values | 280 | 251 | 29, including `www.etsy.com`, `www.samsclub.com`, `www.temu.com`, `www.bedbathandbeyond.com`, `www.heb.com`, `www.reiss.com`, `www.whistles.com`, `www.boden.com` and the `xxxlutz` sites |
+| `marketplacesReviews` values | 253 | 226 | 27, mostly the same sites |
+| `countryCode` values | 239 | 239 | none |
+| Other select fields | | all values | none |
+
+The schemas did match in October 2026; the tool has added options since. A marketplace value that isn't in the list should be removed from the input before you switch. The shared values include `www.walmart.com.mx` and `www.bodegaaurrera.com.mx`, the two Mexican values in `marketplaces` and `marketplacesReviews`. Walmart Mexico is a supported site on the alternative (datacenter, prices in MXN); Bodega Aurrera is best-effort.
 
 **The main output fields.** Product rows keep the field names the E-commerce Scraping Tool documents: `url`, `inputUrl`, `name`, `image`, `offers` (`price`, `priceCurrency`), `brand`, `description`, `additionalProperties`, `aiSummary` and `keyword`, plus the review, seller and influencer keys. The compatibility was checked against that tool's documented dataset views and samples, not field by field on its live output, so check your own integration against a sample run (script below).
 
@@ -45,7 +57,7 @@ Sites the alternative lists as supported after its own cloud tests: Shopify and 
 
 ### Where errors go
 
-The E-commerce Scraping Tool writes failures to a named `errors` dataset. The alternative writes **one status row per input** (successes too) to a separate dataset, linked on the run's Output tab as "Status per input". Through the API it's `run["storageIds"]["datasets"]["status"]`. The `error` field uses the same error codes as the E-commerce Scraping Tool's documented errors, and `outcome`, `blockedBy`, `itemsFound`, `itemsDelivered` and `stopReason` say what happened.
+The E-commerce Scraping Tool writes failures to a named `errors` dataset. The alternative writes **one status row per input** (successes too) to a separate dataset, linked on the run's Output tab as "Status per input". Through the API it's `run.storage_ids.datasets.status`. The `error` field uses the same error codes as the E-commerce Scraping Tool's documented errors, and `outcome`, `blockedBy`, `itemsFound`, `itemsDelivered` and `stopReason` say what happened.
 
 ### Pricing
 
@@ -95,19 +107,19 @@ FIELDS_I_USE = ["url", "inputUrl", "name", "image", "offers", "brand", "descript
 
 client = ApifyClient(os.environ["APIFY_TOKEN"])
 run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_input=RUN_INPUT)
-rows = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+rows = list(client.dataset(run.default_dataset_id).iterate_items())
 
-print(run["status"], "|", len(rows), "rows |", Counter(r.get("recordType") for r in rows))
+print(run.status, "|", len(rows), "rows |", Counter(r.get("recordType") for r in rows))
 missing = {f: sum(f not in r for r in rows) for f in FIELDS_I_USE}
 print("missing fields:", {f: n for f, n in missing.items() if n} or "none")
 print("offers shape:", rows[0]["offers"], "| brand shape:", rows[0]["brand"])
 
 # Per-input outcomes: a separate "status" dataset (one row per input), not an "errors" dataset
-for s in client.dataset(run["storageIds"]["datasets"]["status"]).iterate_items():
+for s in client.dataset(run.storage_ids.datasets.status).iterate_items():
     print(s["inputField"], s["outcome"], s["error"], "|", (s["errorDescription"] or "")[:90])
 ```
 
-Output on 2026-10-20 (`pip install apify-client`, `APIFY_TOKEN` set):
+Output on 2026-10-20 (`pip install -U apify-client`, version 3 or later on Python 3.11+, `APIFY_TOKEN` set):
 
 ```text
 SUCCEEDED | 5 rows | Counter({'product': 5})
@@ -122,7 +134,7 @@ The input is the E-commerce Scraping Tool's own field set (`detailsUrls`, `listi
 ## Migration checklist
 
 1. **Check your sites** against the supported-sites table on the [actor page](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu). Move unsupported marketplaces to a separate input that stays on the E-commerce Scraping Tool.
-2. **Check your marketplace values.** Every value the E-commerce Scraping Tool offers validates on the alternative, but a value that validates isn't always a site that works. Look up each marketplace in your `marketplaces` and `marketplacesReviews` lists in the table: `www.walmart.com.mx` is supported, `www.bodegaaurrera.com.mx` best-effort, and values such as `www.ebay.com` or `www.homedepot.com` only return a status row.
+2. **Check your fields and marketplace values.** Remove `deduplicateProducts` and any marketplace value the alternative doesn't list (see the table above). A value that is listed isn't always a site that works, either. Look up each marketplace in your `marketplaces` and `marketplacesReviews` lists in the table: `www.walmart.com.mx` is supported, `www.bodegaaurrera.com.mx` best-effort, and values such as `www.ebay.com` or `www.homedepot.com` only return a status row.
 3. **Change the actor ID** everywhere it appears: API calls, saved tasks, schedules, webhooks and integrations (Make, Zapier, n8n, Google Sheets). `apify/e-commerce-scraping-tool` becomes `constructive_calm/ecommerce-product-scraper-pro`. Saved tasks belong to an actor, so create new tasks from the same input.
 4. **Run a sample on both** with a small `maxProductResults`, and compare the row counts, prices, currencies and stock flags for the same URLs.
 5. **Check output field mapping** with the script above: the fields you read, the `offers` and `brand` shapes, and any `additionalProperties` keys you depend on. Per-site extras in `additionalProperties` differ between the two.
@@ -132,7 +144,7 @@ The input is the E-commerce Scraping Tool's own field set (`detailsUrls`, `listi
 
 ## Holiday season: switch before the sale, not during it
 
-If you track prices for Black Friday (Friday, November 27, 2026) and Cyber Monday (November 30), do the migration and the side-by-side runs in early November. Changing the scraper mid-season breaks the continuity of your price history, and monitor mode needs at least one run as its baseline. Once switched, `monitorMode` gives you `previousPrice` and `priceChangePct` on every row. See the [Black Friday price tracker](https://datatooly.xyz/guides/black-friday-price-tracker/) for a schedule, and the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) for the dates.
+If you track prices for Black Friday (November 26 in 2027) and Cyber Monday (November 29), do the migration and the side-by-side runs by early October. Changing the scraper mid-season breaks the continuity of your price history, and monitor mode needs at least one run as its baseline. Once switched, `monitorMode` gives you `previousPrice` and `priceChangePct` on every row. See the [Black Friday price tracker](https://datatooly.xyz/guides/black-friday-price-tracker/) for a schedule, and the [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) for the dates.
 
 ## Related guides
 
@@ -146,17 +158,17 @@ The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-pric
 
 *Disclosure: I built E-commerce Product Scraper Pro and this site. I'm not affiliated with Apify beyond publishing actors on its Store.*
 
-Sources: [E-commerce Scraping Tool on the Apify Store](https://apify.com/apify/e-commerce-scraping-tool?fpr=v77kxu) (marketplaces named, pricing headline), its public actor record and its `latest` build 0.0.120 on the Apify API (pricing per event, input schema, 30-day users), checked 2026-10-20; the E-commerce Product Scraper Pro README; and an actor run on 2026-10-20.
+Sources: [E-commerce Scraping Tool on the Apify Store](https://apify.com/apify/e-commerce-scraping-tool?fpr=v77kxu) (marketplaces named, pricing headline), its public actor record and its default build 0.0.185 on the Apify API (pricing per event, input schema, 30-day users), checked 2026-12-30; the E-commerce Product Scraper Pro README; and an actor run on 2026-10-20.
 
 ## Quick answers
 
 ### Is there an alternative to Apify's E-commerce Scraping Tool?
 
-Yes. E-commerce Product Scraper Pro (constructive_calm/ecommerce-product-scraper-pro) accepts the same 38 input fields and every option value, so an existing input JSON runs unchanged. It adds monitor mode, per-input caps, variants and a proxy-country option, but supports fewer sites.
+Yes. E-commerce Product Scraper Pro (constructive_calm/ecommerce-product-scraper-pro) accepts 38 of the 40 input fields in the tool's current build (0.0.185, 23 December 2026), so most existing input JSON needs only small edits: drop `deduplicateProducts`, and check your marketplace values. It adds monitor mode, per-input caps, variants and a proxy-country option, but supports fewer sites.
 
 ### Can I reuse my E-commerce Scraping Tool input JSON in another actor?
 
-With E-commerce Product Scraper Pro, yes: the field names, types and options are the same, and the internal `disableFallbacks` flag is accepted and ignored. That includes every option value in the E-commerce Scraping Tool's current build (0.0.120 on 2026-10-20), among them `www.walmart.com.mx` and `www.bodegaaurrera.com.mx`.
+With E-commerce Product Scraper Pro, mostly. The shared fields have the same names and types. Two newer fields (`deduplicateProducts` and the internal `healthcheck`) and 29 of the tool's 280 `marketplaces` values, such as `www.etsy.com`, `www.samsclub.com` and `www.temu.com`, are not in its input schema as of 30 December 2026, so remove those first.
 
 ### How do I switch an Apify actor in my integration?
 

@@ -9,7 +9,7 @@
 <meta property="og:type" content="article"><meta property="og:site_name" content="Data Tooly"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="Scrape Product Variants: Sizes, Colors and Price per SKU"><meta property="og:description" content="How to scrape product variants (size, color, pack) with each variant&#39;s SKU, price and stock: the Shopify .js endpoint, a Python API run, and the traps."><meta property="og:url" content="https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/">
 <meta property="og:image" content="https://datatooly.xyz/og/guide-scrape-product-variants-sizes-colors.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Scrape Product Variants: Sizes, Colors and Price per SKU">
-<meta property="article:published_time" content="2026-10-20"><meta property="article:modified_time" content="2026-12-22"><meta property="article:author" content="https://datatooly.xyz/about/"><meta property="article:tag" content="ecommerce"><meta property="article:tag" content="python"><meta property="article:tag" content="webscraping"><meta property="article:tag" content="datascience">
+<meta property="article:published_time" content="2026-10-20"><meta property="article:modified_time" content="2026-12-30"><meta property="article:author" content="https://datatooly.xyz/about/"><meta property="article:tag" content="ecommerce"><meta property="article:tag" content="python"><meta property="article:tag" content="webscraping"><meta property="article:tag" content="datascience">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Scrape Product Variants: Sizes, Colors and Price per SKU"><meta name="twitter:description" content="How to scrape product variants (size, color, pack) with each variant&#39;s SKU, price and stock: the Shopify .js endpoint, a Python API run, and the traps."><meta name="twitter:image" content="https://datatooly.xyz/og/guide-scrape-product-variants-sizes-colors.jpg"><meta name="twitter:image:alt" content="Scrape Product Variants: Sizes, Colors and Price per SKU">
 <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version of this page">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -19,11 +19,12 @@
 <meta name="theme-color" content="#0E1411">
 <link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=606a7986">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://datatooly.xyz/#website","name":"Data Tooly","url":"https://datatooly.xyz/","description":"Free micro-tools for developers, analysts & researchers.","inLanguage":"en","publisher":{"@id":"https://datatooly.xyz/about/#person"}}</script>
+<link rel="stylesheet" href="../../assets/site.css?v=ab8e3c6c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://datatooly.xyz/#website","name":"Data Tooly","url":"https://datatooly.xyz/","description":"Free micro-tools for developers, analysts & researchers.","inLanguage":"en","publisher":{"@id":"https://datatooly.xyz/#organization"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://datatooly.xyz/#organization","name":"Data Tooly","url":"https://datatooly.xyz/","logo":{"@type":"ImageObject","url":"https://datatooly.xyz/icon-512.png","width":512,"height":512},"sameAs":["https://apify.com/constructive_calm","https://github.com/eldeebbomar","https://dev.to/odeeb"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://datatooly.xyz/about/#person","name":"Omar Eldeeb","url":"https://datatooly.xyz/about/","jobTitle":"Data engineer & Apify Store actor developer","sameAs":["https://apify.com/constructive_calm","https://github.com/eldeebbomar","https://dev.to/odeeb"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#article","headline":"Scrape Product Variants: Sizes, Colors and Price per SKU","description":"How to scrape product variants (size, color, pack) with each variant's SKU, price and stock: the Shopify .js endpoint, a Python API run, and the traps.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"datePublished":"2026-10-20","dateModified":"2026-12-22","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-scrape-product-variants-sizes-colors.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"ecommerce, python, webscraping, datascience","about":{"@type":"SoftwareApplication","name":"E-commerce price tracker — scrape product prices, stock and variants","url":"https://datatooly.xyz/ecommerce-price-tracker/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#webpage","url":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/","name":"Scrape Product Variants: Sizes, Colors and Price per SKU","description":"How to scrape product variants (size, color, pack) with each variant's SKU, price and stock: the Shopify .js endpoint, a Python API run, and the traps.","inLanguage":"en","isPartOf":{"@id":"https://datatooly.xyz/#website"},"author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/about/#person"},"breadcrumb":{"@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#breadcrumb"},"dateModified":"2026-12-22","primaryImageOfPage":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-scrape-product-variants-sizes-colors.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#article"},"datePublished":"2026-10-20"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#article","headline":"Scrape Product Variants: Sizes, Colors and Price per SKU","description":"How to scrape product variants (size, color, pack) with each variant's SKU, price and stock: the Shopify .js endpoint, a Python API run, and the traps.","author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/#organization"},"datePublished":"2026-10-20","dateModified":"2026-12-30","image":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-scrape-product-variants-sizes-colors.jpg","width":1200,"height":630},"mainEntityOfPage":{"@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#webpage"},"isPartOf":{"@id":"https://datatooly.xyz/#website"},"inLanguage":"en","keywords":"ecommerce, python, webscraping, datascience","about":{"@type":"SoftwareApplication","name":"E-commerce price tracker — scrape product prices, stock and variants","url":"https://datatooly.xyz/ecommerce-price-tracker/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#webpage","url":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/","name":"Scrape Product Variants: Sizes, Colors and Price per SKU","description":"How to scrape product variants (size, color, pack) with each variant's SKU, price and stock: the Shopify .js endpoint, a Python API run, and the traps.","inLanguage":"en","isPartOf":{"@id":"https://datatooly.xyz/#website"},"author":{"@id":"https://datatooly.xyz/about/#person"},"publisher":{"@id":"https://datatooly.xyz/#organization"},"breadcrumb":{"@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#breadcrumb"},"dateModified":"2026-12-30","primaryImageOfPage":{"@type":"ImageObject","url":"https://datatooly.xyz/og/guide-scrape-product-variants-sizes-colors.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#article"},"datePublished":"2026-10-20"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Data Tooly","item":"https://datatooly.xyz/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://datatooly.xyz/guides/"},{"@type":"ListItem","position":3,"name":"Scrape Product Variants: Sizes, Colors and Price per SKU","item":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://datatooly.xyz/guides/scrape-product-variants-sizes-colors/#quick-answers","mainEntity":[{"@type":"Question","name":"How do I get all variants of a Shopify product?","acceptedAnswer":{"@type":"Answer","text":"Add .js to the product URL, for example https://store.com/products/handle.js. The JSON has a variants array with each variant's id, SKU, title, option values, price in cents and an available flag. The .json version gives the price as a string and no availability flag."}},{"@type":"Question","name":"Why is the price on a scraped product different from the variant I want?","acceptedAnswer":{"@type":"Answer","text":"A product page shows one selected variant, usually the default or the first one in stock. The page-level price is that variant's price. Other sizes or pack sizes can cost more or less, so read the price from each variant, not from the product."}},{"@type":"Question","name":"Can I get the price of every Amazon variant from one product page?","acceptedAnswer":{"@type":"Answer","text":"Not reliably. In our October 2026 test runs, Amazon product pages listed each variant's ASIN and options (size, color, count) but no per-variant price. To price a variant, scrape its own /dp/ASIN page."}},{"@type":"Question","name":"Do variants cost extra when scraping with the Apify actor?","acceptedAnswer":{"@type":"Answer","text":"No. Variants are stored inside the product row, and the actor charges per product row delivered, so a product with 1 or 271 variants is one product event."}}]}</script>
 </head><body data-tool-id="ecommerce-price-tracker"><header class="masthead"><div class="wrap bar">
@@ -37,7 +38,7 @@
 <span class="eyebrow">Guide · E-commerce Intelligence</span>
 <h1>Scrape Product Variants: Sizes, Colors and Price per SKU</h1>
 <p class="lede">How to scrape product variants (size, color, pack) with each variant's SKU, price and stock: the Shopify .js endpoint, a Python API run, and the traps.</p>
-<p class="updated">Published <time datetime="2026-10-20">October 20, 2026</time> · Updated <time datetime="2026-12-22">December 22, 2026</time> · By <a href="../../about/">Omar Eldeeb</a></p>
+<p class="updated">Published <time datetime="2026-10-20">October 20, 2026</time> · Updated <time datetime="2026-12-30">December 30, 2026</time> · By <a href="../../about/">Omar Eldeeb</a></p>
 <p class="aff-line">Some links to Apify are <a href="../../about/#affiliate">affiliate links</a>.</p>
 </div></header>
 <div class="wrap-narrow">
@@ -47,7 +48,8 @@
 </div>
 <aside class="guide-cta" aria-label="Free tool"><span class="gcta-k">Free query builder</span><p class="gcta-t">E-commerce price tracker — scrape product prices, stock and variants</p><p class="gcta-s">Free price tracker builder: paste Amazon, Walmart, Target or Shopify product URLs, preview price, was-price, stock and variants, then track drops daily on Apify.</p><a class="btn btn-primary" href="../../ecommerce-price-tracker/">Build the query — free <span class="arr">→</span></a></aside>
 <div class="prose guide-body">
-<p>This guide shows both methods with real output from 2026-10-20, what a variant row contains, which sites give per-variant prices, and the traps that make variant data wrong without an error.</p>
+<p><em>Last tested: December 30, 2026. The Shopify script returned all 4 current variants with price and stock on a live store; the actor script ran on apify-client 3.6.1 against saved sample rows, and its input fields match the live actor.</em></p>
+<p>This guide shows both methods with real output (Shopify from 2026-12-30, the actor from 2026-10-20), what a variant row contains, which sites give per-variant prices, and the traps that make variant data wrong without an error.</p>
 <h2 id="why-the-product-price-isn-t-enough">Why the product price isn&#39;t enough</h2>
 <p>A product page shows one selected variant. The price at the top is that variant&#39;s price, and the stock flag is that variant&#39;s stock. Here&#39;s the same Walmart listing in one of our runs:</p>
 <div class="table-wrap"><table>
@@ -92,14 +94,14 @@ print(p[&quot;title&quot;], &quot;| options:&quot;, [o[&quot;name&quot;] for o i
 for v in p[&quot;variants&quot;]:
     print(f&quot;  {v['id']}  {v['sku']:&lt;11} {v['title']:&lt;32} {v['price'] / 100:&gt;7.2f}  &quot;
           f&quot;was={v['compare_at_price'] and v['compare_at_price'] / 100}  available={v['available']}&quot;)</code></pre></div>
-<p>Output on 2026-10-20:</p>
-<div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">Crusher® 540 Active | options: ['Color'] | price_min 209.99 price_max 229.99
-  50564609998905  S6EVW-U054  Skullcandy X Baker Skateboards    229.99  was=None  available=True
-  45146487652409  S6EVW-T013  Smoke                             209.99  was=None  available=True
-  45138862538809  S6EVW-T016  Forest                            209.99  was=None  available=True
-  44402118393913  S6EVW-T005  Soft                              209.99  was=None  available=True
-  44494413594681  S6EVW-T992  Coal                              209.99  was=None  available=True
-  44402118524985  S6EVW-T993  Concrete                          209.99  was=None  available=True</code></pre></div>
+<p>Output on 2026-12-30:</p>
+<div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">Crusher® 540 Active | options: ['Color'] | price_min 99.99 price_max 229.99
+  44494413594681  S6EVW-T992  Coal                               99.99  was=209.99  available=True
+  44402118524985  S6EVW-T993  Concrete                           99.99  was=209.99  available=True
+  44402118393913  S6EVW-T005  Soft                               99.99  was=209.99  available=False
+  50564609998905  S6EVW-U054  Skullcandy X Baker Skateboards    229.99  was=None  available=True</code></pre></div>
+<p>On October 20 the same call returned six variants: every standard colour at $209.99 with no was-price, all available. Ten weeks later two colours (Smoke and Forest) are gone from the list, three cost $99.99 with a $209.99 was-price, one of those is sold out, and the special edition hasn&#39;t moved from $229.99. A scraper that stores one price per product would have missed all of that, or recorded it as a single confusing change.</p>
+<p>Go slowly. During the same check the store&#39;s normal product page answered 429 (too many requests) while the <code>.js</code> URL still worked, and after a few more requests <code>.js</code> returned 429 as well.</p>
 <p>Two details matter:</p>
 <ul>
 <li>In <code>.js</code>, <code>price</code> and <code>compare_at_price</code> are <strong>integers in cents</strong>. Divide by 100.</li>
@@ -124,7 +126,7 @@ run = client.actor(&quot;constructive_calm/ecommerce-product-scraper-pro&quot;).
 })
 
 rows = []
-for p in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+for p in client.dataset(run.default_dataset_id).iterate_items():
     if p.get(&quot;recordType&quot;) != &quot;product&quot;:
         continue
     variants = p.get(&quot;variants&quot;) or []
@@ -146,7 +148,7 @@ with open(&quot;variants.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encodin
     w.writeheader()
     w.writerows(rows)
 print(len(rows), &quot;variant rows written to variants.csv&quot;)</code></pre></div>
-<p>Output on 2026-10-20 (<code>pip install apify-client</code>, and <code>APIFY_TOKEN</code> set to your Apify API token):</p>
+<p>Output on 2026-10-20 (<code>pip install -U apify-client</code>, version 3 or later on Python 3.11+, and <code>APIFY_TOKEN</code> set to your Apify API token):</p>
 <div class="code-block"><span class="code-lang">text</span><pre><code class="language-text">skullcandy.com: Crusher® 540 Active | page price 229.99 USD | 6 variants, price range 209.99-229.99, 0 sold out
 zalando-de: CLUB UNISEX - Low-Top-Sneaker - white/black/v | page price 39.95 EUR | 19 variants, price range 39.95-39.95, 4 sold out
 walmart-us: (5 pack) onn 3ft Braided USB-C Charging Cable | page price 19.4 USD | 3 variants, price range 3.88-19.4, 1 sold out
@@ -261,7 +263,7 @@ skullcandy.com,Crusher® 540 Active,S6EVW-T013,Color=Smoke,209.99,USD,,True,http
 <p>Grocery sites in our runs (Waitrose, Aldi UK) returned no variants: each pack size is its own product page.</p>
 <h2 id="traps-that-give-wrong-variant-data-without-an-error">Traps that give wrong variant data without an error</h2>
 <ol>
-<li><strong>Reporting one price per product.</strong> Store the range (min and max over variants) or a price per variant. &quot;From $209.99&quot; and &quot;$229.99&quot; are both true on the Skullcandy page above.</li>
+<li><strong>Reporting one price per product.</strong> Store the range (min and max over variants) or a price per variant. &quot;From $99.99&quot; and &quot;$229.99&quot; are both true on the Skullcandy page above.</li>
 <li><strong>Reading <code>inStock</code> on the product as &quot;every size is available&quot;.</strong> The product flag is the selected variant&#39;s. The Columbia jacket said in stock with 207 of 271 combinations sold out.</li>
 <li><strong>Losing the currency.</strong> Variant <code>currency</code> can be empty when the page omits it (always on Amazon). Fall back to the product&#39;s <code>currency</code>, as the script does. If prices come back in the wrong currency, set <code>proxyCountry</code> to the store&#39;s country.</li>
 <li><strong>Comparing variants by name.</strong> &quot;Black&quot; on one store is &quot;Jet Black&quot; on another. Match on <code>gtin</code> when both sides have it, or on your own mapping of option values.</li>
@@ -269,12 +271,12 @@ skullcandy.com,Crusher® 540 Active,S6EVW-T013,Color=Smoke,209.99,USD,,True,http
 <li><strong>Expecting stable variant prices.</strong> The Zalando size-36 price of €64.95 on October 17 was €39.95 on October 20, like the other sizes. Variant prices move on their own, which is exactly why you track them.</li>
 </ol>
 <h2 id="holiday-season-watch-sizes-not-just-prices">Holiday season: watch sizes, not just prices</h2>
-<p>During Black Friday (Friday, November 27, 2026) and Cyber Monday (November 30), a &quot;deal&quot; can cover only some sizes or colors, and the popular ones can sell out first. Neither can be seen from the product-level price. Two settings help:</p>
+<p>During Black Friday (November 26 in 2027) and Cyber Monday (November 29), a &quot;deal&quot; can cover only some sizes or colors, and the popular ones can sell out first. Neither can be seen from the product-level price. Two settings help:</p>
 <ul>
-<li>Schedule the same input daily from early November with <code>monitorMode: true</code>. A variant whose price, was-price or currency changes marks the product <code>changed</code> and lists it in <code>changedVariants</code>, so you can see a discount that applies to one color only.</li>
+<li>Schedule the same input daily from mid-October with <code>monitorMode: true</code>. A variant whose price, was-price or currency changes marks the product <code>changed</code> and lists it in <code>changedVariants</code>, so you can see a discount that applies to one color only.</li>
 <li>Track <code>inStock</code> per variant for the sizes you care about. The <a href="https://datatooly.xyz/guides/back-in-stock-alert-scraper/">back-in-stock alert guide</a> turns that into a notification.</li>
 </ul>
-<p>The <a href="https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/">holiday sales calendar</a> lists the 2026 and 2027 sale dates and how early to start a baseline for each.</p>
+<p>The <a href="https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/">holiday sales calendar</a> lists the sale dates and how early to start a baseline for each.</p>
 <h2 id="cost">Cost</h2>
 <p>Pay per event, from the actor&#39;s pricing table: one product row is one &quot;product scraped&quot; event, $0.0048 on Apify&#39;s FREE plan tier down to $0.0008 on GOLD, plus $0.005 per run start. Variants are inside the row, so they don&#39;t add events. Sites that need residential proxies or a browser (see the table on the actor page) add a per-MB or per-render fee. Apify&#39;s free plan includes $5 of usage every month, with no credit card required. There&#39;s no free trial inside the actor.</p>
 <h2 id="related-guides">Related guides</h2>
@@ -286,7 +288,7 @@ skullcandy.com,Crusher® 540 Active,S6EVW-T013,Color=Smoke,209.99,USD,,True,http
 <h2 id="do-it-without-code">Do it without code</h2>
 <p>The free <a href="https://datatooly.xyz/ecommerce-price-tracker/">e-commerce price tracker builder</a> has a variants option and produces a ready-to-run input for the actor, with a fixed example of the output shape. It doesn&#39;t fetch prices in your browser.</p>
 <p><em>Disclosure: I built the actor and this site. The Shopify <code>.js</code> method above needs neither.</em></p>
-<p>Sources: live responses from <code>skullcandy.com</code> (<code>.js</code> and <code>.json</code> endpoints) and an actor run on 2026-10-20; per-site variant counts from our own cloud test runs, 2026-10-17 to 2026-10-20.</p>
+<p>Sources: live responses from <code>skullcandy.com</code> (<code>.js</code> and <code>.json</code> endpoints) on 2026-10-20 and 2026-12-30, an actor run on 2026-10-20; per-site variant counts from our own cloud test runs, 2026-10-17 to 2026-10-20.</p>
 
 </div>
 <section class="prose guide-quick" aria-labelledby="quick-answers"><h2 id="quick-answers">Quick answers</h2>
@@ -328,5 +330,5 @@ skullcandy.com,Crusher® 540 Active,S6EVW-T013,Color=Smoke,209.99,USD,,True,http
 <div><h2 class="foot-h">Popular tools</h2><a href="../../company-hiring-signals/">Company Hiring Signals</a><a href="../../hacker-news-search/">Search Hacker News by keyword</a><a href="../../app-store-top-charts/">App Store Top Charts</a><a href="../../sec-edgar-search/">Search SEC EDGAR filings, financials &amp; insider trades</a><a href="../../reddit-search-builder/">Search Reddit by keyword or subreddit</a><a href="../../shopify-store-products/">See any Shopify store's products</a><a href="../../#tools" class="foot-accent">Browse all 29 tools →</a></div>
 <div><h2 class="foot-h">More</h2><a href="../../guides/">Guides</a><a href="../../about/">About &amp; disclosures</a><a href="https://apify.com/constructive_calm?fpr=v77kxu" target="_blank" rel="sponsored nofollow noopener">All 29 actors on Apify →</a><a href="https://github.com/eldeebbomar" target="_blank" rel="noopener">GitHub</a></div>
 </div><div class="fine"><span>© Omar Eldeeb · Data Tooly</span><span class="mono">static site · no accounts · <a href="../../about/#privacy">Google Analytics</a></span></div></div></footer>
-<script src="../../assets/site.js?v=c1f6f420" defer></script>
+<script src="../../assets/site.js?v=00830614" defer></script>
 </body></html>

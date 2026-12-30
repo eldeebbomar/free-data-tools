@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/sec-edgar-search/
 - Backing Apify actor: [sec-edgar-scraper](https://apify.com/constructive_calm/sec-edgar-scraper?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Get all 10-K and 10-Q filings for a company](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-company-filings-10k-10q?fpr=v77kxu)
-- Another example on Apify: [Track insider buying (Form 4 purchases)](https://apify.com/constructive_calm/sec-edgar-scraper/examples/sec-insider-buying-form4?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [SEC EDGAR API in Python: User-Agent Format & Rate Limits](https://datatooly.xyz/guides/sec-edgar-api-python-guide/)
 - More guides: [SEC Company Facts API: companyfacts, concept & frames](https://datatooly.xyz/guides/sec-edgar-companyfacts-xbrl-frames-api/)
 - More guides: [EDGAR Full-Text Search API: efts.sec.gov Parameters](https://datatooly.xyz/guides/sec-edgar-full-text-search-api/)
@@ -45,6 +44,42 @@ Real output captured on December 22, 2026 from the sec-edgar-scraper actor. Your
 | Apple Inc. | AAPL | 10-Q | 2026-07-31 | 0000320193-26-000020 |
 | Apple Inc. | AAPL | 8-K | 2026-07-30 | 0000320193-26-000018 |
 | Apple Inc. | AAPL | 10-Q | 2026-05-01 | 0000320193-26-000013 |
+
+## Free: run this yourself
+
+The SEC's EDGAR data is free and needs no key. The script asks it directly for the mode and companies you picked. Put your own name and email in the User-Agent line first: the SEC asks for it and refuses requests without one.
+
+Example values: AAPL. The form on the page fills in your own.
+
+- [AAPL: 10-K filings on EDGAR](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AAPL&type=10-K&owner=include&count=40)
+
+Python (pip install requests):
+
+```python
+import requests
+
+HEADERS = {"User-Agent": "Your Name you@example.com"}   # the SEC asks for your real name and email
+companies = list(requests.get("https://www.sec.gov/files/company_tickers.json", headers=HEADERS, timeout=30).json().values())
+
+def company(wanted):   # match a ticker first, then part of the company name
+    return next((c for c in companies if c["ticker"] == wanted.upper()), None) or next((c for c in companies if wanted.lower() in c["title"].lower()), None)
+
+FORMS = ["10-K"]
+for wanted in ["AAPL"]:
+    c = company(wanted)
+    if not c:
+        print(wanted, "not found")
+        continue
+    f = requests.get(f"https://data.sec.gov/submissions/CIK{c['cik_str']:010d}.json", headers=HEADERS, timeout=30).json()["filings"]["recent"]
+    rows = [x for x in zip(f["form"], f["filingDate"], f["items"], f["accessionNumber"], f["primaryDocument"]) if x[0] in FORMS]
+    for form, date, items, adsh, doc in rows[:25]:
+        print(form, date, items, f"https://www.sec.gov/Archives/edgar/data/{c['cik_str']}/{adsh.replace('-', '')}/{doc}")
+    print(len(rows), "filings for", c["title"])
+```
+
+What this does not do. It prints links and basic fields. It does not parse the trades inside a Form 4 or the holdings inside a 13F, and it covers the most recent filings of each company (EDGAR keeps older ones in separate files). Stay under the SEC's limit of 10 requests a second.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

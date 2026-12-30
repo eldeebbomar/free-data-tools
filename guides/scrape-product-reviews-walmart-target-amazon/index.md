@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/scrape-product-reviews-walmart-target-amazon/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, datascience
 
 To scrape product reviews, collect them from the product's own review source with a fixed sort and a cap: one row per review with its rating, text, date, verified flag and the variant bought. Walmart and Target expose every review page; Amazon shows only its top reviews (8–13) to signed-out visitors. Sort by "Lowest rated" to get complaints first.
 
-This guide covers what each site lets you reach, the inputs of an Apify actor that does it, a real review row, and a short Python script that turns the lowest-rated reviews into complaint counts without a paid AI model. Everything below was run on 2026-10-20 unless a date says otherwise.
+*Last tested: December 30, 2026. A plain request read reviews from Walmart's review page, while Amazon's full review page redirected to sign-in; the complaint script ran on apify-client 3.6.1 against saved reviews.*
+
+This guide covers what each site lets you reach, the inputs of an Apify actor that does it, a real review row, and a short Python script that turns the lowest-rated reviews into complaint counts without a paid AI model. The actor output below is from 2026-10-20 unless a date says otherwise.
 
 ## What you can reach on each site
 
@@ -29,6 +31,16 @@ The table is from the actor's supported-sites list and our October 2026 cloud te
 | Mercado Libre (best-effort site) | Catalog URLs (`/p/MLM…`) only | not tested |
 
 Amazon's [full review pages](https://www.amazon.com/product-reviews/B09B8V1LZ3) ask visitors to sign in. A scraper that respects that limit only gets the reviews printed on the product page. When Amazon shows "Sign in to see customer reviews" instead, the actor reports the product as `restricted` rather than as an empty success.
+
+What I got from plain Python requests, without any scraping service, on December 30, 2026 (browser User-Agent, one home connection outside the US):
+
+| Page | Result |
+|---|---|
+| Walmart review page (`walmart.com/reviews/product/18928659757`) | 200. The page's `__NEXT_DATA__` JSON held 10 or so reviews with rating, date and text, and a total of 196 |
+| Amazon product page (`/dp/B088NRLMPV`) | 200, but none of the review blocks I looked for were in the HTML |
+| Amazon full review page (`/product-reviews/...`) | Redirected to a sign-in page |
+
+So Walmart's first review page is readable with a simple request, and Amazon's isn't a source you can rely on that way.
 
 Not reachable with this actor: Google Shopping reviews, Loox and Reviews.io widgets (the page's structured reviews are used instead), and sites the actor marks unsupported, such as eBay, Best Buy, Home Depot and Etsy.
 
@@ -48,7 +60,7 @@ The [E-commerce Product Scraper Pro actor](https://apify.com/constructive_calm/e
 
 If a site doesn't support the sort you asked for, its default order is used. The row's `sortApplied` says which order the reviews really follow, and the input's status row says so too.
 
-A keyword review search, as run today:
+A keyword review search, as run on 2026-10-20:
 
 ```json
 {
@@ -69,7 +81,7 @@ Keyword "usb c cable" on www.walmart.com: 60 product(s) found on the first page 
 
 ## What a review row contains
 
-A real Walmart row from today, with the reviewer's name removed:
+A real Walmart row from 2026-10-20, with the reviewer's name removed:
 
 ```json
 {
@@ -125,7 +137,7 @@ run = client.actor("constructive_calm/ecommerce-product-scraper-pro").call(run_i
     "maxItemsPerStartUrl": 3,     # per product, so one product can't use up the run cap
     "maxReviewResults": 5,        # run-wide cap; raise both for real analysis
 })
-reviews = [r for r in client.dataset(run["defaultDatasetId"]).iterate_items()
+reviews = [r for r in client.dataset(run.default_dataset_id).iterate_items()
            if r.get("recordType") == "review"]
 
 # Complaint themes: a keyword list per theme. Edit these for your category.
@@ -155,7 +167,7 @@ for theme, n in counts.most_common():
     print(f"  {theme:<26}{n}/{len(low)}")
 ```
 
-Output on 2026-10-20 (`pip install apify-client`, `APIFY_TOKEN` set):
+Output on 2026-10-20 (`pip install -U apify-client`, version 3 or later on Python 3.11+, `APIFY_TOKEN` set):
 
 ```text
 5 reviews, 5 rated 1-2 stars
@@ -182,7 +194,7 @@ Two ways to make the counts more useful:
 
 ## Holiday season: check the 1-star reviews before the deal
 
-Black Friday is Friday, November 27, 2026, and Cyber Monday is November 30. Before you feature a product in a promotion, or buy a heavily discounted one, pull its lowest-rated reviews and look for safety or failure themes. A deep discount on an item with a cluster of "melted" or "stopped working" reviews isn't a deal. If you sell, a weekly `Most recent` run through November and December catches new complaints while there's still time to act, for example by fixing a listing or pausing a promotion. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) has the 2026–2027 sale dates. To check the discount itself, see [how to spot fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/).
+Black Friday is November 26 in 2027, and Cyber Monday is November 29. Before you feature a product in a promotion, or buy a heavily discounted one, pull its lowest-rated reviews and look for safety or failure themes. A deep discount on an item with a cluster of "melted" or "stopped working" reviews isn't a deal. If you sell, a weekly `Most recent` run through November and December catches new complaints while there's still time to act, for example by fixing a listing or pausing a promotion. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) has the sale dates. To check the discount itself, see [how to spot fake Black Friday discounts](https://datatooly.xyz/guides/spot-fake-black-friday-discounts/).
 
 ## Cost
 
@@ -199,7 +211,7 @@ The free [e-commerce price tracker builder](https://datatooly.xyz/ecommerce-pric
 
 *Disclosure: I built the actor and this site.*
 
-Sources: actor runs on 2026-10-20 (review sort and status text), our cloud test runs between 2026-10-17 and 2026-10-20 (per-site sort behavior and Amazon review counts), and the actor's README (supported-sites table, limitations, pricing).
+Sources: plain requests on 2026-12-30, actor runs on 2026-10-20 (review sort and status text), our cloud test runs between 2026-10-17 and 2026-10-20 (per-site sort behavior and Amazon review counts), and the actor's README (supported-sites table, limitations, pricing).
 
 ## Quick answers
 

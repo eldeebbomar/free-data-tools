@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/telegram-channel-search/
 - Backing Apify actor: [telegram-intelligence-pro](https://apify.com/constructive_calm/telegram-intelligence-pro?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Snapshot public Telegram channels and their recent posts](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-channel-snapshot-news?fpr=v77kxu)
-- Another example on Apify: [Pull a channel's Telegram post history](https://apify.com/constructive_calm/telegram-intelligence-pro/examples/tg-posts-history-archive?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [How to Scrape a Telegram Channel Without Login (No API Key)](https://datatooly.xyz/guides/scrape-telegram-channel-without-login/)
 
 Enter public Telegram channel handles and a post limit, and preview the post records the actor extracts from t.me with no login: text, views, reactions and forwards.
@@ -41,6 +40,48 @@ Placeholder rows that show the field shape only; no real person's data is publis
 | example_channel | Example post text 3 | 100 | 10 | 2026-01-01T00:00:00.000Z |
 | example_channel | Example post text 4 | 100 | 10 | 2026-01-01T00:00:00.000Z |
 | example_channel | Example post text 5 | 100 | 10 | 2026-01-01T00:00:00.000Z |
+
+## Free: run this yourself
+
+Every public Telegram channel has a web preview at t.me/s/ that needs no account. The link opens it; the script reads the posts with date, views and text, and pages back until it has the number you asked for.
+
+Example values: the channel @telegram. The form on the page fills in your own.
+
+- [Open @telegram in the web preview](https://t.me/s/telegram)
+
+Python (pip install requests beautifulsoup4):
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+LIMIT = 50
+KEYWORD = ""   # set a word to search inside the channel
+
+for channel in ["telegram"]:
+    posts, before = {}, None
+    while len(posts) < LIMIT:
+        params = {k: v for k, v in (("q", KEYWORD), ("before", before)) if v}
+        soup = BeautifulSoup(requests.get(f"https://t.me/s/{channel}", params=params, timeout=30).text, "html.parser")
+        if not posts:
+            info = soup.select_one(".tgme_channel_info_counter")
+            print(channel, info.get_text(" ") if info else "no public preview")
+        new = {}
+        for m in soup.select(".tgme_widget_message[data-post]"):
+            text, views, when = (m.select_one(s) for s in (".tgme_widget_message_text", ".tgme_widget_message_views", "time[datetime]"))
+            new[int(m["data-post"].split("/")[-1])] = (when and when["datetime"][:10], views and views.text, text.get_text(" ")[:120] if text else "")
+        if not new or min(new) == before:
+            break
+        posts.update(new)
+        before = min(new)
+    for post_id in sorted(posts, reverse=True)[:LIMIT]:
+        print(post_id, *posts[post_id])
+    print(len(sorted(posts)[-LIMIT:]), "posts")
+```
+
+What this does not do. It works for public channels only, not groups or private channels. View counts are rounded as Telegram shows them, and nothing is stored between runs.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 

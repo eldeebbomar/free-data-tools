@@ -263,6 +263,23 @@ p { margin: 0 0 var(--s4); }
 .copy-btn:hover { background: #2f3d35; }
 .copy-btn.copied { background: var(--term-green); color:#06150C; }
 
+/* "Free: run this yourself" block (query builders) */
+.diy { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--s5); }
+.diy h2 { margin: 0 0 var(--s3); }
+.diy p { margin: 0 0 var(--s4); color: var(--ink-2); }
+.diy .diy-ex { font-size: 14px; color: var(--muted); }
+.diy-links { list-style: none; margin: 0 0 var(--s4); padding: 0; }
+.diy-links li { margin-bottom: var(--s3); }
+.diy-links a { font-weight: 600; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.diy-links code { display: block; margin-top: 2px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.diy .json-panel { margin: 0 0 var(--s4); }
+.diy .json-panel pre { max-height: 420px; overflow: auto; }
+.diy-l { display: block; padding: 12px var(--s4) 0; font-family: var(--f-mono); font-size: 11px; color: var(--term-dim); }
+.diy .diy-gap { font-size: 15px; }
+.diy .diy-t { margin: 0; font-size: 14px; color: var(--muted); }
+.diy .diy-t a { text-decoration: underline; text-underline-offset: 3px; }
+.term-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
 /* ---------- content prose ---------- */
 .prose { font-size: 17px; }
 .prose h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: var(--s8) 0 var(--s4); }

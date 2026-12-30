@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/scrape-youtube-shorts-data/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-07-06
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Free tool: [YouTube Shorts Scraper — find viral Shorts by channel or keyword](https://datatooly.xyz/youtube-shorts-search/)
 - Run this exact query on Apify: [Get data for a single YouTube Short URL](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-single-url?fpr=v77kxu)
 - Another example on Apify: [Scrape a YouTube channel's newest Shorts](https://apify.com/constructive_calm/youtube-shorts-scraper-pro/examples/yt-shorts-channel-newest?fpr=v77kxu)
 - Tags: webscraping, youtube, api, datascience
 
 To scrape YouTube Shorts data with exact view, like and comment counts, read the JSON that the YouTube website's own internal API returns for Shorts, channel and search pages. The official YouTube Data API v3 suits small jobs, but it has no Shorts filter and allows 100 `search.list` calls a day by default.
+
+*Last tested: December 30, 2026. Google's [quota page](https://developers.google.com/youtube/v3/determine_quota_cost) still gives `search.list` its own 100 calls a day, and the input fields in the example match the actor; the actor was not run.*
 
 This post walks through the real options: what the official API does and does not give you, how the "internal API" scraping approach actually works, and a runnable example you can drop into a script today.
 
@@ -21,8 +23,6 @@ This post walks through the real options: what the official API does and does no
 | Default quota | 100 `search.list` calls a day, plus 10,000 units for other methods | No published quota; needs proxies at volume |
 | Shorts filter | None; a Short is an ordinary video resource | Shorts feeds are separate |
 | Stability | Documented and supported | Undocumented; keys change without notice |
-
-Checked on 22 December 2026: Google's [quota page](https://developers.google.com/youtube/v3/determine_quota_cost) gives `search.list` its own limit, separate from the 10,000 units shared by other methods.
 
 ## Why scraping YouTube Shorts data is harder than it should be
 

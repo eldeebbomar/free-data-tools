@@ -5,27 +5,43 @@
 - URL: https://datatooly.xyz/guides/amazon-price-history-without-keepa/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: amazon, python, sqlite, webscraping
 
 To see an Amazon product's past prices today, use Keepa or camelcamelcamel: both chart price history on the product page and send price-drop alerts. To own the data instead (any Amazon storefront or other retailer, your own schedule, raw rows in your database), schedule a scraper and append every reading to SQLite. Your own history starts the day you start, so begin before you need it.
 
+*Last tested: December 30, 2026. The SQLite and chart scripts ran on apify-client 3.6.1 against saved sample rows, six Amazon pages were requested without a scraper, and the Keepa and Camelizer listings were re-read.*
+
 This guide covers what the two trackers offer, when your own history is the better choice, and a tested Python pipeline: [E-commerce Product Scraper Pro](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) runs on Apify, rows go into SQLite, and a report prints the daily minimum and median with a step chart.
 
 ## What Keepa and camelcamelcamel offer
 
-From their own browser-extension listings, checked on 2026-10-20:
+From their own Firefox extension listings:
 
 | | Keepa | camelcamelcamel (The Camelizer) |
 |---|---|---|
+| Listing last updated | October 26, 2026 (version 5.68) | March 2, 2023 (version 3.0.15) |
 | History chart on the Amazon page | Yes: "View interactive price history charts directly on the Amazon product page" | Yes: "price history charts inside Firefox when browsing products at Amazon" |
 | Alerts | Price drops below your target and back-in-stock | Email when the price drops to your target |
 | Amazon storefronts | .com, UK, Germany, France, Japan, Canada, Italy, Spain, India, Mexico, Brazil | "United States, Canada, (most of) Europe, Australia" |
-| Cost | "No account required to start"; see `keepa.com` for plans and prices | Described as a "free service" |
+| Cost | "No account required to start"; see `keepa.com` for plans and prices | Not stated in the listing |
 | Raw data | API with a Keepa API key | Not offered in the listing |
 
 When they've been tracking a product for a while, their charts show prices from before you heard of it. Nothing you build today can match that. For a quick "is this a good price?" check on a single Amazon product, use them.
+
+There is a third option now: Amazon says its shopping assistant, Alexa for Shopping, shows up to 365 days of price history on product pages ([About Amazon, 2026](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq)). It covers Amazon only, and I haven't compared its numbers with Keepa's.
+
+### Why a plain script doesn't work well here
+
+On December 30, 2026 I requested six Amazon product pages with Python `requests` and a browser User-Agent, from one home connection outside the US:
+
+| Pages | Result |
+|---|---|
+| 3 on `amazon.com` | All loaded. One had a price, in my local currency instead of US dollars; one said the item "cannot be shipped to your selected delivery location"; one had no main price |
+| 1 on `amazon.co.uk`, 2 on `amazon.de` | 200, but only a "continue shopping" check page with no product |
+
+A history built from that would mix currencies and gaps. You need a connection in the storefront's own country, whatever tool you use.
 
 ## When your own history is better
 
@@ -61,7 +77,7 @@ Save it as a task and add an [Apify schedule](https://docs.apify.com/platform/sc
 This pulls the rows of your latest successful runs from the Apify API and inserts them. The primary key (ASIN, storefront, timestamp) makes it safe to run as often as you like: rows already stored are skipped.
 
 ```python
-"""Append every scheduled run's Amazon rows to SQLite. pip install apify-client"""
+"""Append every scheduled run's Amazon rows to SQLite. pip install -U apify-client (version 3)"""
 import os
 import re
 import sqlite3
@@ -81,7 +97,7 @@ runs = client.actor(ACTOR).runs().list(desc=True, limit=200, status="SUCCEEDED")
 
 added = 0
 for run in runs:
-    for row in client.dataset(run["defaultDatasetId"]).iterate_items():
+    for row in client.dataset(run.default_dataset_id).iterate_items():
         m = re.search(r"/dp/([A-Z0-9]{10})", row.get("url") or "")
         if row.get("recordType") != "product" or not m:
             continue
@@ -89,7 +105,7 @@ for run in runs:
             "INSERT OR IGNORE INTO prices VALUES (?,?,?,?,?,?,?,?,?)",
             (m.group(1), row["site"], row["scrapedAt"], row.get("price"), row.get("currency"),
              None if row.get("inStock") is None else int(row["inStock"]),
-             row.get("availability"), row.get("name"), run["id"]))
+             row.get("availability"), row.get("name"), run.id))
         added += cur.rowcount
 DB.commit()
 total = DB.execute("SELECT COUNT(*), COUNT(DISTINCT asin || site) FROM prices").fetchone()
@@ -186,13 +202,13 @@ From the README and our tests: storefronts outside the US often need residential
 
 ## During Black Friday and Prime events
 
-Amazon's big events are where a history pays off: Black Friday 2026 is Friday 27 November and Cyber Monday 30 November. In 2025 Amazon's US "Black Friday Week" deals started on 20 November and ran through Cyber Monday, 1 December ([About Amazon](https://www.aboutamazon.com/news/retail/when-is-black-friday-2025)); the 2026 dates are usually announced in the weeks before. Start daily readings now so you have about a month of baseline, then add a second, temporary schedule on the same task for the event week (for example every three hours) and delete it afterwards. Summarising to one price per day keeps that burst from skewing your medians. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) covers Prime Day and Prime Big Deal Days, and lists every event's dates and baseline start.
+Amazon's big events are where a history pays off: In 2026 Amazon's US Black Friday Week ran from 19 to 30 November ([About Amazon](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq)); in 2025 it ran from 20 November to 1 December. Black Friday 2027 is 26 November, and Amazon hasn't announced its 2027 dates. Start daily readings at least a month before the event you care about, then add a second, temporary schedule on the same task for the event week (for example every three hours) and delete it afterwards. Summarising to one price per day keeps that burst from skewing your medians. The [holiday sales calendar](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/) covers Prime Day and Prime Big Deal Days, and lists every event's dates and baseline start.
 
 Related: [the Amazon price scraper guide](https://datatooly.xyz/guides/amazon-price-scraper-asin/) (ASIN inputs across marketplaces), [price drop alerts in Slack](https://datatooly.xyz/guides/price-drop-alerts-email-slack/), and the [e-commerce price tracker query builder](https://datatooly.xyz/ecommerce-price-tracker/).
 
 *Disclosure: I built the actor and this site. Keepa and camelcamelcamel aren't affiliated with either; the SQLite pipeline works with rows from any scraper.*
 
-Sources: [Keepa extension listing (Firefox Add-ons)](https://addons.mozilla.org/en-US/firefox/addon/keepa/), [The Camelizer extension listing (Firefox Add-ons)](https://addons.mozilla.org/en-US/firefox/addon/the-camelizer-price-history-ch/), [Keepa API backend on GitHub](https://github.com/keepacom/api_backend), [About Amazon: When is Black Friday 2025](https://www.aboutamazon.com/news/retail/when-is-black-friday-2025), [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (pricing, Amazon limits), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu), and actor runs on 17-20 October 2026.
+Sources: [Keepa extension listing (Firefox Add-ons)](https://addons.mozilla.org/en-US/firefox/addon/keepa/), [The Camelizer extension listing (Firefox Add-ons)](https://addons.mozilla.org/en-US/firefox/addon/the-camelizer-price-history-ch/), [Keepa API backend on GitHub](https://github.com/keepacom/api_backend), [About Amazon: Black Friday FAQ (2026)](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq), [About Amazon: When is Black Friday 2025 (archived copy)](https://web.archive.org/web/20251129103015/https://www.aboutamazon.com/news/retail/when-is-black-friday-2025), [E-commerce Product Scraper Pro README](https://apify.com/constructive_calm/ecommerce-product-scraper-pro?fpr=v77kxu) (pricing, Amazon limits), [Apify docs: Schedules](https://docs.apify.com/platform/schedules?fpr=v77kxu), actor runs on 17-20 October 2026, and plain requests on 30 December 2026.
 
 ## Quick answers
 
@@ -202,7 +218,7 @@ Install a price-history extension such as Keepa or The Camelizer (camelcamelcame
 
 ### Is there a free alternative to Keepa?
 
-camelcamelcamel is a free Amazon price tracker with price history charts and email price-drop alerts, according to its own browser-extension listing. Keepa itself says 'No account required to start' on its extension listing. If you need the raw data in your own database, a scheduled scraper is the other route.
+camelcamelcamel has price history charts and emails you when a price drops to your target, according to its own browser-extension listing. Keepa itself says 'No account required to start' on its extension listing. If you need the raw data in your own database, a scheduled scraper is the other route.
 
 ### Can I download Amazon price history data?
 

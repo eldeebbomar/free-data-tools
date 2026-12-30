@@ -4,7 +4,7 @@
 
 - URL: https://datatooly.xyz/category/crypto-defi/
 - Tools: 1 (0 live, 1 query builder)
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 
 ## Tools
 

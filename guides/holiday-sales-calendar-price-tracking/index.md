@@ -5,13 +5,15 @@
 - URL: https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/
 - Author: Omar Eldeeb (https://datatooly.xyz/about/)
 - Published: 2026-10-20
-- Updated: 2026-12-22
+- Updated: 2026-12-30
 - Free tool: [E-commerce price tracker — scrape product prices, stock and variants](https://datatooly.xyz/ecommerce-price-tracker/)
 - Tags: ecommerce, python, webscraping, datascience
 
-The 2026-2027 retail calendar runs 11.11 (11 November 2026), Black Friday (27 November), Cyber Monday (30 November), Christmas and Boxing Day, Ramadan (expected around 8 February 2027), then the US spring holidays, Prime Day (2027 date not announced) and Prime Big Deal Days in October. To judge a sale price, start recording prices 4-6 weeks before each event and check hourly to daily during it.
+The next big sales are Ramadan (expected to start around 8 February 2027, with sales from mid-January), Presidents' Day (15 February), Memorial Day (31 May), Prime Day (2027 date not announced), Labor Day (6 September), Prime Big Deal Days in October, 11.11, Black Friday (26 November 2027) and Cyber Monday (29 November). To judge a sale price, start recording prices 4-6 weeks before each event and check hourly to daily during it.
 
-This page is the reference table for the whole cluster. Each event below has its date (exact when a calendar rule fixes it, otherwise "typically" plus how it gets announced), how early to start a baseline, how often to check during the event, and a link to the guide or the section of this page that covers it in detail. Every date was checked on 2026-10-20; the weekday arithmetic is computed in the script at the end.
+*Last tested: December 30, 2026. Both scripts were run and produced the output below, and the retailer, postal, bank-holiday and tax-holiday dates were re-read at the linked sources.*
+
+This page is the reference table for the sales guides on this site. Each event below has its date (exact when a calendar rule fixes it, otherwise "typically" plus how it gets announced), how early to start a baseline, how often to check during the event, and a link to the guide or the section of this page that covers it in detail. The November and December 2026 events are over, so their rows show what actually happened; the 2027 dates are computed in the script at the end.
 
 ## Why a calendar matters for price tracking
 
@@ -31,43 +33,57 @@ Dates marked **rule** follow a fixed calendar rule. Dates marked **typically** a
 
 | Event | Region | Date | Date status | Baseline from | During the event | Guide |
 |---|---|---|---|---|---|---|
-| 11.11 / Singles' Day | China-origin; big in the Gulf | Wed 11 Nov 2026 | rule (11/11). In 2025, Noon's 11.11 sale ran from the evening of 7 Nov to 12 Nov and Amazon UAE's ran until 12 Nov | mid-Oct | every 6 h, 7-12 Nov | [White Friday and 11.11 (Gulf)](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#11-11-white-friday-and-yellow-friday-in-the-gulf) |
+| 11.11 / Singles' Day | China-origin; big in the Gulf | Wed 11 Nov 2026 | rule (11/11). In 2026, Noon's 11.11 sale ran 5-13 Nov and Amazon UAE's 5-12 Nov | mid-Oct | every 6 h, 5-13 Nov | [White Friday and 11.11 (Gulf)](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#11-11-white-friday-and-yellow-friday-in-the-gulf) |
 | Thanksgiving | US | Thu 26 Nov 2026 | rule: 4th Thursday of November | — | hourly from here | [Price-drop timeline](https://datatooly.xyz/guides/thanksgiving-black-friday-price-drop-timeline/) |
-| Black Friday | US, UK, global | Fri 27 Nov 2026 | rule: day after Thanksgiving. Retailers' "Black Friday week" starts earlier: Amazon UK's 2025 event ran 20 Nov to 1 Dec | mid-Oct (now) | hourly, ~20-30 Nov | [Black Friday price tracker](https://datatooly.xyz/guides/black-friday-price-tracker/) |
-| White Friday / Yellow Friday | UAE, Saudi Arabia | Fri 27 Nov 2026 is the anchor | typically: the Gulf's name for the Black Friday period. Noon's Yellow Friday ran 20-30 Nov in 2025 (Khaleej Times). Retailers announce a few days to two weeks ahead | late Oct | every 6 h, ~20-30 Nov | [White Friday (Gulf)](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#11-11-white-friday-and-yellow-friday-in-the-gulf) |
+| Black Friday | US, UK, global | Fri 27 Nov 2026 | rule: day after Thanksgiving. Retailers start earlier: in 2026 Walmart on 12 Nov, Amazon US and UK on 19 Nov, Target on 22 Nov | mid-Oct | hourly, 19-30 Nov | [Black Friday price tracker](https://datatooly.xyz/guides/black-friday-price-tracker/) |
+| White Friday / Yellow Friday | UAE, Saudi Arabia | 19-30 Nov 2026 | typically: the Gulf's name for the Black Friday period. Noon's Yellow Friday and Amazon UAE's White Friday both ran 19-30 Nov in 2026; Noon's ran 20-30 Nov in 2025 | mid-Oct | every 6 h, 19-30 Nov | [White Friday (Gulf)](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#11-11-white-friday-and-yellow-friday-in-the-gulf) |
 | Small Business Saturday | US | Sat 28 Nov 2026 | rule: Saturday after Thanksgiving | — | daily | — |
 | Cyber Monday | US, UK | Mon 30 Nov 2026 | rule: Monday after Thanksgiving | — | hourly | [Cyber Monday tracker](https://datatooly.xyz/guides/cyber-monday-deal-tracker/) |
 | Dubai Shopping Festival | UAE | 4 Dec 2026 - 17 Jan 2027 | announced 14 Oct 2026 (32nd edition) | mid-Nov | daily | [Gulf guide](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#11-11-white-friday-and-yellow-friday-in-the-gulf) |
-| Green Monday | US | Mon 14 Dec 2026 | rule: 2nd Monday of December (a retail term from eBay) | — | daily | [Christmas price tracker](https://datatooly.xyz/guides/christmas-price-tracker/) |
+| Green Monday | US | Mon 14 Dec 2026 | rule: last Monday with at least 10 days before Christmas (comScore's definition of a term coined at eBay's Shopping.com) | — | daily | [Christmas price tracker](https://datatooly.xyz/guides/christmas-price-tracker/) |
 | USPS last recommended send-by dates | US | Ground Advantage Thu 17 Dec, Priority Mail Fri 18 Dec, Priority Mail Express Sat 19 Dec | published by USPS for 2026 (contiguous US) | — | — | [Christmas price tracker](https://datatooly.xyz/guides/christmas-price-tracker/) |
 | Super Saturday | US | Sat 19 Dec 2026 | rule: last Saturday before Christmas | — | daily | [Christmas price tracker](https://datatooly.xyz/guides/christmas-price-tracker/) |
 | Christmas Day | US, UK | Fri 25 Dec 2026 | rule | Nov 1 | daily in December | [Christmas price tracker](https://datatooly.xyz/guides/christmas-price-tracker/) |
 | Boxing Day | UK | Sat 26 Dec 2026 (bank holiday moves to Mon 28 Dec) | rule; substitute day per GOV.UK | Black Friday week | daily from ~20 Dec | [Boxing Day tracker (UK)](https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/) |
-| After-Christmas / January sales | US, UK | 26 Dec into mid-January | typically; each retailer sets its own end date | Black Friday week | daily | [Boxing Day tracker (UK)](https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/) |
+| After-Christmas / January sales | US, UK | 24 Dec 2026 to 31 Jan 2027 at John Lewis | typically; each retailer sets its own dates. John Lewis opened its winter sale online at 8am on 24 Dec | Black Friday week | daily | [Boxing Day tracker (UK)](https://datatooly.xyz/guides/boxing-day-sales-price-tracker-uk/) |
+
+### November and December 2027
+
+These are the fixed-rule dates only. No retailer has announced its 2027 event windows.
+
+| Event | Date |
+|---|---|
+| 11.11 / Singles' Day | Thu 11 Nov 2027 |
+| Thanksgiving | Thu 25 Nov 2027 |
+| Black Friday | Fri 26 Nov 2027 |
+| Small Business Saturday | Sat 27 Nov 2027 |
+| Cyber Monday | Mon 29 Nov 2027 |
+| Green Monday | Mon 13 Dec 2027 |
+| Super Saturday | Sat 18 Dec 2027 |
+| Christmas Day | Sat 25 Dec 2027 (UK substitute bank holiday Mon 27 Dec) |
+| Boxing Day | Sun 26 Dec 2027 (UK substitute bank holiday Tue 28 Dec) |
 
 ### January to October 2027
 
 | Event | Region | Date | Date status | Baseline from | During the event | Guide |
 |---|---|---|---|---|---|---|
-| Ramadan | Gulf, MENA | starts about Mon 8 Feb 2027 | **approximate**: astronomical estimate (UAE Astronomy Centre, Umm al-Qura); confirmed by moon sighting the evening before. Retailer "Ramadan sales" start earlier: Amazon UAE's 2026 sale ran 27 Jan - 14 Feb, ending before Ramadan began (18-19 Feb 2026) | mid-Dec | daily from mid-Jan; twice daily in the last 10 nights | [Ramadan and Eid tracking](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#ramadan-and-eid) |
+| Ramadan | Gulf, MENA | starts about Mon 8 Feb 2027 | **approximate**: astronomical estimate (UAE Astronomy Centre, Umm al-Qura); confirmed by moon sighting the evening before. Retailer "Ramadan sales" start earlier: Amazon UAE's 2026 sale ran 27 Jan - 14 Feb, ending before Ramadan began (18-19 Feb 2026) | late Dec | daily from mid-Jan; twice daily in the last 10 nights | [Ramadan and Eid tracking](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#ramadan-and-eid) |
 | Presidents' Day | US | Mon 15 Feb 2027 | rule: 3rd Monday of February | late Jan | daily for the weekend | — |
 | Eid al-Fitr | Gulf, MENA | Tue 9 or Wed 10 Mar 2027 | **approximate**: 9 Mar if Ramadan has 29 days, 10 Mar if 30 | (Ramadan baseline) | daily | [Ramadan and Eid tracking](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#ramadan-and-eid) |
 | Memorial Day | US | Mon 31 May 2027 | rule: last Monday of May | early May | daily for the weekend | — |
-| Prime Day | Amazon (2026: 23 countries incl. US, UK, DE, UAE, Saudi Arabia) | not announced | typically mid-year: 8-11 Jul in 2025, moved to 23-26 Jun in 2026. Amazon announced the 2026 month on 29 Apr, then the exact dates | 4 weeks before the announced date | hourly | [Prime Day price tracker](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#prime-day-and-prime-big-deal-days) |
-| Back-to-school | US, UK | July to September | typically. US state sales-tax holidays cluster in early August (2026: 10 Jul to 22 Aug) | late June | weekly, daily around tax holidays | [Back-to-school tracker](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#back-to-school-and-sales-tax-holidays) |
+| Prime Day | Amazon (26 countries in 2026, most of them in June, incl. US, UK, DE, UAE, Saudi Arabia) | not announced | typically mid-year: 8-11 Jul in 2025, moved to 23-26 Jun in 2026. Amazon first announced the 2026 event on 29 Apr | 4 weeks before the announced date | hourly | [Prime Day price tracker](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#prime-day-and-prime-big-deal-days) |
+| Back-to-school | US, UK | July to September | typically. US state sales-tax holidays cluster in early August (2026: 10 Jul to 22 Aug; Texas has set 6-8 Aug 2027) | late June | weekly, daily around tax holidays | [Back-to-school tracker](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#back-to-school-and-sales-tax-holidays) |
 | Labor Day | US | Mon 6 Sep 2027 | rule: 1st Monday of September | mid-Aug | daily for the weekend | [Back-to-school tracker](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#back-to-school-and-sales-tax-holidays) |
-| Prime Big Deal Days | Amazon | typically early-to-mid October | 6-7 Oct in 2026, 7-8 Oct in 2025 (Amazon announces in September) | early Sep | hourly | [Prime Day price tracker](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#prime-day-and-prime-big-deal-days) |
-
-The 2026 October event has already happened (6-7 October 2026), so the next one in this window is October 2027.
+| Prime Big Deal Days | Amazon | typically early-to-mid October | 6-7 Oct in 2026, 7-8 Oct in 2025 | early Sep | hourly | [Prime Day price tracker](https://datatooly.xyz/guides/holiday-sales-calendar-price-tracking/#prime-day-and-prime-big-deal-days) |
 
 ## How far ahead to start, event by event
 
 The baseline lead in the table follows from two things: how many weekly data points you need (four is the minimum for a meaningful median), and how early retailers start moving prices.
 
-- **Black Friday, White Friday, 11.11: 4-6 weeks.** Pre-event price moves happen in October and early November, and "early deals" start a week or more before the day. If you are reading this in late October 2026, start now.
+- **Black Friday, White Friday, 11.11: 4-6 weeks.** "Early deals" start a week or more before the day: in 2026 Walmart's first Black Friday event opened on 12 November, 15 days ahead. For 2027, start by mid-October.
 - **Christmas: from 1 November.** December prices compete with shipping deadlines, so the useful question is "is this low enough to buy before the cut-off?", which needs a November reference.
 - **Boxing Day and January sales: from Black Friday week.** The most useful comparison for a UK Boxing Day price is the same item's Black Friday price.
-- **Ramadan: 4-6 weeks before the pre-Ramadan sales, not before Ramadan itself.** In 2026, Amazon UAE's Ramadan Sale ran from 27 January to 14 February and ended before the month began. If 2027 follows that pattern, sales start around mid-January, so start the baseline in mid-December 2026.
+- **Ramadan: 4-6 weeks before the pre-Ramadan sales, not before Ramadan itself.** In 2026, Amazon UAE's Ramadan Sale ran from 27 January to 14 February and ended before the month began. If 2027 follows that pattern, sales start around mid-January, so start the baseline in late December 2026 at the latest.
 - **Prime Day: 4 weeks before the announced date.** Amazon has moved the event (July in 2025, June in 2026), so key the start off the announcement, not last year's date.
 - **US long weekends (Presidents' Day, Memorial Day, Labor Day): 2-3 weeks.**
 
@@ -77,7 +93,7 @@ Four events need more than a date. Each note covers the window, what to record a
 
 ### 11.11, White Friday and Yellow Friday in the Gulf
 
-The Gulf's November season has three names. 11.11 is Singles' Day: in 2025 noon's sale ran from the evening of 7 November to 12 November, and Amazon UAE's ran until 12 November. Yellow Friday is noon's own late-November sale, named after its brand colour, and ran 20-30 November in 2025. White Friday is the regional name for Black Friday, used by Amazon UAE and others, so its anchor is the Friday after US Thanksgiving: 27 November in 2026.
+The Gulf's November season has three names. 11.11 is Singles' Day: in 2026 noon's sale ran 5-13 November (in 2025 it opened on the evening of 7 November) and Amazon UAE's 5-12 November. Yellow Friday is noon's own late-November sale, named after its brand colour, and ran 19-30 November in 2026. White Friday is the regional name for Black Friday, used by Amazon UAE and others; Amazon UAE's also ran 19-30 November in 2026. Its anchor is the Friday after US Thanksgiving, which is 26 November in 2027.
 
 Track noon UAE (`noon.com/uae-en/`), Amazon UAE and Amazon Saudi Arabia by product URL, in AED or SAR, every 6 hours during each sale (`0 2,8,14,20 * * *` in UTC). To compare the two countries, convert at the dollar pegs: [3.6725 AED](https://en.wikipedia.org/wiki/United_Arab_Emirates_dirham) and [3.75 SAR](https://en.wikipedia.org/wiki/Saudi_riyal) per US dollar.
 
@@ -87,7 +103,7 @@ Track noon UAE (`noon.com/uae-en/`), Amazon UAE and Amazon Saudi Arabia by produ
 
 Ramadan 2027 is expected to start around Monday 8 February, with Eid al-Fitr on 9 or 10 March. Each country confirms the dates by moon sighting the evening before, and the month starts about 10-12 days earlier each year.
 
-The sales run ahead of the month. In 2026 Ramadan began on 18 February in the UAE, but Amazon UAE's Ramadan sale ran 27 January to 14 February and noon's ended on 2 February. If 2027 follows that pattern, sales start around mid-January, so begin weekly records in mid-December and check daily from mid-January through Eid. Daily at 04:00 UTC is 08:00 in the UAE; in the last ten nights add an evening check (`0 4,16 * * *`).
+The sales run ahead of the month. In 2026 Ramadan began on 18 February in the UAE, but Amazon UAE's Ramadan sale ran 27 January to 14 February and noon's ended on 2 February. If 2027 follows that pattern, sales start around mid-January, so begin weekly records in late December and check daily from mid-January through Eid. Daily at 04:00 UTC is 08:00 in the UAE; in the last ten nights add an evening check (`0 4,16 * * *`).
 
 **Tip:** your baseline overlaps other promotions, because the Dubai Shopping Festival runs 4 December 2026 to 17 January 2027. Keep recording for three weeks after Eid and use those prices as a second reference. If the "Ramadan price" is still there in late March, it wasn't a sale price.
 
@@ -101,7 +117,7 @@ During both 2026 events Amazon released new deals three times a day, at 12 a.m.,
 
 ### Back-to-school and sales-tax holidays
 
-US back-to-school shopping runs from July to early September, and most state sales-tax holidays fall in early August. In 2026 they ran from 10 July (Mississippi) to 22 August (Connecticut), with many on 7-9 August, including Texas, Ohio, Missouri and South Carolina. Some states use a fixed rule: Iowa takes the first Friday and Saturday of August, Oklahoma the first Friday to Sunday. Caps are per item and vary: computers were exempt up to $1,500 in Florida, Tennessee and Missouri, but $500 in West Virginia. Check your state's revenue department for 2027. In the UK, Scottish schools typically return in mid-August, and schools in England and Wales in early September.
+US back-to-school shopping runs from July to early September, and most state sales-tax holidays fall in early August. In 2026 they ran from 10 July (Mississippi) to 22 August (Connecticut), with many on 7-9 August, including Texas, Ohio, Missouri and South Carolina. Some states use a fixed rule: Iowa takes the first Friday and Saturday of August, Oklahoma the first Friday to Sunday. Caps are per item and vary: computers were exempt up to $1,500 in Florida, Tennessee and Missouri, but $500 in West Virginia. Texas has already published its next one: 6-8 August 2027, for most clothing, footwear, school supplies and backpacks under $100 ([Texas Comptroller](https://comptroller.texas.gov/taxes/publications/98-490/)). Check your own state's revenue department for the rest.
 
 Record prices weekly from late June, then daily around your state's holiday.
 
@@ -109,18 +125,18 @@ Record prices weekly from late June, then daily around your state's holiday.
 
 ## Plan the windows in code
 
-This script turns event windows into a schedule: when to start the weekly baseline, which cron expression to use during the event, and when to stop. The windows for 11.11 and Black Friday week are assumptions based on 2025's retailer dates; adjust them when the 2026 announcements land.
+This script turns event windows into a schedule: when to start the weekly baseline, which cron expression to use during the event, and when to stop. The 2027 windows for 11.11, Black Friday week and the January sales are assumptions based on the 2026 retailer dates; adjust them when the 2027 announcements land.
 
 ```python
 from datetime import date, timedelta
 
 # event, assumed sale window (first day, last day), baseline lead in days, cadence inside the window
 EVENTS = [
-    ("11.11 (Noon / Amazon.ae)",        date(2026, 11, 7),  date(2026, 11, 12), 28, "every 6 h"),
-    ("Black Friday week to Cyber Monday", date(2026, 11, 20), date(2026, 11, 30), 35, "hourly"),
-    ("Christmas run-up",                date(2026, 12, 1),  date(2026, 12, 19), 30, "daily"),
-    ("Boxing Day + January sales (UK)", date(2026, 12, 26), date(2027, 1, 10),  30, "daily"),
-    ("Ramadan + Eid 2027 (approx.)",    date(2027, 1, 17),  date(2027, 3, 10),  28, "daily"),
+    ("Ramadan + Eid 2027 (approx.)",      date(2027, 1, 17),  date(2027, 3, 10),  28, "daily"),
+    ("11.11 (Noon / Amazon.ae)",          date(2027, 11, 5),  date(2027, 11, 13), 28, "every 6 h"),
+    ("Black Friday week to Cyber Monday", date(2027, 11, 18), date(2027, 11, 29), 35, "hourly"),
+    ("Christmas run-up",                  date(2027, 12, 1),  date(2027, 12, 18), 30, "daily"),
+    ("Boxing Day + January sales (UK)",   date(2027, 12, 24), date(2028, 1, 31),  30, "daily"),
 ]
 CRON = {"hourly": "0 * * * *", "every 6 h": "0 */6 * * *", "daily": "0 7 * * *"}
 
@@ -131,19 +147,19 @@ for name, start, end, lead, cadence in EVENTS:
           f"{start}..{end}, stop {stop}")
 ```
 
-Output (run 2026-10-20):
+Output (run 2026-12-30):
 
 ```text
-11.11 (Noon / Amazon.ae)           baseline 2026-10-10 (weekly), every 6 h 0 */6 * * *  2026-11-07..2026-11-12, stop 2026-11-19
-Black Friday week to Cyber Monday  baseline 2026-10-16 (weekly), hourly    0 * * * *    2026-11-20..2026-11-30, stop 2026-12-07
-Christmas run-up                   baseline 2026-11-01 (weekly), daily     0 7 * * *    2026-12-01..2026-12-19, stop 2026-12-26
-Boxing Day + January sales (UK)    baseline 2026-11-26 (weekly), daily     0 7 * * *    2026-12-26..2027-01-10, stop 2027-01-17
 Ramadan + Eid 2027 (approx.)       baseline 2026-12-20 (weekly), daily     0 7 * * *    2027-01-17..2027-03-10, stop 2027-03-17
+11.11 (Noon / Amazon.ae)           baseline 2027-10-08 (weekly), every 6 h 0 */6 * * *  2027-11-05..2027-11-13, stop 2027-11-20
+Black Friday week to Cyber Monday  baseline 2027-10-14 (weekly), hourly    0 * * * *    2027-11-18..2027-11-29, stop 2027-12-06
+Christmas run-up                   baseline 2027-11-01 (weekly), daily     0 7 * * *    2027-12-01..2027-12-18, stop 2027-12-25
+Boxing Day + January sales (UK)    baseline 2027-11-24 (weekly), daily     0 7 * * *    2027-12-24..2028-01-31, stop 2028-02-07
 ```
 
 The cron expressions work as-is in an Apify schedule, in GitHub Actions or in crontab. Cron runs in UTC unless your scheduler lets you set a timezone (Apify schedules do), so pick a time when the store's own day has started.
 
-The rule-based dates in the tables above come from this check, which you can re-run for any year:
+The rule-based dates in the tables above come from this check, which prints 2026 and 2027 side by side and works for any year:
 
 ```python
 from datetime import date, timedelta
@@ -158,39 +174,43 @@ def nth_weekday(year, month, weekday, n):
     return d - timedelta((d.weekday() - weekday) % 7)
 
 MON, THU, SAT = 0, 3, 5
-thanksgiving = nth_weekday(2026, 11, THU, 4)
-xmas = date(2026, 12, 25)
-events = {
-    "Singles' Day / 11.11": date(2026, 11, 11),
-    "Thanksgiving (US)": thanksgiving,
-    "Black Friday": thanksgiving + timedelta(1),
-    "Small Business Saturday": thanksgiving + timedelta(2),
-    "Cyber Monday": thanksgiving + timedelta(4),
-    "Green Monday (2nd Mon of Dec)": nth_weekday(2026, 12, MON, 2),
-    "Super Saturday (last Sat before Christmas)": xmas - timedelta((xmas.weekday() - SAT) % 7 or 7),
-    "Christmas Day": xmas,
-    "Boxing Day": date(2026, 12, 26),
-    "Presidents' Day 2027": nth_weekday(2027, 2, MON, 3),
-    "Memorial Day 2027": nth_weekday(2027, 5, MON, -1),
-    "Labor Day 2027": nth_weekday(2027, 9, MON, 1),
-}
-for name, d in events.items():
-    print(f"{d:%a %Y-%m-%d}  {name}")
+
+def events(year):
+    thanksgiving = nth_weekday(year, 11, THU, 4)
+    xmas = date(year, 12, 25)
+    dec15 = date(year, 12, 15)          # 10 days before Christmas
+    return {
+        "Presidents' Day": nth_weekday(year, 2, MON, 3),
+        "Memorial Day": nth_weekday(year, 5, MON, -1),
+        "Labor Day": nth_weekday(year, 9, MON, 1),
+        "Singles' Day / 11.11": date(year, 11, 11),
+        "Thanksgiving (US)": thanksgiving,
+        "Black Friday": thanksgiving + timedelta(1),
+        "Small Business Saturday": thanksgiving + timedelta(2),
+        "Cyber Monday": thanksgiving + timedelta(4),
+        "Green Monday": dec15 - timedelta(dec15.weekday()),
+        "Super Saturday (last before Christmas)": xmas - timedelta((xmas.weekday() - SAT) % 7 or 7),
+        "Christmas Day": xmas,
+        "Boxing Day": date(year, 12, 26),
+    }
+
+for name, d in events(2026).items():
+    print(f"{name:<40}{d:%a %Y-%m-%d}   {events(2027)[name]:%a %Y-%m-%d}")
 ```
 
 ```text
-Wed 2026-11-11  Singles' Day / 11.11
-Thu 2026-11-26  Thanksgiving (US)
-Fri 2026-11-27  Black Friday
-Sat 2026-11-28  Small Business Saturday
-Mon 2026-11-30  Cyber Monday
-Mon 2026-12-14  Green Monday (2nd Mon of Dec)
-Sat 2026-12-19  Super Saturday (last Sat before Christmas)
-Fri 2026-12-25  Christmas Day
-Sat 2026-12-26  Boxing Day
-Mon 2027-02-15  Presidents' Day 2027
-Mon 2027-05-31  Memorial Day 2027
-Mon 2027-09-06  Labor Day 2027
+Presidents' Day                         Mon 2026-02-16   Mon 2027-02-15
+Memorial Day                            Mon 2026-05-25   Mon 2027-05-31
+Labor Day                               Mon 2026-09-07   Mon 2027-09-06
+Singles' Day / 11.11                    Wed 2026-11-11   Thu 2027-11-11
+Thanksgiving (US)                       Thu 2026-11-26   Thu 2027-11-25
+Black Friday                            Fri 2026-11-27   Fri 2027-11-26
+Small Business Saturday                 Sat 2026-11-28   Sat 2027-11-27
+Cyber Monday                            Mon 2026-11-30   Mon 2027-11-29
+Green Monday                            Mon 2026-12-14   Mon 2027-12-13
+Super Saturday (last before Christmas)  Sat 2026-12-19   Sat 2027-12-18
+Christmas Day                           Fri 2026-12-25   Sat 2027-12-25
+Boxing Day                              Sat 2026-12-26   Sun 2027-12-26
 ```
 
 ## What to record at each check
@@ -229,7 +249,7 @@ To build the input without code, use the free [e-commerce price tracker query bu
 
 *Disclosure: I built the Apify actor and this site. The calendar and the scripts above work without either.*
 
-Sources: [Amazon: Prime Day 2026 dates and countries](https://www.aboutamazon.com/news/retail/amazon-prime-day-2026-date), [Amazon: Prime Day 2025 (8-11 July)](https://aboutamazon.com/news/retail/amazon-prime-day-2025-date), [NBC News: October Prime Day 2026 (6-7 October)](https://nbcnews.com/select/shopping/october-prime-day-dates-2026-rcna597737), [Amazon UK: Black Friday Week 2025 (20 Nov - 1 Dec)](https://press.aboutamazon.com/uk/news/retail/2025/11/its-the-season-for-savings-amazons-black-friday-week-offers-deep-discounts-on-customer-favourite-brands-from-20-november-until-1-december), [Khaleej Times: 11.11 sales 2025](https://www.khaleejtimes.com/uae/1111-sale-dh1-deals-90-discounts-gifts), [Khaleej Times: Black, White, Yellow and Green Friday explained (2025)](https://www.khaleejtimes.com/uae/black-white-yellow-green-friday-sales-explainer), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), [USPS: 2026 holiday shipping dates](https://www.usps.com/holiday/holiday-shipping-dates.htm), [GOV.UK bank holidays](https://www.gov.uk/bank-holidays), [The National: expected Ramadan 2027 and Eid al-Fitr dates](https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/), [Gulf News: UAE Ramadan 2026 sales](https://gulfnews.com/uae/ramadan/uae-ramadan-2026-sales-where-to-shop-for-bargains-1.500405590), [Gulf News: countries that began Ramadan 2026 on 18 February](https://gulfnews.com/uae/ramadan/ramadan-2026-these-countries-sighted-the-crescent-moon-today-1.500446556), [Federation of Tax Administrators: 2026 sales tax holidays](https://taxadmin.org/sales-tax-holidays/), [Wikipedia: Green Monday](https://en.wikipedia.org/wiki/Green_Monday).
+Sources: [Amazon: Prime Day 2026 announcement (26 countries)](https://www.aboutamazon.com/news/retail/amazon-prime-day-june-2026), [Walmart: 2026 holiday events](https://corporate.walmart.com/news/2026/10/walmart-unwraps-three-major-holiday-shopping-events), [Amazon US: Black Friday FAQ (2026)](https://www.aboutamazon.com/news/retail/when-is-amazon-black-friday-faq), [Target: Black Friday 2026](https://corporate.target.com/press/release/2026/11/target-announces-black-friday-deals-and-giveaways-to-help-families-save-big-on-gifts-they-ll-love-to), [Khaleej Times: 11.11 sales 2026](https://www.khaleejtimes.com/business/1111-sale-begins-in-uae-90-discount-deals-from-dh1-and-savings-of-up-to-dh3000), [Khaleej Times: Amazon.ae White Friday 2026](https://www.khaleejtimes.com/business-technology-review/black-friday-and-beyond-uae-shoppers-are-spending-more-carefully-not-necessarily-less), [Tbreak: White Friday and Yellow Friday 2026](https://tbreak.com/black-friday-uae-2026/), [John Lewis: guide to the winter sale](https://www.johnlewis.com/content/lifestyle/guide-to-winter-sale), [Amazon: Prime Day 2026 dates](https://www.aboutamazon.com/news/retail/amazon-prime-day-2026-date), [Amazon: Prime Day 2025 (8-11 July)](https://aboutamazon.com/news/retail/amazon-prime-day-2025-date), [NBC News: October Prime Day 2026 (6-7 October)](https://nbcnews.com/select/shopping/october-prime-day-dates-2026-rcna597737), [Amazon UK: Black Friday 2026 (19-30 Nov)](https://www.aboutamazon.co.uk/news/retail/black-friday-everything-you-need-to-know), [Khaleej Times: 11.11 sales 2025](https://www.khaleejtimes.com/uae/1111-sale-dh1-deals-90-discounts-gifts), [Khaleej Times: Black, White, Yellow and Green Friday explained (2025)](https://www.khaleejtimes.com/uae/black-white-yellow-green-friday-sales-explainer), [TradeArabia: Dubai Shopping Festival 2026-27](https://tradearabia.com/News/487977/Dubai-Shopping-Festival-returns-for-32nd-edition-from-December-4-to-January-17), [USPS: 2026 holiday shipping dates](https://www.usps.com/holiday/holiday-shipping-dates.htm), [GOV.UK bank holidays](https://www.gov.uk/bank-holidays), [The National: expected Ramadan 2027 and Eid al-Fitr dates](https://www.thenationalnews.com/news/uae/2026/10/06/ramadan-2027-uae-dates-eid-al-fitr-holiday/), [Gulf News: UAE Ramadan 2026 sales](https://gulfnews.com/uae/ramadan/uae-ramadan-2026-sales-where-to-shop-for-bargains-1.500405590), [Gulf News: countries that began Ramadan 2026 on 18 February](https://gulfnews.com/uae/ramadan/ramadan-2026-these-countries-sighted-the-crescent-moon-today-1.500446556), [Federation of Tax Administrators: 2026 sales tax holidays](https://taxadmin.org/sales-tax-holidays/), [Wikipedia: Green Monday](https://en.wikipedia.org/wiki/Green_Monday).
 
 ## Quick answers
 
@@ -243,7 +263,7 @@ In the US and UK: Black Friday week through Cyber Monday, Christmas and the afte
 
 ### When is Black Friday 2026?
 
-Friday 27 November 2026, the day after US Thanksgiving (Thursday 26 November). Cyber Monday is 30 November 2026. Many retailers start Black Friday deals a week or more earlier; Amazon UK's 2025 Black Friday Week ran from 20 November to 1 December.
+It was Friday 27 November 2026, the day after US Thanksgiving, with Cyber Monday on 30 November. In 2027, Black Friday is 26 November and Cyber Monday 29 November. Many retailers start Black Friday deals a week or more earlier; Amazon US and Amazon UK both ran their 2026 events from 19 to 30 November.
 
 ### Are sale dates the same every year?
 

@@ -7,8 +7,7 @@
 - URL: https://datatooly.xyz/google-patents-search-builder/
 - Backing Apify actor: [google-patents-intelligence](https://apify.com/constructive_calm/google-patents-intelligence?fpr=v77kxu). Apify's free plan includes $5 of usage each month; after that it's pay-as-you-go.
 - Run this exact query on Apify: [Search AI patents by keyword across US and EU offices](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-ai-patents-keyword-search-us-ep?fpr=v77kxu)
-- Another example on Apify: [Pull a company's granted US patent portfolio by assignee](https://apify.com/constructive_calm/google-patents-intelligence/examples/gpat-company-portfolio-sweep-by-assignee?fpr=v77kxu)
-- Updated: 2026-12-23
+- Updated: 2026-12-30
 - Full guide: [How to Export Google Patents to CSV (Honest Guide to Every Real Path)](https://datatooly.xyz/guides/export-google-patents-to-csv/)
 
 Compose a precise patent query — by keyword, assignee (company), or inventor — and see an example of the clean, structured records the actor returns: titles, assignees, filing/grant dates, citation counts, and legal status across USPTO, EPO, WIPO and 100+ offices.
@@ -56,6 +55,18 @@ Real output captured on December 22, 2026 from the google-patents-intelligence a
 | Generating a customized machine-learning model to perform tasks using artificial intelligence | Apple Inc | EP3791338B1 | 2019-05-07 | 2023-12-27 |
 | Artificial intelligence controller that procedurally tailors itself to an application | Apple Inc | US20240135251A1 | 2023-12-20 |  |
 | Channel estimation using artificial intelligence | Apple Inc | US12452109B2 | 2021-06-07 | 2025-10-21 |
+
+## Free: run this yourself
+
+Google Patents is free and needs no account. This link opens your search there, with the same keywords, companies and inventors, and the results page has a Download (CSV) link next to the results.
+
+Example values: "solid state battery". The form on the page fills in your own.
+
+- [Open this search on Google Patents](https://patents.google.com/?q=%28%22solid%20state%20battery%22%29&num=100)
+
+What this does not do. It opens in your browser, one search at a time. To read the claims, citations or legal status you open each patent page.
+
+Last tested: December 30, 2026.
 
 ## Ready-to-run actor input
 
